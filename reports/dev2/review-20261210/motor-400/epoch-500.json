@@ -1,0 +1,30 @@
+{
+  "stage": "R2-M",
+  "epoch": 500,
+  "test_time": "2026-12-10T23:00:44+08:00",
+  "queue": "motor-queue-B7k07Rw1",
+  "run": "NA-R2-motor-tqxGtdns",
+  "weight_file_sha256": "2286afee8d0314b6090bb573d077c5077181bb2cd7cf216a491b33845856a8ce",
+  "precision_percent_console": 41.9,
+  "recall_percent_console": 74.8,
+  "metrics": {
+    "Loss/Train_Total": 85.18254089355469,
+    "Loss/Val_Total": 97.01172637939453,
+    "Test/J1_deg": 22.792165756225586,
+    "Test/J2_deg": 100.31897735595703,
+    "Test/J3_deg": 89.62538146972656,
+    "Test/J4_deg": 29.31204605102539,
+    "Test/Grip_mm": 13.744873046875,
+    "Test/Max_deg": 100.31897735595703,
+    "Condition/Test_Accuracy_J3": 0.461675226688385,
+    "Condition/Test_AUC_J3": 0.5741944909095764
+  },
+  "scope_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

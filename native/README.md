@@ -22,6 +22,8 @@ systemctl --user show na-r2-motor-original.service -p ActiveState,MemoryCurrent,
 
 读取时同时核对程序启动时间、TensorBoard 事件及模型文件时间，避免只读旧日志。原始日志、模型、配置及失败现场保存在实验区。主机与显卡内存分别看 cgroup、RSS、整卡和进程采样。
 
+运行中的训练归属于 na-r2-motor-original.service。tmux 会话 na-dev2-motor 是绑定这次队列进程的只读日志窗口，不负责启动或重启训练。SSH 断开后训练可在当前用户会话下继续，未配置开机恢复或每日任务。
+
 ## 后续依赖
 
 - [原队列跟随器](follow.py)只能在同一队列的八链正常退出且逐链检查通过后进入 R3-R，再写原始 R4。当前队列失败后该进程已退出。[加载版本和行为验证](../reports/dev2/review-20261210/route/)。
