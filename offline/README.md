@@ -66,3 +66,14 @@ python3 -B offline/verify_remote.py
 若中断，先核查 tmux、事件文件、最近一条日志与存储空间。该版本的参数快照不包含完整优化器和随机采样器状态，不能把从中间权重加载说成逐步等价续训。保留失败目录与日志，原样重跑失败链可用 `bash run_wsl.sh train "$R1" weight` 新建工作树。未运行链可以显式列给 `offline/serial.sh`。切勿在同一张卡同时执行恢复和已有训练。不要通过缩短训练或跳过核验解决资源问题。
 
 每日档案随实验工作提交到 [daily](../daily/)，不使用定时任务。
+
+## 相机对照和独立实验准备
+
+在视频工具和共享库已加入环境的子进程内，运行以下命令。只下载同名的九个测试录像，并校验 CSV 与视频标识。相机时钟与遥测时钟各自保留，视觉进度映射不参与定量评分。
+
+```bash
+python3 -B offline/camera_sources.py "$R1" "$D/video/camera_sources.json"
+"$P" -B offline/camera.py "$R1" "$D/video" "$D/video"
+```
+
+[独立对照的划分和验证](../reports/phase1/control/README.md)与原线物理隔离。R2 完成前不运行独立对照训练。

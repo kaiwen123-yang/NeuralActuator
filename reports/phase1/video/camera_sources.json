@@ -1,0 +1,179 @@
+{
+  "dataset": "https://huggingface.co/datasets/frankzydou/NAD",
+  "revision": "88838bce278e381a830a71af83e27dfbb1dac414",
+  "license": "MIT",
+  "matching": "relative path and exact CSV content, no shared clock",
+  "sources": [
+    {
+      "group": "no_load_no_gripper",
+      "task": "backward_forward",
+      "csv": "data/force_unlabeled/backward_forward/test/001.csv",
+      "csv_git_blob": "bfe3f71eb6797672c2b4c0d0cc6b1cf09577c76b",
+      "clip": "videos/omx/force_unlabeled/backward_forward/test/001.mp4",
+      "sha256": "7db8a7911779ca585a54597b184e26efae165ed7d862d21147bbd4d21a4c9579",
+      "bytes": 8695318,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "20.916667",
+        "nb_frames": "502"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "weight_all",
+      "task": "go_up_stay_400g",
+      "csv": "data/weight/go_up_and_stay_still_with_object_400g/test/001.csv",
+      "csv_git_blob": "77a978cdf60505e7bc31e02b516522b3116461ee",
+      "clip": "videos/omx/weight/go_up_and_stay_still_with_object_400g/test/001.mp4",
+      "sha256": "9116c94196655d8042b1b120d6fe4f84476335ecfbd2ac8f25a27bb60e13c5e5",
+      "bytes": 6229879,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "16.125000",
+        "nb_frames": "387"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "weight_all",
+      "task": "pick_place_500g",
+      "csv": "data/weight/pick_place_object_500g/test/001.csv",
+      "csv_git_blob": "50895028548e6a28baafc0da9099198aa6125c07",
+      "clip": "videos/omx/weight/pick_place_object_500g/test/001.mp4",
+      "sha256": "6249304e440757221cbaf814694c3e0d69e25d78828e03fed099162cda73e218",
+      "bytes": 11987276,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "21.083333",
+        "nb_frames": "506"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_x_plus",
+      "csv": "data/force_sensor/force_x_plus/test/001.csv",
+      "csv_git_blob": "936fa155032410457692e010aa78260b347a72c6",
+      "clip": "videos/omx/force_sensor/force_x_plus/test/001.mp4",
+      "sha256": "a1586ba79a9742df92194c08dbe3277e0b8733ab42890a347e760f83dc375a03",
+      "bytes": 4813117,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "8.250000",
+        "nb_frames": "198"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_x_minus",
+      "csv": "data/force_sensor/force_x_minus/test/001.csv",
+      "csv_git_blob": "79f0d043ac3bfeca168bfa37dff0453e5e193901",
+      "clip": "videos/omx/force_sensor/force_x_minus/test/001.mp4",
+      "sha256": "8f4db7e4912f0fd2b807e6eb26822bf0b4f640d2f683298bb9e36e712d5ccf43",
+      "bytes": 4807079,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "8.250000",
+        "nb_frames": "198"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_y_plus",
+      "csv": "data/force_sensor/force_y_plus/test/001.csv",
+      "csv_git_blob": "e37e59e420dfff5a3b2dd937587ee840d54c0b55",
+      "clip": "videos/omx/force_sensor/force_y_plus/test/001.mp4",
+      "sha256": "af7c203b6b85f373ad29ca94fdc033be4523bf77846c8072e96f408b00040344",
+      "bytes": 6817654,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "12.208333",
+        "nb_frames": "293"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_y_minus",
+      "csv": "data/force_sensor/force_y_minus/test/001.csv",
+      "csv_git_blob": "a9a1a70bc05e4381d24f74f63956cc9b943cf9f3",
+      "clip": "videos/omx/force_sensor/force_y_minus/test/001.mp4",
+      "sha256": "2a658e5a0d931255ed4d73a41db81ef879cb3697e37f95aa367af730dd42ddc0",
+      "bytes": 6410884,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "11.333333",
+        "nb_frames": "272"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_z_plus",
+      "csv": "data/force_sensor/force_z_plus/test/001.csv",
+      "csv_git_blob": "03ed890eca5dea01acf7da998e589313e06a10d6",
+      "clip": "videos/omx/force_sensor/force_z_plus/test/001.mp4",
+      "sha256": "57b20ffb3c240f4bc1c70f3716245084384eb36c4da1745aa0218327fab2d7eb",
+      "bytes": 7274726,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "12.750000",
+        "nb_frames": "306"
+      },
+      "audio_streams": 0
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_z_minus",
+      "csv": "data/force_sensor/force_z_minus/test/001.csv",
+      "csv_git_blob": "cdcedeac2195fdcaf5356d519db39c954514694b",
+      "clip": "videos/omx/force_sensor/force_z_minus/test/001.mp4",
+      "sha256": "81203f9183318d2118647070a3c6e1ae86aa5aeb1cf0cec5c90731357a95aea7",
+      "bytes": 4193699,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1706,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "duration": "7.333333",
+        "nb_frames": "176"
+      },
+      "audio_streams": 0
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **2026-12-10　R0、R1 已核验，R2 正在从头训练。** 当前证据支持在本机重复评估已发布的模型，尚不足以判断从随机初始化能否达到相同结果。R3 为原版基线和消融，R4 为最终逐表核对。此页为阶段记录，R2 完整结果、独立修正对照与 R4 结论仍待实验。
 
-[当天日志](../../daily/2026-12-10.md) · [R0 数据和代码](r0/README.md) · [R1 指标和方法](r1/README.md) · [R2 训练](r2/README.md) · [视频](video/README.md) · [复查命令](../../offline/README.md)
+[当天日志](../../daily/2026-12-10.md) · [R0 数据和代码](r0/README.md) · [R1 指标和方法](r1/README.md) · [R2 训练](r2/README.md) · [实拍三栏视频](video/omx_camera.mp4) · [全部视频](video/README.md) · [独立对照准备](control/README.md) · [复查命令](../../offline/README.md)
 
 ## 五类证据
 
