@@ -5,11 +5,19 @@ repo='kaiwen123-yang/NeuralActuator'
 root=Path(__file__).resolve().parents[1]
 def run(*cmd):
     return subprocess.check_output(cmd,cwd=root,text=True).strip()
+def remote_head():
+    gh=shutil.which('gh.exe') or shutil.which('gh')
+    if not gh:raise RuntimeError('A signed-in GitHub CLI is required.')
+    for i in range(3):
+        try:return run(gh,'api',f'repos/{repo}/git/ref/heads/main','--jq','.object.sha')
+        except subprocess.CalledProcessError:
+            if i==2:raise
+
 def verify():
     gh=shutil.which('gh.exe') or shutil.which('gh')
     head=run('git','rev-parse','HEAD')
     assert run('git','remote','get-url','--push','origin')==f'https://github.com/{repo}.git'
-    assert run('git','ls-remote','origin','refs/heads/main').split()[0]==head
+    assert remote_head()==head
     data=json.loads(run(gh,'api',f'repos/{repo}/git/trees/{head}?recursive=1'))
     assert not data['truncated']
     remote={x['path']:x['sha'] for x in data['tree'] if x['type']=='blob'}

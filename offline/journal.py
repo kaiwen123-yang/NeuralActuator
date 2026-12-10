@@ -4,7 +4,7 @@ import os,sys,ctypes,struct,select,subprocess,shutil,re,json,tempfile,traceback,
 from datetime import datetime,timezone,timedelta
 from inventory import KIT,git,save
 from eval_chain import JOBS
-from verify_remote import verify
+from verify_remote import verify,remote_head
 
 CN=timezone(timedelta(hours=8))
 REMOTE='git@github.com:kaiwen123-yang/NeuralActuator.git'
@@ -41,7 +41,7 @@ def deliver(tag,body,folder=None):
     assert git(KIT,'remote','get-url','--push','origin')=='https://github.com/kaiwen123-yang/NeuralActuator.git'
     assert not git(KIT,'status','--porcelain'), 'Working tree has changes. Keep pending receipt locally.'
     initial=git(KIT,'rev-parse','HEAD')
-    assert git(KIT,'ls-remote','origin','refs/heads/main').split()[0]==initial
+    assert remote_head()==initial
     daily=KIT/'daily'/f'{date}.md'
     assert not daily.is_symlink() and daily.resolve().parent==KIT/'daily'
     note=daily.read_text() if daily.exists() else f'# {date} · NeuralActuator 离线实验\n'
@@ -62,9 +62,31 @@ def deliver(tag,body,folder=None):
     assert set(git(KIT,'diff','--cached','--name-only').splitlines())==set(include)
     run(['git','commit','--only','-m',f'Record NeuralActuator {tag} on {date}','--',*include])
     assert git(KIT,'rev-parse','HEAD^')==initial
-    run(['git','-c','core.sshCommand=ssh -o BatchMode=yes -o ServerAliveInterval=15','push',REMOTE,'HEAD:refs/heads/main'])
-    run(['git','fetch','--no-tags','origin','main'])
-    verify()
+    publish_commit(initial,git(KIT,'rev-parse','HEAD'))
+
+def publish_commit(initial,commit):
+    # Retry only the exact generated commit. A concurrent update is never overwritten.
+    for attempt in range(4):
+        current=remote_head()
+        if current==commit:break
+        if current!=initial:raise RuntimeError('Remote main moved. Local commit retained.')
+        if git(KIT,'rev-parse','HEAD')!=commit:raise RuntimeError('Local branch changed.')
+        ssh=['git','-c','core.sshCommand=ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10','push',REMOTE]
+        cmd=['git','push','https://github.com/kaiwen123-yang/NeuralActuator.git'] if attempt==2 else ssh
+        try:
+            run(cmd+[commit+':refs/heads/main'])
+            break
+        except subprocess.CalledProcessError:
+            if attempt==3 and remote_head()!=commit:raise
+    for i in range(3):
+        try:
+            verify()
+            break
+        except (subprocess.CalledProcessError,AssertionError):
+            if i==2:raise
+    try:run(['git','fetch','--no-tags','origin','main'])
+    except subprocess.CalledProcessError:print('Tracking ref refresh failed after remote content verification.')
+
 def issue(base,tag,body,folder=None):
     receipts=base/'receipts'
     receipts.mkdir(exist_ok=True)

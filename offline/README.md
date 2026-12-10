@@ -88,7 +88,7 @@ R2 每链通过后，`eval_chain.py` 复核模型摘要，再由 `journal.py` �
 2. R3-I 使用独立输入树训练六条主链，从第一次更新起仅用训练与验证数据。训练树配置保留上游字段名，所有内部 test 字段都指向验证输入。6 条链共 12 个阶段的权重和摘要冻结后，才进入单独计分树。原版与独立版按相同的 7 个模型位置、46 个任务和适用窗口核对。最后的 OMX 载荷模型固定取 ft2 的 EMA，其余主项均取 raw。原版工况按发布说明取 best_train，独立工况按验证轨迹选择。
 3. R4 的 `final_tables.py` 要求每条任务有三组真实输出，逐项检查窗口数和长度并计算差值。在缺数据、精确配方或设备的项目上保留缺口。最终表未生成前，以[进度页](../reports/phase1/README.md)及有日期的实际产物为准。此流程没有实机步骤。
 
-当前运行在同一 tmux 实验会话中。检查可用 `tmux list-windows -t na-r2-fs5`、`cat "$Q/events.tsv"` 与 `tail -c 1600 "$R1/artifacts.log"`。结果处理只读附着到本次训练的 shell PID，不能脱离活动任务重新执行旧 PID。若原链异常结束，后续实验不会启动。检查代码可运行以下命令，不会启动第二份训练。
+当前运行在同一 tmux 实验会话中。检查可用 `tmux list-windows -t na-r2-fs5`、`cat "$Q/events.tsv"` 与 `tail -c 1600 "$R1/artifacts-current.log"`。结果处理只读附着到本次训练的 shell PID，不能脱离活动任务重新执行旧 PID。若原链异常结束，后续实验不会启动。检查代码可运行以下命令，不会启动第二份训练。
 
 ```bash
 "$P" -B offline/remaining.py "$Q" "$BASE/controls-v1" check

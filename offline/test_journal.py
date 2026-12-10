@@ -58,7 +58,7 @@ def main():
             if 'push' in command or 'fetch' in command:
                 calls.append(command);return
             cmd(*command[1:])
-        with patch.object(j,'KIT',root),patch.object(j,'git',fakegit),patch.object(j,'run',local),patch.object(j,'verify',lambda:None):
+        with patch.object(j,'KIT',root),patch.object(j,'git',fakegit),patch.object(j,'run',local),patch.object(j,'verify',lambda:None),patch.object(j,'remote_head',lambda:before):
             j.deliver('R2-fixture','Synthetic status',exported)
             assert cmd('rev-parse','HEAD^')==before
             assert len(cmd('show','--format=','--name-only').splitlines())==2
@@ -68,5 +68,16 @@ def main():
             except AssertionError:pass
             else:raise RuntimeError('dirty user workspace accepted')
             assert (root/'unrelated').read_text()=='protected'
+    # Simulate a lost response after a successful push, then a concurrent remote change.
+    def broken(cmd):
+        if 'push' in cmd:raise subprocess.CalledProcessError(1,cmd)
+    with patch.object(j,'git',return_value='new'),patch.object(j,'run',side_effect=broken) as sent,patch.object(j,'verify'),patch.object(j,'remote_head',side_effect=['old','new']):
+        j.publish_commit('old','new')
+        assert sum('push' in x.args[0] for x in sent.call_args_list)==1
+    with patch.object(j,'remote_head',return_value='different'),patch.object(j,'run') as sent:
+        try:j.publish_commit('old','new')
+        except RuntimeError:pass
+        else:raise AssertionError('unexpected remote revision accepted')
+        assert not sent.called
     print('PASS: output wakeup, process-bound exit, file allowlist, path screening, scoped Git staging, dirty tree refusal. No network.')
 if __name__=='__main__':main()
