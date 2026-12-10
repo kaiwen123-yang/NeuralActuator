@@ -1,0 +1,52 @@
+{
+  "stage": "preparation_only",
+  "training_launched": false,
+  "unique_train_or_validation": 425,
+  "unique_held_out": 49,
+  "cross_role_overlap": 0,
+  "force_and_mask_slices": [
+    [
+      "train_actuator_diffsim.py",
+      1768
+    ],
+    [
+      "train_actuator_diffsim.py",
+      1769
+    ],
+    [
+      "train_actuator_diffsim.py",
+      1953
+    ],
+    [
+      "train_actuator_diffsim.py",
+      1954
+    ],
+    [
+      "train_actuator_diffsim_franka.py",
+      1165
+    ],
+    [
+      "train_actuator_diffsim_so101.py",
+      1312
+    ],
+    [
+      "train_actuator_diffsim_so101.py",
+      1313
+    ],
+    [
+      "train_actuator_diffsim_so101.py",
+      1466
+    ],
+    [
+      "train_actuator_diffsim_so101.py",
+      1467
+    ]
+  ],
+  "validation_j3_restricted_frames": 2220,
+  "validation_j3_total": 5038,
+  "franka_train_and_validation_trials": 29,
+  "franka_rows_compared": 12122,
+  "franka_feature_dim": 52,
+  "franka_command_source": "cmd_pos1..7 at current row",
+  "feature_consistency": "pass"
+}

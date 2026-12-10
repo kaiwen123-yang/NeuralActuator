@@ -1,0 +1,140 @@
+{
+  "groups": {
+    "weight_all": 9,
+    "force_sensor": 12,
+    "no_load_no_gripper": 8,
+    "no_load_with_gripper": 2,
+    "motor_condition": 4,
+    "so101_weight": 6,
+    "franka_lift_hold": 5
+  },
+  "rollouts": 46,
+  "step_count": 38544,
+  "available_windows": 212,
+  "tagged_equal_task_z_N": 0.20874103231887733,
+  "quiet_equal_task_z_N": 0.3599819362695728,
+  "compared_to_csv": [
+    "length",
+    "arm",
+    "finger_or_jaw",
+    "force"
+  ],
+  "compared_to_json": [
+    "arm",
+    "finger_or_jaw",
+    "force",
+    "force_z"
+  ],
+  "checks": "finite arrays, gate range, task identities and lengths, MAE recomputation, current vs next time",
+  "missing_windows": [
+    {
+      "group": "force_sensor",
+      "task": "force_x_plus",
+      "n": 541,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_x_minus",
+      "n": 544,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_z_minus",
+      "n": 500,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_x_plus_ref",
+      "n": 541,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_x_minus_ref",
+      "n": 544,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "force_sensor",
+      "task": "force_z_minus_ref",
+      "n": 500,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "so101_weight",
+      "task": "pick_and_place_300g",
+      "n": 538,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "so101_weight",
+      "task": "pick_and_place_400g",
+      "n": 528,
+      "unavailable": [
+        600
+      ]
+    },
+    {
+      "group": "franka_lift_hold",
+      "task": "200g",
+      "n": 417,
+      "unavailable": [
+        500,
+        600
+      ]
+    },
+    {
+      "group": "franka_lift_hold",
+      "task": "300g",
+      "n": 422,
+      "unavailable": [
+        500,
+        600
+      ]
+    },
+    {
+      "group": "franka_lift_hold",
+      "task": "400g",
+      "n": 420,
+      "unavailable": [
+        500,
+        600
+      ]
+    },
+    {
+      "group": "franka_lift_hold",
+      "task": "500g",
+      "n": 417,
+      "unavailable": [
+        500,
+        600
+      ]
+    },
+    {
+      "group": "franka_lift_hold",
+      "task": "600g",
+      "n": 418,
+      "unavailable": [
+        500,
+        600
+      ]
+    }
+  ]
+}

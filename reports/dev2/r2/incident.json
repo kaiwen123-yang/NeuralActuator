@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-10T20:33:18+08:00",
+  "scope": "R2-W initial compilation",
+  "event": "Linux global out-of-memory kill",
+  "kernel_free_swap_kib": 0,
+  "kernel_total_swap_kib": 2097148,
+  "victim": "pre-existing python3.11 outside NeuralActuator",
+  "victim_oom_score_adj": 800,
+  "other_work_impact": "Unknown. No restart attempted.",
+  "training_process_at_sample": {"time":"2026-12-10T20:33:18+08:00","gpu_MiB":206,"rss_MiB":4574},
+  "remediation": [
+    "Set oom_score_adj to 1000 for the R2 queue and its existing children.",
+    "Moved only the running R2 process tree to a transient user scope at 20:35:58. Initial limit on newly charged memory was 3584 MiB.",
+    "After first compilation RSS dropped to 2925 MiB and available host RAM reached 9697 MiB. Set transient high and maximum newly charged allocations to 6144 and 7168 MiB at 20:40:42.",
+    "Kept GPU jobs serial. Did not alter global swap or driver installations."
+  ]
+}

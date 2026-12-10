@@ -1,0 +1,98 @@
+{
+  "stream": {
+    "codec_name": "h264",
+    "width": 1792,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "20/1",
+    "duration": "114.500000",
+    "nb_read_frames": "2290"
+  },
+  "sha256": "bf760ca09afc4815a5c236876848726293507be543fae759d0b9a4e9951fb1cd",
+  "bytes": 12995361,
+  "mapping": "Visual comparison by normalized progress only. Original clocks differ. No synchronization or analysis using camera frames.",
+  "chapters": [
+    {
+      "task": "backward_forward",
+      "start_s": 0.0,
+      "video_duration_s": 22.0,
+      "camera_original_s": 20.916667,
+      "telemetry_span_s": 21.942801952362057,
+      "source_frames": 502,
+      "output_frames": 440
+    },
+    {
+      "task": "go_up_stay_400g",
+      "start_s": 22.0,
+      "video_duration_s": 13.6,
+      "camera_original_s": 16.125,
+      "telemetry_span_s": 13.54427719116211,
+      "source_frames": 387,
+      "output_frames": 272
+    },
+    {
+      "task": "pick_place_500g",
+      "start_s": 35.6,
+      "video_duration_s": 12.35,
+      "camera_original_s": 21.083333,
+      "telemetry_span_s": 12.310250043869022,
+      "source_frames": 506,
+      "output_frames": 247
+    },
+    {
+      "task": "force_x_plus",
+      "start_s": 47.95,
+      "video_duration_s": 9.25,
+      "camera_original_s": 8.25,
+      "telemetry_span_s": 9.198251962661743,
+      "source_frames": 198,
+      "output_frames": 185
+    },
+    {
+      "task": "force_x_minus",
+      "start_s": 57.2,
+      "video_duration_s": 9.3,
+      "camera_original_s": 8.25,
+      "telemetry_span_s": 9.238210201263428,
+      "source_frames": 198,
+      "output_frames": 186
+    },
+    {
+      "task": "force_y_plus",
+      "start_s": 66.5,
+      "video_duration_s": 13.25,
+      "camera_original_s": 12.208333,
+      "telemetry_span_s": 13.186323404312134,
+      "source_frames": 293,
+      "output_frames": 265
+    },
+    {
+      "task": "force_y_minus",
+      "start_s": 79.75,
+      "video_duration_s": 12.4,
+      "camera_original_s": 11.333333,
+      "telemetry_span_s": 12.380791425704956,
+      "source_frames": 272,
+      "output_frames": 248
+    },
+    {
+      "task": "force_z_plus",
+      "start_s": 92.15,
+      "video_duration_s": 13.85,
+      "camera_original_s": 12.75,
+      "telemetry_span_s": 13.801355123519896,
+      "source_frames": 306,
+      "output_frames": 277
+    },
+    {
+      "task": "force_z_minus",
+      "start_s": 106.0,
+      "video_duration_s": 8.5,
+      "camera_original_s": 7.333333,
+      "telemetry_span_s": 8.480257749557495,
+      "source_frames": 176,
+      "output_frames": 170
+    }
+  ],
+  "full_decode": "pass"
+}

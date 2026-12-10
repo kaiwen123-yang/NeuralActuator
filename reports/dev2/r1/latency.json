@@ -1,0 +1,62 @@
+{
+  "model": "omx_weight_all_ema.pkl",
+  "sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+  "parameters": 1441838,
+  "param_MiB": 5.500175476074219,
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "jax": "0.6.2",
+  "warmup": 30,
+  "repeats": 1000,
+  "history": 8,
+  "features": 36,
+  "results": [
+    {
+      "scope": "model",
+      "batch": 1,
+      "cold_ms": 1058.848834,
+      "mean_ms": 0.317282319,
+      "p50_ms": 0.29801350000000004,
+      "p95_ms": 0.42271169999999997,
+      "p99_ms": 0.44154622,
+      "max_ms": 0.491103,
+      "sync_samples_s": 3151.767180572076,
+      "queued_samples_s": 6708.536701505351
+    },
+    {
+      "scope": "model",
+      "batch": 32,
+      "cold_ms": 2636.149947,
+      "mean_ms": 0.431876041,
+      "p50_ms": 0.427399,
+      "p95_ms": 0.5406712,
+      "p99_ms": 0.58822144,
+      "max_ms": 0.631515,
+      "sync_samples_s": 74095.33514733687,
+      "queued_samples_s": 121618.49374598559
+    },
+    {
+      "scope": "force_only_step",
+      "batch": 1,
+      "cold_ms": 893.940107,
+      "mean_ms": 0.6679316020000001,
+      "p50_ms": 0.620654,
+      "p95_ms": 0.88371555,
+      "p99_ms": 0.93228365,
+      "max_ms": 1.374362,
+      "sync_samples_s": 1497.1592854802516,
+      "queued_samples_s": 2368.101848082075
+    }
+  ],
+  "memory": {
+    "num_allocs": 215728,
+    "bytes_in_use": 5851648,
+    "peak_bytes_in_use": 142575872,
+    "largest_alloc_size": 33554432,
+    "bytes_limit": 4564697088,
+    "bytes_reserved": 0,
+    "peak_bytes_reserved": 0,
+    "largest_free_block_bytes": 0,
+    "pool_bytes": 274726912,
+    "peak_pool_bytes": 274726912
+  }
+}

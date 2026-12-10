@@ -1,0 +1,72 @@
+{
+  "queue": "queue-AKzmR8H3",
+  "chain": "weight",
+  "run": "NA-R2-weight-YQEk7PpK",
+  "job": "weight_all",
+  "asof": "2026-12-10T20:41:02+08:00",
+  "last_zero_based_step": 109,
+  "observed_updates": 110,
+  "epoch_limit": 100000,
+  "first_train_event": "2026-12-10T20:34:52+08:00",
+  "last_train_event": "2026-12-10T20:41:01+08:00",
+  "first_train_loss": 115.46224975585938,
+  "latest_train_loss": 125.25524139404297,
+  "latest_val_step": 100,
+  "latest_val_loss": 113.53912353515625,
+  "min_observed_val_loss": 113.53912353515625,
+  "median_seconds_per_step": 2.466742753982544,
+  "wall_seconds_per_step": 3.387055309540635,
+  "finite_train_loss": true,
+  "gpu_board": {
+    "n": 250,
+    "first": "2026-12-10T20:32:41.323000",
+    "last": "2026-12-10T20:41:00.848000",
+    "initial_MiB": 4455,
+    "peak_MiB": 4668,
+    "min_free_MiB": 1137,
+    "mean_util": 67.976,
+    "peak_util": 100.0,
+    "peak_temp_C": 67,
+    "peak_power_W": 59.84
+  },
+  "after_first_train_event": {
+    "n": 185,
+    "first": "2026-12-10T20:34:52.789000",
+    "last": "2026-12-10T20:41:00.848000",
+    "initial_MiB": 4479,
+    "peak_MiB": 4485,
+    "min_free_MiB": 1320,
+    "mean_util": 91.3027027027027,
+    "peak_util": 100.0,
+    "peak_temp_C": 67,
+    "peak_power_W": 59.84
+  },
+  "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "checkpoints": {
+    "weight_all_params_best_test.pkl": "7dcfd715fa5171cb0aa4ce598fe00b03fda81b08a58586dd77f537ffa2593d74",
+    "weight_all_params_best_train.pkl": "3487a0d5c48febc7582d640ab5d2ceee372fc932c3b98ab37e65064f69627235",
+    "weight_all_params_best_val.pkl": "7dcfd715fa5171cb0aa4ce598fe00b03fda81b08a58586dd77f537ffa2593d74",
+    "weight_all_params_last.pkl": "7dcfd715fa5171cb0aa4ce598fe00b03fda81b08a58586dd77f537ffa2593d74"
+  },
+  "latest_original_test": {
+    "Test/J1_deg": 47.52376937866211,
+    "Test/J2_deg": 28.822481155395508,
+    "Test/J3_deg": 56.4726676940918,
+    "Test/J4_deg": 19.305898666381836,
+    "Test/Grip_mm": 22.559432983398438,
+    "Test/Max_deg": 56.4726676940918,
+    "step": 100
+  },
+  "r1_gpu_board": {
+    "n": 174,
+    "first": "2026-12-10T20:27:52.202000",
+    "last": "2026-12-10T20:30:45.249000",
+    "initial_MiB": 4455,
+    "peak_MiB": 4770,
+    "min_free_MiB": 1035,
+    "mean_util": 35.189655172413794,
+    "peak_util": 100.0,
+    "peak_temp_C": 57,
+    "peak_power_W": 51.71
+  }
+}

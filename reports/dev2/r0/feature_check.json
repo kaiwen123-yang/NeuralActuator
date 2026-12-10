@@ -1,0 +1,32 @@
+{
+  "OMX": {
+    "files": 350,
+    "config": "weight_all",
+    "dim": 36,
+    "rows": 318692,
+    "feature_mismatch_rows": 0,
+    "force_mismatch_rows": 0,
+    "max_feature_delta": 1.7763568394002505e-15,
+    "max_force_delta_N": 0.0
+  },
+  "SO-101": {
+    "files": 100,
+    "config": "so101_weight",
+    "dim": 42,
+    "rows": 65916,
+    "feature_mismatch_rows": 0,
+    "force_mismatch_rows": 0,
+    "max_feature_delta": 0.0,
+    "max_force_delta_N": 0.0
+  },
+  "Franka": {
+    "files": 35,
+    "config": "franka_lift_hold",
+    "dim": 52,
+    "rows": 14639,
+    "feature_mismatch_rows": 0,
+    "force_mismatch_rows": 0,
+    "max_feature_delta": 1.1920664944042869e-07,
+    "max_force_delta_N": 0.0
+  }
+}

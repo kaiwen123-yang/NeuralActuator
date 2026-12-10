@@ -1,0 +1,75 @@
+--- a/run_wsl.sh
++++ b/run_wsl.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# WSL2 launcher. Does not install system software or access a robot.
++# Native Linux copy. Does not install system software or access a robot.
+ set -euo pipefail
+ KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ BASE="${NA_RUNS_DIR:-$HOME/research/NA-runs}"
+@@ -11,11 +11,8 @@
+   *) echo "bash run_wsl.sh [check|core|all|train R1_DIR CHAIN]" >&2; exit 2 ;;
+ esac
+ [[ "$GPU" =~ ^[0-9]+$ ]] || { echo "NA_GPU must be a numeric GPU index." >&2; exit 2; }
+-if [[ -x /usr/lib/wsl/lib/nvidia-smi ]]; then
+-  export PATH="/usr/lib/wsl/lib:$PATH"
+-fi
+-if [[ ! -c /dev/dxg ]]; then
+-  echo "WSL GPU device /dev/dxg unavailable. Check WSL2 and the Windows NVIDIA driver. No experiment started." >&2
++if [[ ! -c /dev/nvidiactl || ! -c /dev/nvidia$GPU ]]; then
++  echo 'Native NVIDIA Linux device missing' >&2
+   exit 1
+ fi
+ for cmd in git curl sha256sum awk python3 nvidia-smi; do
+@@ -29,6 +26,7 @@
+ for lib in ('libcuda.so.1','libEGL.so.1'):
+     ctypes.CDLL(lib)
+     print('Loaded',lib)
++assert ctypes.CDLL('libcuda.so.1').cuInit(0)==0, 'cuInit failed'
+ PY
+ df -h "$HOME"
+ if [[ "$BASE" == /mnt/[a-z]/* || "$KIT" == /mnt/[a-z]/* ]]; then
+@@ -45,6 +43,7 @@
+   echo "Need conda or python3.10 with venv in WSL. See WSL.md." >&2
+   exit 1
+ fi
++[[ -x "$ENVROOT/bin/python" ]] || { echo "Create the dedicated venv first." >&2; exit 1; }
+ if [[ "$MODE" == check ]]; then
+   echo "Host checks passed. The JAX/MJX test runs after requirements installation during core/all."
+   exit 0
+--- a/run_r1.sh
++++ b/run_r1.sh
+@@ -24,10 +24,9 @@
+ cd "$RUN"
+ export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl CUDA_VISIBLE_DEVICES="$GPU" PYTHONNOUSERSITE=1
+ REV=3926da3d8631fbe7d7f42ac6f6d116608a001d03
+-git init -q upstream
+-git -C upstream remote add origin https://github.com/Frank-ZY-Dou/Dynamics-Modeling.git
+-git -C upstream -c core.autocrlf=false fetch --depth=1 origin "$REV"
+-git -C upstream -c core.autocrlf=false checkout -q --detach "$REV"
++test "$(git -C "$BASE/source" rev-parse HEAD)" = "$REV"
++git -C "$BASE/source" -c core.autocrlf=false worktree add --detach "$RUN/upstream" "$REV"
++git -C upstream diff --exit-code HEAD -- NeuralActuator
+ test "$(git -C upstream rev-parse HEAD)" = "$REV"
+ git -C upstream show -s --format=fuller HEAD > revision.txt
+ cd upstream/NeuralActuator
+@@ -39,13 +38,16 @@
+ python -B "$KIT/selftest.py"
+ python -B "$KIT/test_r1.py"
+ python -B "$KIT/gpu_check.py" | tee "$RUN/gpu_check.txt"
+-mkdir -p outputs checkpoints
++mkdir -p outputs checkpoints "$RUN/extra_weights"
++for f in omx_pick_place.pkl omx_weight_all.pkl so101_weight_extended.pkl so101_weight_residual.pkl; do
++  cp "$BASE/weights/$f" "$RUN/extra_weights/$f"
++done
++(cd "$BASE/weights" && sha256sum -c "$KIT/weights.sha256")
+ get_ckpt() {
+   local name="$1" sha
+   sha="$(awk -v p="$name" '$2==p {print $1}' "$KIT/weights.sha256")"
+   [[ "$sha" =~ ^[0-9a-f]{64}$ ]]
+-  curl --fail --location --retry 3 --output "checkpoints/$name.part" \
+-    "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/releases/download/neuralactuator-weights-v1.0/$name"
++  cp "$BASE/weights/$name" "checkpoints/$name.part"
+   printf '%s  %s\n' "$sha" "checkpoints/$name.part" | sha256sum --check -
+   mv "checkpoints/$name.part" "checkpoints/$name"
+ }

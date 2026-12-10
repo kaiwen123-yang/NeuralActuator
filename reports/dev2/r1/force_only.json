@@ -1,0 +1,23 @@
+{
+  "mode": "force_only",
+  "xyz_N": 0.11167899519205093,
+  "z_N": 0.33503231406211853,
+  "task": "pick_place_500g",
+  "nominal_g": 500,
+  "n": 718,
+  "tagged": 262,
+  "quiet_tagged": 52,
+  "tagged_z_mae_N": 0.40418991446495056,
+  "quiet_z_mae_N": 1.323244333267212,
+  "other_tagged_z_mae_N": 0.17661453783512115,
+  "unmarked_z_abs_N": 0.2952970564365387,
+  "gate_fpr_unmarked": 0.06140350877192982,
+  "gate_recall_tagged": 0.9312977099236641,
+  "force_0p5N_fpr_unmarked": 0.06140350877192982,
+  "tagged_estimate_g": 505.59432742306456,
+  "tagged_nearest_g": 500,
+  "tagged_correct": 1,
+  "quiet_estimate_g": 501.03263388350825,
+  "quiet_nearest_g": 500,
+  "quiet_correct": 1
+}

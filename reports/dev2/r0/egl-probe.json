@@ -1,0 +1,14 @@
+{
+  "RENDERER": "NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2",
+  "VENDOR": "NVIDIA Corporation",
+  "VERSION": "4.6.0 NVIDIA 580.178.04",
+  "mujoco": "3.17.0",
+  "python": "3.10.12",
+  "backend": "egl",
+  "shape": [
+    240,
+    384,
+    3
+  ],
+  "std": 27.5841369810956
+}

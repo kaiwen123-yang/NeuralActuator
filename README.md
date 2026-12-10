@@ -1,10 +1,12 @@
 # NeuralActuator 复现与 PiPER H 实验
 
-先在 Windows 电脑的 **WSL2** 中用官方数据和模型复现论文。核对离线结果后，连接 PiPER H 做只读采集与实机迁移。最后在 Jetson Orin NX 16GB 上验证同一套模型。
+**[第二开发平台 · 原生 Linux 复现进度](reports/dev2/README.md)**　2026-12-10 已用 RTX 3060 Laptop 6 GiB 完成 R0 和 R1，R2 单进程训练中。全部实验在离线数据上执行。历史 WSL 结果和原始启动脚本保留在下方。
+
+[本轮实拍与预测对照](reports/dev2/video/omx_camera.mp4) · [七组实算](reports/dev2/r1/) · [训练曲线与主机内存事件](reports/dev2/r2/) · [原生 Linux 入口](native/) · [每日记录](daily/)
 
 本仓库提供独立的复现脚本和实验记录。上游训练、评估与 NAD 数据取自 [Frank-ZY-Dou/Dynamics-Modeling 的固定版本](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator)。作者、论文和许可证归属见[上游项目](https://people.csail.mit.edu/frankzydou/projects/NeuralActuator/index.html)。
 
-## 当前进度
+## WSL 历史进度
 
 [第一阶段离线复现记录](reports/phase1/README.md) · [七组实测结果](reports/phase1/r1/README.md) · [实拍与仿真合集](reports/phase1/video/omx_camera.mp4) · [对照视频](reports/phase1/video/README.md) · [训练曲线和显存](reports/phase1/r2/README.md) · [按日期归档](daily/)
 
@@ -26,7 +28,7 @@ bash run_wsl.sh all
 - 只跑 OMX 载荷、单条实测状态回放及六方向接触可用 `bash run_wsl.sh core`。默认推荐直接运行 `all`，涵盖 core，避免重复下载。
 - `all` 完成七个公开权重的评估和输出核验。终端打印本次目录，首先查看该目录的 `R1_summary.json` 和 `weight_metrics/extra_metrics.csv`。R2 自训单独启动，避免首次测试就长时间占用显卡。
 
-## 实验进度与入口
+## WSL 历史实验与入口
 
 | 代号 | 目标 | 当前证据 |
 |---|---|---|

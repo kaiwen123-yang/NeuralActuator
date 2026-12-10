@@ -1,0 +1,141 @@
+--- a/evaluate_actuator_franka.py
++++ b/evaluate_actuator_franka.py
+@@ -119,18 +119,7 @@
+     positions = df[pos_cols].values  # (N, 7)
+ 
+-    # Target (commanded) pose channel. The model is command-conditioned: at run
+-    # time an external source (controller, teleoperation, or IK) supplies this
+-    # target before the actuator acts. The recorded cmd_pos holds only sparse
+-    # waypoint setpoints, so offline we proxy the command with a short-horizon
+-    # reference off the achieved trajectory, pos[t+K] * scale. Stiff position
+-    # tracking makes the near-future achieved pose a good stand-in for the command;
+-    # the scale compensates for the small command-to-achieved tracking lag.
+-    lookahead_frames = int(cfg.get('lookahead_frames', 5)) if cfg else 5
+-    lookahead_scale = float(cfg.get('lookahead_scale', 1.03)) if cfg else 1.03
+-    n_rows = len(df)
+-    cmd_positions = np.zeros((n_rows, 7), dtype=np.float32)
+-    for t in range(n_rows):
+-        future_t = min(t + lookahead_frames, n_rows - 1)
+-        cmd_positions[t] = positions[future_t] * lookahead_scale
++    # Independent control. Do not use future achieved positions.
++    cmd_positions = df[[f'cmd_pos{i}' for i in range(1, 8)]].values.astype(np.float32)
++    assert np.isfinite(cmd_positions).all()
+ 
+     # Gripper width (normalized 0-1)
+@@ -163,5 +152,5 @@
+     return {
+         'positions': positions,           # (N, 7)
+-        'cmd_positions': cmd_positions,   # (N, 7) lookahead targets
++        'cmd_positions': cmd_positions,   # (N, 7) recorded targets
+         'gripper_width': gripper_width,   # (N,)
+         'tau_d': tau_d,                   # (N, 7)
+@@ -180,5 +169,5 @@
+ 
+     52D Feature Vector:
+-    - 0-6:   lookahead_pos1-7 (pos[t+K] * scale, rad)
++    - 0-6:   cmd_pos1-7 (recorded, rad)
+     - 7-13:  pos1-7 (rad)
+     - 14:    gripper_width (normalized 0-1)
+@@ -188,5 +177,5 @@
+     - 36-42: motor_vel1-7 (rad/s)
+     - 43:    goal_gripper (= gripper_width, no independent goal)
+-    - 44-50: arm_error1-7 = lookahead_pos - pos (rad)
++    - 44-50: arm_error1-7 = cmd_pos - pos (rad)
+     - 51:    gripper_error = goal_gripper - gripper_width (= 0 from CSV)
+     """
+--- a/train_actuator_diffsim.py
++++ b/train_actuator_diffsim.py
+@@ -724,4 +724,9 @@
+             # Create condition labels for val (all normal by default)
+             val_cond_gt = np.ones((len(val_data_values), 5), dtype=np.float32)
++            if condition_loss_weight > 0:
++                assert len(val_boundaries) == len(val_csv_paths)
++                for path, (lo, hi) in zip(val_csv_paths, val_boundaries):
++                    if "degrade" in path.lower():
++                        val_cond_gt[lo:hi, 2] = 0.0
+             print(f"Val: {len(val_data_values)} samples, {len(val_boundaries)} trajectories")
+         else:
+@@ -1761,6 +1766,6 @@
+             batch_gt_pos.append(gt_pos_jax[idx+1:idx+1+cur_rollout])
+             batch_sensor_data.append(data_values_jax[idx:idx+cur_rollout])
+-            batch_gt_force.append(gt_force_jax[idx+1:idx+1+cur_rollout])
+-            batch_force_valid.append(force_valid_jax[idx+1:idx+1+cur_rollout])
++            batch_gt_force.append(gt_force_jax[idx:idx+cur_rollout])
++            batch_force_valid.append(force_valid_jax[idx:idx+cur_rollout])
+             batch_cond_gt.append(cond_gt_jax[idx+1:idx+1+cur_rollout])
+             if vel_loss_weight > 0:
+@@ -1946,6 +1951,6 @@
+                 val_batch_gt_pos.append(val_gt_pos_jax[idx+1:idx+1+rollout_steps])
+                 val_batch_sensor_data.append(val_data_values_jax[idx:idx+rollout_steps])
+-                val_batch_gt_force.append(val_gt_force_jax[idx+1:idx+1+rollout_steps])
+-                val_batch_force_valid.append(val_force_valid_jax[idx+1:idx+1+rollout_steps])
++                val_batch_gt_force.append(val_gt_force_jax[idx:idx+rollout_steps])
++                val_batch_force_valid.append(val_force_valid_jax[idx:idx+rollout_steps])
+                 val_batch_cond_gt.append(val_cond_gt_jax[idx+1:idx+1+rollout_steps])
+                 if vel_loss_weight > 0:
+--- a/train_actuator_diffsim_franka.py
++++ b/train_actuator_diffsim_franka.py
+@@ -62,15 +62,7 @@
+     # 51:    gripper_error = goal_gripper - gripper_width
+     #
+-    # NOTE: the model is command-conditioned. At run time an external source
+-    # (controller, teleoperation, or IK) supplies the target pose before the
+-    # actuator acts. The recorded cmd_pos holds only sparse waypoint setpoints, so
+-    # offline we proxy the command with a short-horizon reference off the achieved
+-    # trajectory, pos[t+K] * scale. Stiff position tracking makes the near-future
+-    # achieved pose a good stand-in; the scale compensates for the tracking lag.
+-    lookahead_frames = int(cfg.get('lookahead_frames', 5)) if cfg else 5
+-    lookahead_scale = float(cfg.get('lookahead_scale', 1.03)) if cfg else 1.03
+-
++    # Independent offline control uses recorded, sparse commands.
+     feature_cols = (
+-        [f'pos{i}' for i in range(1, 8)]  # placeholder for lookahead (overwritten below)
++        [f'cmd_pos{i}' for i in range(1, 8)]
+         + [f'pos{i}' for i in range(1, 8)]
+         + ['gripper_width']
+@@ -115,16 +107,8 @@
+             data_values = df[feature_cols].values.astype(np.float64)
+ 
+-            # Replace indices 0-6 with the lookahead target: pos[t+K] * scale
+-            pos_data = df[[f'pos{i}' for i in range(1, 8)]].values  # (N, 7)
+-            n = len(pos_data)
+-            lookahead_pos = np.zeros_like(pos_data)
+-            for t in range(n):
+-                future_t = min(t + lookahead_frames, n - 1)
+-                lookahead_pos[t] = pos_data[future_t] * lookahead_scale
+-            data_values[:, 0:7] = lookahead_pos
+-            print(f"  Lookahead target: pos[t+{lookahead_frames}] * {lookahead_scale}")
++            assert np.isfinite(data_values[:, :7]).all()
+ 
+             # Error features:
+-            # arm_error = lookahead_pos - pos (indices 0-6 minus 7-13)
++            # arm_error = cmd_pos - pos (indices 0-6 minus 7-13)
+             arm_error = data_values[:, 0:7] - data_values[:, 7:14]  # (n, 7)
+             # gripper_error = goal_gripper - gripper_width (index 43 minus 14)
+@@ -1179,5 +1163,5 @@
+             gt_pos_slice = gt_pos_arr[idx+1:idx+1+actual]
+             sensor_slice = sensor_arr[idx:idx+actual]
+-            gt_force_slice = gt_force_arr[idx+1:idx+1+actual]
++            gt_force_slice = gt_force_arr[idx:idx+actual]
+             cond_gt_slice = cond_gt_arr[idx+1:idx+1+actual]
+             if vel_loss_weight > 0:
+--- a/train_actuator_diffsim_so101.py
++++ b/train_actuator_diffsim_so101.py
+@@ -1310,6 +1310,6 @@
+             batch_gt_pos.append(gt_pos_jax[idx+1:idx+1+cur_rollout])
+             batch_sensor_data.append(data_values_jax[idx:idx+cur_rollout])
+-            batch_gt_force.append(gt_force_jax[idx+1:idx+1+cur_rollout])
+-            batch_force_valid.append(force_valid_jax[idx+1:idx+1+cur_rollout])
++            batch_gt_force.append(gt_force_jax[idx:idx+cur_rollout])
++            batch_force_valid.append(force_valid_jax[idx:idx+cur_rollout])
+             batch_cond_gt.append(cond_gt_jax[idx+1:idx+1+cur_rollout])
+             if vel_loss_weight > 0:
+@@ -1464,6 +1464,6 @@
+                 val_batch_gt_pos.append(val_gt_pos_jax[idx+1:idx+1+rollout_steps])
+                 val_batch_sensor_data.append(val_data_values_jax[idx:idx+rollout_steps])
+-                val_batch_gt_force.append(val_gt_force_jax[idx+1:idx+1+rollout_steps])
+-                val_batch_force_valid.append(val_force_valid_jax[idx+1:idx+1+rollout_steps])
++                val_batch_gt_force.append(val_gt_force_jax[idx:idx+rollout_steps])
++                val_batch_force_valid.append(val_force_valid_jax[idx:idx+rollout_steps])
+                 val_batch_cond_gt.append(val_cond_gt_jax[idx+1:idx+1+rollout_steps])
+                 if vel_loss_weight > 0:
