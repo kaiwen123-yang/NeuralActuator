@@ -1,0 +1,64 @@
+{
+  "original": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "release": "541a93aac4368e73883e86a51f31a7add6bde059",
+  "files": 643,
+  "changed": [
+    "render_rollout.py"
+  ],
+  "parsed_python": 16,
+  "functions_classes": 198,
+  "config_count": 16,
+  "csv_count": 485,
+  "distinct_blobs": 474,
+  "groups": 50,
+  "by_subset": {
+    "force_sensor": {
+      "files": 120,
+      "frames": 74020,
+      "duration_s": 1258.8021,
+      "train": 96,
+      "validation": 12,
+      "test": 12
+    },
+    "force_unlabeled": {
+      "files": 100,
+      "frames": 119933,
+      "duration_s": 2047.9884,
+      "train": 80,
+      "validation": 10,
+      "test": 10
+    },
+    "franka": {
+      "files": 35,
+      "frames": 32538,
+      "duration_s": 519.4482,
+      "train": 30,
+      "validation": 0,
+      "test": 5
+    },
+    "motor_condition": {
+      "files": 40,
+      "frames": 49898,
+      "duration_s": 847.5969,
+      "train": 32,
+      "validation": 4,
+      "test": 4
+    },
+    "so101": {
+      "files": 100,
+      "frames": 65916,
+      "duration_s": 1057.1602,
+      "train": 80,
+      "validation": 10,
+      "test": 10
+    },
+    "weight": {
+      "files": 90,
+      "frames": 74841,
+      "duration_s": 1278.3615,
+      "train": 72,
+      "validation": 9,
+      "test": 9
+    }
+  }
+}
