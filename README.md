@@ -8,7 +8,9 @@
 
 [第一阶段离线复现记录](reports/phase1/README.md) · [七组实测结果](reports/phase1/r1/README.md) · [实拍与仿真合集](reports/phase1/video/omx_camera.mp4) · [对照视频](reports/phase1/video/README.md) · [训练曲线和显存](reports/phase1/r2/README.md) · [按日期归档](daily/)
 
-2026-12-10 已在 WSL2 的 RTX 5080 Laptop GPU 上完成 R0 和 R1。R2 由原始配置启动，尚未收敛。当前只进行离线实验。
+2026-12-10，本机 WSL2 上的 R0、R1 已完成。R2 在首个 256 步训练批次发生 GPU 分配失败，队列已停止，现场保留。后续仅在本机进行离线推理补测。
+
+**[独立补测报告](reports/phase1/supplement_20261210/README.md)** · [故障证据](reports/phase1/supplement_20261210/evidence/r2_incident.json) · [21 条成对结果](reports/phase1/supplement_20261210/tables/tasks.tsv) · [温度交换](reports/phase1/supplement_20261210/figures/temperature.png)
 
 ## 从 WSL2 启动
 
@@ -32,7 +34,7 @@ bash run_wsl.sh all
 |---|---|---|
 | R0 | 核对论文与数据 | [完整审计](reports/phase1/r0/README.md)实读并核验 485 个 CSV，474 个不同内容对象。[载荷切片](audit/payload_windows.csv)与[六方向配对](audit/direction_pairs.csv)可独立复算 |
 | R1 | 原始发布权重复算 | [7 组 46 条已复算](reports/phase1/r1/README.md)，输出及窗口已交叉检查 |
-| R2 | 官方配置从头训练与微调 | [首条训练链已启动](reports/phase1/r2/README.md)，按依赖串行 |
+| R2 | 官方配置从头训练与微调 | [本机训练中止](reports/phase1/supplement_20261210/README.md)，零基第 1999 轮后未再更新 |
 | R3、R4 | 基线、消融及逐表复核 | [逐表进度和缺项](reports/phase1/README.md)，完整结论待自训与对照 |
 | P0–P5 | 连接电脑，先监听再训练，最后比较抓取控制 | [CAN 只读程序](piper_rx.py)已做合成输入测试，尚无真机数据 |
 | N0–N5 | NX 回放、旁路与独立控制 | 规划阶段 |

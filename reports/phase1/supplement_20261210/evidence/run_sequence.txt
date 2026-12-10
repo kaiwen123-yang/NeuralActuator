@@ -1,0 +1,23 @@
+Plan only until --run-new is provided. 21 CSVs, 15037 steps.
+weight_all pick_place_no_force 893
+weight_all pick_place_200g 696
+weight_all pick_place_300g 755
+weight_all pick_place_400g 788
+weight_all pick_place_500g 718
+weight_all go_up_stay_no_force 730
+weight_all go_up_stay_200g 1020
+weight_all go_up_stay_300g 844
+weight_all go_up_stay_400g 795
+force_sensor force_x_plus 541
+force_sensor force_x_minus 544
+force_sensor force_y_plus 775
+force_sensor force_y_minus 728
+force_sensor force_z_plus 811
+force_sensor force_z_minus 500
+force_sensor force_x_plus_ref 541
+force_sensor force_x_minus_ref 544
+force_sensor force_y_plus_ref 775
+force_sensor force_y_minus_ref 728
+force_sensor force_z_plus_ref 811
+force_sensor force_z_minus_ref 500
+Completed paired.json. Compare six contacts separately from their six reference files.

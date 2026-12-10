@@ -1,0 +1,170 @@
+[
+  {
+    "group": "weight_all",
+    "task": "pick_place_no_force",
+    "csv": "data/weight/pick_place_no_force/test/001.csv",
+    "steps": 893,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "291e4dddf8eabfb7862ed071976f18b8322e71f8b260a73972f8a7c00cd86142"
+  },
+  {
+    "group": "weight_all",
+    "task": "pick_place_200g",
+    "csv": "data/weight/pick_place_object_200g/test/001.csv",
+    "steps": 696,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "216fad17cd29376e50bdd7a1ceb1f1717a3d29d5804d4c281af5f0a2d864eb0b"
+  },
+  {
+    "group": "weight_all",
+    "task": "pick_place_300g",
+    "csv": "data/weight/pick_place_object_300g/test/001.csv",
+    "steps": 755,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "18b2ad4f20822fca81627a60cba1938ebdb77f6b5476bbf7d1d44c13573b67ef"
+  },
+  {
+    "group": "weight_all",
+    "task": "pick_place_400g",
+    "csv": "data/weight/pick_place_object_400g/test/001.csv",
+    "steps": 788,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "2712bb14c8cb8f88c6ab27fec50aa61892c07eb287a2abf9cd8927b27aa3ada3"
+  },
+  {
+    "group": "weight_all",
+    "task": "pick_place_500g",
+    "csv": "data/weight/pick_place_object_500g/test/001.csv",
+    "steps": 718,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "fe5613f9aabcede527b13432f4aa08b40b8ac028028cf09370b583c80174dcfe"
+  },
+  {
+    "group": "weight_all",
+    "task": "go_up_stay_no_force",
+    "csv": "data/weight/go_up_and_stay_still_no_force/test/001.csv",
+    "steps": 730,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "98eb3f41752ee6a564e26e67e3323562f930451894a5b61c93a619eca0adce70"
+  },
+  {
+    "group": "weight_all",
+    "task": "go_up_stay_200g",
+    "csv": "data/weight/go_up_and_stay_still_with_object_200g/test/001.csv",
+    "steps": 1020,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "e9f13373a90cb35831563c96e5906686fce0a064e2743944eadd40ab7a037ab8"
+  },
+  {
+    "group": "weight_all",
+    "task": "go_up_stay_300g",
+    "csv": "data/weight/go_up_and_stay_still_with_object_300g/test/001.csv",
+    "steps": 844,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "7e338e182ba90a125ec15bb9b84076b8685018244d34b56d77e5df23107030f4"
+  },
+  {
+    "group": "weight_all",
+    "task": "go_up_stay_400g",
+    "csv": "data/weight/go_up_and_stay_still_with_object_400g/test/001.csv",
+    "steps": 795,
+    "weight": "omx_weight_all_ema.pkl",
+    "rollout_sha256": "464749b350ed2ae4c3afff3fac34f48ca8a72e84f959fb55baef21d95419cb48"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_x_plus",
+    "csv": "data/force_sensor/force_x_plus/test/001.csv",
+    "steps": 541,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "5b318d56600036f5dd401dab0eeadc13700403b4c09799bbb6b2386feb3121c5"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_x_minus",
+    "csv": "data/force_sensor/force_x_minus/test/001.csv",
+    "steps": 544,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "81d36adf153777ae3634290056683fa0883c305197490bfe7c368f42d1fbe279"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_y_plus",
+    "csv": "data/force_sensor/force_y_plus/test/001.csv",
+    "steps": 775,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "3c4a7057ab3aa69f277af9245359392c1e5ae6553f7a0c0c8057aa4916855565"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_y_minus",
+    "csv": "data/force_sensor/force_y_minus/test/001.csv",
+    "steps": 728,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "e989208b47bd2be346142a204f0858b0b84ddb6010444ca5bcc894bcd6f44cf4"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_z_plus",
+    "csv": "data/force_sensor/force_z_plus/test/001.csv",
+    "steps": 811,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "ace5b80ae150caede142cd0f09c25f56bba045cacc76bcbb29fe8aa491fd6137"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_z_minus",
+    "csv": "data/force_sensor/force_z_minus/test/001.csv",
+    "steps": 500,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "e62f8d58f54ccbc28c4fa352a8d3ae02255fb81101ccef5534506e983b0e08fc"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_x_plus_ref",
+    "csv": "data/force_sensor/force_x_plus_ref/test/001.csv",
+    "steps": 541,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "85922c9ab58d80be7d7ffcf4c7d8cf876d23fc30c6ba029083a0df5f507ec67b"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_x_minus_ref",
+    "csv": "data/force_sensor/force_x_minus_ref/test/001.csv",
+    "steps": 544,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "4c46132359560f96ab79eb894ce034c96b2faa0f3fa7eab2afc2a97e4fa87b2d"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_y_plus_ref",
+    "csv": "data/force_sensor/force_y_plus_ref/test/001.csv",
+    "steps": 775,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "895d67dc43764038ec1883ac7ffb18aa0db487d838152eacb5912caf5225d9ec"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_y_minus_ref",
+    "csv": "data/force_sensor/force_y_minus_ref/test/001.csv",
+    "steps": 728,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "458a28a76545112068ec1084e6478e2c0fd2c19dc44da7665ea1f85d3220eb56"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_z_plus_ref",
+    "csv": "data/force_sensor/force_z_plus_ref/test/001.csv",
+    "steps": 811,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "bdb12f18abc453869cae1807a5f71c949dbd763a18972fe8c5ae2d015a8f64d3"
+  },
+  {
+    "group": "force_sensor",
+    "task": "force_z_minus_ref",
+    "csv": "data/force_sensor/force_z_minus_ref/test/001.csv",
+    "steps": 500,
+    "weight": "omx_force_sensor.pkl",
+    "rollout_sha256": "25e1555b707fc27b4b6ed85c371474ac4ef8c0249e9baca43ec27ec954c8b24c"
+  }
+]

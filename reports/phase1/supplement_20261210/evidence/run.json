@@ -1,0 +1,36 @@
+{
+  "run": "NA-S1-20261210-2203",
+  "measured": "measured-21-20261210-2203",
+  "source_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "kit_main_start": "0d769a75694c419fe462b9c101ffbab630975923",
+  "device": "RTX 5080 Laptop GPU",
+  "gpu_free_MiB_before": 13517,
+  "python": "3.10.22",
+  "jax": "0.6.2",
+  "mujoco": "3.17.0",
+  "R1_freeze_byte_match": true,
+  "pip_check": true,
+  "GPU_synchronized_matmul": true,
+  "devices": "0",
+  "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+  "pre_or_post_integrity_fields": [
+    "relative path",
+    "size",
+    "mtime_ns",
+    "SHA256"
+  ],
+  "protected_files": 1737,
+  "protected_status": "identical",
+  "excluded": [
+    ".git",
+    "__pycache__"
+  ],
+  "before_sha256": "369c01cf0a58a429f4286581bc80fa0a8934ff903a43bd5d1736c7fc4fb1f71b",
+  "after_sha256": "369c01cf0a58a429f4286581bc80fa0a8934ff903a43bd5d1736c7fc4fb1f71b",
+  "R1_and_R2_worktrees_git_clean": true,
+  "training_started": false,
+  "gpu_peak_used_MiB": 3253,
+  "gpu_samples": 73,
+  "execution_start": "2026-12-10T22:06:23+08:00",
+  "execution_exit": "0 2026-12-10T22:08:52+08:00"
+}

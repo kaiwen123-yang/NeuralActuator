@@ -1,0 +1,217 @@
+{
+  "training": "NA-R2-weight-spWRrjM9",
+  "queue": "queue-8GpnG5wv",
+  "r1": "NA-R1-fs5CvLBA",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "queue_events": [
+    "2026-12-10T19:26:16+08:00\tweight\tstart",
+    "2026-12-10T21:03:40+08:00\tweight\ttrain_failure=1",
+    "2026-12-10T21:03:40+08:00\tqueue\texit=1"
+  ],
+  "logs": {
+    "train.log": {
+      "sha256": "96b2e0879963e3eb69b8825623e081025e97be10a1abe98cf509f31dc7283793",
+      "first_line_after_cr_split": 6657,
+      "first_oom": "2026-12-10 21:03:34.757509: W external/xla/xla/tsl/framework/bfc_allocator.cc:501] Allocator (GPU_0_bfc) ran out of memory trying to allocate 6.52GiB (rounded to 7001059328)requested by op"
+    },
+    "weight.log": {
+      "sha256": "77985632de13e123b7598e2666de3411b45108ee416ae9ef217f96f65feecb86",
+      "first_line_after_cr_split": 6692,
+      "first_oom": "2026-12-10 21:03:34.757509: W external/xla/xla/tsl/framework/bfc_allocator.cc:501] Allocator (GPU_0_bfc) ran out of memory trying to allocate 6.52GiB (rounded to 7001059328)requested by op"
+    }
+  },
+  "source_sha256": {
+    "events.tsv": "8bd8787437e9af1dd0b1edcfbb876c3e7c5fd0b8bd0c2a47051862c844ca1158",
+    "weight-gpu.csv": "bf01700747d7805bc7dda6894494d59729b8a88adabbe1e703abfa3790f6536d",
+    "runtime.txt": "0ce2c500e6ad8ea4d71b934199ccc046d2388a0e2bf811c0f5d2ae52fa496e32",
+    "log.txt": "fb4f3e09c55168b6299893d8906c7b27ceb2d5e53c24faa27645b766a50da27a",
+    "serial.log": "bf7dcaa8077b4f126edb17229852395f0483fc5d9f958da933d0c86429692725",
+    "weight_all.yaml": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+    "train_actuator_diffsim.py": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+    "TensorBoard_events": "425623b114a978d308ab6a22f13956bc31ebb15da43c56cc14b84bd0e6385af2"
+  },
+  "training_data": {
+    "csv_blobs_per_tree": 485,
+    "train_files": 72,
+    "train_rows": 59870,
+    "finite_selected_fields": true,
+    "monotonic_timestamps": true
+  },
+  "tensorboard": {
+    "tags": 531,
+    "nonfinite_tags": [],
+    "scalars": {
+      "Loss/Train_Total": {
+        "n": 2000,
+        "step": 1999,
+        "value": 6.100877285003662,
+        "wall": "2026-12-10T21:01:09.948+08:00",
+        "min_step": 1874,
+        "min_value": 3.1738739013671875
+      },
+      "Loss/Val_Total": {
+        "n": 200,
+        "step": 1990,
+        "value": 7.047447204589844,
+        "wall": "2026-12-10T21:00:52.703+08:00",
+        "min_step": 1700,
+        "min_value": 6.388216018676758
+      },
+      "Metric/Train_MAE_Force": {
+        "n": 2000,
+        "step": 1999,
+        "value": 0.1759134978055954,
+        "wall": "2026-12-10T21:01:09.955+08:00",
+        "min_step": 1922,
+        "min_value": 0.09593897312879562
+      },
+      "Metric/Val_MAE_Force": {
+        "n": 200,
+        "step": 1990,
+        "value": 0.11177623271942139,
+        "wall": "2026-12-10T21:00:52.709+08:00",
+        "min_step": 1990,
+        "min_value": 0.11177623271942139
+      },
+      "Test/J1_deg": {
+        "n": 19,
+        "step": 1900,
+        "value": 2.436583995819092,
+        "wall": "2026-12-10T20:57:31.702+08:00",
+        "min_step": 1900,
+        "min_value": 2.436583995819092
+      },
+      "Test/J2_deg": {
+        "n": 19,
+        "step": 1900,
+        "value": 3.7967607975006104,
+        "wall": "2026-12-10T20:57:31.702+08:00",
+        "min_step": 1700,
+        "min_value": 3.730975389480591
+      },
+      "Test/J3_deg": {
+        "n": 19,
+        "step": 1900,
+        "value": 2.312028169631958,
+        "wall": "2026-12-10T20:57:31.702+08:00",
+        "min_step": 1900,
+        "min_value": 2.312028169631958
+      },
+      "Test/J4_deg": {
+        "n": 19,
+        "step": 1900,
+        "value": 2.296753406524658,
+        "wall": "2026-12-10T20:57:31.702+08:00",
+        "min_step": 1900,
+        "min_value": 2.296753406524658
+      },
+      "Test/Grip_mm": {
+        "n": 19,
+        "step": 1900,
+        "value": 0.606964647769928,
+        "wall": "2026-12-10T20:57:31.702+08:00",
+        "min_step": 1900,
+        "min_value": 0.606964647769928
+      },
+      "Test/Max_deg": {
+        "n": 19,
+        "step": 1900,
+        "value": 3.7967607975006104,
+        "wall": "2026-12-10T20:57:31.702+08:00",
+        "min_step": 1700,
+        "min_value": 3.730975389480591
+      }
+    }
+  },
+  "checkpoint": {
+    "last": {
+      "bytes": 11567807,
+      "sha256": "3a5ea09a03ca0ae456e2057b56c4691a4f0fb238fa501d59223f93de5e44fa3e",
+      "mtime": "2026-12-10T20:56:28.081+08:00"
+    },
+    "best_test": {
+      "bytes": 11567807,
+      "sha256": "e14cd17f61ec8d36a7230f7308ab6cba1ad00ec4744502d243c75a86d1e8a9bb",
+      "mtime": "2026-12-10T20:48:11.318+08:00"
+    },
+    "best_train": {
+      "bytes": 11567807,
+      "sha256": "8149f5bd7ddae8078cf5e4e32ec4ca455fab42acbbe2d8e54dc14d33b85eb811",
+      "mtime": "2026-12-10T20:55:32.016+08:00"
+    },
+    "best_val": {
+      "bytes": 11567807,
+      "sha256": "e14cd17f61ec8d36a7230f7308ab6cba1ad00ec4744502d243c75a86d1e8a9bb",
+      "mtime": "2026-12-10T20:47:10.837+08:00"
+    }
+  },
+  "last_periodic_step": 1900,
+  "failure": {
+    "zero_based_epoch": 2000,
+    "window_before": 128,
+    "window_attempted": 256,
+    "batch": 16,
+    "allocation_bytes": 7001059224,
+    "rounded_bytes": 7001059328,
+    "trace": "GPU_0_bfc / XlaRuntimeError RESOURCE_EXHAUSTED at train_actuator_diffsim.py:1786",
+    "last_loss_to_oom_s": 144.808682,
+    "compile_time_measured": false
+  },
+  "gpu": {
+    "samples": 2808,
+    "unavailable_util_samples": [
+      "2026/12/10 19:46:12.484",
+      "2026/12/10 19:46:15.399",
+      "2026/12/10 19:46:18.581"
+    ],
+    "peak_used_MiB": 7725,
+    "max_util_pct": 94,
+    "min_free_MiB": 8279,
+    "before_error": {
+      "time": "2026-12-10 21:03:29.723000",
+      "used_MiB": 7050,
+      "free_MiB": 8954,
+      "gpu_pct": 0
+    },
+    "after_error": {
+      "time": "2026-12-10 21:03:35.950000",
+      "used_MiB": 7048,
+      "free_MiB": 8956,
+      "gpu_pct": 1
+    },
+    "end": {
+      "time": "2026-12-10 21:03:39.772000",
+      "used_MiB": 2718,
+      "free_MiB": 13286,
+      "gpu_pct": 1
+    },
+    "preallocate": false
+  },
+  "wsl": {
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "window": "2026-12-10 19:26:16 to 21:03:50 +08",
+    "dxg_create_failed": 16,
+    "dxg_ioctl_minus75": 16,
+    "first": "2026-12-10T21:03:20.993814+0800",
+    "last": "2026-12-10T21:03:34.745400+0800",
+    "host_failure_matches": 0,
+    "current_cgroup_counters": {
+      "system.slice": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "user.slice": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "public_files": 170,
+  "frames_read": 1530,
+  "comparisons": 228,
+  "leaf_values_checked": 1536,
+  "differing_values": 0,
+  "byte_identical": true,
+  "local_sha256": "c8dcd95752860b8f0486aa0b96bbb1d6be35aeeff68968af53d0e10a0ae8bbc5",
+  "supplied_sha256": "c8dcd95752860b8f0486aa0b96bbb1d6be35aeeff68968af53d0e10a0ae8bbc5",
+  "toolkit_sha256": "e71eee494a88934530c1a1d1e13fd5d1d04fde74400dd734e3e3a384dc0b605f",
+  "input_files": {
+    "NeuralActuator_Review_20261210.md": "048de4ba975a3882960bd21c39eb22a9d97ace4d8b1517b52d5dc6a9ff083302",
+    "diagnostics.json": "c8dcd95752860b8f0486aa0b96bbb1d6be35aeeff68968af53d0e10a0ae8bbc5",
+    "force_only_21.py": "81a1433bc66ff1624e7685fc67d766290f927df0359849252df47a815d0fae98",
+    "check_prefix.py": "e8abbfc80f3918e6a74d4736d5250219a4f2521b855e259e1cbb88e3fa3d3cde",
+    "test_scoring.py": "91712c0fc13757059e49af14c3435002db564aa278ca6613d662c4b66b2e5dd5"
+  }
+}

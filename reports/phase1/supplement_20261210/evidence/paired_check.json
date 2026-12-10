@@ -1,0 +1,38 @@
+{
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "per_group": {
+    "weight_all": {
+      "tasks": 9,
+      "steps": 7239
+    },
+    "force_sensor": {
+      "tasks": 12,
+      "steps": 7798
+    }
+  },
+  "rows": 21,
+  "steps": 15037,
+  "gpu_confirmed_logs": 21,
+  "legacy_500g_max_abs": {
+    "gt_q": 0.0,
+    "tau": 0.0,
+    "force_pred": 0.0,
+    "force_gt": 0.0,
+    "gate": 0.0,
+    "cond": 0.0
+  },
+  "paired_sha256": "69def89feece18fc2ae0ba1fb981a156f3dcf6a75cce10f2968bf81211e381a1",
+  "median_author_step_ms": 0.79,
+  "valid_events": {
+    "rollout": 5,
+    "force_only": 6
+  },
+  "tagged_error_share_400hold_and_500pick": {
+    "rollout": 0.8764215804020562,
+    "force_only": 0.41389576384533516
+  },
+  "near_edge_error_share_500g": {
+    "rollout": 0.9244416002540824,
+    "force_only": 0.8916733913693727
+  }
+}
