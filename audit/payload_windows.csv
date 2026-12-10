@@ -1,0 +1,10 @@
+task,rows,first_tagged_row,first_tagged_s,tagged_100,tagged_300,tagged_600,tagged_csv,tagged_eval
+pick_place_200g,697,281,4.800774,0,20,292,292,292
+pick_place_300g,756,254,4.31673,0,47,347,352,352
+pick_place_400g,789,275,4.699755,0,26,326,349,349
+pick_place_500g,719,307,5.256633,0,0,262,262,262
+go_up_stay_200g,1021,1,0.0,100,300,600,1021,1020
+go_up_stay_300g,845,1,0.0,100,300,600,845,844
+go_up_stay_400g,796,1,0.0,100,300,600,796,795
+pick_place_no_force,894,,,0,0,0,0,0
+go_up_stay_no_force,731,,,0,0,0,0,0

@@ -1,0 +1,26 @@
+{
+  "manifest_revision": "541a93aac4368e73883e86a51f31a7add6bde059",
+  "manifest_paths": 485,
+  "distinct_blobs": 474,
+  "local_files_hashed": 23,
+  "cross_split_exact_matches": {
+    "699814736e609192b00311f6b319292ad35b5e3e": [
+      "data/franka/lift_hold/test/200_006.csv",
+      "data/franka/lift_hold/train/200_007.csv"
+    ]
+  },
+  "tagged_in_seven_tasks": {
+    "100": [
+      300,
+      700
+    ],
+    "300": [
+      993,
+      2100
+    ],
+    "600": [
+      3027,
+      4200
+    ]
+  }
+}
