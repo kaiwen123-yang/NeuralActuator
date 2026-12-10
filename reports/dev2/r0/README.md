@@ -33,3 +33,9 @@
 原始 run_wsl.sh check 要求 /dev/dxg，在原生 Linux 退出 1。原生副本验证 NVIDIA 字符设备和 cuInit。第一次 nvidia-smi 报 NVML 与内核版本不符，cuInit 返回 804。清除搜索路径仍失败，确认系统用户库为 580.196.07。对照内核，仅下载 NVIDIA 仓库同版本的四个包，复核包摘要后解包进实验目录。局部加载后 cuInit 返回 0。系统驱动和 CUDA 保持原状，未重启。系统进程仍可能遇到原版本冲突。
 
 两份权重传输曾发生 TLS 或 HTTP/2 断开。重试并核对发布字节数和 SHA-256，11 份均通过。额外下载的未完成副本没有参与计算。保留本地运行日志，公开仓库只含脱敏结果及[独立入口差异](../../../native/linux.patch)。
+
+## 早停提示与实际判断的差异
+
+固定版 [OMX 训练第 2345–2353 行](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/train_actuator_diffsim.py#L2345-L2353)按各任务的 Force 判断力阈值。[成功时的第 2383 行](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/train_actuator_diffsim.py#L2378-L2384)把它写成了 forceZ。[评估第 709–732 行](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/evaluate_actuator.py#L709-L732)中，带 front 或 top 的测力计任务有专门的主轴规则，当前九条载荷任务的 ForceAxis 都是 ALL。
+
+把 weight_all 首训设定的 0.25 N 阈值单独用于本机 R1 的发布权重输出，按代码的三轴分量均值 9/9 通过，按提示所指 Fz 为 5/9。抓放 200、400、500 g 和举持 400 g 的判断不同。例如，500 g 抓放的两项分别为 0.12686 和 0.38059 N。该检查只解释一个判断条件，不证明任何训练轮次应当早停。R2 仍运行原始实现，同时报告 Fz。[逐条对照](force_criterion.tsv) · [复查脚本](../../../native/criterion.py)

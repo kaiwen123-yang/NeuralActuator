@@ -1,8 +1,8 @@
 {
   "job": "weight_all",
-  "samples": 427,
+  "samples": 594,
   "start": "2026-12-10T20:32:50+08:00",
-  "latest": "2026-12-10T20:47:16+08:00",
+  "latest": "2026-12-10T20:52:54+08:00",
   "gpu_peak_MiB": 4460,
   "rss_peak_MiB": 7041,
   "minimum_available_ram_MiB": 895,
