@@ -1,0 +1,2598 @@
+{
+  "expected_revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "method": "1-NN, 9x5 raw values, Euclidean distance, no scaling",
+  "tie": "Different nearest labels within 1e-8 distance count as ambiguous and not correct",
+  "force_sensor": {
+    "files": 120,
+    "experiments": {
+      "goal_pos": {
+        "validation": {
+          "n": 12,
+          "correct": 0,
+          "ambiguous": 12,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.076391953,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.076391953,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.07895193,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.07895193,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.186762564,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.186762564,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.152344328,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.152344328,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.105533423,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.105533423,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.159394497,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.159394497,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 0,
+          "ambiguous": 12,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.21012827,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.21012827,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.065925772,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.065925772,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.300281694,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.300281694,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.147972143,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.147972143,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.063507817,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.063507817,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.156436627,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.156436627,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "temp": {
+        "validation": {
+          "n": 12,
+          "correct": 12,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.828427125,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.16227766,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.0,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 4.123105626,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.31662479,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 1.414213562,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.828427125,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.741657387,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.741657387,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 2.828427125,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 12,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.0,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 12.529964086,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.236067977,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.16227766,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.872983346,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.31662479,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.16227766,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 4.0,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.645751311,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 2.449489743,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        }
+      },
+      "pos": {
+        "validation": {
+          "n": 12,
+          "correct": 6,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.088360866,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.071835826,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.076821988,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.079279101,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.166379296,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.150885414,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.158721366,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.121097589,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.118514793,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.104096611,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.1519422,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.161717482,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 5,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.222639647,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.206068804,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.061167444,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.064718996,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.302957644,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.282241164,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.133492157,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.139289091,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.050388624,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.063489288,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.148242237,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.139474798,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "current": {
+        "validation": {
+          "n": 12,
+          "correct": 10,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 79.752942892,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 63.143416917,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 94.188420732,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 34.132273584,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 61.164235465,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 46.436599789,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 93.571795964,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 94.341947192,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 92.404534521,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 63.429264539,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 88.525116775,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 84.210320033,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 12,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 211.537330984,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 124.730168764,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 85.700883893,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 42.955855247,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 53.1232435,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 91.499550272,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 58.565445444,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 33.273462399,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 156.783391021,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 105.905405905,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 95.409715438,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 60.808281508,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        }
+      },
+      "volts": {
+        "validation": {
+          "n": 12,
+          "correct": 3,
+          "ambiguous": 4,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.374165739,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.331662479,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.360555128,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.2,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.141421356,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.2,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.316227766,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 2,
+          "ambiguous": 3,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.244948974,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.331662479,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.3,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.141421356,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.2,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.282842712,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.223606798,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.244948974,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 0.2,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.244948974,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "vel": {
+        "validation": {
+          "n": 12,
+          "correct": 0,
+          "ambiguous": 12,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 1,
+          "ambiguous": 11,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 0.023980824,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.041536005,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": null,
+              "nearest_distance": 0.023980824,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": null,
+              "nearest_distance": 0.0,
+              "nearest_classes": [
+                "contact_file",
+                "reference_file"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "temp_exclude_same_direction": {
+        "validation": {
+          "n": 12,
+          "correct": 12,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.828427125,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 4.123105626,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 4.0,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.31662479,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 4.123105626,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.741657387,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 2.828427125,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 4.123105626,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.741657387,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/validation/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 6.0,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/validation/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 4.472135955,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "test": {
+          "n": 12,
+          "correct": 10,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/force_sensor/force_x_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "reference_file",
+              "nearest_distance": 5.477225575,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "contact_file",
+              "nearest_distance": 21.656407828,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/force_sensor/force_x_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 2.236067977,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_x_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.16227766,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.872983346,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_y_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.31662479,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 3.464101615,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_minus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 4.242640687,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus/test/001.csv",
+              "truth": "contact_file",
+              "prediction": "contact_file",
+              "nearest_distance": 6.08276253,
+              "nearest_classes": [
+                "contact_file"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/force_sensor/force_z_plus_ref/test/001.csv",
+              "truth": "reference_file",
+              "prediction": "reference_file",
+              "nearest_distance": 3.741657387,
+              "nearest_classes": [
+                "reference_file"
+              ],
+              "correct": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "weight": {
+    "files": 50,
+    "experiments": {
+      "goal_pos": {
+        "validation": {
+          "n": 5,
+          "correct": 4,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/validation/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 0.39647267,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/validation/001.csv",
+              "truth": "200",
+              "prediction": "500",
+              "nearest_distance": 0.371129841,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/validation/001.csv",
+              "truth": "300",
+              "prediction": "300",
+              "nearest_distance": 0.098031273,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/validation/001.csv",
+              "truth": "400",
+              "prediction": "400",
+              "nearest_distance": 0.040960622,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/validation/001.csv",
+              "truth": "500",
+              "prediction": "500",
+              "nearest_distance": 0.230838336,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "test": {
+          "n": 5,
+          "correct": 3,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/test/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 0.325310217,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/test/001.csv",
+              "truth": "200",
+              "prediction": "500",
+              "nearest_distance": 0.073966191,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/test/001.csv",
+              "truth": "300",
+              "prediction": "500",
+              "nearest_distance": 0.6725533,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/test/001.csv",
+              "truth": "400",
+              "prediction": "400",
+              "nearest_distance": 0.161520927,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/test/001.csv",
+              "truth": "500",
+              "prediction": "500",
+              "nearest_distance": 0.134842635,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": true
+            }
+          ]
+        }
+      },
+      "temp": {
+        "validation": {
+          "n": 5,
+          "correct": 2,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/validation/001.csv",
+              "truth": "0",
+              "prediction": "300",
+              "nearest_distance": 4.898979486,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/validation/001.csv",
+              "truth": "200",
+              "prediction": "200",
+              "nearest_distance": 3.31662479,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/validation/001.csv",
+              "truth": "300",
+              "prediction": "300",
+              "nearest_distance": 4.123105626,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/validation/001.csv",
+              "truth": "400",
+              "prediction": "200",
+              "nearest_distance": 4.472135955,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/validation/001.csv",
+              "truth": "500",
+              "prediction": "400",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 5,
+          "correct": 3,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/test/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 4.123105626,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/test/001.csv",
+              "truth": "200",
+              "prediction": "200",
+              "nearest_distance": 3.741657387,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/test/001.csv",
+              "truth": "300",
+              "prediction": "200",
+              "nearest_distance": 3.605551275,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/test/001.csv",
+              "truth": "400",
+              "prediction": "400",
+              "nearest_distance": 4.582575695,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/test/001.csv",
+              "truth": "500",
+              "prediction": "0",
+              "nearest_distance": 5.0,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "pos": {
+        "validation": {
+          "n": 5,
+          "correct": 4,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/validation/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 0.405338556,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/validation/001.csv",
+              "truth": "200",
+              "prediction": "500",
+              "nearest_distance": 0.384403881,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/validation/001.csv",
+              "truth": "300",
+              "prediction": "300",
+              "nearest_distance": 0.111612733,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/validation/001.csv",
+              "truth": "400",
+              "prediction": "400",
+              "nearest_distance": 0.062818607,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/validation/001.csv",
+              "truth": "500",
+              "prediction": "500",
+              "nearest_distance": 0.250369102,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "test": {
+          "n": 5,
+          "correct": 3,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/test/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 0.329768033,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/test/001.csv",
+              "truth": "200",
+              "prediction": "500",
+              "nearest_distance": 0.132625603,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/test/001.csv",
+              "truth": "300",
+              "prediction": "500",
+              "nearest_distance": 0.680260688,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/test/001.csv",
+              "truth": "400",
+              "prediction": "400",
+              "nearest_distance": 0.195978514,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/test/001.csv",
+              "truth": "500",
+              "prediction": "500",
+              "nearest_distance": 0.092688892,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": true
+            }
+          ]
+        }
+      },
+      "current": {
+        "validation": {
+          "n": 5,
+          "correct": 1,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/validation/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 186.018897427,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/validation/001.csv",
+              "truth": "200",
+              "prediction": "500",
+              "nearest_distance": 209.595713458,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/validation/001.csv",
+              "truth": "300",
+              "prediction": "0",
+              "nearest_distance": 95.599133364,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/validation/001.csv",
+              "truth": "400",
+              "prediction": "300",
+              "nearest_distance": 199.423182203,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/validation/001.csv",
+              "truth": "500",
+              "prediction": "0",
+              "nearest_distance": 211.246369673,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 5,
+          "correct": 2,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/test/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 101.045223044,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/test/001.csv",
+              "truth": "200",
+              "prediction": "300",
+              "nearest_distance": 171.549464295,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/test/001.csv",
+              "truth": "300",
+              "prediction": "300",
+              "nearest_distance": 229.045246622,
+              "nearest_classes": [
+                "300"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/test/001.csv",
+              "truth": "400",
+              "prediction": "500",
+              "nearest_distance": 135.598414814,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/test/001.csv",
+              "truth": "500",
+              "prediction": "400",
+              "nearest_distance": 121.884015769,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "volts": {
+        "validation": {
+          "n": 5,
+          "correct": 1,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/validation/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 0.469041576,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/validation/001.csv",
+              "truth": "200",
+              "prediction": "0",
+              "nearest_distance": 0.3,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/validation/001.csv",
+              "truth": "300",
+              "prediction": "0",
+              "nearest_distance": 0.173205081,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/validation/001.csv",
+              "truth": "400",
+              "prediction": "500",
+              "nearest_distance": 0.447213595,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/validation/001.csv",
+              "truth": "500",
+              "prediction": "0",
+              "nearest_distance": 0.3,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 5,
+          "correct": 2,
+          "ambiguous": 1,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/test/001.csv",
+              "truth": "0",
+              "prediction": "0",
+              "nearest_distance": 0.583095189,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/test/001.csv",
+              "truth": "200",
+              "prediction": "200",
+              "nearest_distance": 0.692820323,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/test/001.csv",
+              "truth": "300",
+              "prediction": "500",
+              "nearest_distance": 0.479583152,
+              "nearest_classes": [
+                "500"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/test/001.csv",
+              "truth": "400",
+              "prediction": null,
+              "nearest_distance": 0.244948974,
+              "nearest_classes": [
+                "0",
+                "200"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/test/001.csv",
+              "truth": "500",
+              "prediction": "200",
+              "nearest_distance": 0.360555128,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      },
+      "vel": {
+        "validation": {
+          "n": 5,
+          "correct": 1,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/validation/001.csv",
+              "truth": "0",
+              "prediction": "200",
+              "nearest_distance": 0.058740782,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/validation/001.csv",
+              "truth": "200",
+              "prediction": "200",
+              "nearest_distance": 0.15907079,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/validation/001.csv",
+              "truth": "300",
+              "prediction": "200",
+              "nearest_distance": 0.08646409,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/validation/001.csv",
+              "truth": "400",
+              "prediction": "0",
+              "nearest_distance": 0.256045134,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/validation/001.csv",
+              "truth": "500",
+              "prediction": "200",
+              "nearest_distance": 0.11990412,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        "test": {
+          "n": 5,
+          "correct": 1,
+          "ambiguous": 0,
+          "cases": [
+            {
+              "file": "data/weight/pick_place_no_force/test/001.csv",
+              "truth": "0",
+              "prediction": "400",
+              "nearest_distance": 0.126894593,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_200g/test/001.csv",
+              "truth": "200",
+              "prediction": "200",
+              "nearest_distance": 0.083072011,
+              "nearest_classes": [
+                "200"
+              ],
+              "correct": true
+            },
+            {
+              "file": "data/weight/pick_place_object_300g/test/001.csv",
+              "truth": "300",
+              "prediction": "0",
+              "nearest_distance": 0.21449101,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_400g/test/001.csv",
+              "truth": "400",
+              "prediction": "0",
+              "nearest_distance": 0.08646409,
+              "nearest_classes": [
+                "0"
+              ],
+              "correct": false
+            },
+            {
+              "file": "data/weight/pick_place_object_500g/test/001.csv",
+              "truth": "500",
+              "prediction": "400",
+              "nearest_distance": 0.182632514,
+              "nearest_classes": [
+                "400"
+              ],
+              "correct": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pick_500g": {
+    "csv_git_blob": "50895028548e6a28baafc0da9099198aa6125c07",
+    "n": 718,
+    "tagged": 262,
+    "quiet_frames": 52,
+    "first_nominal": {
+      "row": 307,
+      "timestamp": 5.256633043289185,
+      "force_z": -4.9,
+      "aperture": 11.015690048709793,
+      "current5": -69.94,
+      "current3": -172.16
+    },
+    "quiet_first": {
+      "row": 312,
+      "timestamp": 5.341625690460205,
+      "force_z": -4.9,
+      "aperture": 10.4538011154888,
+      "current5": -169.47,
+      "current3": -158.71
+    },
+    "quiet_last": {
+      "row": 363,
+      "timestamp": 6.21660304069519,
+      "force_z": -4.9,
+      "aperture": 7.60905066925617,
+      "current5": -936.12,
+      "current3": -255.55
+    },
+    "at_recorded_gate": {
+      "row": 336,
+      "timestamp": 5.754589319229124,
+      "force_z": -4.9,
+      "aperture": 7.748710836107359,
+      "current5": -952.26,
+      "current3": -172.16
+    },
+    "quiet_before_recorded_gate": 24,
+    "all_quiet_contiguous": true
+  }
+}
