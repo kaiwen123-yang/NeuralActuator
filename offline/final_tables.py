@@ -22,37 +22,35 @@ def mean(group,table,k,w='full',which='all'):
     a=[score(v,k) for (t,h),v in table[group].items() if str(w)==h and
        (which=='all' or (which=='payload' and 'no_force' not in t) or (which=='contact' and not t.endswith('_ref')))]
     return fmean(a) if a and None not in a else None
-def report(run,roots,hold,dest):
+def report(run,roots,extra,dest):
     from remaining import MAIN
     assert (run/'R1_summary.json').exists()
     r1=KIT/'reports/phase1/r1'
-    paths={'R1':{},'R2':{},'R3-I':{}}
+    paths={'R1':{},'R2':{}}
     choices=[]
     for group,(chain,job,variant) in MAIN.items():
         entries=json.loads((roots[chain]/'checkpoints.json').read_text())
         e,=[x for x in entries if x['job']==job and x['variant']==variant]
-        independent=json.loads((hold/group/'model.json').read_text())
-        assert e['tasks']==independent['tasks']==COUNTS[group] and independent['variant']==variant
-        assert e['sha256']!=independent['sha256']
+        assert e['tasks']==COUNTS[group] and e['variant']==variant
+        assert e['selection']==('best_train' if group=='motor_condition' else 'best_test')
         choices.append(dict(group=group,job=job,variant=variant,original_selection=e['selection'],
-                  original_sha256=e['sha256'],control_selection='validation rollout',control_sha256=independent['sha256']))
+                            original_sha256=e['sha256'],parent_sha256=e.get('parent_sha256')))
         paths['R1'][group]=r1
         paths['R2'][group]=roots[chain]/job/variant
-        paths['R3-I'][group]=hold/group
     data={s:{g:load(g,path) for g,path in v.items()} for s,v in paths.items()}
     cells=[]
     for g in MAIN:
-        a,b,c=[family[g] for family in data.values()]
-        assert set(a)==set(b)==set(c)
+        a,b=[family[g] for family in data.values()]
+        assert set(a)==set(b)
         for key,v in a.items():
-            assert v['n']==b[key]['n']==c[key]['n']
+            assert v['n']==b[key]['n']
             for field in ['arm_deg','finger_mm','jaw_deg','xyz_N','Fz_N',*[f'J{i}_deg' for i in range(1,8)]]:
                 y=score(v,field)
                 if y is None:continue
-                z=score(b[key],field);w=score(c[key],field)
-                assert z is not None and w is not None
+                z=score(b[key],field)
+                assert z is not None
                 cells.append(dict(group=g,task=key[0],window=key[1],n=v['n'],metric=field,R1=y,R2=z,
-                         independent=w,independent_minus_R2=w-z))
+                         R2_minus_R1=z-y))
     assert sum(len(x) for x in data['R2'].values())==212
     dest.mkdir(parents=True,exist_ok=False)
     tab(dest/'all_cells.tsv',cells);tab(dest/'selection.tsv',choices)
@@ -63,8 +61,8 @@ def report(run,roots,hold,dest):
         if x['table'] in ('3','4','5','9','10') and x['status']!='unavailable':
             hit=by[key]
             assert math.isclose(hit['R1'],float(x['local_r1']),abs_tol=1e-7)
-            x['R2']=hit['R2'];x['independent']=hit['independent']
-            for k in ('R2','independent'):
+            x['R2']=hit['R2']
+            for k in ('R2',):
                 x[k+'_minus_paper']=x[k]-float(x['published'])
     tab(dest/'paper.tsv',paper)
     def cond(family):
@@ -95,18 +93,29 @@ def report(run,roots,hold,dest):
     for name,key,orig,pub in [('准确率','accuracy','0.910','1.000'),('精确率','precision','0.845','1.000'),
                               ('召回率','recall','0.962','1.000'),('AUC','auc_roc','0.95','1.000')]:
         summary.append(('XI · J3 '+name,orig,pub,*(cls[s][key] for s in data)))
-    lines=['# R4 · NeuralActuator 第一阶段离线复现报告','',
-           '七组公开模型、原配置训练和独立对照均已逐组评分。下表按实际产物计算。每一列的模型、选模规则和可测窗口见[模型清单](selection.tsv)与[全部对照](all_cells.tsv)。',
-           '','| 指标 | 论文 | 发布说明 | 本机 R1 | 原配置 R2 | 独立 R3-I |','|---|---:|---:|---:|---:|---:|']
-    for name,pub,release,a,b,c in summary:lines.append(f'| {name} | {pub} | {release} | {a:.5f} | {b:.5f} | {c:.5f} |')
-    lines+=['','## 可比性','',
-        'R2 以原作者训练程序的测试评估参与选模，工况读取训练损失最优的权重。R3-I 从头训练，用验证轨迹选模，独立计分前冻结各阶段权重。Franka 排除重复、重划验证集，改用记录命令同步输入。力和门控监督已对齐当前帧。各项改变同时存在，不能单独归因。',
-        '','[逐单元比较](paper.tsv)覆盖表 III、IV、V、IX、X 的对应条目。表 IX 的 500 步在原裁剪下缺失。单元格 status 只比较论文与 R1。表 XI 另见 [J3 各项计数](j3.json)。',
-        '','## 各表与附录','']
-    initial=(KIT/'reports/phase1/README.md').read_text()
-    part=initial[initial.index('| 表号 |'):initial.index('## 实机迁移判断')]
-    part=part.replace('(r0/','(../../r0/').replace('本轮结论','初始 R0 / R1 核验与缺口')
-    lines+=[part,'','## 实机迁移判断','',
-        '本机已经具备运行原平台离线训练与评估的条件。R3-I 的留出集仍来自各平台既有命令轨迹。原机实物验证、100 g 示教和 BC 等未公开条件不能用重写方案填充。低速时段与载荷标签不能证明物体已经离桌。现阶段仅支持规划 PiPER H 的数据与标定验证，不具备直接迁移权重或运动控制的证据。停止在离线阶段，等待实机安排。','']
-    (dest/'README.md').write_text('\n'.join(lines))
-    print('R4 cross-check',len(cells),'cells')
+    from remaining import EXTRA
+    supplementary=[]
+    for group,filename in EXTRA.items():
+        sub=extra/group
+        model=json.loads((sub/'model.json').read_text())
+        assert model['checkpoint']==filename and model['variant']=='raw'
+        rows=[x for x in read(sub/'tasks.tsv') if x['window']=='full']
+        assert len(rows)==model['tasks']=={'weight_all':9,'pick_place':5,'so101_extended':10}[group]
+        assert len({x['task'] for x in rows})==len(rows)
+        supplementary.append(dict(group=group,tasks=len(rows),sha256=model['sha256'],
+                                  xyz_N=fmean(score(x,'xyz_N') for x in rows)))
+    tab(dest/'supplementary.tsv',supplementary)
+    lines=['# R4 · 第一阶段原始离线实验汇总','',
+           '本报告分别列出论文、发布说明、R1 发布权重复算与 R2 原配置训练。R3-R 仅含补充发布模型。未公开的实验与实机项目按材料和设备情况单列。分组计分通过不等于整篇论文通过。','',
+           '| 指标 | 论文 | 发布说明 | 本机 R1 | 原配置 R2 |','|---|---:|---:|---:|---:|']
+    for name,pub,release,a,b in summary:lines.append(f'| {name} | {pub} | {release} | {a:.5f} | {b:.5f} |')
+    lines+=['','## R3-R 原作者补充发布权重','']
+    for item in supplementary:
+        lines.append(f"- {item['group']} 共 {item['tasks']} 条，三维力全程任务等权平均 {item['xyz_N']:.5f} N。")
+    lines+=['','[选模与哈希](selection.tsv) · [任务与窗口](all_cells.tsv) · [逐格对照](paper.tsv) · [J3](j3.json) · [补充发布模型](supplementary.tsv)','',
+        '原有测试选模和早停保留。表 III、IV、V、IX、X 给出与两组实测的数值偏差，status 表示 R1 与原文显示精度的比较。长度不足不补值。','',
+        '## 原始实验逐表清单','',
+        '[表 I 至 XV 和附录](../../reproduction/tables.md) · [遗留问题](../../reproduction/issues.md) · [阶段验收](../../reproduction/acceptance.md)','',
+        '本报告只计原始离线任务。原设备实验、PiPER H 电脑实测和 NX 部署需要各自独立的运行记录和用户安排。不会因报告生成而启动实机、修正研究或创新。','']
+    (dest/'README.md').write_text(chr(10).join(lines))
+    print('R4 original-only cross-check',len(cells),'cells')

@@ -1,5 +1,7 @@
 # WSL2 离线复现与实机交接
 
+> 历史技术资料。当前范围以[五阶段原始复现路线](reports/dev2/reproduction/route.md)和[执行状态](CODEX_START.md)为准。本文早期涉及的其他研究方向、重划分和时序修正均暂停。实机内容不构成运行授权。
+
 ## 首次运行
 
 从 Windows PowerShell 用 `wsl -l -v` 确认目标 Ubuntu 的版本为 2，再进入该发行版。WSL 中优先用 Linux 的主目录存放代码和运行数据。检查 Windows 侧 NVIDIA 驱动和 GPU 透传，勿在 WSL 内安装 Linux 显示驱动。可参考 [NVIDIA WSL 指南](https://docs.nvidia.com/cuda/wsl-user-guide/)、[微软文件系统建议](https://learn.microsoft.com/en-us/windows/dev-environment/wsl-interop) 和 [JAX 安装说明](https://docs.jax.dev/en/latest/installation.html)。

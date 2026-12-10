@@ -1,0 +1,13 @@
+date	window	point	q2_degrees	driver_overcurrent	driver_error_status	stall_status	driver_enable_status	arm_status	motion_status	angle_records	grip_records	tx
+2026-11-24	180655	initial	0.0	False	False	False	True	0	0	520	520	0
+2026-11-24	180655	final	0.0	False	False	False	True	0	0	520	520	0
+2026-11-24	180843	initial	0.0	False	False	False	True	0	0	1033	1033	15
+2026-11-24	180843	final	0.0	False	False	False	True	0	0	1033	1033	15
+2026-11-24	180951	initial	-3.487	False	False	False	True	1	0	521	521	0
+2026-11-24	180951	final	-3.487	False	False	False	True	1	0	521	521	0
+2026-11-24	181434	initial	1.919	True	True	True	False	0	1	521	521	0
+2026-11-24	181434	final	1.919	True	True	True	False	0	1	521	521	0
+2026-11-24	181701	initial	1.787	True	True	True	False	0	1	520	520	0
+2026-11-24	181701	final	1.787	True	True	True	False	0	1	520	520	0
+2026-11-24	192429	initial	0.0	False	False	False	True	0	0	521	521	0
+2026-11-24	192429	final	0.0	False	False	False	True	0	0	521	521	0

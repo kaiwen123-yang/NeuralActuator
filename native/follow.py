@@ -65,25 +65,29 @@ def main():
     remaining.issue=receipt
     scope_plot()
     q,=R.glob('queue-*')
-    ctl=BASE/'controls-native'
     if sys.argv[1:]==['--test']:
         import test_stages
         test_stages.KIT=final_tables.KIT
         test_stages.test()
-        remaining.audit_control(R,ctl)
-        print('Native report inputs and control isolation verified. R2 finished:',remaining.finished(q))
+        remaining.audit_inputs(R)
+        print('Original report inputs verified. R2 finished:',remaining.finished(q))
         return
     assert not sys.argv[1:]
     pid=int((R/'native-queue.pid').read_text())
     with (R/'native-follow.lock').open('a') as lk:
         fcntl.flock(lk,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if remaining.ROUTE!=('R3-R','R4') or hasattr(remaining,'train_one'):raise RuntimeError('Unexpected stage plan')
+        assert not (R/'after-r2').exists() and (q/'order.txt').read_text().splitlines()==list(remaining.JOBS)
+        modules=[Path(__file__),Path(remaining.__file__),Path(final_tables.__file__)]
+        print(json.dumps(dict(route=list(remaining.ROUTE),queue=q.name,queue_pid=pid,follower_pid=os.getpid(),
+             source={str(p.resolve().relative_to(ROOT)):digest(p) for p in modules},training_entry=False)),flush=True)
         journal.watch(q,pid)
         if not remaining.finished(q):
             print('R2 did not return complete. No dependent work.');return
         with (R/'.single-gpu-lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             current()
-            try:remaining.stages(q,ctl)
+            try:remaining.stages(q)
             except Exception:
                 receipt(q,'offline-halt','R3 或 R4 未通过检查，已保留失败现场。暂停后续处理，尚无最终结论。')
                 raise

@@ -1,0 +1,20 @@
+Training:   2%|    | 2000/100000 [1:52:49<68:15:30,  2.51s/it, loss=5.4737, J1=3.2°, J2=4.0°, J3=4.0°, J4=3.1°, G=0.8mm]2026-12-10 22:28:16.734306: W external/xla/xla/hlo/transforms/simplifiers/hlo_rematerialization.cc:3023] Can't reduce memory use below 4.01GiB (4302068045 bytes) by rematerialization; only reduced to 6.54GiB (7019006017 bytes), down from 6.54GiB (7019006017 bytes) originally
+2026-12-10 22:28:53.550663: W external/xla/xla/tsl/framework/bfc_allocator.cc:501] Allocator (GPU_0_bfc) ran out of memory trying to allocate 6.52GiB (rounded to 7001079040)requested by op
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation.
+Current allocation summary follows.
+Current allocation summary follows.
+2026-12-10 22:28:53.577841: W external/xla/xla/tsl/framework/bfc_allocator.cc:512] ________________________________________________________________________________________________****
+E1210 22:28:53.577961 1615066 pjrt_stream_executor_client.cc:2916] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 7001078936 bytes. [tf-allocator-allocation-error='']
+
+Training:   2%|    | 2000/100000 [1:55:57<94:42:14,  3.48s/it, loss=5.4737, J1=3.2°, J2=4.0°, J3=4.0°, J4=3.1°, G=0.8mm]
+jax.errors.SimplifiedTraceback: For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<R1>/NA-R2-weight-YQEk7PpK/code/NeuralActuator/train_actuator_diffsim.py", line 2619, in <module>
+    main()
+  File "<R1>/NA-R2-weight-YQEk7PpK/code/NeuralActuator/train_actuator_diffsim.py", line 1786, in main
+    state, loss, loss_comps = train_step(state, step_rng, start_indices_jax, batch_traj_starts, batch_gt_pos, batch_sensor_data, batch_gt_force, batch_force_valid, batch_cond_gt, batch_gt_vel)
+jaxlib._jax.XlaRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 7001078936 bytes.
+Check outputs before retry: <R1>/NA-R2-weight-YQEk7PpK line 40

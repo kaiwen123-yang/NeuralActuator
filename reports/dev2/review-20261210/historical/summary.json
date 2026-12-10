@@ -1,0 +1,85 @@
+{
+  "stage": "P0-F file inventory only",
+  "splits": {
+    "train": 40,
+    "validation": 10
+  },
+  "counts": {
+    "T01": 20,
+    "T02": 20,
+    "V01": 10
+  },
+  "policy_rows": 33360,
+  "source_types": [
+    {
+      "arm": "future_measured_joint_positions",
+      "gripper": "future_measured_sdk_width",
+      "offset_ns": 50000000,
+      "rows": 33360
+    }
+  ],
+  "feedback": {
+    "frozen_raw": {
+      "files": 50,
+      "angles": 452742,
+      "gripper": 452742,
+      "other_rx": 0,
+      "bad_length": 0,
+      "bad_clock": 0,
+      "commands": 0,
+      "arm_cmd": 0,
+      "gripper_cmd": 0,
+      "tx_frames": 0,
+      "arm_tx": 0
+    },
+    "other_field_or_checks": {
+      "files": 87,
+      "angles": 1387270,
+      "gripper": 1387280,
+      "other_rx": 0,
+      "bad_length": 0,
+      "bad_clock": 0,
+      "commands": 31994,
+      "arm_cmd": 31805,
+      "gripper_cmd": 20,
+      "tx_frames": 95605,
+      "arm_tx": 95415
+    },
+    "policy_field": {
+      "files": 75,
+      "angles": 583060,
+      "gripper": 583143,
+      "other_rx": 0,
+      "bad_length": 0,
+      "bad_clock": 0,
+      "commands": 22515,
+      "arm_cmd": 21937,
+      "gripper_cmd": 138,
+      "tx_frames": 66392,
+      "arm_tx": 65811
+    }
+  },
+  "raw_files": 23,
+  "unique_raw_files": 23,
+  "archives": {
+    "H0": {
+      "high": 714454,
+      "low": 142890,
+      "high_all_axes": 6,
+      "low_all_axes": 6,
+      "high_current_signbit": 254877,
+      "low_bus_current_nonzero": 0,
+      "j2_overcurrent_flags": 0
+    },
+    "calibration": {
+      "high": 31240,
+      "low": 6247,
+      "high_all_axes": 17,
+      "low_all_axes": 17,
+      "high_current_signbit": 12988,
+      "low_bus_current_nonzero": 0,
+      "j2_overcurrent_flags": 0
+    }
+  },
+  "limits": "File inspection only. Raw bytes are not a calibrated signal. No device or service was queried."
+}

@@ -1,0 +1,39 @@
+{
+  "base": "a25f8737a87924de18b58d609f067615f2fb14b3",
+  "queue": "queue-AKzmR8H3",
+  "route": [
+    "R3-R",
+    "R4"
+  ],
+  "old_follower_exited": true,
+  "live_follower_matches_source": true,
+  "pidfd_points_to_original_queue": true,
+  "queue_trainer_gpu_sampler_observer_unchanged": true,
+  "reserved_outputs_absent": true,
+  "stage_after_r2_not_started": true,
+  "source": {
+    "native/follow.py": "b2af2dfc1271148e26fe2653d4430724616d8a424f4af6031b78e2bb23a02e1c",
+    "offline/remaining.py": "0e9af5bbd041c4432b9eb6d17c56d856a88478176dddad87c1da75f184fb70dd",
+    "offline/final_tables.py": "3f7de9aedcc4be753e0bd8cb3061f46dc2667ac10cf5cb0ad259f0c031feda1f"
+  },
+  "active_jobs": true,
+  "checks": {
+    "test-receipts.log": [
+      "PASS: output wakeup, process-bound exit, file allowlist, path screening, scoped Git staging, dirty tree refusal. No network."
+    ],
+    "test-native.log": [
+      "R3-R: additional author checkpoints",
+      "PASS: guarded queue; missing receipts refused; mocked success -> ['probe', 'weight_all', 'pick_place', 'so101_extended', 'R3-R', 'report', 'R4']",
+      "R4 original-only cross-check 1614 cells",
+      "PASS: R4 needs no independent tree, 571 reference cells, missing window rejected; fixtures discarded.",
+      "Original sources, mappings and eleven published weights verified.",
+      "Original report inputs verified. R2 finished: False"
+    ],
+    "test-r4.log": [
+      "R3-R: additional author checkpoints",
+      "PASS: guarded queue; missing receipts refused; mocked success -> ['probe', 'weight_all', 'pick_place', 'so101_extended', 'R3-R', 'report', 'R4']",
+      "R4 original-only cross-check 1614 cells",
+      "PASS: R4 needs no independent tree, 571 reference cells, missing window rejected; fixtures discarded."
+    ]
+  }
+}

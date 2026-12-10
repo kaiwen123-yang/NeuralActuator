@@ -1,8 +1,22 @@
-# NeuralActuator 复现与 PiPER H 实验
+# NeuralActuator 原论文及跨平台实机复现
 
-**[第二开发平台 · 原生 Linux 复现进度](reports/dev2/README.md)**　2026-12-10 已用 RTX 3060 Laptop 6 GiB 完成 R0 和 R1，R2 单进程训练中。全部实验在离线数据上执行。历史 WSL 结果和原始启动脚本保留在下方。
+**当前只进行原论文复现。** 五阶段验收和原始基线冻结后，等待用户单独确定后续研究方向。本分支使用第二开发平台原生 Linux 和本机 GPU。原作者仓库只读，历史 WSL 结果与本平台结果分别保存。
 
-[本轮实拍与预测对照](reports/dev2/video/omx_camera.mp4) · [七组实算](reports/dev2/r1/) · [训练曲线与主机内存事件](reports/dev2/r2/) · [原生 Linux 入口](native/) · [每日记录](daily/)
+[五阶段路线](reports/dev2/reproduction/route.md) · [验收台账](reports/dev2/reproduction/acceptance.md) · [Table I–XV 与附录](reports/dev2/reproduction/tables.md) · [原始问题记录](reports/dev2/reproduction/issues.md) · [资料与公开实现](reports/dev2/reproduction/sources.md)
+
+| 阶段 | 范围 | 已核实状态 |
+|---|---|---|
+| 一 | [原论文离线实验](reports/dev2/) | R0、R1 完成，R1-D 21 条完成。R2-W 首次 256 步更新显存失败，R2-M 独立首训中。R3-R 保留，R4 只汇总原始复现 |
+| 二 | [原设备实验与两套行为克隆](reports/dev2/reproduction/original-hardware.md) | 论文方法已梳理，完整示教、策略及硬件试次待核验 |
+| 三 | [PiPER H 与电脑](reports/dev2/reproduction/piper.md) | 已检查历史数据字段，未执行本项目实机动作 |
+| 四 | [PiPER H 与 Jetson Orin NX](reports/dev2/reproduction/piper.md) | 仅有方案，未接入 |
+| 五 | [完整验收、文档与原始基线冻结](reports/dev2/reproduction/acceptance.md) | 未达到冻结条件 |
+
+### 2026-12-10 第二平台
+
+[当日复核](reports/dev2/review-20261210/) · [R2-M 训练和分类](reports/dev2/review-20261210/motor-400/) · [R2-W 每百轮与 CPU 回放](reports/dev2/review-20261210/weight-final/) · [异常全过程](reports/dev2/review-20261210/failure/) · [官方直接前向](reports/dev2/review-20261210/direct/) · [三栏实拍对照](reports/dev2/video/omx_camera.mp4) · [Linux 入口](native/) · [每日记录](daily/)
+
+原 R2 队列因资源失败退出，不能重启或将其记录写成成功。独立 motor 为获准首次执行的单链，不会发起其他训练。后续没有每日计划任务，日志由实验输出事件驱动。[跟随程序核验](reports/dev2/review-20261210/route/)确认移除了 R3-I 路径。去重、改标签、改特征与独立选模材料只保留在[研究储备](reports/dev2/control/)，不参与当前训练或验收。不能自动执行任何实机阶段。
 
 本仓库提供独立的复现脚本和实验记录。上游训练、评估与 NAD 数据取自 [Frank-ZY-Dou/Dynamics-Modeling 的固定版本](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator)。作者、论文和许可证归属见[上游项目](https://people.csail.mit.edu/frankzydou/projects/NeuralActuator/index.html)。
 
@@ -12,7 +26,7 @@
 
 2026-12-10 已在 WSL2 的 RTX 5080 Laptop GPU 上完成 R0 和 R1。R2 由原始配置启动，尚未收敛。当前只进行离线实验。
 
-## 从 WSL2 启动
+## 历史 WSL2 操作说明（不用于本次原生任务）
 
 打开 WSL2 的 Ubuntu 终端，准备 Git、curl、Python 3、Conda 或 Python 3.10 venv、可用的 NVIDIA GPU 和 EGL。首次运行需要联网下载依赖、公开数据和权重。无需接机械臂、相机或 CAN。已经克隆本库时，从仓库根目录执行最后一行即可。
 

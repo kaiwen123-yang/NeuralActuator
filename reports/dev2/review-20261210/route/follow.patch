@@ -1,0 +1,416 @@
+diff --git a/native/follow.py b/native/follow.py
+index e5884b0..45a98a8 100644
+--- a/native/follow.py
++++ b/native/follow.py
+@@ -68 +67,0 @@ def main():
+-    ctl=BASE/'controls-native'
+@@ -73,2 +72,2 @@ def main():
+-        remaining.audit_control(R,ctl)
+-        print('Native report inputs and control isolation verified. R2 finished:',remaining.finished(q))
++        remaining.audit_inputs(R)
++        print('Original report inputs verified. R2 finished:',remaining.finished(q))
+@@ -79,0 +79,5 @@ def main():
++        if remaining.ROUTE!=('R3-R','R4') or hasattr(remaining,'train_one'):raise RuntimeError('Unexpected stage plan')
++        assert not (R/'after-r2').exists() and (q/'order.txt').read_text().splitlines()==list(remaining.JOBS)
++        modules=[Path(__file__),Path(remaining.__file__),Path(final_tables.__file__)]
++        print(json.dumps(dict(route=list(remaining.ROUTE),queue=q.name,queue_pid=pid,follower_pid=os.getpid(),
++             source={str(p.resolve().relative_to(ROOT)):digest(p) for p in modules},training_entry=False)),flush=True)
+@@ -86 +90 @@ def main():
+-            try:remaining.stages(q,ctl)
++            try:remaining.stages(q)
+diff --git a/offline/final_tables.py b/offline/final_tables.py
+index ce1d93e..aa96530 100644
+--- a/offline/final_tables.py
++++ b/offline/final_tables.py
+@@ -25 +25 @@ def mean(group,table,k,w='full',which='all'):
+-def report(run,roots,hold,dest):
++def report(run,roots,extra,dest):
+@@ -29 +29 @@ def report(run,roots,hold,dest):
+-    paths={'R1':{},'R2':{},'R3-I':{}}
++    paths={'R1':{},'R2':{}}
+@@ -34,3 +34,2 @@ def report(run,roots,hold,dest):
+-        independent=json.loads((hold/group/'model.json').read_text())
+-        assert e['tasks']==independent['tasks']==COUNTS[group] and independent['variant']==variant
+-        assert e['sha256']!=independent['sha256']
++        assert e['tasks']==COUNTS[group] and e['variant']==variant
++        assert e['selection']==('best_train' if group=='motor_condition' else 'best_test')
+@@ -38 +37 @@ def report(run,roots,hold,dest):
+-                  original_sha256=e['sha256'],control_selection='validation rollout',control_sha256=independent['sha256']))
++                            original_sha256=e['sha256'],parent_sha256=e.get('parent_sha256')))
+@@ -41 +39,0 @@ def report(run,roots,hold,dest):
+-        paths['R3-I'][group]=hold/group
+@@ -45,2 +43,2 @@ def report(run,roots,hold,dest):
+-        a,b,c=[family[g] for family in data.values()]
+-        assert set(a)==set(b)==set(c)
++        a,b=[family[g] for family in data.values()]
++        assert set(a)==set(b)
+@@ -48 +46 @@ def report(run,roots,hold,dest):
+-            assert v['n']==b[key]['n']==c[key]['n']
++            assert v['n']==b[key]['n']
+@@ -52,2 +50,2 @@ def report(run,roots,hold,dest):
+-                z=score(b[key],field);w=score(c[key],field)
+-                assert z is not None and w is not None
++                z=score(b[key],field)
++                assert z is not None
+@@ -55 +53 @@ def report(run,roots,hold,dest):
+-                         independent=w,independent_minus_R2=w-z))
++                         R2_minus_R1=z-y))
+@@ -66,2 +64,2 @@ def report(run,roots,hold,dest):
+-            x['R2']=hit['R2'];x['independent']=hit['independent']
+-            for k in ('R2','independent'):
++            x['R2']=hit['R2']
++            for k in ('R2',):
+@@ -98,15 +96,26 @@ def report(run,roots,hold,dest):
+-    lines=['# R4 · NeuralActuator 第一阶段离线复现报告','',
+-           '七组公开模型、原配置训练和独立对照均已逐组评分。下表按实际产物计算。每一列的模型、选模规则和可测窗口见[模型清单](selection.tsv)与[全部对照](all_cells.tsv)。',
+-           '','| 指标 | 论文 | 发布说明 | 本机 R1 | 原配置 R2 | 独立 R3-I |','|---|---:|---:|---:|---:|---:|']
+-    for name,pub,release,a,b,c in summary:lines.append(f'| {name} | {pub} | {release} | {a:.5f} | {b:.5f} | {c:.5f} |')
+-    lines+=['','## 可比性','',
+-        'R2 以原作者训练程序的测试评估参与选模，工况读取训练损失最优的权重。R3-I 从头训练，用验证轨迹选模，独立计分前冻结各阶段权重。Franka 排除重复、重划验证集，改用记录命令同步输入。力和门控监督已对齐当前帧。各项改变同时存在，不能单独归因。',
+-        '','[逐单元比较](paper.tsv)覆盖表 III、IV、V、IX、X 的对应条目。表 IX 的 500 步在原裁剪下缺失。单元格 status 只比较论文与 R1。表 XI 另见 [J3 各项计数](j3.json)。',
+-        '','## 各表与附录','']
+-    initial=(KIT/'reports/phase1/README.md').read_text()
+-    part=initial[initial.index('| 表号 |'):initial.index('## 实机迁移判断')]
+-    part=part.replace('(r0/','(../../r0/').replace('本轮结论','初始 R0 / R1 核验与缺口')
+-    lines+=[part,'','## 实机迁移判断','',
+-        '本机已经具备运行原平台离线训练与评估的条件。R3-I 的留出集仍来自各平台既有命令轨迹。原机实物验证、100 g 示教和 BC 等未公开条件不能用重写方案填充。低速时段与载荷标签不能证明物体已经离桌。现阶段仅支持规划 PiPER H 的数据与标定验证，不具备直接迁移权重或运动控制的证据。停止在离线阶段，等待实机安排。','']
+-    (dest/'README.md').write_text('\n'.join(lines))
+-    print('R4 cross-check',len(cells),'cells')
++    from remaining import EXTRA
++    supplementary=[]
++    for group,filename in EXTRA.items():
++        sub=extra/group
++        model=json.loads((sub/'model.json').read_text())
++        assert model['checkpoint']==filename and model['variant']=='raw'
++        rows=[x for x in read(sub/'tasks.tsv') if x['window']=='full']
++        assert len(rows)==model['tasks']=={'weight_all':9,'pick_place':5,'so101_extended':10}[group]
++        assert len({x['task'] for x in rows})==len(rows)
++        supplementary.append(dict(group=group,tasks=len(rows),sha256=model['sha256'],
++                                  xyz_N=fmean(score(x,'xyz_N') for x in rows)))
++    tab(dest/'supplementary.tsv',supplementary)
++    lines=['# R4 · 第一阶段原始离线实验汇总','',
++           '本报告分别列出论文、发布说明、R1 发布权重复算与 R2 原配置训练。R3-R 仅含补充发布模型。未公开的实验与实机项目按材料和设备情况单列。分组计分通过不等于整篇论文通过。','',
++           '| 指标 | 论文 | 发布说明 | 本机 R1 | 原配置 R2 |','|---|---:|---:|---:|---:|']
++    for name,pub,release,a,b in summary:lines.append(f'| {name} | {pub} | {release} | {a:.5f} | {b:.5f} |')
++    lines+=['','## R3-R 原作者补充发布权重','']
++    for item in supplementary:
++        lines.append(f"- {item['group']} 共 {item['tasks']} 条，三维力全程任务等权平均 {item['xyz_N']:.5f} N。")
++    lines+=['','[选模与哈希](selection.tsv) · [任务与窗口](all_cells.tsv) · [逐格对照](paper.tsv) · [J3](j3.json) · [补充发布模型](supplementary.tsv)','',
++        '原有测试选模和早停保留。表 III、IV、V、IX、X 给出与两组实测的数值偏差，status 表示 R1 与原文显示精度的比较。长度不足不补值。','',
++        '## 原始实验逐表清单','',
++        '[表 I 至 XV 和附录](../../reproduction/tables.md) · [遗留问题](../../reproduction/issues.md) · [阶段验收](../../reproduction/acceptance.md)','',
++        '本报告只计原始离线任务。原设备实验、PiPER H 电脑实测和 NX 部署需要各自独立的运行记录和用户安排。不会因报告生成而启动实机、修正研究或创新。','']
++    (dest/'README.md').write_text(chr(10).join(lines))
++    print('R4 original-only cross-check',len(cells),'cells')
+diff --git a/offline/remaining.py b/offline/remaining.py
+index 3f94988..fa6db2e 100644
+--- a/offline/remaining.py
++++ b/offline/remaining.py
+@@ -3 +3 @@ from pathlib import Path
+-import fcntl, os,sys,json,subprocess,shutil,tempfile,time,traceback,hashlib,re
++import os,sys,json,subprocess,shutil,tempfile
+@@ -8,2 +8 @@ from eval_chain import JOBS,specs
+-from journal import watch,issue,daily_on_output,extract
+-from test_control import main as test_control
++from journal import issue
+@@ -11 +10 @@ from test_control import main as test_control
+-# Frozen mappings. A published checkpoint never initializes a control.
++# Frozen mappings. Additional release evaluations only. No training entry point.
+@@ -18 +17 @@ EXTRA={'weight_all':'omx_weight_all.pkl','pick_place':'omx_pick_place.pkl','so10
+-CORE=('weight','sensor','free','motor','so101','franka')
++ROUTE=('R3-R','R4')
+@@ -26,31 +25,2 @@ def finished(q):
+-    return rows[-2:]==[['R2','complete'],['queue','exit=0']] and [r[0] for r in rows if r[1]=='evaluated']==list(JOBS)
+-def audit_control(run,control):
+-    orig=run/'upstream/NeuralActuator'
+-    assert git(orig,'rev-parse','HEAD')==REV and not git(orig,'diff','HEAD','--name-only','--','.')
+-    assert set(MAIN)==set(COUNTS)
+-    from control import transform,control_split
+-    manifest={p:h for h,p in [s.split('  ') for s in (KIT/'csv_git_blobs.txt').read_text().splitlines()]}
+-    for sub in ('training','scoring'):
+-        d=control/sub
+-        assert not (d/'outputs').exists(), 'Use a new clean control tree.'
+-        for n in ('models','robot','robot_so101','robot_franka','scripts'):
+-            assert (d/n).resolve()==(orig/n).resolve()
+-        for f in [*orig.glob('train_actuator*.py'),*orig.glob('evaluate_actuator*.py')]:
+-            if f.name.startswith('train') and sub=='scoring':continue
+-            assert (d/f.name).read_text()==transform(f.name,f.read_text())
+-        for f in sorted((orig/'configs').glob('*.yaml')):
+-            cfg,test=control_split(f,orig,manifest)
+-            if sub=='scoring':
+-                cfg.update(test_datasets=test)
+-                for key in ('datasets','val_datasets','train_eval_datasets'):cfg.pop(key,None)
+-            assert yaml.safe_load((d/'configs'/f.name).read_text())==cfg
+-        for f in (d/'data').rglob('*.csv'):
+-            assert blob(f.read_bytes())==manifest[str(f.relative_to(d))]
+-    for group,(chain,job,variant) in MAIN.items():
+-        assert job in JOBS[chain] and specs(control/'scoring',job)[0]==group
+-        assert len(split(control/'scoring',yaml.safe_load((control/'scoring/configs'/f'{group}.yaml').read_text()))[2])==COUNTS[group]
+-    for group in EXTRA:specs(orig,group)
+-    with tempfile.TemporaryDirectory(dir=run) as tmp:
+-        test_control(control,Path(tmp))
+-        weights(run,Path(tmp))
+-    print('Control, original source, held-out mappings and eleven official weight identities verified.',flush=True)
++    expected=[[k,step] for k in JOBS for step in ('start','trained','evaluated')]
++    return rows==expected+[['R2','complete'],['queue','exit=0']]
+@@ -80,40 +50,15 @@ def evaluate(src,group,ck,variant,local,pub):
+-def train_one(base,chain,job,train,output,record):
+-    conf=train/'configs'/f'{job}.yaml'
+-    cfg=yaml.safe_load(conf.read_text())
+-    parent=cfg.get('resume_from')
+-    if parent:assert digest(train/parent)==record[parent]
+-    script=train/'scripts'/f'train_{job}.sh'
+-    log=base/(job+'.log')
+-    with log.open('x') as logstream:
+-        p=subprocess.Popen(['bash',str(script),'0'],cwd=train,env=env(),stdout=subprocess.PIPE,
+-                           stderr=subprocess.STDOUT,text=True,errors='replace',bufsize=1)
+-        for line in p.stdout:
+-            logstream.write(line);logstream.flush()
+-            for epoch,value in extract(line):daily_on_output(base,'R3-I',chain,job,epoch,value)
+-        if p.wait():raise RuntimeError(f'Control training failure: {job}')
+-    ck=train/'outputs'/f'{job}_params_best_test.pkl'
+-    assert ck.is_file() and ck.stat().st_size>0
+-    record[str(ck.relative_to(train))]=digest(ck)
+-    save(base/'validation_selected.json',record)
+-    from progress import events
+-    from figures import plot_set,export,BLUE,ORANGE
+-    folder,=(train/'outputs'/('logs_'+job)).glob('run_*')
+-    data=events(folder)
+-    val=data.dropna(subset=['Loss/Val_Total'])
+-    assert not val.empty and data['Loss/Train_Total'].map(lambda z:0<=z<float('inf')).all()
+-    data=data.rename(columns={s:s.replace('Test/','SelectionValidation/').replace('Condition/Test_','Condition/SelectionValidation_') for s in data})
+-    dest=output/job
+-    dest.mkdir(parents=True,exist_ok=False)
+-    slim=data.iloc[::max(1,(len(data)+2499)//2500)]
+-    slim.drop(columns='time').to_csv(dest/'scalars.tsv',sep='\t',index=False,na_rep='NA')
+-    fig,axes=plot_set(2,1,'R3-I  ·  独立训练与验证',f'{job}     /     只用验证集选择检查点，未用测试集调参。',h=5.35,share=True)
+-    for a,frame,key,col,title in [(axes[0,0],data,'Loss/Train_Total',BLUE,'训练总损失'),(axes[1,0],val,'Loss/Val_Total',ORANGE,'验证总损失')]:
+-        a.plot(frame.step,frame[key],color=col,lw=.9);a.set_ylabel(title)
+-    axes[1,0].set_xlabel('轮次')
+-    export(fig,dest,'loss')
+-    save(dest/'stage.json',dict(job=job,seed=cfg.get('seed',0),recorded_steps=len(data),last_step=int(data.step.iloc[-1]),
+-        min_val_loss=float(val['Loss/Val_Total'].min()),wall_seconds=float(data.time.iloc[-1]-data.time.iloc[0]),
+-        parent=parent,parent_sha256=record.get(parent),source_config=digest(conf),selection='validation rollout',weights=digest(ck)))
+-def stages(q,control):
+-    if not finished(q):raise RuntimeError('Original R2 work is incomplete. No dependent evaluation or training.')
+-    run=q.parent;src=run/'upstream/NeuralActuator'
++
++def audit_inputs(run):
++    src=run/'upstream/NeuralActuator'
++    assert git(src,'rev-parse','HEAD')==REV and not git(src,'diff','HEAD','--name-only','--','.')
++    assert set(MAIN)==set(COUNTS)
++    assert len(JOBS)==8 and sum(map(len,JOBS.values()))==16
++    for g,(chain,job,variant) in MAIN.items():
++        assert job in JOBS[chain] and specs(src,job)[0]==g
++        cfg=yaml.safe_load((src/'configs'/f'{g}.yaml').read_text())
++        assert len(split(src,cfg)[2])==COUNTS[g]
++    for g in EXTRA:specs(src,g)
++    with tempfile.TemporaryDirectory(dir=run) as tmp:weights(run,Path(tmp))
++    print('Original sources, mappings and eleven published weights verified.',flush=True)
++
++def verified_roots(run):
+@@ -121 +66 @@ def stages(q,control):
+-    for chain in JOBS:
++    for chain,jobs in JOBS.items():
+@@ -123,3 +68,34 @@ def stages(q,control):
+-        assert json.loads(ck.read_text())['chain']==chain
+-        roots[chain]=ck.parent
+-    audit_control(run,control)
++        root=ck.parent;src=root.parent/'code/NeuralActuator'
++        assert git(src,'rev-parse','HEAD')==REV and not git(src,'diff','HEAD','--name-only','--','.')
++        entries=json.loads((root/'checkpoints.json').read_text())
++        assert json.loads(ck.read_text())==dict(chain=chain,count=len(entries))
++        manifest={s.split(maxsplit=1)[1]:s.split()[0] for s in (root.parent/'produced.sha256').read_text().splitlines()}
++        expected=[]
++        for job in jobs:
++            group,selection,path,script,cfg=specs(src,job)
++            train=src/'configs'/f'{job}.yaml';conf=yaml.safe_load(train.read_text())
++            source_hash=digest(path)
++            assert manifest[str(path.relative_to(src))]==source_hash
++            parent=conf.get('resume_from')
++            if parent:assert digest(src/parent)==manifest[parent]
++            for variant in (['raw','ema'] if conf.get('ema_decay',0)>0 else ['raw']):
++                expected.append((job,variant))
++                e,=[v for v in entries if (v['job'],v['variant'])==(job,variant)]
++                assert e['selection']==selection and e['sha256']==source_hash and e['config_sha256']==digest(train)
++                assert e['parent']==parent and e['parent_sha256']==manifest.get(parent)
++                dest=root/job/variant;assert e['result']==str(dest.relative_to(root))
++                use=cfg if variant=='raw' else dest/'eval_ema.yaml'
++                assert digest(use)==e['eval_sha256']
++                if variant=='ema':assert yaml.safe_load(use.read_text())==dict(yaml.safe_load(cfg.read_text()),use_ema_params=True)
++                assert ('Using EMA parameters' in (dest/'eval.log').read_text())==(variant=='ema')
++                assert e['tasks']==len(split(src,yaml.safe_load(cfg.read_text()))[2])
++                assert (dest/'tasks.tsv').is_file() and (dest/f'{group}_eval.json').is_file()
++        assert [(x['job'],x['variant']) for x in entries]==expected
++        roots[chain]=root
++    return roots
++
++def stages(q):
++    if not finished(q):raise RuntimeError('Original R2 work is incomplete. No dependent evaluation.')
++    run=q.parent;src=run/'upstream/NeuralActuator'
++    audit_inputs(run)
++    roots=verified_roots(run)
+@@ -129,0 +106 @@ def stages(q,control):
++    total=0
+@@ -131,27 +108,3 @@ def stages(q,control):
+-        evaluate(src,group,run/'extra_weights'/filename,'raw',base/'extra'/group,base/'extra-public'/group)
+-    issue(q,'R3-R','R3-R 为三个另有完整公开配置的补充权重复算。已检查原始载荷、抓放子集和十任务 SO-101 的轨迹与误差。SO-101 残差检查点的专用系数未确认，未混用直接预测配置。',base/'extra-public')
+-    print('R3-I: independent train and validation only',flush=True)
+-    train=control/'training';test=control/'scoring'
+-    (train/'outputs').mkdir(exist_ok=False)
+-    record={}
+-    for chain in CORE:
+-        output=base/'independent-training'/chain
+-        for job in JOBS[chain]:
+-            print('Validation-only training',chain,job,flush=True)
+-            gpu=base/f'{job}-gpu.csv'
+-            with gpu.open('x') as stream:
+-                mon=subprocess.Popen(['nvidia-smi','--query-gpu=timestamp,utilization.gpu,memory.used,memory.free,power.draw,temperature.gpu',
+-                                      '--format=csv,nounits','-l','2'],stdout=stream)
+-                try:train_one(base,chain,job,train,output,record)
+-                finally:mon.terminate();mon.wait()
+-            from progress import device,devstats
+-            save(output/job/'gpu.json',devstats(device(gpu)))
+-        issue(q,'R3-I-'+chain,f'R3-I 独立训练的 {chain} 链完成，按验证滚动选择权重。模型、配置摘要和损失曲线已保存。所有主链冻结后再读最终测试。',output)
+-    assert len(record)==sum(len(JOBS[c]) for c in CORE)
+-    assert all(digest(train/k)==h for k,h in record.items())
+-    n=0
+-    for group,(chain,job,variant) in MAIN.items():
+-        ck=train/'outputs'/f'{job}_params_best_test.pkl'
+-        n+=evaluate(test,group,ck,variant,base/'holdout'/group,base/'holdout-public'/group)
+-    assert n==46
+-    issue(q,'R3-I-test','R3-I 的六条训练链已全部冻结。仅用验证滚动选取模型，七组 46 条独立计分任务已通过数据与指标检查。与公开划分的原版训练分栏比较。',base/'holdout-public')
++        total+=evaluate(src,group,run/'extra_weights'/filename,'raw',base/'extra'/group,base/'extra-public'/group)
++    assert total==24
++    issue(q,'R3-R','R3-R 复算三个补充发布模型。OMX 原始载荷、抓放子集和十任务 SO-101 共 24 条，已检查原始轨迹与误差。',base/'extra-public')
+@@ -159,2 +112,2 @@ def stages(q,control):
+-    report(run,roots,base/'holdout-public',base/'r4')
+-    issue(q,'R4','R4 为第一阶段逐表核对。原版训练和修正对照均已逐组计分。详见本次报告中的数值、开源缺项和迁移判断。实验在离线阶段结束。',base/'r4')
++    report(run,roots,base/'extra-public',base/'r4')
++    issue(q,'R4','R4 汇总公开权重和原配置自训的离线结果，补充发布模型单独报告。未公开实验和实机阶段保留各自的验收条件。',base/'r4')
+@@ -162,17 +115,2 @@ def stages(q,control):
+-def main():
+-    q=Path(sys.argv[1]).resolve();controls=Path(sys.argv[2]).resolve()
+-    if sys.argv[3]=='check':
+-        audit_control(q.parent,controls)
+-        print('R2 gate:',finished(q));return
+-    pid=int(sys.argv[3])
+-    watch(q,pid)
+-    if not finished(q):
+-        print('Queue exited without a complete R2 receipt. No dependent jobs.');return
+-    with (q.parent/'.single-gpu-lock').open('a') as lock:
+-        fcntl.flock(lock,fcntl.LOCK_EX)
+-        try:stages(q,controls)
+-        except Exception:
+-            traceback.print_exc()
+-            issue(q,'offline-halt','第一阶段原版队列之后的处理未通过检查。已保留本机失败现场，不继续依赖该结果的步骤，不生成完成结论。')
+-            raise
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    raise SystemExit('Use the single native/follow.py attachment for this run. No standalone follow or training.')
+diff --git a/offline/test_stages.py b/offline/test_stages.py
+index 3429b63..f91fe7c 100644
+--- a/offline/test_stages.py
++++ b/offline/test_stages.py
+@@ -1 +1 @@
+-"""Exercise completion gates and the R4 join with disposable, explicitly synthetic values only."""
++"""Test only synthetic, disposable data. Never run training or real evaluations."""
+@@ -4,0 +5,2 @@ from collections import defaultdict
++from unittest.mock import patch
++import json, sys
+@@ -7 +9,2 @@ from final_tables import report,read
+-from remaining import JOBS,MAIN,finished,stages
++import remaining as rem
++from remaining import JOBS,MAIN,EXTRA,finished,stages
+@@ -10 +13 @@ from metrics import COUNTS
+-import json,sys
++
+@@ -15,11 +18,24 @@ def test():
+-        events.write_text('date\tweight\tstart\n')
+-        assert not finished(q)
+-        try:stages(q,root)
+-        except RuntimeError as e:assert 'incomplete' in str(e)
+-        else:raise AssertionError('Incomplete original run was accepted')
+-        eventlog=''.join(f'date\t{k}\tevaluated\n' for k in JOBS)
+-        events.write_text(eventlog+'date\tR2\tcomplete\ndate\tqueue\texit=1\n')
+-        assert not finished(q)
+-        events.write_text(eventlog+'date\tR2\tcomplete\ndate\tqueue\texit=0\n')
+-        assert finished(q)
+-        # Test only the reporting join. All synthetic files remain in this temporary directory.
++        good=''.join(f'date\t{k}\t{v}\n' for k in JOBS for v in ['start','trained','evaluated'])+'date\tR2\tcomplete\ndate\tqueue\texit=0\n'
++        for bad in ['date\tweight\tstart\n',good.replace('exit=0','exit=1'),good.replace('date\tsensor\ttrained\n',''),good.replace('free\tstart','free\ttrain_failure=1'),good.replace('weight\tevaluated','sensor\tevaluated')]:
++            events.write_text(bad);assert not finished(q)
++            try:stages(q)
++            except RuntimeError as e:assert 'incomplete' in str(e)
++            else:raise AssertionError('Invalid original queue was accepted')
++        events.write_text(good);assert finished(q)
++        try:rem.verified_roots(root)
++        except (ValueError,FileNotFoundError):pass
++        else:raise AssertionError('Missing model receipts accepted')
++        assert rem.ROUTE==('R3-R','R4') and not hasattr(rem,'train_one')
++        calls=[]
++        def run(cmd,**kwargs):
++            assert cmd[-1].endswith('gpu_check.py')
++            calls.append('probe')
++        def evaluate(src,group,ck,variant,local,pub):
++            assert ck.name==EXTRA[group] and variant=='raw'
++            calls.append(group)
++            return dict(weight_all=9,pick_place=5,so101_extended=10)[group]
++        with patch.object(rem,'audit_inputs'),patch.object(rem,'verified_roots',return_value={}),patch.object(rem.subprocess,'run',run),patch.object(rem,'evaluate',evaluate),patch.object(rem,'issue',lambda q,tag,*a:calls.append(tag)),patch('final_tables.report',lambda *a:calls.append('report')):
++            stages(q)
++        assert calls==['probe','weight_all','pick_place','so101_extended','R3-R','report','R4'],calls
++        assert (root/'after-r2/complete').read_text().strip()=='R4'
++        print('PASS: guarded queue; missing receipts refused; mocked success ->',calls)
+@@ -30 +46 @@ def test():
+-        lists=defaultdict(list);roots={};ind=fake/'separate'
++        lists=defaultdict(list);roots={};extra=fake/'release'
+@@ -33,18 +49,15 @@ def test():
+-            raw=fake/chain/job/variant
+-            ctrl=ind/group
+-            lists[chain].append(dict(job=job,variant=variant,tasks=COUNTS[group],sha256='fixture_original',selection='test fixture'))
+-            for folder,value in [(raw,777.125),(ctrl,888.25)]:
+-                folder.mkdir(parents=True)
+-                mock=[]
+-                for r in rows:
+-                    if r['group']!=group:continue
+-                    mock.append({k:(v if k in ('group','task','window','source','n') or v=='NA' else value) for k,v in r.items()})
+-                tab(folder/'tasks.tsv',mock)
+-                if group=='weight_all':
+-                    tab(folder/'payload.tsv',[{'tagged':1,'tagged_z_mae_N':value} for _ in range(7)])
+-                if group=='motor_condition':
+-                    save(folder/'motor_condition_eval.json',{'CLASSIFICATION_J3':dict(accuracy=.25,precision=.25,recall=.25,auc_roc=.25)})
+-            save(ctrl/'model.json',dict(variant=variant,tasks=COUNTS[group],sha256='fixture_control'))
+-        for name,v in lists.items():save(roots[name]/'checkpoints.json',v)
+-        out=fake/'dry-run'
+-        report(fake,roots,ind,out)
++            raw=fake/chain/job/variant;raw.mkdir(parents=True)
++            lists[chain].append(dict(job=job,variant=variant,tasks=COUNTS[group],sha256='fixture_only',selection='best_train' if group=='motor_condition' else 'best_test'))
++            mock=[]
++            for r in rows:
++                if r['group']==group:mock.append({k:(v if k in ('group','task','window','source','n') or v=='NA' else 777.125) for k,v in r.items()})
++            tab(raw/'tasks.tsv',mock)
++            if group=='weight_all':tab(raw/'payload.tsv',[{'tagged':1,'tagged_z_mae_N':777.125} for _ in range(7)])
++            if group=='motor_condition':save(raw/'motor_condition_eval.json',{'CLASSIFICATION_J3':dict(accuracy=.25,precision=.25,recall=.25,auc_roc=.25)})
++        for group,filename in EXTRA.items():
++            sub=extra/group;sub.mkdir(parents=True)
++            n=dict(weight_all=9,pick_place=5,so101_extended=10)[group]
++            tab(sub/'tasks.tsv',[dict(window='full',task=str(i),xyz_N=333.0) for i in range(n)])
++            save(sub/'model.json',dict(tasks=n,checkpoint=filename,variant='raw',sha256='synthetic'))
++        for name,entries in lists.items():save(roots[name]/'checkpoints.json',entries)
++        out=fake/'dry-run';report(fake,roots,extra,out)
+@@ -52,3 +65,4 @@ def test():
+-        assert all(float(r['R2'])==777.125 and float(r['independent'])==888.25 for r in read(out/'all_cells.tsv'))
+-        assert len(check_tree(out))==5
+-        one=ind/'weight_all/tasks.tsv'
++        assert all(float(r['R2'])==777.125 and 'independent' not in r for r in read(out/'all_cells.tsv'))
++        assert len(check_tree(out))==6
++        assert 'R3-I' not in (out/'README.md').read_text()
++        one=roots['weight']/'weight_all_ft2/ema/tasks.tsv'
+@@ -56 +70 @@ def test():
+-        try:report(fake,roots,ind,fake/'should-not-complete')
++        try:report(fake,roots,extra,fake/'must_fail')
+@@ -58,2 +72,2 @@ def test():
+-        else:raise AssertionError('missing window accepted')
+-    print('PASS: R2 order/exit guard, synthetic report isolation and missing-window rejection. No experiments or publication.')
++        else:raise AssertionError('Missing window accepted')
++        print('PASS: R4 needs no independent tree, 571 reference cells, missing window rejected; fixtures discarded.')

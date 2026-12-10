@@ -1,0 +1,10 @@
+{
+  "before": "a25f8737a87924de18b58d609f067615f2fb14b3",
+  "asof": "2026-12-10T22:18:33+08:00",
+  "scoped_repo_files": 125,
+  "documents": 19,
+  "logs": 111,
+  "log_bytes": 6479404,
+  "scope": "Native and offline tools, dev2 report assets, daily files, all project Markdown, and experiment logs. Live files read to the observed byte boundary. Setup libraries excluded.",
+  "alerts": 9
+}

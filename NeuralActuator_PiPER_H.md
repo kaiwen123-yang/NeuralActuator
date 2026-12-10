@@ -1,5 +1,7 @@
 # NeuralActuator 从原论文到 PiPER H 实机
 
+> 历史技术资料。当前范围以[五阶段原始复现路线](reports/dev2/reproduction/route.md)和[执行状态](CODEX_START.md)为准。本文早期涉及的其他研究方向、重划分和时序修正均暂停。实机内容不构成运行授权。
+
 **研究与复现实验手册 · 2026-12-10**  
 [WSL2 快速启动与验收](WSL.md) · [Codex 指令](CODEX_START.md)
 

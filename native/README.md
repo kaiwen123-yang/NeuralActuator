@@ -1,32 +1,50 @@
-# 第二开发平台 · 原生 Linux 复现实验
+# 第二开发平台原生 Linux 入口
 
-当前分支 codex/dev2-native-20261210 的报告在 [reports/dev2](../reports/dev2/)。原有 WSL 成绩保留在 reports/phase1。新实验根为 ~/research/NA-runs，独立 venv 为 .na-py310。本分支没有改动上游训练、评估、物理模型、损失、数据和选模条件。根目录 run_wsl.sh 仍是原版。
+当前实验分支为 codex/dev2-native-20261210，原设备及其他电脑的历史成绩分别存放。根目录的 run_wsl.sh 是原 WSL 脚本，原生兼容副本及[差异](linux.patch)位于独立位置，未修改上游训练和评估器。
 
-## 检查正在运行的实验
+## 当前任务先只读核验
 
-在第二开发平台的本仓库根目录执行。以下只读取现有队列。原始主日志、配置及模型保存在该平台，不向公开仓库上传原始设备记录、原始 CSV、NPZ、权重或环境目录。
+R1 为 NA-R1-7u9ih7fM。原队列 queue-AKzmR8H3 在第 2000 轮首次 256 步更新时返回 1；原训练目录 NA-R2-weight-YQEk7PpK 保留。用户随后批准首次运行独立 R2-M。使用原始 128 步 motor_condition 配置。新队列 motor-queue-B7k07Rw1，新训练目录 NA-R2-motor-tqxGtdns。禁止重启旧队列、重新初始化载荷模型、重复启动 motor 或以快照冒充等价续训。
+
+```bash
+cd "$HOME/research/NeuralActuator"
+source native/activate.sh
+R=$(cat "$NA_RUNS_DIR/records/current-r1")
+Q="$R/queue-AKzmR8H3"
+M="$R/motor-queue-B7k07Rw1"
+cat "$Q/events.tsv" "$M/events.tsv"
+tail -c 1400 "$M/motor.log"
+tail -n 3 "$M/native-process.tsv"
+tail -n 3 "$M/motor-gpu.csv"
+cat "$M/follow.log"
+systemctl --user show na-r2-motor-original.service -p ActiveState,MemoryCurrent,MemoryHigh,MemoryMax,ControlGroup
+```
+
+读取时同时核对程序启动时间、TensorBoard 事件及模型文件时间，避免只读旧日志。原始日志、模型、配置及失败现场保存在实验区。主机与显卡内存分别看 cgroup、RSS、整卡和进程采样。
+
+## 后续依赖
+
+- [原队列跟随器](follow.py)只能在同一队列的八链正常退出且逐链检查通过后进入 R3-R，再写原始 R4。当前队列失败后该进程已退出。[加载版本和行为验证](../reports/dev2/review-20261210/route/)。
+- [独立启动器](launch_motor.sh)仅用于本次已执行的 motor 首训。原程序位于 run_r2.sh 及作者 scripts/train_motor_condition.sh。独立 [serial.sh](motor/offline/serial.sh)只接受原始七组核验结果和一个新目录。成功后调用原有 offline/eval_chain.py，先验证产生的权重，按发布口径读取 best_train，分别评估 raw 和 EMA。best_test 的保存依照原训练程序的 J3 准确率，与发布选择区分。
+- [单链记录器](motor_follow.py)等待实际进程退出或日志写入。没有计划任务、自动重启或训练墙钟截止时间。写入本地每日文档和已完成链的结果，但不调用 WSL 的主分支发布逻辑。单链完成不启动其他链、R3 或 R4。未来的发布由已授权的人工会话核验后执行。
+- 当前不运行 R3-I、主动改划分或改时序版本。所有原始试验和重建实现分开。实机、CAN、相机、控制服务和 NX 只按后续用户安排开展。
+
+## 本机 CPU 复查
+
+运行时需使用新的输出目录。下例第一条只为现有独立 motor 追加新快照，第二条从停止的载荷实验提取已存在的标量和 CPU 回放，第三条检查已有示教文件。训练活动时不再启动 GPU 任务。
 
 ```bash
 source native/activate.sh
 R=$(cat "$NA_RUNS_DIR/records/current-r1")
-Q=$(find "$R" -maxdepth 1 -type d -name 'queue-*' -print -quit)
-tmux has-session -t na-dev2-r2
-cat "$Q/events.tsv"
-tail -c 1400 "$Q/weight.log"
-tail "$R/native-process.tsv"
-cat "$R/native-scope.jsonl"
-tail "$R/native-follow.log"
-systemctl --user status na-dev2-follow.service --no-pager
+D=$(mktemp -d "$R/review/inspect-XXXXXXXX")
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
+PYTHONPATH="$NA_POST" python -B native/motor_snapshot.py "$D/motor"
+python -B native/review_training.py "$R" "$D/weight-final"
+python -B native/incident.py "$R" "$D/failure"
+python -B native/historical_fields.py "$HOME/research" "$D/fields"
 ```
 
-R1 的原始运行目录为 NA-R1-7u9ih7fM，队列 queue-AKzmR8H3。R2-W 首条训练目录为 NA-R2-weight-YQEk7PpK。完整日志在 NA-runs/logs、各运行的 console.log、train.log、队列日志和各阶段 outputs/logs_*/run_*。所有阶段的配置都在本机相应工作树的 configs 下。训练权重在 outputs，阶段评估在该链的 evaluated-*，原版输入校验摘要在 raw_audit。记录环境和训练曲线时分别使用整卡和当前程序的资源采样。
-
-只有在需要更新当前快照时才运行下面的命令，链名和任务名必须对应已经有训练及验证事件的阶段。
-
-```bash
-source native/activate.sh
-PYTHONPATH="$NA_POST" python -B native/snapshot.py weight weight_all
-```
+[直接前向](force_only.py)用官方 CLI 逐次创建独立 CPU 输出；[中途重放](cpu_replay.py)只接受已保存且摘要匹配的原始载荷权重，不使用训练器。两者均不改 R1。阶段一后续步骤以[验收台账](../reports/dev2/reproduction/acceptance.md)为准。
 
 ## 新环境的离线复算
 
@@ -58,27 +76,8 @@ python -B offline/camera_sources.py "$R" "$V/video/camera_sources.json"
 python -B offline/camera.py "$R" "$V/video" "$V/video"
 ```
 
-## 训练边界与恢复
+## 资源与发布
 
-训练前先将本次核验后的 r1 数据放入该分支 reports/dev2/r1，保留旧结果。用 offline/control.py 单独构建 controls-native 的训练和计分输入，用 offline/test_control.py 检查隔离。切勿将独立补丁应用到原版源码。
+首次编译期间的主机事件和 256 步阶段显存错误分别记录。[isolate.py](isolate.py)只记录已退出的旧运行当时如何迁移作用域，不能用于当前 motor。新单链从启动时即放进独立的用户单元，主存软阈值 9 GiB，硬上限 10 GiB，交换上限 256 MiB。
 
-```bash
-python -B offline/control.py "$R" "$NA_RUNS_DIR/controls-native" reports/dev2/control
-python -B offline/test_control.py "$NA_RUNS_DIR/controls-native" reports/dev2/control
-```
-
-首次运行 R2 时，已在训练中把此项目迁入临时用户控制组，详见 [R2 事件记录](../reports/dev2/r2/)。[isolate.py](isolate.py) 是本次在线迁移的记录。新运行应从启动前通过 systemd 用户作用域保护主机，先检查内存、交换空间和其他任务，避免让训练挤占其他工作。下面是新运行命令，不对当前队列重复执行。
-
-```bash
-systemd-run --user --scope -p MemoryHigh=9G -p MemoryMax=10G -p MemorySwapMax=256M bash -c 'echo 1000 > /proc/self/oom_score_adj; exec bash native/train.sh'
-```
-
-train.sh 调用隔离副本的 offline/serial.sh，不设置训练截止时间。另一个实验终端在队列建立后运行以下命令。跟随程序只在该队列的输出和退出事件上唤醒。R2 八链全部评估且返回 0 才有 R3 和 R4。中断保留原始记录，按首个失败定位。中间权重不包含完整优化器状态，不能当作无损续训。原始训练若需要重做，应保留失败目录并另建工作树。
-
-```bash
-source native/activate.sh
-PYTHONPATH="$NA_POST" python -B native/follow.py --test
-systemd-run --user --collect --unit=na-dev2-follow -p "WorkingDirectory=$NA_ROOT" -p MemoryMax=10G -p MemoryHigh=9G -p MemorySwapMax=256M -p OOMScoreAdjust=1000 /bin/bash -c 'source native/activate.sh; R=$(cat "$NA_RUNS_DIR/records/current-r1"); export PYTHONPATH="$NA_POST"; python -B native/follow.py > "$R/native-follow.log" 2>&1; echo $? > "$R/native-follow.exit"'
-```
-
-跟随程序把链末结果、异常和新日期的首个训练事件写进本分支的 daily 和 reports/dev2/results，禁止调用原 WSL 主分支发布逻辑。R4 从第二平台真实 R1 输入读取，并逐组检查当前原配置及独立模型输出。GitHub 发布使用已登录 Windows 上的 [publish.py](publish.py) 与专用裸 Git 缓存。它只推送已检查并提交的第二平台分支，拒绝非快进更新，按 GitHub 文件树核对全部对象和模式。运行该脚本时以缓存目录为唯一参数，追加 verify 仅进行核验。
+GitHub 仅接受已脱敏、审核和提交的当前分支文件。Windows 上 [publish.py](publish.py) 通过已登录的 GitHub CLI 和本地裸缓存转送提交，拒绝非快进并校验文件对象及模式。训练机器不保存本次发布的凭据。

@@ -1,0 +1,23 @@
+{
+  "asof": "2026-12-10T22:36:38.732+08:00",
+  "model": "weight_all",
+  "updates": 2000,
+  "last_zero_based": 1999,
+  "completed_tests": 19,
+  "last_test": 1900,
+  "best_test_epoch": 1900,
+  "best_max_deg": 3.6635897159576416,
+  "finite_train_loss": true,
+  "training_config": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "full_trajectory_rows": 171,
+  "window_rows": 684,
+  "cpu_diagnostics": 10,
+  "effective_median_s": 2.482783794403076,
+  "elapsed_per_step_s": 3.3282137718601428,
+  "queue_events": [
+    "2026-12-10T20:32:41+08:00\tweight\tstart",
+    "2026-12-10T22:28:57+08:00\tweight\ttrain_failure=1",
+    "2026-12-10T22:28:57+08:00\tqueue\texit=1"
+  ]
+}

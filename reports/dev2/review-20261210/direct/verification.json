@@ -1,0 +1,17 @@
+{
+  "stage": "R1-D",
+  "run": "direct-cpu-eo1299cc",
+  "version": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "device": "Skipped CUDA versions constraints check due to the JAX_SKIP_CUDA_CONSTRAINTS_CHECK env var being set.\n0.6.2 [CpuDevice(id=0)]",
+  "command": "infer_actuator.py --robot omx --checkpoint CHECKPOINT --config CONFIG --csv CSV --force_only --out OUTPUT",
+  "groups": {
+    "weight_all": 9,
+    "force_sensor": 12
+  },
+  "steps": 15037,
+  "windows": 99,
+  "signed_gate_threshold": "p > 0.5",
+  "label": "norm(mapped force) > 0.01 N",
+  "tagged_macro_Fz_N": 0.2568351637294689,
+  "source_script_sha256": "629d1f58103ecf047b7a9bf1cc462b43af40190f270629f58c3d006514217b8d"
+}

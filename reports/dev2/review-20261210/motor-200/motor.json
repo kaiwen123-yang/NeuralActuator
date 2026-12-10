@@ -1,0 +1,57 @@
+{
+  "when": "2026-12-10T22:47:31+08:00",
+  "stage": "R2-M",
+  "run": "NA-R2-motor-tqxGtdns",
+  "queue": "motor-queue-B7k07Rw1",
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config": "0cdcff7f78b5d2867431378768245de0534813c3da31ce6c42681babc482954b",
+  "seed": 0,
+  "init": "from scratch; no parent",
+  "batch": 16,
+  "rollout": [
+    128,
+    128,
+    128
+  ],
+  "events": [
+    "2026-12-10T22:35:08+08:00\tmotor\tstart"
+  ],
+  "updates": 217,
+  "last_step": 216,
+  "latest_test": {
+    "epoch": 200,
+    "Loss/Train_Total": 88.63580322265625,
+    "Loss/Val_Total": 108.63956451416016,
+    "Test/J1_deg": 21.435590744018555,
+    "Test/J2_deg": 89.14811706542969,
+    "Test/J3_deg": 88.4645004272461,
+    "Test/J4_deg": 31.313669204711914,
+    "Test/Grip_mm": 19.56066131591797,
+    "Test/Max_deg": 89.14811706542969,
+    "Condition/Test_Accuracy_J3": 0.4302647113800049,
+    "Condition/Test_AUC_J3": 0.453687459230423,
+    "precision_pct_console": 41.7,
+    "recall_pct_console": 91.7
+  },
+  "process_peak_gpu_MiB": 4378,
+  "process_peak_rss_MiB": 7290,
+  "min_available_ram_MiB": 5656,
+  "min_free_swap_MiB": 417,
+  "recent": {
+    "time": "2026-12-10T22:47:29+08:00",
+    "job": "motor_condition",
+    "process_gpu_MiB": "4378",
+    "rss_MiB": "2961",
+    "available_ram_MiB": "9999",
+    "swap_free_MiB": "417"
+  },
+  "cgroup_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "cgroup_events_time": "2026-12-10T22:48:26+08:00"
+}

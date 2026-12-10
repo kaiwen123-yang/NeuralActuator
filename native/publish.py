@@ -29,7 +29,7 @@ def publish():
     git('merge-base','--is-ancestor',seed,head)
     changes=git('diff','--name-only',seed,head).splitlines()
     for k in changes:
-        assert k.startswith(('reports/dev2/','native/')) or re.fullmatch(r'daily/\d{4}-\d\d-\d\d.md',k) or k=='README.md',k
+        assert k.startswith(('reports/dev2/','native/')) or re.fullmatch(r'daily/\d{4}-\d\d-\d\d.md',k) or k in {'README.md','CODEX_START.md','WSL.md','NeuralActuator_PiPER_H.md','offline/README.md','offline/remaining.py','offline/final_tables.py','offline/test_stages.py'},k
         assert Path(k).suffix in {'.tsv','.md','.json','.txt','.py','.sh','.png','.mp4','.diff','.patch','.sha256'},k
         assert int(git('cat-file','-s',head+':'+k))<40_000_000,k
         if Path(k).suffix in {'.json','.md','.txt','.tsv','.diff','.patch','.py','.sh','.sha256'}:
