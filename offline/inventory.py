@@ -24,7 +24,7 @@ def split(src,cfg):
         sets=[[f.relative_to(src).as_posix() for p in paths for f in sorted((p/d).glob('*.csv'))] for d in ('train','validation','test')]
         assert len(sets[2])==len(paths)
         return sets[0], sets[1], {'_'.join(p.parts[-2:]):f for p,f in zip(paths,sets[2])}
-    return cfg['datasets'],cfg.get('val_datasets',[]),cfg['test_datasets']
+    return cfg.get('datasets',[]),cfg.get('val_datasets',[]),cfg['test_datasets']
 
 def git(src,*args):
     return subprocess.check_output(['git','-C',str(src),*args], text=True).strip()
