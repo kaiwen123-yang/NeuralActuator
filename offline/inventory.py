@@ -16,7 +16,7 @@ def tab(path, rows):
     with path.open('w', newline='') as f:
         w=csv.DictWriter(f, fieldnames=list(keys),delimiter='\t',lineterminator='\n')
         w.writeheader()
-        w.writerows(rows)
+        w.writerows({k:('NA' if row.get(k) in (None,'') else row[k]) for k in keys} for row in rows)
 
 def split(src,cfg):
     if 'task_dirs' in cfg:
@@ -65,7 +65,7 @@ def main(run,out):
                                           calls=', '.join(calls),ast_sha256=hashlib.sha256(ast.dump(n).encode()).hexdigest()))
         elif p.suffix=='.xml':
             root=ET.fromstring(b)
-            row['nodes']=sum(1 for _ in root.iter())
+            row["nodes"]=sum(1 for _ in root.iter())
             row['joints']=','.join(x.get('name','') for x in root.findall('.//worldbody//joint'))
             row['actuators']=','.join(x.tag for x in root.findall('.//actuator/*'))
         elif p.suffix=='.sh':

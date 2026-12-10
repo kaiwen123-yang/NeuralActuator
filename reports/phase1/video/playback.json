@@ -1,0 +1,50 @@
+{
+  "free": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "20/1",
+    "duration": "22.000000",
+    "nb_read_frames": "440",
+    "bytes": 2423882,
+    "full_decode": "pass",
+    "sha256": "e42b16a93a68f0b0bc1038a9a88c9050827eff359a6dbcbe25a0273efed4d09f"
+  },
+  "hold": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "20/1",
+    "duration": "13.600000",
+    "nb_read_frames": "272",
+    "bytes": 1361019,
+    "full_decode": "pass",
+    "sha256": "0589c593015aeff5d5a4f068f47af2dcce81bbf5e7c60ff881e0a0911aad4cf7"
+  },
+  "pick": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "20/1",
+    "duration": "12.350000",
+    "nb_read_frames": "247",
+    "bytes": 1407596,
+    "full_decode": "pass",
+    "sha256": "bc78849f9fcb00878f4d020d824fdaff31d62ecf6036d4f3b8bcee260baf8956"
+  },
+  "directions": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "20/1",
+    "duration": "66.550000",
+    "nb_read_frames": "1331",
+    "bytes": 7184912,
+    "full_decode": "pass",
+    "sha256": "be34110d3c56211e382388130bdc9db3581cd8e0d67330a5848401087c73b2e2"
+  }
+}

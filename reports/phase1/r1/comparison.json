@@ -1,0 +1,57 @@
+{
+  "paper": "https://arxiv.org/html/2607.11734v2",
+  "release": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/541a93aac4368e73883e86a51f31a7add6bde059/NeuralActuator/README.md",
+  "rule": "Absolute difference up to half a unit of last displayed decimal. Selected task cells, excluding duplicate averages.",
+  "counts": {
+    "3": {
+      "within_display_precision": 25,
+      "different": 125,
+      "unavailable": 0
+    },
+    "4": {
+      "within_display_precision": 23,
+      "different": 193,
+      "unavailable": 0
+    },
+    "5": {
+      "within_display_precision": 7,
+      "different": 119,
+      "unavailable": 0
+    },
+    "9": {
+      "within_display_precision": 0,
+      "different": 5,
+      "unavailable": 5
+    },
+    "10": {
+      "within_display_precision": 0,
+      "different": 36,
+      "unavailable": 0
+    },
+    "11": {
+      "within_display_precision": 12,
+      "different": 4,
+      "unavailable": 0
+    },
+    "12": {
+      "within_display_precision": 2,
+      "different": 4,
+      "unavailable": 0
+    },
+    "14": {
+      "within_display_precision": 4,
+      "different": 1,
+      "unavailable": 0
+    },
+    "15": {
+      "within_display_precision": 0,
+      "different": 6,
+      "unavailable": 0
+    },
+    "README": {
+      "within_display_precision": 35,
+      "different": 4,
+      "unavailable": 0
+    }
+  }
+}

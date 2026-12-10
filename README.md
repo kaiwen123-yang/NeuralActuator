@@ -4,6 +4,12 @@
 
 本仓库提供独立的复现脚本和实验记录。上游训练、评估与 NAD 数据取自 [Frank-ZY-Dou/Dynamics-Modeling 的固定版本](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator)。作者、论文和许可证归属见[上游项目](https://people.csail.mit.edu/frankzydou/projects/NeuralActuator/index.html)。
 
+## 当前进度
+
+[第一阶段离线复现记录](reports/phase1/README.md) · [七组实测结果](reports/phase1/r1/README.md) · [对照视频](reports/phase1/video/README.md) · [训练曲线和显存](reports/phase1/r2/README.md) · [按日期归档](daily/)
+
+2026-12-10 已在 WSL2 的 RTX 5080 Laptop GPU 上完成 R0 和 R1。R2 由原始配置启动，尚未收敛。当前只进行离线实验。
+
 ## 从 WSL2 启动
 
 打开 WSL2 的 Ubuntu 终端，准备 Git、curl、Python 3、Conda 或 Python 3.10 venv、可用的 NVIDIA GPU 和 EGL。首次运行需要联网下载依赖、公开数据和权重。无需接机械臂、相机或 CAN。已经克隆本库时，从仓库根目录执行最后一行即可。
@@ -24,10 +30,10 @@ bash run_wsl.sh all
 
 | 代号 | 目标 | 当前证据 |
 |---|---|---|
-| R0 | 核对论文与数据 | [公开文件审计](audit/summary.json)覆盖 485 个文件标识，实读 23 个 CSV。[载荷切片](audit/payload_windows.csv)与[六方向配对](audit/direction_pairs.csv)可独立复算 |
-| R1 | 原始发布权重复算 | [WSL2 启动与验收](WSL.md)，待本机 GPU 运行 |
-| R2 | 官方配置从头训练与微调 | [分链重训入口](run_r2.sh)，待运行 |
-| R3、R4 | 基线、消融及逐表复核 | [研究手册第 4 节](NeuralActuator_PiPER_H.md)记录开源缺项 |
+| R0 | 核对论文与数据 | [完整审计](reports/phase1/r0/README.md)实读并核验 485 个 CSV，474 个不同内容对象。[载荷切片](audit/payload_windows.csv)与[六方向配对](audit/direction_pairs.csv)可独立复算 |
+| R1 | 原始发布权重复算 | [7 组 46 条已复算](reports/phase1/r1/README.md)，输出及窗口已交叉检查 |
+| R2 | 官方配置从头训练与微调 | [首条训练链已启动](reports/phase1/r2/README.md)，按依赖串行 |
+| R3、R4 | 基线、消融及逐表复核 | [逐表进度和缺项](reports/phase1/README.md)，完整结论待自训与对照 |
 | P0–P5 | 连接电脑，先监听再训练，最后比较抓取控制 | [CAN 只读程序](piper_rx.py)已做合成输入测试，尚无真机数据 |
 | N0–N5 | NX 回放、旁路与独立控制 | 规划阶段 |
 

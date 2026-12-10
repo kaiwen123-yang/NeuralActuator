@@ -1,644 +1,644 @@
 path	git_blob	bytes	release_identical	lines	nodes	joints	actuators
-configs/force_sensor.yaml	0667fe9399587dfb1f5a87850a976967cee5839c	7681	1				
-configs/franka_lift_hold.yaml	704da6982ea095021bf68f291e765a85c00d3909	5215	1				
-configs/franka_lift_hold_ft1.yaml	37197ece5e236f52803c0a9820c40e40c797481b	5231	1				
-configs/franka_lift_hold_ft2.yaml	cc51d242f45d90980ee94aabe89acad3d78e5999	5314	1				
-configs/lift_hold.yaml	edbab7f0a49345cef553d6f67b0a3bbab1088bde	3935	1				
-configs/motor_condition.yaml	71abc7da50b41062aa92c41aaa63e5572953f946	3809	1				
-configs/no_load_no_gripper.yaml	b5cd0d1602774e153fb9c552a8b0e52b0081784b	5864	1				
-configs/no_load_no_gripper_ft.yaml	71db24e0d7485dde81d71bcaf8efda6c909e7502	6218	1				
-configs/no_load_with_gripper.yaml	1c270c9e2720d94fb9cb1fd96ba6e3675614dfab	2342	1				
-configs/pick_place.yaml	f94cff41540fda94815971379c0702fd2c073ef7	3887	1				
-configs/so101_extended.yaml	0d0842d18f6d3e667e4f0f0ab016bf5d2191b78a	1508	1				
-configs/so101_extended_ft.yaml	eb6d782b2c630d307ea73854d309e4ce911b5a31	1810	1				
-configs/so101_weight.yaml	beaaf21dccdf9a79980aed9db94dfd84cc08477a	1418	1				
-configs/weight_all.yaml	08fd10358fb2bf17be8fac47e13622ce8af76ede	6967	1				
-configs/weight_all_ft1.yaml	f668b895ff86846bba7afd0d78840a78866166d4	7318	1				
-configs/weight_all_ft2.yaml	18cf5e970046d9d4bc6bc7fe3554b1807a3314b0	7232	1				
-data/force_sensor/force_x_minus/test/001.csv	79f0d043ac3bfeca168bfa37dff0453e5e193901	236968	1				
-data/force_sensor/force_x_minus/train/001.csv	3f84bef37580f65c73802b1f2ef8f59b7bedc321	235483	1				
-data/force_sensor/force_x_minus/train/002.csv	1f84d0ccc6a79fc145fbe3a56c61c2298898a8a3	222603	1				
-data/force_sensor/force_x_minus/train/003.csv	cc5f0443e8bf06b5dbc9a10e1a851e90c36ebae7	254063	1				
-data/force_sensor/force_x_minus/train/004.csv	7415275bc51e36f8246d6b148bc66b3872475856	212208	1				
-data/force_sensor/force_x_minus/train/005.csv	95c2d8b4d09813cbfeadd28f46593a5cb81bb5b3	200652	1				
-data/force_sensor/force_x_minus/train/006.csv	6b7589a33914bb5f23c3e4a10d9de9ea77c500c2	201207	1				
-data/force_sensor/force_x_minus/train/007.csv	8d2ab6123dfceac9e569a482204bac4e2321e917	227209	1				
-data/force_sensor/force_x_minus/train/008.csv	c17b9bc223f98fd63be339b3153320ee3b625e67	233715	1				
-data/force_sensor/force_x_minus/validation/001.csv	e4784155ce3bdb7ae85bc53663a6ce322ee52b55	222340	1				
-data/force_sensor/force_x_minus_ref/test/001.csv	8e13ffd2143af049e76ab4421d7ea35ded9c8fa7	228767	1				
-data/force_sensor/force_x_minus_ref/train/001.csv	66f58e50c4d181f06d0b9300913ef7c986ce241d	233076	1				
-data/force_sensor/force_x_minus_ref/train/002.csv	2dae313855afbd9df026df22f21d82a0c30cf181	219737	1				
-data/force_sensor/force_x_minus_ref/train/003.csv	1feb45c36c3b499388ff3bc484873e5ba9cebac8	247198	1				
-data/force_sensor/force_x_minus_ref/train/004.csv	f40e9dfd4584b7da93fbb7fe50ddc25b339efdbf	213281	1				
-data/force_sensor/force_x_minus_ref/train/005.csv	f82d295536414ba8d253c968d20113d42ea82089	197879	1				
-data/force_sensor/force_x_minus_ref/train/006.csv	efd1546673d8bd81a9e54c1fbff47869f206f4e9	195650	1				
-data/force_sensor/force_x_minus_ref/train/007.csv	537a20748d174750c2695a2f8e99fcab02ff8a03	225370	1				
-data/force_sensor/force_x_minus_ref/train/008.csv	67e82e7a324196362192c59c57d5a9781466dd95	225634	1				
-data/force_sensor/force_x_minus_ref/validation/001.csv	387ce9878a242b1141da6269890614a488c3bea3	219564	1				
-data/force_sensor/force_x_plus/test/001.csv	936fa155032410457692e010aa78260b347a72c6	237752	1				
-data/force_sensor/force_x_plus/train/001.csv	6b24007a4a3fc749de212a9cc549fc57c41bc1f5	195859	1				
-data/force_sensor/force_x_plus/train/002.csv	1170630a9c6c9f98199c792a0434b0fd2502bd1f	182312	1				
-data/force_sensor/force_x_plus/train/003.csv	e6e5b17bb043d574b9498ff94454673166267a2a	279802	1				
-data/force_sensor/force_x_plus/train/004.csv	16c425579751aabae0c64462aebdaba30216a0d5	224051	1				
-data/force_sensor/force_x_plus/train/005.csv	b5e2ab8caca1a84085994e8791b838e1c402bb56	231524	1				
-data/force_sensor/force_x_plus/train/006.csv	d58a216ac3e2211d01ffc6723b78b44125394093	208248	1				
-data/force_sensor/force_x_plus/train/007.csv	79d406ab58c7c8909fd3e2356cce2ed0e86b69a3	218860	1				
-data/force_sensor/force_x_plus/train/008.csv	c365c788e8a47a4956a54f1bb102989a5ae13b4c	207978	1				
-data/force_sensor/force_x_plus/validation/001.csv	f5dbc6350868fbbfc927134618d7c5fe93487126	208149	1				
-data/force_sensor/force_x_plus_ref/test/001.csv	4f8c1b7126b094be246404edf38d9aca80367393	225794	1				
-data/force_sensor/force_x_plus_ref/train/001.csv	3a7cdc9c6e287f2f20a27a3eb773620b15fc1535	192797	1				
-data/force_sensor/force_x_plus_ref/train/002.csv	4662fcfe581ec099632466ef5ef2e55c80054314	173618	1				
-data/force_sensor/force_x_plus_ref/train/003.csv	fe10e2ca36476a66e454cf4f8a04ad7478710c84	263543	1				
-data/force_sensor/force_x_plus_ref/train/004.csv	04cbded3ea8a30c40b18ea718c1cc32d9171fac7	217844	1				
-data/force_sensor/force_x_plus_ref/train/005.csv	cba7a99ac3237105919bfeb6f971f16ad52209ba	226130	1				
-data/force_sensor/force_x_plus_ref/train/006.csv	fc9cb0ab64f659a28cbe9d4a40e3126f69d3bc77	202050	1				
-data/force_sensor/force_x_plus_ref/train/007.csv	8f05431a9c13e53cc1e66fefa4ad6a087f9c0f93	207509	1				
-data/force_sensor/force_x_plus_ref/train/008.csv	73796e96b39a402a9092a6335c38f4a180cabd42	201410	1				
-data/force_sensor/force_x_plus_ref/validation/001.csv	ae9800589cd3fd55d7b5cb33f86791f6464b3369	199390	1				
-data/force_sensor/force_y_minus/test/001.csv	a9a1a70bc05e4381d24f74f63956cc9b943cf9f3	328002	1				
-data/force_sensor/force_y_minus/train/001.csv	952f3fc8dcfb07b8221061275c9eea21e6d0d015	285252	1				
-data/force_sensor/force_y_minus/train/002.csv	8b3caf48b6021bf43b9fa878507fe2787b82d01e	340839	1				
-data/force_sensor/force_y_minus/train/003.csv	0a3d6ee7759a6ab809a788552df9f0fefbdad2d2	373451	1				
-data/force_sensor/force_y_minus/train/004.csv	ddd04a382df5ff42fa4e541b175d45e73d112b18	291365	1				
-data/force_sensor/force_y_minus/train/005.csv	64dd57d8ff8103176bdc71f78e9be92cbcd8fbb1	283570	1				
-data/force_sensor/force_y_minus/train/006.csv	313d00aeb5c32c91f976d8b0f129067015b85dcb	257826	1				
-data/force_sensor/force_y_minus/train/007.csv	3b3081a681bda12e5062c17c6333255ce138ecae	333936	1				
-data/force_sensor/force_y_minus/train/008.csv	10a709276fe0b5eb3e4a5caea9c97525fb1a6b6b	254500	1				
-data/force_sensor/force_y_minus/validation/001.csv	3aa1a3dc877a989202bea660c301b8eaaacd5f98	320104	1				
-data/force_sensor/force_y_minus_ref/test/001.csv	85f7ea0b03a2fa66ab8c541293ec76c7a9e486f3	309378	1				
-data/force_sensor/force_y_minus_ref/train/001.csv	44f687619e1902f35ab27c48575e19f8d96390b6	274609	1				
-data/force_sensor/force_y_minus_ref/train/002.csv	d1dee3572e0db05b70bfa02f763b6cd646a5d8ce	333290	1				
-data/force_sensor/force_y_minus_ref/train/003.csv	6ff3ce7578af47e4f36229da74e95382702354c1	356569	1				
-data/force_sensor/force_y_minus_ref/train/004.csv	fa02fe4567e9939d256a2d4b9e0f78545b8fe245	279322	1				
-data/force_sensor/force_y_minus_ref/train/005.csv	3fa2bd043ffce95b5d7f242d58d44f45311df62e	270866	1				
-data/force_sensor/force_y_minus_ref/train/006.csv	844e0f15a1cd6cae213cc609cf0a437475eb6f0b	249848	1				
-data/force_sensor/force_y_minus_ref/train/007.csv	efefb2d75913cd00843031dd2e56ff4cc20cbe1a	320826	1				
-data/force_sensor/force_y_minus_ref/train/008.csv	96fc48d28359459eb2d4c6340282e2c20c0b47cc	246631	1				
-data/force_sensor/force_y_minus_ref/validation/001.csv	52ce673f8ef1b963fb494cda3bd4e0a5e9b70382	308247	1				
-data/force_sensor/force_y_plus/test/001.csv	e37e59e420dfff5a3b2dd937587ee840d54c0b55	342341	1				
-data/force_sensor/force_y_plus/train/001.csv	3125047e03764c7e24b41fb8ff4c5bb7e0e49c0d	264223	1				
-data/force_sensor/force_y_plus/train/002.csv	b1bfafffc4e6fc89a78b58f0170ba9e27d9f950a	338717	1				
-data/force_sensor/force_y_plus/train/003.csv	caf0227f33a25a9c7d6e10e6fa4b66a2c75a7a68	353864	1				
-data/force_sensor/force_y_plus/train/004.csv	8199d3512c20d0ff2e7ebbe52fa703b9b2cafc64	334458	1				
-data/force_sensor/force_y_plus/train/005.csv	e23240372068e72d288efdb8dd9af5e7162d7821	378591	1				
-data/force_sensor/force_y_plus/train/006.csv	f4951058fe6821a3b15b1bc477dc274b890dbc01	328930	1				
-data/force_sensor/force_y_plus/train/007.csv	a8d0960f620ee8e0a9f6f558790be818e3114985	309269	1				
-data/force_sensor/force_y_plus/train/008.csv	794eb3834a32a30de53c60aeb7589093fce26d6b	290369	1				
-data/force_sensor/force_y_plus/validation/001.csv	541cee297ed45a2d4859982446e5547308d009a7	342804	1				
-data/force_sensor/force_y_plus_ref/test/001.csv	3e4b34fb1007c3ffdb2ecc8cabf3af40aec702cd	327075	1				
-data/force_sensor/force_y_plus_ref/train/001.csv	51c24a456fdb783a6ebe16c365a7b962be574bf9	250478	1				
-data/force_sensor/force_y_plus_ref/train/002.csv	ca7a365b8cf468be53cf2b9d7250bf52953baea9	320522	1				
-data/force_sensor/force_y_plus_ref/train/003.csv	002aa7f395dd8c39fbcc3b86206ea071158cb4fa	334471	1				
-data/force_sensor/force_y_plus_ref/train/004.csv	fbc5e285576594ccd7280779e353ba6774121533	319681	1				
-data/force_sensor/force_y_plus_ref/train/005.csv	fbd07667d779fb58956a54ea8c846e2b0bcadf6a	361299	1				
-data/force_sensor/force_y_plus_ref/train/006.csv	5cfa5b2bb4fb74b275b5cae2913f02229f5bd5b2	316483	1				
-data/force_sensor/force_y_plus_ref/train/007.csv	8b79f3cf79f72573716f5dedcc34f8dbef53bc90	299523	1				
-data/force_sensor/force_y_plus_ref/train/008.csv	7eead7ffc81e4ebb1a7a191621280eda6cad305b	278078	1				
-data/force_sensor/force_y_plus_ref/validation/001.csv	e17090a9c03be86056996b15b803fc7aa4e51278	321839	1				
-data/force_sensor/force_z_minus/test/001.csv	cdcedeac2195fdcaf5356d519db39c954514694b	208071	1				
-data/force_sensor/force_z_minus/train/001.csv	5eb8c0da7994e56bec7746c49e42e544ea665f4a	234853	1				
-data/force_sensor/force_z_minus/train/002.csv	315c6fa0358d19e892d8213ccfe19ed9ead11f88	244454	1				
-data/force_sensor/force_z_minus/train/003.csv	aa1054ed48f555b92f42a0ea1559f8f44a086294	256223	1				
-data/force_sensor/force_z_minus/train/004.csv	8b0d4a63f012ccae7d9609e1ed2adfbdad6138ef	262333	1				
-data/force_sensor/force_z_minus/train/005.csv	d2985f5f4f69f2ae766dee1c28ac037412afd474	255583	1				
-data/force_sensor/force_z_minus/train/006.csv	22aedeb6678fd009cc456fc8ccfb6f01cc166f63	218098	1				
-data/force_sensor/force_z_minus/train/007.csv	13cb05e76ba0e5599e93183039503a45c11f5692	213811	1				
-data/force_sensor/force_z_minus/train/008.csv	46433d9da57f31e253f8061b5ad33ac996480b70	214658	1				
-data/force_sensor/force_z_minus/validation/001.csv	b946100283b21b8b8c8c911bb5df91fb07f15fdf	219772	1				
-data/force_sensor/force_z_minus_ref/test/001.csv	8457d3c440bcf41d77d1560bdf4d76289826a0bd	214148	1				
-data/force_sensor/force_z_minus_ref/train/001.csv	f9a53be7c9d9444fc4120dcea9c9c3fad22e74aa	231198	1				
-data/force_sensor/force_z_minus_ref/train/002.csv	11d552045ea45317219202338d2c712bffd48b6a	236811	1				
-data/force_sensor/force_z_minus_ref/train/003.csv	0ecc758ecc6972d89123db8b694c83906eb54018	250260	1				
-data/force_sensor/force_z_minus_ref/train/004.csv	680349733dc36ad3b68924fafe1b144f33ba5978	260304	1				
-data/force_sensor/force_z_minus_ref/train/005.csv	db687d62e03feca02b0e803d6ae1c2139bd548b7	250289	1				
-data/force_sensor/force_z_minus_ref/train/006.csv	1852acabbfa5cb0ce5b06dae82bef63fda61b894	219133	1				
-data/force_sensor/force_z_minus_ref/train/007.csv	025c7406b93e94ec8ef3e1218c00382d21d7b02b	208371	1				
-data/force_sensor/force_z_minus_ref/train/008.csv	25331ead7c90963648586b40fece838c40cb3854	215706	1				
-data/force_sensor/force_z_minus_ref/validation/001.csv	02771d6c00ec603ea80a65974f8b8fc2ba2485e2	214230	1				
-data/force_sensor/force_z_plus/test/001.csv	03ed890eca5dea01acf7da998e589313e06a10d6	364736	1				
-data/force_sensor/force_z_plus/train/001.csv	39f65b64854a50d9270eb64aa11f3c85a4eb2dcd	297103	1				
-data/force_sensor/force_z_plus/train/002.csv	736f2ee567a9604729607ede86d2e6ae202af8ca	333687	1				
-data/force_sensor/force_z_plus/train/003.csv	cb0668f457471d2b1115ee6c38b9ee019b86f5f9	270824	1				
-data/force_sensor/force_z_plus/train/004.csv	a344c9ee7afe78425d99e2a979bffbef484b4c28	270784	1				
-data/force_sensor/force_z_plus/train/005.csv	d13361bd832cf83447d186f06c519193e3299841	297065	1				
-data/force_sensor/force_z_plus/train/006.csv	6acffdd90b95849e401951f8b03d4735bf036b70	350948	1				
-data/force_sensor/force_z_plus/train/007.csv	fccca5d48d7f5610c3f532ac4855c1048e7699b8	309316	1				
-data/force_sensor/force_z_plus/train/008.csv	2fa9c78f69cd5bdcdcf24281205ededbc48ccf24	306161	1				
-data/force_sensor/force_z_plus/validation/001.csv	6785bd5821dc0ffc771060696091a978eea65cce	292869	1				
-data/force_sensor/force_z_plus_ref/test/001.csv	f56f2e2a4d75d50d7817207ccd699c3a7ca2eed6	334183	1				
-data/force_sensor/force_z_plus_ref/train/001.csv	0170088023937db159de0328b8a29fcb65c313eb	279053	1				
-data/force_sensor/force_z_plus_ref/train/002.csv	ca8ceb039e730955d1441a0d82b1271987e5fd4d	313465	1				
-data/force_sensor/force_z_plus_ref/train/003.csv	bc58c55141b6b44a1acfe206aa672cd496fcbff6	255277	1				
-data/force_sensor/force_z_plus_ref/train/004.csv	d57a2fdde5b52414d0701bbe29964ca622fc9aa0	253178	1				
-data/force_sensor/force_z_plus_ref/train/005.csv	463b1373e661cdafa2e04c589165b1302d490ccf	276371	1				
-data/force_sensor/force_z_plus_ref/train/006.csv	ab6efcf41c735d43471c5a4a0017af3773a1acf6	328053	1				
-data/force_sensor/force_z_plus_ref/train/007.csv	c2b5d37de7f88e1c88ee5b08ec98620a252acdab	285087	1				
-data/force_sensor/force_z_plus_ref/train/008.csv	7961391f2829bf478cd61eae441fc519c1b58319	283263	1				
-data/force_sensor/force_z_plus_ref/validation/001.csv	e9169a9d630006e33fcb9abefc370b8cdfc62e93	272557	1				
-data/force_unlabeled/backward_forward/test/001.csv	bfe3f71eb6797672c2b4c0d0cc6b1cf09577c76b	539425	1				
-data/force_unlabeled/backward_forward/train/001.csv	b8336b61d38c9778329600cabbe6a2f37d3522d4	587794	1				
-data/force_unlabeled/backward_forward/train/002.csv	58a3c12f167de880d801be9df490e308eadcfba5	601406	1				
-data/force_unlabeled/backward_forward/train/003.csv	280e1dcb4f652339ae4294c221219542cdd5fc14	642646	1				
-data/force_unlabeled/backward_forward/train/004.csv	12bfa3944b74c76c49712cb46c92bd5a702babc4	440224	1				
-data/force_unlabeled/backward_forward/train/005.csv	f37bb495e1964727606e93b90f0db445c5a0cd28	401107	1				
-data/force_unlabeled/backward_forward/train/006.csv	2d64f85321e36f62060a12fd241e1d5083a4d078	493861	1				
-data/force_unlabeled/backward_forward/train/007.csv	a4bb93f88b4897cc06c5ecce83e64a78832f24dd	481118	1				
-data/force_unlabeled/backward_forward/train/008.csv	ade343460986a80b60fdda0d393db0840c8cd782	498940	1				
-data/force_unlabeled/backward_forward/validation/001.csv	9fd75e9765889b185cdadb65bffda8e46b9a8607	499040	1				
-data/force_unlabeled/circular_ccw/test/001.csv	faf09ba0d0ec5038b70079fceda9d4c9afb93fce	371699	1				
-data/force_unlabeled/circular_ccw/train/001.csv	cc1f771991be21a7bc698cfb1dc8d981c6dfddf9	415562	1				
-data/force_unlabeled/circular_ccw/train/002.csv	13a67d69420998f0bf7954b7d56f0e5557b48cb6	385424	1				
-data/force_unlabeled/circular_ccw/train/003.csv	2f5c08dca8a0486e270a0384237ae83facb7bc99	293591	1				
-data/force_unlabeled/circular_ccw/train/004.csv	1e0642e7764949840e4822beca1c43c1e7417f43	337523	1				
-data/force_unlabeled/circular_ccw/train/005.csv	feb13f3d88b00ede247323d9408f49cca629619e	317009	1				
-data/force_unlabeled/circular_ccw/train/006.csv	276a73c76b0f7b617bc0af9d5a115f5226a0ffe0	342209	1				
-data/force_unlabeled/circular_ccw/train/007.csv	291eb29ca9666b9bfa78a04754457cd2e2dffdcf	355326	1				
-data/force_unlabeled/circular_ccw/train/008.csv	5f573fda3be03f843efe4c37fcbd0b678897535a	368775	1				
-data/force_unlabeled/circular_ccw/validation/001.csv	d51a6c28004613c50701d7eb0e7d79b7bf04e9dc	352712	1				
-data/force_unlabeled/circular_cw/test/001.csv	a92ba5765985d3db3425f7da4570c6670cda91f8	377260	1				
-data/force_unlabeled/circular_cw/train/001.csv	e77b326a0376253baf488001562efa3e56637748	389249	1				
-data/force_unlabeled/circular_cw/train/002.csv	e52908f0a03506a54bec00016043cb61b89914d6	365391	1				
-data/force_unlabeled/circular_cw/train/003.csv	37919fe08fa94b072aa453c97586dfa4bf7f6232	398722	1				
-data/force_unlabeled/circular_cw/train/004.csv	e7e34f35b697b494218d9f75abff6074bedb8b4a	334525	1				
-data/force_unlabeled/circular_cw/train/005.csv	1dbc0cff874e919e1de0cb730674b0de61afb23a	358202	1				
-data/force_unlabeled/circular_cw/train/006.csv	dfce29a7f09c458ca97f9c6f66171a50e5354387	342391	1				
-data/force_unlabeled/circular_cw/train/007.csv	a47da02a42097cd512f7806eb87ec7dacf208b02	337067	1				
-data/force_unlabeled/circular_cw/train/008.csv	a4df7be5fcc4f6752f30c537532bf23058e1f1de	372768	1				
-data/force_unlabeled/circular_cw/validation/001.csv	674e899b6fe3aa48b73b2bbd961366e7f6180bba	345410	1				
-data/force_unlabeled/go_up_and_stay_still/test/001.csv	a7589acc5fbf51bb274fe3d0f3fc8c95036a90cc	372424	1				
-data/force_unlabeled/go_up_and_stay_still/train/001.csv	d80740ce1683e084f6aa140429637d5f6a40e4f9	489517	1				
-data/force_unlabeled/go_up_and_stay_still/train/002.csv	5205cd502b9aa4ffd21b955d6184de5007a7b0be	574215	1				
-data/force_unlabeled/go_up_and_stay_still/train/003.csv	3a26d51762db006934f01d857342457882ff952f	329414	1				
-data/force_unlabeled/go_up_and_stay_still/train/004.csv	675b3ae78c4e643e2e0dfbd75dff1dddfafb5d20	386388	1				
-data/force_unlabeled/go_up_and_stay_still/train/005.csv	1e8489ea3b2e94e07ba9d5ff64c274ac7e99efc5	388040	1				
-data/force_unlabeled/go_up_and_stay_still/train/006.csv	126d5adde39b0cfecc299214f20481b103ea9405	406929	1				
-data/force_unlabeled/go_up_and_stay_still/train/007.csv	272a073d99151322c702a7ed3ff0fc951010992c	365561	1				
-data/force_unlabeled/go_up_and_stay_still/train/008.csv	8a726b2d737aec417be2182444588cc3648723b4	389346	1				
-data/force_unlabeled/go_up_and_stay_still/validation/001.csv	902fb036507cd7e859fda7cde63b89e4d0a6e8f6	402968	1				
-data/force_unlabeled/joint_sweep_motor11/test/001.csv	e5848639d75cda0fd45ec5503bd2d7bcc0f0504e	1020930	1				
-data/force_unlabeled/joint_sweep_motor11/train/001.csv	c97b6d2d32d97f5f3c749c1619cf90380a633db9	836380	1				
-data/force_unlabeled/joint_sweep_motor11/train/002.csv	4706a728386e5dede83df027dc60bd582d4de476	821941	1				
-data/force_unlabeled/joint_sweep_motor11/train/003.csv	4d4a7936ae7287a746659c4a820d4dfd68b90248	961692	1				
-data/force_unlabeled/joint_sweep_motor11/train/004.csv	817a4b87c40248272e86477f4970854b1a49bd16	901359	1				
-data/force_unlabeled/joint_sweep_motor11/train/005.csv	1ab2ef7017a67accafc13fef94314b289e3dbc03	1070189	1				
-data/force_unlabeled/joint_sweep_motor11/train/006.csv	ea93b3fc0dadc188a620f4311f390c84e8ccb6b2	941946	1				
-data/force_unlabeled/joint_sweep_motor11/train/007.csv	cdf7c1116ed6c6c14845d3954a68b41161a7d6ca	956420	1				
-data/force_unlabeled/joint_sweep_motor11/train/008.csv	bd9f2d2804ce06ae4d9434458111b87a177cbea3	849895	1				
-data/force_unlabeled/joint_sweep_motor11/validation/001.csv	467b9d4906fee87a5294f1d7bdbcdb229917a357	942472	1				
-data/force_unlabeled/joint_sweep_motor12/test/001.csv	243862ba4f574e7b814713e224b645195b882012	393374	1				
-data/force_unlabeled/joint_sweep_motor12/train/001.csv	899ddc84f5dfd3a89778ab5ef612733017b4b2ba	366385	1				
-data/force_unlabeled/joint_sweep_motor12/train/002.csv	bcb07980155a17cabe19fff9b53ab72b6d73fda7	359920	1				
-data/force_unlabeled/joint_sweep_motor12/train/003.csv	f602244c8fdb4e6b48b8fe98605905856c3d9639	426475	1				
-data/force_unlabeled/joint_sweep_motor12/train/004.csv	6c9b3c766e732ef82759f26d1c8f19f1ddb3e7da	359608	1				
-data/force_unlabeled/joint_sweep_motor12/train/005.csv	1e8823093906e0db25093de6dc0f0342000c3119	377691	1				
-data/force_unlabeled/joint_sweep_motor12/train/006.csv	5cdc41df34b358bc29984fd5cea3e28731673365	398072	1				
-data/force_unlabeled/joint_sweep_motor12/train/007.csv	aafe9d5115045dd3324759ec292309b23de6e825	381746	1				
-data/force_unlabeled/joint_sweep_motor12/train/008.csv	9676537a68b8237724785e61fdd0c6ba370143bd	338677	1				
-data/force_unlabeled/joint_sweep_motor12/validation/001.csv	935bcb3ffe05d200c6962b9d2b95fb4e14ccc7f1	321392	1				
-data/force_unlabeled/joint_sweep_motor13/test/001.csv	a2acf27bff7655fead54955df956ee408895555d	471596	1				
-data/force_unlabeled/joint_sweep_motor13/train/001.csv	1bdaac7493aae0ef9f2d369fcde55b2c9245060e	588379	1				
-data/force_unlabeled/joint_sweep_motor13/train/002.csv	a7e06255f9b45a13a054d5db944f049e24b0fc4a	504281	1				
-data/force_unlabeled/joint_sweep_motor13/train/003.csv	22a2b5427a1696d7ba06f21ef2e44f63914f1cec	438156	1				
-data/force_unlabeled/joint_sweep_motor13/train/004.csv	7757c7b39f415ce7eed0e40077cf0a1f132a88dc	530551	1				
-data/force_unlabeled/joint_sweep_motor13/train/005.csv	3d3b5391d3fd0395e7d437e8c3f6883e97090cc0	498569	1				
-data/force_unlabeled/joint_sweep_motor13/train/006.csv	70b480583721566bda81154ad6cf8f363ea7db9b	467341	1				
-data/force_unlabeled/joint_sweep_motor13/train/007.csv	bf689dfcf81c2c66e15da55cb26540c4dd9acfbe	458155	1				
-data/force_unlabeled/joint_sweep_motor13/train/008.csv	ef9d8e3dce59c072c10daca8f8fe5ebf6f3fdb62	459166	1				
-data/force_unlabeled/joint_sweep_motor13/validation/001.csv	61b744ebecf04ca7e7a3f14e696bc6c8c6ca9bc0	451882	1				
-data/force_unlabeled/joint_sweep_motor14/test/001.csv	87271b20e3caccbda03aee04126a1437d20c9f20	584407	1				
-data/force_unlabeled/joint_sweep_motor14/train/001.csv	f6bd269011e78d7c5620f80d6f3f8a66c5791790	712684	1				
-data/force_unlabeled/joint_sweep_motor14/train/002.csv	6bfc6fd44494c25206b9aba7a2ca31ca727625e4	583574	1				
-data/force_unlabeled/joint_sweep_motor14/train/003.csv	f56531ab1c0dff2f2d0feafd68e5f072ad9d9fd3	675732	1				
-data/force_unlabeled/joint_sweep_motor14/train/004.csv	e4bd99b1fba6cd57f19324030e6e794de2f3f292	652951	1				
-data/force_unlabeled/joint_sweep_motor14/train/005.csv	a170117ed675a00ddf0c1d50e4c117533ba20e96	617278	1				
-data/force_unlabeled/joint_sweep_motor14/train/006.csv	4ed8e11e6ab60bd2f013da297b8088f9b6b82530	691668	1				
-data/force_unlabeled/joint_sweep_motor14/train/007.csv	086fefc4705162417360b664fc20470fe26c168a	548453	1				
-data/force_unlabeled/joint_sweep_motor14/train/008.csv	83014c96d130486b336ca8081ac951b64bb586bd	630251	1				
-data/force_unlabeled/joint_sweep_motor14/validation/001.csv	cc6ffaf27766b197b62e96694e186e6c661c58f0	601899	1				
-data/force_unlabeled/joint_sweep_motor15/test/001.csv	d0a79b20b8c83c07c36d80514eda85c5545b5c86	301522	1				
-data/force_unlabeled/joint_sweep_motor15/train/001.csv	cff7cc50b78ce4b14bff5f062d4a3ba27bbfb81e	336426	1				
-data/force_unlabeled/joint_sweep_motor15/train/002.csv	c94ebf597d1a1124e7307ed2bf2d352c364edad0	225054	1				
-data/force_unlabeled/joint_sweep_motor15/train/003.csv	e8e0da23b966d05475c8698f5c3579649be020e3	317520	1				
-data/force_unlabeled/joint_sweep_motor15/train/004.csv	28258641f107a73228ef8d3992d631a5f6272133	298392	1				
-data/force_unlabeled/joint_sweep_motor15/train/005.csv	7de0b8cc04be25ff28db53baf0d6062c8c51f693	258629	1				
-data/force_unlabeled/joint_sweep_motor15/train/006.csv	0080377b6a926c866f0f61a4947b0154c44f4c74	291991	1				
-data/force_unlabeled/joint_sweep_motor15/train/007.csv	29fc883540711da57f88b61ad727a5a8a72feb21	266817	1				
-data/force_unlabeled/joint_sweep_motor15/train/008.csv	a6c9f8ccc9bef042133a778b950934277452f200	325487	1				
-data/force_unlabeled/joint_sweep_motor15/validation/001.csv	5303bbe0f9f3df22692eaa8d4018085b1918313e	281898	1				
-data/force_unlabeled/pick_place_empty/test/001.csv	c841a55048fac47beab2fd9fa030732b623454c6	656580	1				
-data/force_unlabeled/pick_place_empty/train/001.csv	6ef311043cb1cacdf8881f39a3c0199842bb8fda	588633	1				
-data/force_unlabeled/pick_place_empty/train/002.csv	35e8abc0b84dfb5c25be55c2034d3d8aa829a6e9	612923	1				
-data/force_unlabeled/pick_place_empty/train/003.csv	e48c1dd3255f11bff0ec552838597b0cf11d544f	617828	1				
-data/force_unlabeled/pick_place_empty/train/004.csv	868d3f615ae7f31491af739cef958a2014e39d0f	635594	1				
-data/force_unlabeled/pick_place_empty/train/005.csv	72e71655da1ff7ccd4ea15d315de5b933a4ece01	605203	1				
-data/force_unlabeled/pick_place_empty/train/006.csv	d5ae1d8ccea999e4a2e97d2cf36adf4704a68f5d	680155	1				
-data/force_unlabeled/pick_place_empty/train/007.csv	6ba8ed95894f7a6c1c3a210c8b588e53529534d5	633182	1				
-data/force_unlabeled/pick_place_empty/train/008.csv	86730c8f1a7986fc58d56aadb20389cfa58fd7cc	665275	1				
-data/force_unlabeled/pick_place_empty/validation/001.csv	c9264a301d37be499f56779b500888072e62954a	617961	1				
-data/franka/lift_hold/test/200_006.csv	699814736e609192b00311f6b319292ad35b5e3e	1020944	1				
-data/franka/lift_hold/test/300_001.csv	3e95c8e4051ce4e5eac4f8e901b362b44d9684c1	1022396	1				
-data/franka/lift_hold/test/400_001.csv	0ba90259242baa6f93434b0237a0b8e94b9d4a86	1028040	1				
-data/franka/lift_hold/test/500_006.csv	44a2bc81cc72d1071e9e748b6d24f574a134bc0b	1007915	1				
-data/franka/lift_hold/test/600_003.csv	3f3de0760fab3d81cbe5e325b0e1affdf75ca3db	1009092	1				
-data/franka/lift_hold/train/200_001.csv	0daf76b24f95e53e90766d2eb76df32acb612fab	1035168	1				
-data/franka/lift_hold/train/200_002.csv	6e27d50fea79b2688493f99687a6e1f1ae2d36d7	1025556	1				
-data/franka/lift_hold/train/200_003.csv	c6cc1467d7ae448f20397bc99378e854e833ef25	1029099	1				
-data/franka/lift_hold/train/200_004.csv	f7b59233ebc6d0fa7efc05d9dca8e8f79093027b	1028253	1				
-data/franka/lift_hold/train/200_005.csv	b9b1e5efa1f83deba1ef33244e391a1106a97c6a	1026760	1				
-data/franka/lift_hold/train/200_007.csv	699814736e609192b00311f6b319292ad35b5e3e	1020944	1				
-data/franka/lift_hold/train/300_002.csv	5fdff17ae88a286150997e6962a5440ae921e6a6	1007450	1				
-data/franka/lift_hold/train/300_003.csv	f974943c1f12d2e76840cd6a878ed992e2a77e3c	991411	1				
-data/franka/lift_hold/train/300_004.csv	2020aca5e3b89ad5a3112d1e1e890ceef0f061fa	1007444	1				
-data/franka/lift_hold/train/300_005.csv	f0a112bc3cebc86e9f7f6124ae1ca09981afce54	1017673	1				
-data/franka/lift_hold/train/300_006.csv	227ebe56d932d377667a89c8b42de8ecda34f05c	1020060	1				
-data/franka/lift_hold/train/300_007.csv	e63c0cc5bf7cda00863a47c60f3d0cb842cbe3bb	1015087	1				
-data/franka/lift_hold/train/400_002.csv	c2ced5aad3f46b6a1b14a6b8688b67e093bd6d62	1021872	1				
-data/franka/lift_hold/train/400_003.csv	c54082de6ef96c64ec917e98476577364fbaf729	1019808	1				
-data/franka/lift_hold/train/400_004.csv	a0d1739da17644ef118188190d43abb83921cba4	1020034	1				
-data/franka/lift_hold/train/400_005.csv	c2d926e961c84eb3874d95828cbd65d4de8e447b	1020197	1				
-data/franka/lift_hold/train/400_006.csv	15c4ffb6b065595bb73e5db2a5dbef3f538c81b4	1022895	1				
-data/franka/lift_hold/train/400_007.csv	7d84cb61b21868be0175024fe02ed4a10f9ad608	1027448	1				
-data/franka/lift_hold/train/500_001.csv	fd3d170b1bba4b2127119ea9552a5c561c9a433b	1016884	1				
-data/franka/lift_hold/train/500_002.csv	5b39153dbc172785329cde4c153aabb1ccdc48b5	1013456	1				
-data/franka/lift_hold/train/500_003.csv	26fce79734018866960fe6f9fe3eb1494f29a33e	1007846	1				
-data/franka/lift_hold/train/500_004.csv	43e5769dcc62e2a1436cf9bafd43f332bd4b6a4e	1008396	1				
-data/franka/lift_hold/train/500_005.csv	890774ed8ca8acd6dbb4dabc156b7f8c1adbdfac	944732	1				
-data/franka/lift_hold/train/500_007.csv	8a66a5ac65c93c17a9bd00c1c672bba016dcab44	1008336	1				
-data/franka/lift_hold/train/600_001.csv	30c0dfa92f046d89b00e22cf2150c049cb002120	1008888	1				
-data/franka/lift_hold/train/600_002.csv	d6c8499fc00e82d3a08a33a63274c03ec1ab3eb0	1009016	1				
-data/franka/lift_hold/train/600_004.csv	75a7bbf8b5385f76fc07bf5aba200450e72a2ee3	1007152	1				
-data/franka/lift_hold/train/600_005.csv	1eecff8bc63824db7d9d27872dd182f3fd9444db	1007208	1				
-data/franka/lift_hold/train/600_006.csv	1e38d4fab592289fa1cee3c987a768d5f63fd523	1005702	1				
-data/franka/lift_hold/train/600_007.csv	9658b6f7c5147788f3b4ae427611595a71b73527	999185	1				
-data/motor_condition/pick_place_empty/test/001.csv	c841a55048fac47beab2fd9fa030732b623454c6	656580	1				
-data/motor_condition/pick_place_empty/train/001.csv	6ef311043cb1cacdf8881f39a3c0199842bb8fda	588633	1				
-data/motor_condition/pick_place_empty/train/002.csv	35e8abc0b84dfb5c25be55c2034d3d8aa829a6e9	612923	1				
-data/motor_condition/pick_place_empty/train/003.csv	e48c1dd3255f11bff0ec552838597b0cf11d544f	617828	1				
-data/motor_condition/pick_place_empty/train/004.csv	868d3f615ae7f31491af739cef958a2014e39d0f	635594	1				
-data/motor_condition/pick_place_empty/train/005.csv	72e71655da1ff7ccd4ea15d315de5b933a4ece01	605203	1				
-data/motor_condition/pick_place_empty/train/006.csv	d5ae1d8ccea999e4a2e97d2cf36adf4704a68f5d	680155	1				
-data/motor_condition/pick_place_empty/train/007.csv	6ba8ed95894f7a6c1c3a210c8b588e53529534d5	633182	1				
-data/motor_condition/pick_place_empty/train/008.csv	86730c8f1a7986fc58d56aadb20389cfa58fd7cc	665275	1				
-data/motor_condition/pick_place_empty/validation/001.csv	c9264a301d37be499f56779b500888072e62954a	617961	1				
-data/motor_condition/pick_place_empty_degrade/test/001.csv	7506ccbf43d5789a35f4afa64ed4731c3c0f85a9	463089	1				
-data/motor_condition/pick_place_empty_degrade/train/001.csv	199909bb25d8df81343b3af84ae29af202aa250f	474026	1				
-data/motor_condition/pick_place_empty_degrade/train/002.csv	0c457d063badb7569b37a823bc943d5567580286	443390	1				
-data/motor_condition/pick_place_empty_degrade/train/003.csv	94e9e3edbca272cbbe53a057a03523186e0a67f8	493970	1				
-data/motor_condition/pick_place_empty_degrade/train/004.csv	ba92d2865884b97c0774ce9d702053cc022395cf	528944	1				
-data/motor_condition/pick_place_empty_degrade/train/005.csv	2b681ea61156ad0cccf90a92ffed0ae15024a484	496790	1				
-data/motor_condition/pick_place_empty_degrade/train/006.csv	1af1aef9d67e574e08e6da19f7c2741a2ad1c85b	390887	1				
-data/motor_condition/pick_place_empty_degrade/train/007.csv	6f3c86b0d3c2952471e5897fe93b31039c8c8786	442911	1				
-data/motor_condition/pick_place_empty_degrade/train/008.csv	cde44d766604082986bec87415889cb8b829034a	418587	1				
-data/motor_condition/pick_place_empty_degrade/validation/001.csv	bf8fa4ef64bafb1d4a1fb25145ce3d72aa0038cc	478176	1				
-data/motor_condition/pick_place_object_200g/test/001.csv	7b6e959d03b160c9f9ed94979942234a18479e73	568657	1				
-data/motor_condition/pick_place_object_200g/train/001.csv	e3a251ab3b79c27ac4d43f92125f336f19cab75c	549998	1				
-data/motor_condition/pick_place_object_200g/train/002.csv	921bd0f0419bdcaf7c5f4787e47892a2db6b354b	516076	1				
-data/motor_condition/pick_place_object_200g/train/003.csv	dcf48e5e546e38d4095a893d17223482a4d0f780	541899	1				
-data/motor_condition/pick_place_object_200g/train/004.csv	13c1ee4d9809427b8cc287eabf4356e8a9497bdf	597395	1				
-data/motor_condition/pick_place_object_200g/train/005.csv	1fd9933b0ab19ec38d64daf01c2892b2126f86a7	530162	1				
-data/motor_condition/pick_place_object_200g/train/006.csv	fe5c3342a6426f80d8cab441691f335a4540f607	573011	1				
-data/motor_condition/pick_place_object_200g/train/007.csv	a2b70ec969b13747308d05569215eb70ac2e7830	570773	1				
-data/motor_condition/pick_place_object_200g/train/008.csv	eb9b17499a4df4f9b42a67e4decd42ad5034cd3b	538639	1				
-data/motor_condition/pick_place_object_200g/validation/001.csv	ec1ab71035ebb2b1d17618b703551fe8b9364489	553294	1				
-data/motor_condition/pick_place_object_200g_degrade/test/001.csv	e9b37a3ec52a50ea4b00d1d88039e6839025d703	449982	1				
-data/motor_condition/pick_place_object_200g_degrade/train/001.csv	cc2b018dcb10d3ffd2fe1083d68bf229e3e732a6	476528	1				
-data/motor_condition/pick_place_object_200g_degrade/train/002.csv	e031669963d0adebaa8279f7725a81f5f7a4db1f	469746	1				
-data/motor_condition/pick_place_object_200g_degrade/train/003.csv	4505416efe3c6ab6f30771874c15c28069edf766	450806	1				
-data/motor_condition/pick_place_object_200g_degrade/train/004.csv	99e2f0672e962e12a147c6e0eaa75e2a83f6bb75	424778	1				
-data/motor_condition/pick_place_object_200g_degrade/train/005.csv	69e4ea03b531db5e3fb93d74b184c0682b50921b	428672	1				
-data/motor_condition/pick_place_object_200g_degrade/train/006.csv	26785364c04d4959da04a42ebac03b88f7fb968a	461221	1				
-data/motor_condition/pick_place_object_200g_degrade/train/007.csv	ef7fbad531967631e107cceda8109657daa4b264	440787	1				
-data/motor_condition/pick_place_object_200g_degrade/train/008.csv	6d29c0220e55f3bed1d9aa04cf47dfa0e338c56d	499967	1				
-data/motor_condition/pick_place_object_200g_degrade/validation/001.csv	3a24f3247110e4e07e0403d6b11f248bff8e4989	477404	1				
-data/so101/go_up_and_stay_still/200g/test/001.csv	68294660c365b9f3d7f5784c20cf4969b2a476a7	272326	1				
-data/so101/go_up_and_stay_still/200g/train/001.csv	a50282c9fe2b802ea25d3b36dde809ad141d59e9	308375	1				
-data/so101/go_up_and_stay_still/200g/train/002.csv	7673285153bb654aa6f1a7a627c6f2132983be05	268889	1				
-data/so101/go_up_and_stay_still/200g/train/003.csv	d21ec8269df34e8c2458fcd6c974bfc6e4ea9894	297165	1				
-data/so101/go_up_and_stay_still/200g/train/004.csv	ea86672805ebaf41099600546c0d4f8efc88a275	249473	1				
-data/so101/go_up_and_stay_still/200g/train/005.csv	483308d52a475a80e8203c6438d966d129f4593d	275692	1				
-data/so101/go_up_and_stay_still/200g/train/006.csv	f589d0c91bffd32406bf9f869a819e32a3fb3ae8	252176	1				
-data/so101/go_up_and_stay_still/200g/train/007.csv	347986baaf7f692db496a0e38c4eb1babe3d23fb	285645	1				
-data/so101/go_up_and_stay_still/200g/train/008.csv	fafdbbfc4c378572b2075b320918400e57b9bd9b	225651	1				
-data/so101/go_up_and_stay_still/200g/validation/001.csv	1e4f487023ef7e3724b5fe39c6421600486fbd9f	264051	1				
-data/so101/go_up_and_stay_still/300g/test/001.csv	8469c8ba39fe1dcea9f8033dfaf20dee44df81b0	281002	1				
-data/so101/go_up_and_stay_still/300g/train/001.csv	419e1271d9ad554cd8f9220396f18a583379baae	261090	1				
-data/so101/go_up_and_stay_still/300g/train/002.csv	17a30c7441ed2ae723db71bac3e36e139304072d	265414	1				
-data/so101/go_up_and_stay_still/300g/train/003.csv	977712b31742a47e84d2e156fe80497dbc51d8e1	312323	1				
-data/so101/go_up_and_stay_still/300g/train/004.csv	7c975b342672643e4af635fbc085597518437674	245126	1				
-data/so101/go_up_and_stay_still/300g/train/005.csv	b4a4fda6217266f12002e87b994195c502327fdc	275016	1				
-data/so101/go_up_and_stay_still/300g/train/006.csv	91fdf5643b0556b957deefd4eb766d1ffec8bdd6	247120	1				
-data/so101/go_up_and_stay_still/300g/train/007.csv	71293a6eaee00caf1a4b98b61b249346ec777a6f	277192	1				
-data/so101/go_up_and_stay_still/300g/train/008.csv	5b32b259a06e924fb4640b93f0be2937726f0c45	231016	1				
-data/so101/go_up_and_stay_still/300g/validation/001.csv	41e384b08500d405d6fcc666a375ca059963b350	275484	1				
-data/so101/go_up_and_stay_still/400g/test/001.csv	43fd3ad0313ce782c90b061bab44383b695d5443	296769	1				
-data/so101/go_up_and_stay_still/400g/train/001.csv	f575799dc8a37b11057739ce2e768fa3f293fb97	268490	1				
-data/so101/go_up_and_stay_still/400g/train/002.csv	d947f142d51ff250606f76265b97fbe5e5b4f86e	280866	1				
-data/so101/go_up_and_stay_still/400g/train/003.csv	4463c0d9b8393eb0d6b210db50749fa407192a7d	275595	1				
-data/so101/go_up_and_stay_still/400g/train/004.csv	56055c44ee9f3a204f27ba68294413bf221cc247	274197	1				
-data/so101/go_up_and_stay_still/400g/train/005.csv	50624c771e067d18a4d8ae63af4501d744199695	277127	1				
-data/so101/go_up_and_stay_still/400g/train/006.csv	88984966f6e13b100ef4ba05f70e32ae38ce1e03	280062	1				
-data/so101/go_up_and_stay_still/400g/train/007.csv	c625a47f233fd7cde286ae9d8edaf38e34a69618	282706	1				
-data/so101/go_up_and_stay_still/400g/train/008.csv	e74707bcff8686c39fb49dca48096d33b460f82c	300031	1				
-data/so101/go_up_and_stay_still/400g/validation/001.csv	8e8cfea83496111eae752cd9545adbf9bc519992	297250	1				
-data/so101/go_up_and_stay_still/500g/test/001.csv	2c8143b81ffcb415a9a744f79e4a6abfe4eef009	285937	1				
-data/so101/go_up_and_stay_still/500g/train/001.csv	e2584053e8aa6ab94df1e78f33267e6563ec4c04	262773	1				
-data/so101/go_up_and_stay_still/500g/train/002.csv	18c22ff404a1deb8a68b9dbfad8433c951c59346	312697	1				
-data/so101/go_up_and_stay_still/500g/train/003.csv	4fd57c2344a544b2938dadd6b88adb89d45999d5	253396	1				
-data/so101/go_up_and_stay_still/500g/train/004.csv	cdaba034c00f7310516223b9209aad03f4e3ec92	268204	1				
-data/so101/go_up_and_stay_still/500g/train/005.csv	28e31eb728043fe24ea8bd8b66b50d3f67fb6df9	276143	1				
-data/so101/go_up_and_stay_still/500g/train/006.csv	fe53ea8db9bd7af47e7209ecf48027b24d50ff95	313297	1				
-data/so101/go_up_and_stay_still/500g/train/007.csv	e644d65c7801356ce7b6f3322b4e236b29248c3d	277806	1				
-data/so101/go_up_and_stay_still/500g/train/008.csv	3b6639a82b4c68e0f11ab30692def2453d6373a0	279135	1				
-data/so101/go_up_and_stay_still/500g/validation/001.csv	76a6f2e94c983a2e20e1c1998660645d3d41860a	303260	1				
-data/so101/go_up_and_stay_still/empty/test/001.csv	5f3004f2e23d947529b9c5783e14aa4339b71fc0	240676	1				
-data/so101/go_up_and_stay_still/empty/train/001.csv	1541f4d47f38dbaad35af5fe4dc80fc41fdad929	230690	1				
-data/so101/go_up_and_stay_still/empty/train/002.csv	b873d4108621ac5347718a920a1a6264baa673d2	260736	1				
-data/so101/go_up_and_stay_still/empty/train/003.csv	792fb7c14b1996a3612ee58ab2006f6c922590bd	253166	1				
-data/so101/go_up_and_stay_still/empty/train/004.csv	030257cdf7a384d41417ed38f03c0efb35d6e347	263391	1				
-data/so101/go_up_and_stay_still/empty/train/005.csv	06643d1be67ab6edc3489b66459a712cdc8f943c	241361	1				
-data/so101/go_up_and_stay_still/empty/train/006.csv	12402ee5f9053c73f850afc1c650955e75e56924	227094	1				
-data/so101/go_up_and_stay_still/empty/train/007.csv	7f34d334dcac5eab389d03a49ee2b4e1ba8a7b56	246643	1				
-data/so101/go_up_and_stay_still/empty/train/008.csv	81aaf78d33b19d8447548546a68909239be161dd	277678	1				
-data/so101/go_up_and_stay_still/empty/validation/001.csv	5c609830d406955a75ad30705a2360c78b75664c	231092	1				
-data/so101/pick_and_place/200g/test/001.csv	6db03680fcdc4bd9e560159f818f17b2d827743c	191339	1				
-data/so101/pick_and_place/200g/train/001.csv	2786ff923c98bc90c891ff9390c4838eb429e87e	192345	1				
-data/so101/pick_and_place/200g/train/002.csv	92186ea25b2349e8ea49f8415fdeadd978061a26	205322	1				
-data/so101/pick_and_place/200g/train/003.csv	d101980c9db763f50c3604fbb5910f9241a6f1a4	178578	1				
-data/so101/pick_and_place/200g/train/004.csv	f30149690a9c0220537b07356ccfcf215a623561	185015	1				
-data/so101/pick_and_place/200g/train/005.csv	945f7f30dafae6c985e9e9c2199b207eb39fd0e3	176322	1				
-data/so101/pick_and_place/200g/train/006.csv	8cba8b16b284d670bacf4d017eddfb2f40adff55	218229	1				
-data/so101/pick_and_place/200g/train/007.csv	6d431195a02fe926095426663af9fca70138ad25	192704	1				
-data/so101/pick_and_place/200g/train/008.csv	dbf47c03e6ba257b73a952ffe5dd6429868a80b0	204463	1				
-data/so101/pick_and_place/200g/validation/001.csv	e4d0d0200f8d3add30707d021f05b847c789540b	191136	1				
-data/so101/pick_and_place/300g/test/001.csv	b028f54f46021efa69501056d114fb7a6e69a6c6	197455	1				
-data/so101/pick_and_place/300g/train/001.csv	2c8c40220166e6d20cc3620b9bb6c59f353e1183	208735	1				
-data/so101/pick_and_place/300g/train/002.csv	d2ca398bacf8f29434be63fc11e6cb8f33507bfc	226398	1				
-data/so101/pick_and_place/300g/train/003.csv	65e70490b47a7af072075d3bd90dd63110b060bf	207088	1				
-data/so101/pick_and_place/300g/train/004.csv	4a3b94f2120ea4d6768cf867363a45ec5cc57a32	203017	1				
-data/so101/pick_and_place/300g/train/005.csv	6bca9a0c4d2d87ebcf67250da6bcf9031c246bba	200979	1				
-data/so101/pick_and_place/300g/train/006.csv	1443abafc0c65631e8708cf8ecbe2cdde796d69b	191813	1				
-data/so101/pick_and_place/300g/train/007.csv	d40bd208ed75e390d63fb3646b12a26af1e91f6f	183830	1				
-data/so101/pick_and_place/300g/train/008.csv	2e4cb5e24086acdd5543a4777848e63eb90b6a6b	222533	1				
-data/so101/pick_and_place/300g/validation/001.csv	b362d5420150613673d2fcd5422f930a02a3c232	189459	1				
-data/so101/pick_and_place/400g/test/001.csv	793e8546e97e215d4ef032da9dc677482a276cbf	193866	1				
-data/so101/pick_and_place/400g/train/001.csv	9b7321d99e72fb220decd31153b9875d7145af99	216123	1				
-data/so101/pick_and_place/400g/train/002.csv	6d602d72e4cfab55bcdb106659a51931c462c108	216509	1				
-data/so101/pick_and_place/400g/train/003.csv	94fb99dceed28a4b2ff5d422c9c98800e30824a3	212258	1				
-data/so101/pick_and_place/400g/train/004.csv	0646b6cd3e1310c9a95316e46916f71202c13bf7	208478	1				
-data/so101/pick_and_place/400g/train/005.csv	0f27fe01cc43d3b91443d6d9c196135cd8f7114f	204214	1				
-data/so101/pick_and_place/400g/train/006.csv	b400b6cf94a8642c05d210d8e87f23ffc50f7fa0	207828	1				
-data/so101/pick_and_place/400g/train/007.csv	9b66933dbd127237495eb829e1f42a3385a34af2	204662	1				
-data/so101/pick_and_place/400g/train/008.csv	d38ca0d87491b0c946c7b34127b662cf3a5eff64	217366	1				
-data/so101/pick_and_place/400g/validation/001.csv	74b70c8b1114f309d1cf6991f00becccfc27317f	209351	1				
-data/so101/pick_and_place/500g/test/001.csv	af56e756627587c95da6540d5ea31ec4e8e082fa	247861	1				
-data/so101/pick_and_place/500g/train/001.csv	e7881f492411a2253a86d2e4e469ad929f687057	278476	1				
-data/so101/pick_and_place/500g/train/002.csv	e4e2fa562871d692b93ff06a89773384a37aadc6	252670	1				
-data/so101/pick_and_place/500g/train/003.csv	fdb2e19b9b2c6eba38aa5c4a444ab5be89723c05	243986	1				
-data/so101/pick_and_place/500g/train/004.csv	028ff19dd302a6ee4e1a9b536f8b59e85ab2d3f7	236861	1				
-data/so101/pick_and_place/500g/train/005.csv	1fd1e2de38c3e141f786a37938f3297e9b9bc6ba	243855	1				
-data/so101/pick_and_place/500g/train/006.csv	6d453eba749b598e0f03beab548f2d869ba88c81	215171	1				
-data/so101/pick_and_place/500g/train/007.csv	8d5e7c3b8ad9e0069017607f48a85170679e3471	208670	1				
-data/so101/pick_and_place/500g/train/008.csv	df9887d6ab99ee7ed61bda5651baba60be6765a6	244760	1				
-data/so101/pick_and_place/500g/validation/001.csv	1972dc03a7ca7820ff49d527307a2ad857667cd8	252138	1				
-data/so101/pick_and_place/empty/test/001.csv	9d5ffdb86f0101ad7079ecd45eb6560d59c36ce4	202439	1				
-data/so101/pick_and_place/empty/train/001.csv	31db7fc14e0a3e1e739ea883f63383337f6247e4	222047	1				
-data/so101/pick_and_place/empty/train/002.csv	157e61f2c585327ae48a3764dda21ac90e083dc8	224189	1				
-data/so101/pick_and_place/empty/train/003.csv	e7cae166fa18772c1ab7ef991e0f62149c052aea	209450	1				
-data/so101/pick_and_place/empty/train/004.csv	ad29bc2b655560323167cbe4afd2c73445be19e3	232265	1				
-data/so101/pick_and_place/empty/train/005.csv	932a78c7c34b5285d8a0bcfbda28913af725bd83	215130	1				
-data/so101/pick_and_place/empty/train/006.csv	56dc2664b67cbcbaa331eb032adafcc255ac0590	254615	1				
-data/so101/pick_and_place/empty/train/007.csv	5ef83db5520e99459bc9c40e232489a5a743ac53	214649	1				
-data/so101/pick_and_place/empty/train/008.csv	eef1537928f17df530a44f86886169daaebc8455	233902	1				
-data/so101/pick_and_place/empty/validation/001.csv	b7707f8718d5aeea52006a6dac7ee34d0191a709	208750	1				
-data/weight/go_up_and_stay_still_no_force/test/001.csv	7d40201a6fbf0113fa0ea66abcf270c0a581c163	301060	1				
-data/weight/go_up_and_stay_still_no_force/train/001.csv	edae1ad3142ede90e0f0b078bd7a03a9ed2a735e	362518	1				
-data/weight/go_up_and_stay_still_no_force/train/002.csv	986a9d3fce6b0c47dfe3b87afe425fde707fa35b	461826	1				
-data/weight/go_up_and_stay_still_no_force/train/003.csv	9736a82a030d614f0d6605c1bb43b942e8ecc3d6	284293	1				
-data/weight/go_up_and_stay_still_no_force/train/004.csv	8e70ceb895a58c4fcd8d1bec0ebfb495accb6d5b	331315	1				
-data/weight/go_up_and_stay_still_no_force/train/005.csv	c2fbb40b3b1500001a025ead8251149da827d110	321289	1				
-data/weight/go_up_and_stay_still_no_force/train/006.csv	12fd144818144defb4b5ada693b5f050de4b9062	363281	1				
-data/weight/go_up_and_stay_still_no_force/train/007.csv	46187e5f2510e4fa9c45ca4bac98cc4f3d4c1c56	306988	1				
-data/weight/go_up_and_stay_still_no_force/train/008.csv	6e9538f5385e92a45c5f48848c257c915b02914a	335538	1				
-data/weight/go_up_and_stay_still_no_force/validation/001.csv	71f184936ca2b713e26efbac9650b6dc0620fc34	321140	1				
-data/weight/go_up_and_stay_still_with_object_200g/test/001.csv	95cf94e8b30b3eba314cdc6701bbbcbfe2e5b61c	428687	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/001.csv	8a9cff228d3a58b5815cb77acd8e87c2e2fbc365	337209	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/002.csv	4c6be92426f44573c6fe308a49d234787215d7f2	320473	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/003.csv	64b08763f44559b28bd71c21779cd56d793e2122	318518	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/004.csv	767093c0a1978bfd66c14a61a3d2faa010ba7a93	360009	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/005.csv	2f2fef367f201f6a827f5bfac982d193261e3633	350957	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/006.csv	17da5822d433aaa119d54b7cf95cbb7785551e60	366959	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/007.csv	b1d8756496d2078701908190f0c29d218bb3f1d1	396167	1				
-data/weight/go_up_and_stay_still_with_object_200g/train/008.csv	3376f4ecc4b8b8173ce9e817255e331faaa74b1e	410055	1				
-data/weight/go_up_and_stay_still_with_object_200g/validation/001.csv	90c1b6300df17bcd31d8b83b6e872335004ca337	421811	1				
-data/weight/go_up_and_stay_still_with_object_300g/test/001.csv	ef83759095e11de7a88b4d331d965138272767c0	349274	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/001.csv	71ecf1a1274bec3957cbd8e534a79977fe9840ce	362478	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/002.csv	89fd016021e1b4bf65c1098ccad43b7a4f7c26f1	393958	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/003.csv	8ee7f99ab7c57007d4a79187eba55ff09c3ec3ac	421393	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/004.csv	c6445f89172771e5ca059bbdef28e8abd473b421	348029	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/005.csv	ba6deb2ae2b5b22f4d3c08c2060a327f6a4dc8c5	296055	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/006.csv	1d29024529366f57702ec8f25bb30a572b2d6687	357767	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/007.csv	546f569a6de5068fd3403dfeec3d2c52ccfef170	332063	1				
-data/weight/go_up_and_stay_still_with_object_300g/train/008.csv	35bead04311115f9c480fde3343d0ad3569bac8b	362956	1				
-data/weight/go_up_and_stay_still_with_object_300g/validation/001.csv	0f2fbd62353dbaebf31fe6302e91cfbc9db52563	342138	1				
-data/weight/go_up_and_stay_still_with_object_400g/test/001.csv	77a978cdf60505e7bc31e02b516522b3116461ee	332026	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/001.csv	9232c025b5291deaff9550665f40a2a205e51a0c	391556	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/002.csv	0a71be9b2700ebeea2a4a3a6bcad6ab673f98109	363896	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/003.csv	e45824389c03f3beed8d8eda8e1a3f014638d7af	381487	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/004.csv	0e16ec3e7ab32fac1c65f6de41480cdb70945b1b	391122	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/005.csv	1c149bffcf8c0e98d94cea5174568dad6751c955	422789	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/006.csv	39befb2ff97c74d75e0488007e49198d220c15e8	370791	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/007.csv	1332e2d3c8e9c277b80f47ff2daca91958e4eb51	317205	1				
-data/weight/go_up_and_stay_still_with_object_400g/train/008.csv	656eb6dbc51c8ec9eadf1f5fc0fabf491dd450d3	370070	1				
-data/weight/go_up_and_stay_still_with_object_400g/validation/001.csv	5a228f13eee9ce3311caf0498d2defe1afedc46f	403817	1				
-data/weight/pick_place_no_force/test/001.csv	96e174bd93ca90a30f4f64d9bb31e26e6723906a	367313	1				
-data/weight/pick_place_no_force/train/001.csv	eb3ab85429972bb4471407decdcf874ec13b5ded	314974	1				
-data/weight/pick_place_no_force/train/002.csv	46793ea42f11abd84cd875bce8583aa9c271a8e4	355745	1				
-data/weight/pick_place_no_force/train/003.csv	5ca775533a470a935a4d5780bef53af67bd375c8	317132	1				
-data/weight/pick_place_no_force/train/004.csv	d0c4ebd1ccc628fe55390259e27f12af09f51700	345470	1				
-data/weight/pick_place_no_force/train/005.csv	2e219712684e4b00af9d0ad6f06a3a53300e16d0	387002	1				
-data/weight/pick_place_no_force/train/006.csv	f44b828e22006e100ae614e25469d7e6f897646e	354869	1				
-data/weight/pick_place_no_force/train/007.csv	8ed3150b41131480d6fd64e89fad44de61db0f3d	358434	1				
-data/weight/pick_place_no_force/train/008.csv	20bef810646c383cddf04a33d6abff28eb90e102	350809	1				
-data/weight/pick_place_no_force/validation/001.csv	46679cc84fd42f93f55fc61ebe5dca1c628f4d8f	305654	1				
-data/weight/pick_place_object_200g/test/001.csv	2d39a801364a072d4c4cce7650268491d88b1beb	290393	1				
-data/weight/pick_place_object_200g/train/001.csv	7d9170fb5bcb1b7f86b5f9d0e1f4c9953ec3f046	269238	1				
-data/weight/pick_place_object_200g/train/002.csv	bc24f9a956257dacfc860467d7a55c80f7df72f9	285320	1				
-data/weight/pick_place_object_200g/train/003.csv	b17f8f1ff773460fd743380595f4b92ce0ffb070	315620	1				
-data/weight/pick_place_object_200g/train/004.csv	1635868f6af9af0c141b1dca2dffc3927b3137de	333575	1				
-data/weight/pick_place_object_200g/train/005.csv	abb514241e0d9c00822c46bac91d90acbb3deee4	296629	1				
-data/weight/pick_place_object_200g/train/006.csv	f1434039133b007ab9efb2d5166b3e993d807c54	316786	1				
-data/weight/pick_place_object_200g/train/007.csv	53049e1e0eecff0e66b825bb070ab8234c63e010	298124	1				
-data/weight/pick_place_object_200g/train/008.csv	9a52f58da89c97f80127840c42f4b51878abc0fb	300783	1				
-data/weight/pick_place_object_200g/validation/001.csv	54ea5836972d5c62497fba9199ee93426a29beb4	364716	1				
-data/weight/pick_place_object_300g/test/001.csv	70419ccdb21b57aff35fa8ab2662f23c262a456a	316854	1				
-data/weight/pick_place_object_300g/train/001.csv	b55111b8cbd3c65563eadf48db0e2df06e218319	322555	1				
-data/weight/pick_place_object_300g/train/002.csv	6c3c828d517b3fa01293cf692ca28e4d187e0345	327696	1				
-data/weight/pick_place_object_300g/train/003.csv	90ea0e7ce1555025e2b3dc5fa4a555d053906af1	314998	1				
-data/weight/pick_place_object_300g/train/004.csv	251b7f54a093f5208e5239e8a3ce9a94f8fe38ba	320219	1				
-data/weight/pick_place_object_300g/train/005.csv	5224519663f293b7dc93b5818af5763dbe843c14	334021	1				
-data/weight/pick_place_object_300g/train/006.csv	bde6eef2dbfca5938411c236430768f8dabaa0e0	347103	1				
-data/weight/pick_place_object_300g/train/007.csv	a37af105d36ad420cbdec2fbc64d8b819c047f13	303474	1				
-data/weight/pick_place_object_300g/train/008.csv	252a87215e04e27a41164782364077abb4f683af	314322	1				
-data/weight/pick_place_object_300g/validation/001.csv	47bc34f6ef3a83d4ad2c50bc7afa2650a80f47bd	328640	1				
-data/weight/pick_place_object_400g/test/001.csv	2290cb0679dba4178aa8fb2bef7af779997847cf	333473	1				
-data/weight/pick_place_object_400g/train/001.csv	7251a96d025ce60704427137ecfd70a6032d5df8	325889	1				
-data/weight/pick_place_object_400g/train/002.csv	6d157b68f26b63fad216482b86e828b327b3e0e8	340018	1				
-data/weight/pick_place_object_400g/train/003.csv	686674d0ffea705a41ee05d07f5e8bbc06a356a8	348663	1				
-data/weight/pick_place_object_400g/train/004.csv	e5da58cddf612fcc6c290a2192176fcd3bc6710f	349237	1				
-data/weight/pick_place_object_400g/train/005.csv	8d8786fb52fe1313d9d53f2324075c00b048fc78	344397	1				
-data/weight/pick_place_object_400g/train/006.csv	9edaa9221566840066bc94862361c97a4461b8f6	335610	1				
-data/weight/pick_place_object_400g/train/007.csv	7cb36184c7960e93d4227853789cc2317c5d1b20	322252	1				
-data/weight/pick_place_object_400g/train/008.csv	ba08c8808c062470d85e83da9b61c032af603481	368111	1				
-data/weight/pick_place_object_400g/validation/001.csv	22c12c321937e8825c7e27a32fecec37e8b5ec1f	359920	1				
-data/weight/pick_place_object_500g/test/001.csv	50895028548e6a28baafc0da9099198aa6125c07	304099	1				
-data/weight/pick_place_object_500g/train/001.csv	860db392ec34533ac89d4db5aeb4e6b9de0150c3	399046	1				
-data/weight/pick_place_object_500g/train/002.csv	408a291deec8edb4bebe143502ac1e2dc1e9c3ed	394259	1				
-data/weight/pick_place_object_500g/train/003.csv	c58bb4705930b0a0e5dabf317bb6578c358ce05f	301364	1				
-data/weight/pick_place_object_500g/train/004.csv	a1a7245b09fb78a1dd58099bf4b6078d5dcb2f2b	342490	1				
-data/weight/pick_place_object_500g/train/005.csv	200fc41a83d1a4f4a1da8acd2714b709fb9d5d96	330200	1				
-data/weight/pick_place_object_500g/train/006.csv	9923fbf86a66fee1db679195b450b5476e288b39	404747	1				
-data/weight/pick_place_object_500g/train/007.csv	7bd94147caccf53f942e5bba640e62aadfd74148	432005	1				
-data/weight/pick_place_object_500g/train/008.csv	cf3fa13f1fd53d7e30ec2cd36e2848960424ef85	297277	1				
-data/weight/pick_place_object_500g/validation/001.csv	d9985fd812a8f07c561855529e4a67ea22760f88	361999	1				
-eval_motor_condition_baselines.py	ea5077b4aa5d3b2f01d6cfa82e1937d8fc1f7748	25497	1	643	4199		
-evaluate_actuator.py	77867d02fdcc90c669a624e006d09d8bb8e214db	51138	1	1239	9102		
-evaluate_actuator_franka.py	3ea352730b207335d7ed7a750a8d7046a7f21dfd	35460	1	886	5925		
-evaluate_actuator_so101.py	4f67398e172747a47da45091202a04ff9f6f47b2	32860	1	849	5754		
-infer_actuator.py	efe622994f04be577cc239b7dd5cbc2ab0f3482c	26924	1	624	5579		
-models/__init__.py	61b58f8cfc040baaaaa8031e2b8a902e7700962f	4194	1	142	312		
-models/base.py	0fee71a07884e6457762819e26a1e484688449c2	6654	1	204	1071		
-models/gru.py	aeaf2f7a9b99ea52947b834b3591acdf6ef32ea1	6751	1	186	842		
-models/lnn.py	cc8098294b3e433defc65536f651805a1fa149d5	7918	1	211	991		
-models/lstm.py	995e4d1c01166340c1cd148a11933f027dc7b676	7790	1	202	1081		
-models/mlp.py	b1fb38f39db6a9f2f5388cb3f653717b6124f6dd	2255	1	60	161		
-models/transformer.py	56789a798f4a52519e2e63a195a33dc3282b9177	12001	1	327	1520		
-render_rollout.py	a34174e935fac3a17e596cd269a7585b2388b130	18605	0	445	3306		
-requirements.txt	f743d9827d1cd34840c75f7ed7d5a656eac53d5c	153	1				
-robot/LICENSE	56176e869be64e1d991839d0af4e552fd45f6ccb	11347	1				
-robot/assets/Plate.stl	d496b76b9debdc4767872e96865bc3fe5faa162f	354484	1				
-robot/assets/gripper_left_palm.stl	c3f5a5ab256bbead8d6d71892fdc2d715b0e8fa4	134184	1				
-robot/assets/gripper_right_palm.stl	5b906d6ac6b99a1f12a976d76ae2c2e2b1de31fb	135684	1				
-robot/assets/link1.stl	3a3a6cf7bc85ac86b90df28cad5472e264590af3	1068884	1				
-robot/assets/link2.stl	45aa1bcba61c25ea19f4eb1a2ca70974db6509bd	393384	1				
-robot/assets/link3.stl	d336b7662a460be0925539a8531ce318e0ce72b1	920684	1				
-robot/assets/link4.stl	65a4136276232c93cddf2dc2c71215fbace11990	781984	1				
-robot/assets/link5.stl	37dcdc65505da8516825a749bb7e966abf4f6b47	647984	1				
-robot/open_manipulator_x.xml	ac875b28f61db6120029ebfed98e7f71f9d0c764	4127	1		53	joint1,joint2,joint3,joint4,gripper_left_joint,gripper_right_joint	motor,motor,motor,motor,motor
-robot/scene.xml	dd47e016d6398153193d5c01ec42b2716d96a65a	891	1		14		
-robot_franka/LICENSE	d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe	10173	1				
-robot_franka/README.md	61384389b1e8ca92d93ea3f5292ada2139de4b7f	627	1				
-robot_franka/assets/finger_0.obj	104cf631a225dad6a0bdc8f5cf31dc994c75216f	87872	1				
-robot_franka/assets/finger_1.obj	31364d4804285e0594878adf0972d543453caff1	64651	1				
-robot_franka/assets/hand.stl	4e820902eba7b9d959a2e0cc8091f4b0f09ed77a	10084	1				
-robot_franka/assets/hand_0.obj	d211d88e9235bcf0aef55944c0a4dd442e6043bc	9091	1				
-robot_franka/assets/hand_1.obj	88e32af1cf1e84c6c1a01506481630393b90b8dc	121863	1				
-robot_franka/assets/hand_2.obj	1611d55faf3a901e13e51e499c19d9fff438c7db	596001	1				
-robot_franka/assets/hand_3.obj	3fcd6f303523ad716ae56013a9b06acdd8b413d6	902145	1				
-robot_franka/assets/hand_4.obj	0b308459702bf47c8e1a17b60486a6f9c6aa77f2	151988	1				
-robot_franka/assets/link0.stl	def070c7077c0ddb33bbe16cd6c75f19dd318734	10084	1				
-robot_franka/assets/link0_0.obj	49d5e9f85dc38178073cfe0ff0cc007f9e0ea5fc	296497	1				
-robot_franka/assets/link0_1.obj	6bce09cfb9561bf387ab052a2ec0d0b514cfa269	103978	1				
-robot_franka/assets/link0_10.obj	b1475760a6c8bcd12252f74b55482faaf5202359	343308	1				
-robot_franka/assets/link0_11.obj	b4c3117c70af56a581e50a6758c60c2368d211cb	22295	1				
-robot_franka/assets/link0_2.obj	33fb68f14f85785ce5399a4a2e806ef30aeda624	590892	1				
-robot_franka/assets/link0_3.obj	2960c9116f94d3d71caa28efd2a4928997c8edaf	47588	1				
-robot_franka/assets/link0_4.obj	5218f67d8acfc17bf5b66b5d340b87ff557dff73	211200	1				
-robot_franka/assets/link0_5.obj	91dd8aff8f2d604d5b19f9d5b4fd9ef90944e740	17023	1				
-robot_franka/assets/link0_7.obj	68bcdf9cee7a61b10bd0b64b45cee82adb8da6c9	30699	1				
-robot_franka/assets/link0_8.obj	51f418a02bc35ae501e2243ffff81457c2fc85b4	3263194	1				
-robot_franka/assets/link0_9.obj	3f809da9d0f0764dfa780b231edf9a0e8f729ce8	105629	1				
-robot_franka/assets/link1.obj	f49e713092445a09b81f03552acf9e9d1b43b18e	3274995	1				
-robot_franka/assets/link1.stl	426bcf2d7a04e067e01ab198d0ccfef63c6846e8	15084	1				
-robot_franka/assets/link2.obj	a1d5d92c7bf6549927ae704fa98cffeb512ad040	3295608	1				
-robot_franka/assets/link2.stl	b369f1599a3c1356611716621f998bd8b5a8863b	15084	1				
-robot_franka/assets/link3.stl	25162eeedf286d1e27fdd4ba38950ae90678bb0f	15084	1				
-robot_franka/assets/link3_0.obj	039065e91d8e92ed12aed91f3540c36c605197b1	3046804	1				
-robot_franka/assets/link3_1.obj	6ce40eb74eabd150e7a066198f983baf8e8ed042	65260	1				
-robot_franka/assets/link3_2.obj	00f2e27de6e5dbe773f7b056ba722421733bb08e	83591	1				
-robot_franka/assets/link3_3.obj	428533ad0c7ba766f46a8ff572527b277c5b3928	457684	1				
-robot_franka/assets/link4.stl	76c8c33c3e1e6c184f8c3693b390892c25b179e3	15084	1				
-robot_franka/assets/link4_0.obj	d497e1d381adb44779b39d0273d3ee3e27eb2d3a	83486	1				
-robot_franka/assets/link4_1.obj	32d853f4dc53639324923eadfd6eca1c0c101350	3148001	1				
-robot_franka/assets/link4_2.obj	77b8a6d245b45955ecea73c18c80fffb977f23f6	455522	1				
-robot_franka/assets/link4_3.obj	5f46aea8f9520cc60387d94fadc241a544de1ec7	67497	1				
-robot_franka/assets/link5_0.obj	b81d9466e2c535ab2c8e1a4d665d3e2d361eedbe	824158	1				
-robot_franka/assets/link5_1.obj	902daf327ca4d9388977bdc1f126e40d70945216	63174	1				
-robot_franka/assets/link5_2.obj	d598fc55e7da0843f957d664d79a6da3416d68c0	3856621	1				
-robot_franka/assets/link5_collision_0.obj	6d6eb5203b88af66dd209f3866755fdaf718b22d	3861	1				
-robot_franka/assets/link5_collision_1.obj	2eeeeea1709d0fe8f5232ee81544b1d520f0f5e1	2412	1				
-robot_franka/assets/link5_collision_2.obj	6b563bff798a9b4607e3ae7e4e2847f13c0bda0b	3786	1				
-robot_franka/assets/link6.stl	2e9594a873f97e572ec68a4e0ab6d65f41f5007e	10084	1				
-robot_franka/assets/link6_0.obj	a1816531102045e49d1bb7e533df8eb1dea2e87f	157563	1				
-robot_franka/assets/link6_1.obj	7548d77d2984209889c7fa4c4afc36427783d021	27106	1				
-robot_franka/assets/link6_10.obj	9ff9ebdc5ce9055b2c2b0abb83de8d3fd6a04b83	368502	1				
-robot_franka/assets/link6_11.obj	4fdbfcd4255c063a62f3425ef15ecd03d511978d	32653	1				
-robot_franka/assets/link6_12.obj	e5e59fa4b6d69d7f9133f9761456432c928d6902	3894	1				
-robot_franka/assets/link6_13.obj	e3e7a2e37284f9c66845b24708b5f3b20216cfd6	3798	1				
-robot_franka/assets/link6_14.obj	3a28c781c3de90a5b23c1d78e1faf357888f5ec7	444469	1				
-robot_franka/assets/link6_15.obj	154c260c3664c349a83ea86cec2586368544a5c8	668552	1				
-robot_franka/assets/link6_16.obj	ef541608c6e1722dc09c3752a06675110fbef7d7	3675358	1				
-robot_franka/assets/link6_2.obj	6281d594fdad7ea84c116a2d515eca74fe87711d	9916	1				
-robot_franka/assets/link6_3.obj	212943b17bd21713eab8279ad905b8323d366e09	11943	1				
-robot_franka/assets/link6_4.obj	17aff9f4a6d4103e35ae723c927a0749eaa67df3	13846	1				
-robot_franka/assets/link6_5.obj	af8b5cc59cb1c5c9c22993b7f2481b9e6baf63cb	11841	1				
-robot_franka/assets/link6_6.obj	db6f0d570a3f5bbfc52d0e12424f10dd3f79298b	12597	1				
-robot_franka/assets/link6_7.obj	eb3a586c82ae32cfb63546b83a0d9142fdb8e9af	4382	1				
-robot_franka/assets/link6_8.obj	dc28c6d1d77f68a5796234a9702b6aa8776b5b60	9131	1				
-robot_franka/assets/link6_9.obj	56421f8d7f1dbc11460641e60fd419c83442de7b	17616	1				
-robot_franka/assets/link7.stl	0532d057507637533d25f4b3ed451f213685a61d	10084	1				
-robot_franka/assets/link7_0.obj	f87d32aa31656ceb036a4bedfddba0d9378b1336	1362355	1				
-robot_franka/assets/link7_1.obj	762c0a8583367c5450efcfc74007c80d6b25ae14	121358	1				
-robot_franka/assets/link7_2.obj	2a35c5f8240c9fa0b163e201b01a458e3af8fa08	208907	1				
-robot_franka/assets/link7_3.obj	8ff85cf7722b24050e56cc4af50eeb24d48eb8c8	123684	1				
-robot_franka/assets/link7_4.obj	2cdad2df7a5771fc0a1440992a5738ab9613a1d5	85732	1				
-robot_franka/assets/link7_5.obj	860d25fc767ed54c5c5ab92981de716a88496dc2	226402	1				
-robot_franka/assets/link7_6.obj	9c00fa0369770bbefdcc6e423b7e99e83aa69b77	99900	1				
-robot_franka/assets/link7_7.obj	19d7b0f6621e64114fc0ca49f87e8ebeade4d713	792162	1				
-robot_franka/panda.xml	0d51ae3a52fdd48d35e22c18f3c3adbdaf2e6cd5	14438	1		230	joint1,joint2,joint3,joint4,joint5,joint6,joint7,finger_joint1,finger_joint2	general,general,general,general,general,general,general,general
-robot_franka/scene.xml	4b322a111cc8ed315e0692c8ca1bb920b03a3abb	865	1		14		
-robot_so101/LICENSE	16ed6b59adaa1c13e36ee02dbe13e41ec8812603	11366	1				
-robot_so101/README.md	4f128eb0a13df750d9d8d17d124b7191a98ed8d1	1271	1				
-robot_so101/assets/base_motor_holder_so101_v1.stl	cac2b8dd98d3d8a6dcdf429b36aaa4b576d82041	1877084	1				
-robot_so101/assets/base_so101_v2.stl	ed10aa61d1181f8001c908ee5cae5c4f970ba417	471584	1				
-robot_so101/assets/motor_holder_so101_base_v1.stl	9eaf67243a5ffc2dacb3fbd026b4c0620adcdd66	1129384	1				
-robot_so101/assets/motor_holder_so101_wrist_v1.stl	d0aa18b15a9cd63f41fa4d48e82df7a3b618c75d	1052184	1				
-robot_so101/assets/moving_jaw_so101_v1.stl	7e8736686592072cf34c7f6e2e6e88f8a3ba60bb	1413584	1				
-robot_so101/assets/rotation_pitch_so101_v1.stl	5c05dee570623f62c4ab7597d76c7bdea20eacea	883684	1				
-robot_so101/assets/sts3215_03a_no_horn_v1.stl	2a89597702f5ec6849b6b1b894c867b35b98ca42	865884	1				
-robot_so101/assets/sts3215_03a_v1.stl	fe05403dbfac7a26822b8c8cd0fc3d5288a69fc8	954084	1				
-robot_so101/assets/under_arm_so101_v1.stl	480e0583c8bb27ff9affefbebee72b784fb054c8	1975884	1				
-robot_so101/assets/upper_arm_so101_v1.stl	9c0f9b275a51f720476e529c92193f4f69d4784c	1303484	1				
-robot_so101/assets/waveshare_mounting_plate_so101_v2.stl	4dba1f22b01ab9afef2466872fcb3e1efca89e38	62784	1				
-robot_so101/assets/wrist_roll_follower_so101_v1.stl	123ce374ad3efc240e4d7022f31314e59fe4b0c0	1439884	1				
-robot_so101/assets/wrist_roll_pitch_so101_v2.stl	ac5172a35e6da3e9fdea21e25803f23cc61e31f1	2699784	1				
-robot_so101/so101_new_calib.xml	ee235d7e313a9cd9ab56a98dd707c61c97f1e44a	13921	1		105	shoulder_pan,shoulder_lift,elbow_flex,wrist_flex,wrist_roll,gripper	position,position,position,position,position,position
-robot_so101/so101_torque_scene.xml	48a09a900d9587ac10667b2ab5fd311f930da0bd	14125	1		113	shoulder_pan,shoulder_lift,elbow_flex,wrist_flex,wrist_roll,gripper	motor,motor,motor,motor,motor,motor
-scripts/eval_force_sensor.sh	11b9314d93a9aceba40ba6633665cf3d4a42a5a7	403	1	10			
-scripts/eval_franka_lift_hold.sh	81dc6c2fb131fc18019b3b92c809e0411def5dc4	434	1	10			
-scripts/eval_lift_hold.sh	df1dd462e85831fb3357808c00543602a609ebf2	388	1	10			
-scripts/eval_motor_condition.sh	966d083b55f4cb61ccf6fee99d92eacfc1553f50	418	1	10			
-scripts/eval_no_load_no_gripper.sh	00640657fa09d66b653b4cbd94570d8d6a445b81	433	1	10			
-scripts/eval_no_load_with_gripper.sh	13711daf87aae05baea6bb4943b72b94cc9671fd	443	1	10			
-scripts/eval_pick_place.sh	d0b6ffd0ab2286152f1296d7505e4dc057cdef8b	393	1	10			
-scripts/eval_so101_extended.sh	d0b8c657a9609d9461fb5cd058cbc13c354f6ca7	422	1	10			
-scripts/eval_so101_weight.sh	1fd27d8791de59d393585d9d53e9afa2a6e7ca64	409	1	10			
-scripts/eval_weight_all.sh	f211501c394658d4fc7a22ca16e9ea90541e20da	393	1	10			
-scripts/train_force_sensor.sh	8d22e024a883f8234fd9d8074063e7d3b8d2d488	333	1	9			
-scripts/train_franka_lift_hold.sh	4f94e4e2aa7f1f2827c98e112b290a8f27ac0c87	341	1	8			
-scripts/train_franka_lift_hold_ft1.sh	64aa67d98cdf76e240081fa4e63c7b7626e7edd1	357	1	8			
-scripts/train_franka_lift_hold_ft2.sh	716b25c782eaae46190ec78b9011041999c1c885	357	1	8			
-scripts/train_lift_hold.sh	646cc3723c4ce97d4f4d4ae1b1c6d2ad3eae9eaf	321	1	9			
-scripts/train_motor_condition.sh	4dfcbe0d111997a89f61e67e9e2a2d1a85a75fb4	345	1	9			
-scripts/train_no_load_no_gripper.sh	18c01c02d0d400c48a21fb8c7c0eb1e8c3702f18	357	1	9			
-scripts/train_no_load_no_gripper_ft.sh	fea65f3737b8e2f0a98b739e10ca1df4dbd348d2	354	1	8			
-scripts/train_no_load_with_gripper.sh	194167556a112d0a3c03c43dce912715ac9e2f4f	365	1	9			
-scripts/train_pick_place.sh	9d2037ad1494e05ca0195373dd8d4870886bc092	325	1	9			
-scripts/train_so101_extended.sh	6db7c5057fe381276acca1a7a64e50cf012556c8	332	1	8			
-scripts/train_so101_extended_ft.sh	f38646a33885d870dcb47b13a03d1a2b028eef7c	344	1	8			
-scripts/train_so101_weight.sh	bd1d8c0edc9154719e1977cd516fca32780fcfeb	324	1	8			
-scripts/train_weight_all.sh	61d20541c43ae79255d213cb0cf824dfb0709219	325	1	9			
-scripts/train_weight_all_ft1.sh	e34b3f75cc687d59ed2bb7b4fc51e48c3d32d199	326	1	8			
-scripts/train_weight_all_ft2.sh	d81612b18667b02ea4b2091d28461f1e405bdaf5	326	1	8			
-train_actuator_diffsim.py	f596964d85cb37ea6124def8d9188fbbe89340e4	147029	1	2619	20374		
-train_actuator_diffsim_franka.py	4cc988588c15f19b35de4944aa648332e7dba08e	92574	1	1803	14357		
-train_actuator_diffsim_so101.py	77b36d3a1e669c6af9de79c8768fa300fa709443	96208	1	1873	14165		
+configs/force_sensor.yaml	0667fe9399587dfb1f5a87850a976967cee5839c	7681	1	NA	NA	NA	NA
+configs/franka_lift_hold.yaml	704da6982ea095021bf68f291e765a85c00d3909	5215	1	NA	NA	NA	NA
+configs/franka_lift_hold_ft1.yaml	37197ece5e236f52803c0a9820c40e40c797481b	5231	1	NA	NA	NA	NA
+configs/franka_lift_hold_ft2.yaml	cc51d242f45d90980ee94aabe89acad3d78e5999	5314	1	NA	NA	NA	NA
+configs/lift_hold.yaml	edbab7f0a49345cef553d6f67b0a3bbab1088bde	3935	1	NA	NA	NA	NA
+configs/motor_condition.yaml	71abc7da50b41062aa92c41aaa63e5572953f946	3809	1	NA	NA	NA	NA
+configs/no_load_no_gripper.yaml	b5cd0d1602774e153fb9c552a8b0e52b0081784b	5864	1	NA	NA	NA	NA
+configs/no_load_no_gripper_ft.yaml	71db24e0d7485dde81d71bcaf8efda6c909e7502	6218	1	NA	NA	NA	NA
+configs/no_load_with_gripper.yaml	1c270c9e2720d94fb9cb1fd96ba6e3675614dfab	2342	1	NA	NA	NA	NA
+configs/pick_place.yaml	f94cff41540fda94815971379c0702fd2c073ef7	3887	1	NA	NA	NA	NA
+configs/so101_extended.yaml	0d0842d18f6d3e667e4f0f0ab016bf5d2191b78a	1508	1	NA	NA	NA	NA
+configs/so101_extended_ft.yaml	eb6d782b2c630d307ea73854d309e4ce911b5a31	1810	1	NA	NA	NA	NA
+configs/so101_weight.yaml	beaaf21dccdf9a79980aed9db94dfd84cc08477a	1418	1	NA	NA	NA	NA
+configs/weight_all.yaml	08fd10358fb2bf17be8fac47e13622ce8af76ede	6967	1	NA	NA	NA	NA
+configs/weight_all_ft1.yaml	f668b895ff86846bba7afd0d78840a78866166d4	7318	1	NA	NA	NA	NA
+configs/weight_all_ft2.yaml	18cf5e970046d9d4bc6bc7fe3554b1807a3314b0	7232	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/test/001.csv	79f0d043ac3bfeca168bfa37dff0453e5e193901	236968	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/001.csv	3f84bef37580f65c73802b1f2ef8f59b7bedc321	235483	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/002.csv	1f84d0ccc6a79fc145fbe3a56c61c2298898a8a3	222603	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/003.csv	cc5f0443e8bf06b5dbc9a10e1a851e90c36ebae7	254063	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/004.csv	7415275bc51e36f8246d6b148bc66b3872475856	212208	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/005.csv	95c2d8b4d09813cbfeadd28f46593a5cb81bb5b3	200652	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/006.csv	6b7589a33914bb5f23c3e4a10d9de9ea77c500c2	201207	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/007.csv	8d2ab6123dfceac9e569a482204bac4e2321e917	227209	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/train/008.csv	c17b9bc223f98fd63be339b3153320ee3b625e67	233715	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus/validation/001.csv	e4784155ce3bdb7ae85bc53663a6ce322ee52b55	222340	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/test/001.csv	8e13ffd2143af049e76ab4421d7ea35ded9c8fa7	228767	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/001.csv	66f58e50c4d181f06d0b9300913ef7c986ce241d	233076	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/002.csv	2dae313855afbd9df026df22f21d82a0c30cf181	219737	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/003.csv	1feb45c36c3b499388ff3bc484873e5ba9cebac8	247198	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/004.csv	f40e9dfd4584b7da93fbb7fe50ddc25b339efdbf	213281	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/005.csv	f82d295536414ba8d253c968d20113d42ea82089	197879	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/006.csv	efd1546673d8bd81a9e54c1fbff47869f206f4e9	195650	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/007.csv	537a20748d174750c2695a2f8e99fcab02ff8a03	225370	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/train/008.csv	67e82e7a324196362192c59c57d5a9781466dd95	225634	1	NA	NA	NA	NA
+data/force_sensor/force_x_minus_ref/validation/001.csv	387ce9878a242b1141da6269890614a488c3bea3	219564	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/test/001.csv	936fa155032410457692e010aa78260b347a72c6	237752	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/001.csv	6b24007a4a3fc749de212a9cc549fc57c41bc1f5	195859	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/002.csv	1170630a9c6c9f98199c792a0434b0fd2502bd1f	182312	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/003.csv	e6e5b17bb043d574b9498ff94454673166267a2a	279802	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/004.csv	16c425579751aabae0c64462aebdaba30216a0d5	224051	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/005.csv	b5e2ab8caca1a84085994e8791b838e1c402bb56	231524	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/006.csv	d58a216ac3e2211d01ffc6723b78b44125394093	208248	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/007.csv	79d406ab58c7c8909fd3e2356cce2ed0e86b69a3	218860	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/train/008.csv	c365c788e8a47a4956a54f1bb102989a5ae13b4c	207978	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus/validation/001.csv	f5dbc6350868fbbfc927134618d7c5fe93487126	208149	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/test/001.csv	4f8c1b7126b094be246404edf38d9aca80367393	225794	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/001.csv	3a7cdc9c6e287f2f20a27a3eb773620b15fc1535	192797	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/002.csv	4662fcfe581ec099632466ef5ef2e55c80054314	173618	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/003.csv	fe10e2ca36476a66e454cf4f8a04ad7478710c84	263543	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/004.csv	04cbded3ea8a30c40b18ea718c1cc32d9171fac7	217844	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/005.csv	cba7a99ac3237105919bfeb6f971f16ad52209ba	226130	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/006.csv	fc9cb0ab64f659a28cbe9d4a40e3126f69d3bc77	202050	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/007.csv	8f05431a9c13e53cc1e66fefa4ad6a087f9c0f93	207509	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/train/008.csv	73796e96b39a402a9092a6335c38f4a180cabd42	201410	1	NA	NA	NA	NA
+data/force_sensor/force_x_plus_ref/validation/001.csv	ae9800589cd3fd55d7b5cb33f86791f6464b3369	199390	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/test/001.csv	a9a1a70bc05e4381d24f74f63956cc9b943cf9f3	328002	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/001.csv	952f3fc8dcfb07b8221061275c9eea21e6d0d015	285252	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/002.csv	8b3caf48b6021bf43b9fa878507fe2787b82d01e	340839	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/003.csv	0a3d6ee7759a6ab809a788552df9f0fefbdad2d2	373451	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/004.csv	ddd04a382df5ff42fa4e541b175d45e73d112b18	291365	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/005.csv	64dd57d8ff8103176bdc71f78e9be92cbcd8fbb1	283570	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/006.csv	313d00aeb5c32c91f976d8b0f129067015b85dcb	257826	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/007.csv	3b3081a681bda12e5062c17c6333255ce138ecae	333936	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/train/008.csv	10a709276fe0b5eb3e4a5caea9c97525fb1a6b6b	254500	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus/validation/001.csv	3aa1a3dc877a989202bea660c301b8eaaacd5f98	320104	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/test/001.csv	85f7ea0b03a2fa66ab8c541293ec76c7a9e486f3	309378	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/001.csv	44f687619e1902f35ab27c48575e19f8d96390b6	274609	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/002.csv	d1dee3572e0db05b70bfa02f763b6cd646a5d8ce	333290	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/003.csv	6ff3ce7578af47e4f36229da74e95382702354c1	356569	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/004.csv	fa02fe4567e9939d256a2d4b9e0f78545b8fe245	279322	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/005.csv	3fa2bd043ffce95b5d7f242d58d44f45311df62e	270866	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/006.csv	844e0f15a1cd6cae213cc609cf0a437475eb6f0b	249848	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/007.csv	efefb2d75913cd00843031dd2e56ff4cc20cbe1a	320826	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/train/008.csv	96fc48d28359459eb2d4c6340282e2c20c0b47cc	246631	1	NA	NA	NA	NA
+data/force_sensor/force_y_minus_ref/validation/001.csv	52ce673f8ef1b963fb494cda3bd4e0a5e9b70382	308247	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/test/001.csv	e37e59e420dfff5a3b2dd937587ee840d54c0b55	342341	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/001.csv	3125047e03764c7e24b41fb8ff4c5bb7e0e49c0d	264223	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/002.csv	b1bfafffc4e6fc89a78b58f0170ba9e27d9f950a	338717	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/003.csv	caf0227f33a25a9c7d6e10e6fa4b66a2c75a7a68	353864	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/004.csv	8199d3512c20d0ff2e7ebbe52fa703b9b2cafc64	334458	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/005.csv	e23240372068e72d288efdb8dd9af5e7162d7821	378591	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/006.csv	f4951058fe6821a3b15b1bc477dc274b890dbc01	328930	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/007.csv	a8d0960f620ee8e0a9f6f558790be818e3114985	309269	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/train/008.csv	794eb3834a32a30de53c60aeb7589093fce26d6b	290369	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus/validation/001.csv	541cee297ed45a2d4859982446e5547308d009a7	342804	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/test/001.csv	3e4b34fb1007c3ffdb2ecc8cabf3af40aec702cd	327075	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/001.csv	51c24a456fdb783a6ebe16c365a7b962be574bf9	250478	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/002.csv	ca7a365b8cf468be53cf2b9d7250bf52953baea9	320522	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/003.csv	002aa7f395dd8c39fbcc3b86206ea071158cb4fa	334471	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/004.csv	fbc5e285576594ccd7280779e353ba6774121533	319681	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/005.csv	fbd07667d779fb58956a54ea8c846e2b0bcadf6a	361299	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/006.csv	5cfa5b2bb4fb74b275b5cae2913f02229f5bd5b2	316483	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/007.csv	8b79f3cf79f72573716f5dedcc34f8dbef53bc90	299523	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/train/008.csv	7eead7ffc81e4ebb1a7a191621280eda6cad305b	278078	1	NA	NA	NA	NA
+data/force_sensor/force_y_plus_ref/validation/001.csv	e17090a9c03be86056996b15b803fc7aa4e51278	321839	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/test/001.csv	cdcedeac2195fdcaf5356d519db39c954514694b	208071	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/001.csv	5eb8c0da7994e56bec7746c49e42e544ea665f4a	234853	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/002.csv	315c6fa0358d19e892d8213ccfe19ed9ead11f88	244454	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/003.csv	aa1054ed48f555b92f42a0ea1559f8f44a086294	256223	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/004.csv	8b0d4a63f012ccae7d9609e1ed2adfbdad6138ef	262333	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/005.csv	d2985f5f4f69f2ae766dee1c28ac037412afd474	255583	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/006.csv	22aedeb6678fd009cc456fc8ccfb6f01cc166f63	218098	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/007.csv	13cb05e76ba0e5599e93183039503a45c11f5692	213811	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/train/008.csv	46433d9da57f31e253f8061b5ad33ac996480b70	214658	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus/validation/001.csv	b946100283b21b8b8c8c911bb5df91fb07f15fdf	219772	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/test/001.csv	8457d3c440bcf41d77d1560bdf4d76289826a0bd	214148	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/001.csv	f9a53be7c9d9444fc4120dcea9c9c3fad22e74aa	231198	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/002.csv	11d552045ea45317219202338d2c712bffd48b6a	236811	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/003.csv	0ecc758ecc6972d89123db8b694c83906eb54018	250260	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/004.csv	680349733dc36ad3b68924fafe1b144f33ba5978	260304	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/005.csv	db687d62e03feca02b0e803d6ae1c2139bd548b7	250289	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/006.csv	1852acabbfa5cb0ce5b06dae82bef63fda61b894	219133	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/007.csv	025c7406b93e94ec8ef3e1218c00382d21d7b02b	208371	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/train/008.csv	25331ead7c90963648586b40fece838c40cb3854	215706	1	NA	NA	NA	NA
+data/force_sensor/force_z_minus_ref/validation/001.csv	02771d6c00ec603ea80a65974f8b8fc2ba2485e2	214230	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/test/001.csv	03ed890eca5dea01acf7da998e589313e06a10d6	364736	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/001.csv	39f65b64854a50d9270eb64aa11f3c85a4eb2dcd	297103	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/002.csv	736f2ee567a9604729607ede86d2e6ae202af8ca	333687	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/003.csv	cb0668f457471d2b1115ee6c38b9ee019b86f5f9	270824	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/004.csv	a344c9ee7afe78425d99e2a979bffbef484b4c28	270784	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/005.csv	d13361bd832cf83447d186f06c519193e3299841	297065	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/006.csv	6acffdd90b95849e401951f8b03d4735bf036b70	350948	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/007.csv	fccca5d48d7f5610c3f532ac4855c1048e7699b8	309316	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/train/008.csv	2fa9c78f69cd5bdcdcf24281205ededbc48ccf24	306161	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus/validation/001.csv	6785bd5821dc0ffc771060696091a978eea65cce	292869	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/test/001.csv	f56f2e2a4d75d50d7817207ccd699c3a7ca2eed6	334183	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/001.csv	0170088023937db159de0328b8a29fcb65c313eb	279053	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/002.csv	ca8ceb039e730955d1441a0d82b1271987e5fd4d	313465	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/003.csv	bc58c55141b6b44a1acfe206aa672cd496fcbff6	255277	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/004.csv	d57a2fdde5b52414d0701bbe29964ca622fc9aa0	253178	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/005.csv	463b1373e661cdafa2e04c589165b1302d490ccf	276371	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/006.csv	ab6efcf41c735d43471c5a4a0017af3773a1acf6	328053	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/007.csv	c2b5d37de7f88e1c88ee5b08ec98620a252acdab	285087	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/train/008.csv	7961391f2829bf478cd61eae441fc519c1b58319	283263	1	NA	NA	NA	NA
+data/force_sensor/force_z_plus_ref/validation/001.csv	e9169a9d630006e33fcb9abefc370b8cdfc62e93	272557	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/test/001.csv	bfe3f71eb6797672c2b4c0d0cc6b1cf09577c76b	539425	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/001.csv	b8336b61d38c9778329600cabbe6a2f37d3522d4	587794	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/002.csv	58a3c12f167de880d801be9df490e308eadcfba5	601406	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/003.csv	280e1dcb4f652339ae4294c221219542cdd5fc14	642646	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/004.csv	12bfa3944b74c76c49712cb46c92bd5a702babc4	440224	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/005.csv	f37bb495e1964727606e93b90f0db445c5a0cd28	401107	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/006.csv	2d64f85321e36f62060a12fd241e1d5083a4d078	493861	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/007.csv	a4bb93f88b4897cc06c5ecce83e64a78832f24dd	481118	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/train/008.csv	ade343460986a80b60fdda0d393db0840c8cd782	498940	1	NA	NA	NA	NA
+data/force_unlabeled/backward_forward/validation/001.csv	9fd75e9765889b185cdadb65bffda8e46b9a8607	499040	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/test/001.csv	faf09ba0d0ec5038b70079fceda9d4c9afb93fce	371699	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/001.csv	cc1f771991be21a7bc698cfb1dc8d981c6dfddf9	415562	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/002.csv	13a67d69420998f0bf7954b7d56f0e5557b48cb6	385424	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/003.csv	2f5c08dca8a0486e270a0384237ae83facb7bc99	293591	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/004.csv	1e0642e7764949840e4822beca1c43c1e7417f43	337523	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/005.csv	feb13f3d88b00ede247323d9408f49cca629619e	317009	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/006.csv	276a73c76b0f7b617bc0af9d5a115f5226a0ffe0	342209	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/007.csv	291eb29ca9666b9bfa78a04754457cd2e2dffdcf	355326	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/train/008.csv	5f573fda3be03f843efe4c37fcbd0b678897535a	368775	1	NA	NA	NA	NA
+data/force_unlabeled/circular_ccw/validation/001.csv	d51a6c28004613c50701d7eb0e7d79b7bf04e9dc	352712	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/test/001.csv	a92ba5765985d3db3425f7da4570c6670cda91f8	377260	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/001.csv	e77b326a0376253baf488001562efa3e56637748	389249	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/002.csv	e52908f0a03506a54bec00016043cb61b89914d6	365391	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/003.csv	37919fe08fa94b072aa453c97586dfa4bf7f6232	398722	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/004.csv	e7e34f35b697b494218d9f75abff6074bedb8b4a	334525	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/005.csv	1dbc0cff874e919e1de0cb730674b0de61afb23a	358202	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/006.csv	dfce29a7f09c458ca97f9c6f66171a50e5354387	342391	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/007.csv	a47da02a42097cd512f7806eb87ec7dacf208b02	337067	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/train/008.csv	a4df7be5fcc4f6752f30c537532bf23058e1f1de	372768	1	NA	NA	NA	NA
+data/force_unlabeled/circular_cw/validation/001.csv	674e899b6fe3aa48b73b2bbd961366e7f6180bba	345410	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/test/001.csv	a7589acc5fbf51bb274fe3d0f3fc8c95036a90cc	372424	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/001.csv	d80740ce1683e084f6aa140429637d5f6a40e4f9	489517	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/002.csv	5205cd502b9aa4ffd21b955d6184de5007a7b0be	574215	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/003.csv	3a26d51762db006934f01d857342457882ff952f	329414	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/004.csv	675b3ae78c4e643e2e0dfbd75dff1dddfafb5d20	386388	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/005.csv	1e8489ea3b2e94e07ba9d5ff64c274ac7e99efc5	388040	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/006.csv	126d5adde39b0cfecc299214f20481b103ea9405	406929	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/007.csv	272a073d99151322c702a7ed3ff0fc951010992c	365561	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/train/008.csv	8a726b2d737aec417be2182444588cc3648723b4	389346	1	NA	NA	NA	NA
+data/force_unlabeled/go_up_and_stay_still/validation/001.csv	902fb036507cd7e859fda7cde63b89e4d0a6e8f6	402968	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/test/001.csv	e5848639d75cda0fd45ec5503bd2d7bcc0f0504e	1020930	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/001.csv	c97b6d2d32d97f5f3c749c1619cf90380a633db9	836380	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/002.csv	4706a728386e5dede83df027dc60bd582d4de476	821941	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/003.csv	4d4a7936ae7287a746659c4a820d4dfd68b90248	961692	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/004.csv	817a4b87c40248272e86477f4970854b1a49bd16	901359	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/005.csv	1ab2ef7017a67accafc13fef94314b289e3dbc03	1070189	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/006.csv	ea93b3fc0dadc188a620f4311f390c84e8ccb6b2	941946	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/007.csv	cdf7c1116ed6c6c14845d3954a68b41161a7d6ca	956420	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/train/008.csv	bd9f2d2804ce06ae4d9434458111b87a177cbea3	849895	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor11/validation/001.csv	467b9d4906fee87a5294f1d7bdbcdb229917a357	942472	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/test/001.csv	243862ba4f574e7b814713e224b645195b882012	393374	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/001.csv	899ddc84f5dfd3a89778ab5ef612733017b4b2ba	366385	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/002.csv	bcb07980155a17cabe19fff9b53ab72b6d73fda7	359920	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/003.csv	f602244c8fdb4e6b48b8fe98605905856c3d9639	426475	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/004.csv	6c9b3c766e732ef82759f26d1c8f19f1ddb3e7da	359608	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/005.csv	1e8823093906e0db25093de6dc0f0342000c3119	377691	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/006.csv	5cdc41df34b358bc29984fd5cea3e28731673365	398072	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/007.csv	aafe9d5115045dd3324759ec292309b23de6e825	381746	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/train/008.csv	9676537a68b8237724785e61fdd0c6ba370143bd	338677	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor12/validation/001.csv	935bcb3ffe05d200c6962b9d2b95fb4e14ccc7f1	321392	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/test/001.csv	a2acf27bff7655fead54955df956ee408895555d	471596	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/001.csv	1bdaac7493aae0ef9f2d369fcde55b2c9245060e	588379	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/002.csv	a7e06255f9b45a13a054d5db944f049e24b0fc4a	504281	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/003.csv	22a2b5427a1696d7ba06f21ef2e44f63914f1cec	438156	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/004.csv	7757c7b39f415ce7eed0e40077cf0a1f132a88dc	530551	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/005.csv	3d3b5391d3fd0395e7d437e8c3f6883e97090cc0	498569	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/006.csv	70b480583721566bda81154ad6cf8f363ea7db9b	467341	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/007.csv	bf689dfcf81c2c66e15da55cb26540c4dd9acfbe	458155	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/train/008.csv	ef9d8e3dce59c072c10daca8f8fe5ebf6f3fdb62	459166	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor13/validation/001.csv	61b744ebecf04ca7e7a3f14e696bc6c8c6ca9bc0	451882	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/test/001.csv	87271b20e3caccbda03aee04126a1437d20c9f20	584407	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/001.csv	f6bd269011e78d7c5620f80d6f3f8a66c5791790	712684	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/002.csv	6bfc6fd44494c25206b9aba7a2ca31ca727625e4	583574	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/003.csv	f56531ab1c0dff2f2d0feafd68e5f072ad9d9fd3	675732	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/004.csv	e4bd99b1fba6cd57f19324030e6e794de2f3f292	652951	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/005.csv	a170117ed675a00ddf0c1d50e4c117533ba20e96	617278	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/006.csv	4ed8e11e6ab60bd2f013da297b8088f9b6b82530	691668	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/007.csv	086fefc4705162417360b664fc20470fe26c168a	548453	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/train/008.csv	83014c96d130486b336ca8081ac951b64bb586bd	630251	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor14/validation/001.csv	cc6ffaf27766b197b62e96694e186e6c661c58f0	601899	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/test/001.csv	d0a79b20b8c83c07c36d80514eda85c5545b5c86	301522	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/001.csv	cff7cc50b78ce4b14bff5f062d4a3ba27bbfb81e	336426	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/002.csv	c94ebf597d1a1124e7307ed2bf2d352c364edad0	225054	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/003.csv	e8e0da23b966d05475c8698f5c3579649be020e3	317520	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/004.csv	28258641f107a73228ef8d3992d631a5f6272133	298392	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/005.csv	7de0b8cc04be25ff28db53baf0d6062c8c51f693	258629	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/006.csv	0080377b6a926c866f0f61a4947b0154c44f4c74	291991	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/007.csv	29fc883540711da57f88b61ad727a5a8a72feb21	266817	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/train/008.csv	a6c9f8ccc9bef042133a778b950934277452f200	325487	1	NA	NA	NA	NA
+data/force_unlabeled/joint_sweep_motor15/validation/001.csv	5303bbe0f9f3df22692eaa8d4018085b1918313e	281898	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/test/001.csv	c841a55048fac47beab2fd9fa030732b623454c6	656580	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/001.csv	6ef311043cb1cacdf8881f39a3c0199842bb8fda	588633	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/002.csv	35e8abc0b84dfb5c25be55c2034d3d8aa829a6e9	612923	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/003.csv	e48c1dd3255f11bff0ec552838597b0cf11d544f	617828	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/004.csv	868d3f615ae7f31491af739cef958a2014e39d0f	635594	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/005.csv	72e71655da1ff7ccd4ea15d315de5b933a4ece01	605203	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/006.csv	d5ae1d8ccea999e4a2e97d2cf36adf4704a68f5d	680155	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/007.csv	6ba8ed95894f7a6c1c3a210c8b588e53529534d5	633182	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/train/008.csv	86730c8f1a7986fc58d56aadb20389cfa58fd7cc	665275	1	NA	NA	NA	NA
+data/force_unlabeled/pick_place_empty/validation/001.csv	c9264a301d37be499f56779b500888072e62954a	617961	1	NA	NA	NA	NA
+data/franka/lift_hold/test/200_006.csv	699814736e609192b00311f6b319292ad35b5e3e	1020944	1	NA	NA	NA	NA
+data/franka/lift_hold/test/300_001.csv	3e95c8e4051ce4e5eac4f8e901b362b44d9684c1	1022396	1	NA	NA	NA	NA
+data/franka/lift_hold/test/400_001.csv	0ba90259242baa6f93434b0237a0b8e94b9d4a86	1028040	1	NA	NA	NA	NA
+data/franka/lift_hold/test/500_006.csv	44a2bc81cc72d1071e9e748b6d24f574a134bc0b	1007915	1	NA	NA	NA	NA
+data/franka/lift_hold/test/600_003.csv	3f3de0760fab3d81cbe5e325b0e1affdf75ca3db	1009092	1	NA	NA	NA	NA
+data/franka/lift_hold/train/200_001.csv	0daf76b24f95e53e90766d2eb76df32acb612fab	1035168	1	NA	NA	NA	NA
+data/franka/lift_hold/train/200_002.csv	6e27d50fea79b2688493f99687a6e1f1ae2d36d7	1025556	1	NA	NA	NA	NA
+data/franka/lift_hold/train/200_003.csv	c6cc1467d7ae448f20397bc99378e854e833ef25	1029099	1	NA	NA	NA	NA
+data/franka/lift_hold/train/200_004.csv	f7b59233ebc6d0fa7efc05d9dca8e8f79093027b	1028253	1	NA	NA	NA	NA
+data/franka/lift_hold/train/200_005.csv	b9b1e5efa1f83deba1ef33244e391a1106a97c6a	1026760	1	NA	NA	NA	NA
+data/franka/lift_hold/train/200_007.csv	699814736e609192b00311f6b319292ad35b5e3e	1020944	1	NA	NA	NA	NA
+data/franka/lift_hold/train/300_002.csv	5fdff17ae88a286150997e6962a5440ae921e6a6	1007450	1	NA	NA	NA	NA
+data/franka/lift_hold/train/300_003.csv	f974943c1f12d2e76840cd6a878ed992e2a77e3c	991411	1	NA	NA	NA	NA
+data/franka/lift_hold/train/300_004.csv	2020aca5e3b89ad5a3112d1e1e890ceef0f061fa	1007444	1	NA	NA	NA	NA
+data/franka/lift_hold/train/300_005.csv	f0a112bc3cebc86e9f7f6124ae1ca09981afce54	1017673	1	NA	NA	NA	NA
+data/franka/lift_hold/train/300_006.csv	227ebe56d932d377667a89c8b42de8ecda34f05c	1020060	1	NA	NA	NA	NA
+data/franka/lift_hold/train/300_007.csv	e63c0cc5bf7cda00863a47c60f3d0cb842cbe3bb	1015087	1	NA	NA	NA	NA
+data/franka/lift_hold/train/400_002.csv	c2ced5aad3f46b6a1b14a6b8688b67e093bd6d62	1021872	1	NA	NA	NA	NA
+data/franka/lift_hold/train/400_003.csv	c54082de6ef96c64ec917e98476577364fbaf729	1019808	1	NA	NA	NA	NA
+data/franka/lift_hold/train/400_004.csv	a0d1739da17644ef118188190d43abb83921cba4	1020034	1	NA	NA	NA	NA
+data/franka/lift_hold/train/400_005.csv	c2d926e961c84eb3874d95828cbd65d4de8e447b	1020197	1	NA	NA	NA	NA
+data/franka/lift_hold/train/400_006.csv	15c4ffb6b065595bb73e5db2a5dbef3f538c81b4	1022895	1	NA	NA	NA	NA
+data/franka/lift_hold/train/400_007.csv	7d84cb61b21868be0175024fe02ed4a10f9ad608	1027448	1	NA	NA	NA	NA
+data/franka/lift_hold/train/500_001.csv	fd3d170b1bba4b2127119ea9552a5c561c9a433b	1016884	1	NA	NA	NA	NA
+data/franka/lift_hold/train/500_002.csv	5b39153dbc172785329cde4c153aabb1ccdc48b5	1013456	1	NA	NA	NA	NA
+data/franka/lift_hold/train/500_003.csv	26fce79734018866960fe6f9fe3eb1494f29a33e	1007846	1	NA	NA	NA	NA
+data/franka/lift_hold/train/500_004.csv	43e5769dcc62e2a1436cf9bafd43f332bd4b6a4e	1008396	1	NA	NA	NA	NA
+data/franka/lift_hold/train/500_005.csv	890774ed8ca8acd6dbb4dabc156b7f8c1adbdfac	944732	1	NA	NA	NA	NA
+data/franka/lift_hold/train/500_007.csv	8a66a5ac65c93c17a9bd00c1c672bba016dcab44	1008336	1	NA	NA	NA	NA
+data/franka/lift_hold/train/600_001.csv	30c0dfa92f046d89b00e22cf2150c049cb002120	1008888	1	NA	NA	NA	NA
+data/franka/lift_hold/train/600_002.csv	d6c8499fc00e82d3a08a33a63274c03ec1ab3eb0	1009016	1	NA	NA	NA	NA
+data/franka/lift_hold/train/600_004.csv	75a7bbf8b5385f76fc07bf5aba200450e72a2ee3	1007152	1	NA	NA	NA	NA
+data/franka/lift_hold/train/600_005.csv	1eecff8bc63824db7d9d27872dd182f3fd9444db	1007208	1	NA	NA	NA	NA
+data/franka/lift_hold/train/600_006.csv	1e38d4fab592289fa1cee3c987a768d5f63fd523	1005702	1	NA	NA	NA	NA
+data/franka/lift_hold/train/600_007.csv	9658b6f7c5147788f3b4ae427611595a71b73527	999185	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/test/001.csv	c841a55048fac47beab2fd9fa030732b623454c6	656580	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/001.csv	6ef311043cb1cacdf8881f39a3c0199842bb8fda	588633	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/002.csv	35e8abc0b84dfb5c25be55c2034d3d8aa829a6e9	612923	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/003.csv	e48c1dd3255f11bff0ec552838597b0cf11d544f	617828	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/004.csv	868d3f615ae7f31491af739cef958a2014e39d0f	635594	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/005.csv	72e71655da1ff7ccd4ea15d315de5b933a4ece01	605203	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/006.csv	d5ae1d8ccea999e4a2e97d2cf36adf4704a68f5d	680155	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/007.csv	6ba8ed95894f7a6c1c3a210c8b588e53529534d5	633182	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/train/008.csv	86730c8f1a7986fc58d56aadb20389cfa58fd7cc	665275	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty/validation/001.csv	c9264a301d37be499f56779b500888072e62954a	617961	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/test/001.csv	7506ccbf43d5789a35f4afa64ed4731c3c0f85a9	463089	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/001.csv	199909bb25d8df81343b3af84ae29af202aa250f	474026	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/002.csv	0c457d063badb7569b37a823bc943d5567580286	443390	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/003.csv	94e9e3edbca272cbbe53a057a03523186e0a67f8	493970	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/004.csv	ba92d2865884b97c0774ce9d702053cc022395cf	528944	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/005.csv	2b681ea61156ad0cccf90a92ffed0ae15024a484	496790	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/006.csv	1af1aef9d67e574e08e6da19f7c2741a2ad1c85b	390887	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/007.csv	6f3c86b0d3c2952471e5897fe93b31039c8c8786	442911	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/train/008.csv	cde44d766604082986bec87415889cb8b829034a	418587	1	NA	NA	NA	NA
+data/motor_condition/pick_place_empty_degrade/validation/001.csv	bf8fa4ef64bafb1d4a1fb25145ce3d72aa0038cc	478176	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/test/001.csv	7b6e959d03b160c9f9ed94979942234a18479e73	568657	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/001.csv	e3a251ab3b79c27ac4d43f92125f336f19cab75c	549998	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/002.csv	921bd0f0419bdcaf7c5f4787e47892a2db6b354b	516076	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/003.csv	dcf48e5e546e38d4095a893d17223482a4d0f780	541899	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/004.csv	13c1ee4d9809427b8cc287eabf4356e8a9497bdf	597395	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/005.csv	1fd9933b0ab19ec38d64daf01c2892b2126f86a7	530162	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/006.csv	fe5c3342a6426f80d8cab441691f335a4540f607	573011	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/007.csv	a2b70ec969b13747308d05569215eb70ac2e7830	570773	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/train/008.csv	eb9b17499a4df4f9b42a67e4decd42ad5034cd3b	538639	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g/validation/001.csv	ec1ab71035ebb2b1d17618b703551fe8b9364489	553294	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/test/001.csv	e9b37a3ec52a50ea4b00d1d88039e6839025d703	449982	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/001.csv	cc2b018dcb10d3ffd2fe1083d68bf229e3e732a6	476528	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/002.csv	e031669963d0adebaa8279f7725a81f5f7a4db1f	469746	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/003.csv	4505416efe3c6ab6f30771874c15c28069edf766	450806	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/004.csv	99e2f0672e962e12a147c6e0eaa75e2a83f6bb75	424778	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/005.csv	69e4ea03b531db5e3fb93d74b184c0682b50921b	428672	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/006.csv	26785364c04d4959da04a42ebac03b88f7fb968a	461221	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/007.csv	ef7fbad531967631e107cceda8109657daa4b264	440787	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/train/008.csv	6d29c0220e55f3bed1d9aa04cf47dfa0e338c56d	499967	1	NA	NA	NA	NA
+data/motor_condition/pick_place_object_200g_degrade/validation/001.csv	3a24f3247110e4e07e0403d6b11f248bff8e4989	477404	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/test/001.csv	68294660c365b9f3d7f5784c20cf4969b2a476a7	272326	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/001.csv	a50282c9fe2b802ea25d3b36dde809ad141d59e9	308375	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/002.csv	7673285153bb654aa6f1a7a627c6f2132983be05	268889	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/003.csv	d21ec8269df34e8c2458fcd6c974bfc6e4ea9894	297165	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/004.csv	ea86672805ebaf41099600546c0d4f8efc88a275	249473	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/005.csv	483308d52a475a80e8203c6438d966d129f4593d	275692	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/006.csv	f589d0c91bffd32406bf9f869a819e32a3fb3ae8	252176	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/007.csv	347986baaf7f692db496a0e38c4eb1babe3d23fb	285645	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/train/008.csv	fafdbbfc4c378572b2075b320918400e57b9bd9b	225651	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/200g/validation/001.csv	1e4f487023ef7e3724b5fe39c6421600486fbd9f	264051	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/test/001.csv	8469c8ba39fe1dcea9f8033dfaf20dee44df81b0	281002	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/001.csv	419e1271d9ad554cd8f9220396f18a583379baae	261090	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/002.csv	17a30c7441ed2ae723db71bac3e36e139304072d	265414	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/003.csv	977712b31742a47e84d2e156fe80497dbc51d8e1	312323	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/004.csv	7c975b342672643e4af635fbc085597518437674	245126	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/005.csv	b4a4fda6217266f12002e87b994195c502327fdc	275016	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/006.csv	91fdf5643b0556b957deefd4eb766d1ffec8bdd6	247120	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/007.csv	71293a6eaee00caf1a4b98b61b249346ec777a6f	277192	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/train/008.csv	5b32b259a06e924fb4640b93f0be2937726f0c45	231016	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/300g/validation/001.csv	41e384b08500d405d6fcc666a375ca059963b350	275484	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/test/001.csv	43fd3ad0313ce782c90b061bab44383b695d5443	296769	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/001.csv	f575799dc8a37b11057739ce2e768fa3f293fb97	268490	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/002.csv	d947f142d51ff250606f76265b97fbe5e5b4f86e	280866	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/003.csv	4463c0d9b8393eb0d6b210db50749fa407192a7d	275595	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/004.csv	56055c44ee9f3a204f27ba68294413bf221cc247	274197	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/005.csv	50624c771e067d18a4d8ae63af4501d744199695	277127	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/006.csv	88984966f6e13b100ef4ba05f70e32ae38ce1e03	280062	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/007.csv	c625a47f233fd7cde286ae9d8edaf38e34a69618	282706	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/train/008.csv	e74707bcff8686c39fb49dca48096d33b460f82c	300031	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/400g/validation/001.csv	8e8cfea83496111eae752cd9545adbf9bc519992	297250	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/test/001.csv	2c8143b81ffcb415a9a744f79e4a6abfe4eef009	285937	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/001.csv	e2584053e8aa6ab94df1e78f33267e6563ec4c04	262773	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/002.csv	18c22ff404a1deb8a68b9dbfad8433c951c59346	312697	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/003.csv	4fd57c2344a544b2938dadd6b88adb89d45999d5	253396	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/004.csv	cdaba034c00f7310516223b9209aad03f4e3ec92	268204	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/005.csv	28e31eb728043fe24ea8bd8b66b50d3f67fb6df9	276143	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/006.csv	fe53ea8db9bd7af47e7209ecf48027b24d50ff95	313297	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/007.csv	e644d65c7801356ce7b6f3322b4e236b29248c3d	277806	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/train/008.csv	3b6639a82b4c68e0f11ab30692def2453d6373a0	279135	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/500g/validation/001.csv	76a6f2e94c983a2e20e1c1998660645d3d41860a	303260	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/test/001.csv	5f3004f2e23d947529b9c5783e14aa4339b71fc0	240676	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/001.csv	1541f4d47f38dbaad35af5fe4dc80fc41fdad929	230690	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/002.csv	b873d4108621ac5347718a920a1a6264baa673d2	260736	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/003.csv	792fb7c14b1996a3612ee58ab2006f6c922590bd	253166	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/004.csv	030257cdf7a384d41417ed38f03c0efb35d6e347	263391	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/005.csv	06643d1be67ab6edc3489b66459a712cdc8f943c	241361	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/006.csv	12402ee5f9053c73f850afc1c650955e75e56924	227094	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/007.csv	7f34d334dcac5eab389d03a49ee2b4e1ba8a7b56	246643	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/train/008.csv	81aaf78d33b19d8447548546a68909239be161dd	277678	1	NA	NA	NA	NA
+data/so101/go_up_and_stay_still/empty/validation/001.csv	5c609830d406955a75ad30705a2360c78b75664c	231092	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/test/001.csv	6db03680fcdc4bd9e560159f818f17b2d827743c	191339	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/001.csv	2786ff923c98bc90c891ff9390c4838eb429e87e	192345	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/002.csv	92186ea25b2349e8ea49f8415fdeadd978061a26	205322	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/003.csv	d101980c9db763f50c3604fbb5910f9241a6f1a4	178578	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/004.csv	f30149690a9c0220537b07356ccfcf215a623561	185015	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/005.csv	945f7f30dafae6c985e9e9c2199b207eb39fd0e3	176322	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/006.csv	8cba8b16b284d670bacf4d017eddfb2f40adff55	218229	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/007.csv	6d431195a02fe926095426663af9fca70138ad25	192704	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/train/008.csv	dbf47c03e6ba257b73a952ffe5dd6429868a80b0	204463	1	NA	NA	NA	NA
+data/so101/pick_and_place/200g/validation/001.csv	e4d0d0200f8d3add30707d021f05b847c789540b	191136	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/test/001.csv	b028f54f46021efa69501056d114fb7a6e69a6c6	197455	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/001.csv	2c8c40220166e6d20cc3620b9bb6c59f353e1183	208735	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/002.csv	d2ca398bacf8f29434be63fc11e6cb8f33507bfc	226398	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/003.csv	65e70490b47a7af072075d3bd90dd63110b060bf	207088	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/004.csv	4a3b94f2120ea4d6768cf867363a45ec5cc57a32	203017	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/005.csv	6bca9a0c4d2d87ebcf67250da6bcf9031c246bba	200979	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/006.csv	1443abafc0c65631e8708cf8ecbe2cdde796d69b	191813	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/007.csv	d40bd208ed75e390d63fb3646b12a26af1e91f6f	183830	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/train/008.csv	2e4cb5e24086acdd5543a4777848e63eb90b6a6b	222533	1	NA	NA	NA	NA
+data/so101/pick_and_place/300g/validation/001.csv	b362d5420150613673d2fcd5422f930a02a3c232	189459	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/test/001.csv	793e8546e97e215d4ef032da9dc677482a276cbf	193866	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/001.csv	9b7321d99e72fb220decd31153b9875d7145af99	216123	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/002.csv	6d602d72e4cfab55bcdb106659a51931c462c108	216509	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/003.csv	94fb99dceed28a4b2ff5d422c9c98800e30824a3	212258	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/004.csv	0646b6cd3e1310c9a95316e46916f71202c13bf7	208478	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/005.csv	0f27fe01cc43d3b91443d6d9c196135cd8f7114f	204214	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/006.csv	b400b6cf94a8642c05d210d8e87f23ffc50f7fa0	207828	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/007.csv	9b66933dbd127237495eb829e1f42a3385a34af2	204662	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/train/008.csv	d38ca0d87491b0c946c7b34127b662cf3a5eff64	217366	1	NA	NA	NA	NA
+data/so101/pick_and_place/400g/validation/001.csv	74b70c8b1114f309d1cf6991f00becccfc27317f	209351	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/test/001.csv	af56e756627587c95da6540d5ea31ec4e8e082fa	247861	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/001.csv	e7881f492411a2253a86d2e4e469ad929f687057	278476	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/002.csv	e4e2fa562871d692b93ff06a89773384a37aadc6	252670	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/003.csv	fdb2e19b9b2c6eba38aa5c4a444ab5be89723c05	243986	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/004.csv	028ff19dd302a6ee4e1a9b536f8b59e85ab2d3f7	236861	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/005.csv	1fd1e2de38c3e141f786a37938f3297e9b9bc6ba	243855	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/006.csv	6d453eba749b598e0f03beab548f2d869ba88c81	215171	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/007.csv	8d5e7c3b8ad9e0069017607f48a85170679e3471	208670	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/train/008.csv	df9887d6ab99ee7ed61bda5651baba60be6765a6	244760	1	NA	NA	NA	NA
+data/so101/pick_and_place/500g/validation/001.csv	1972dc03a7ca7820ff49d527307a2ad857667cd8	252138	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/test/001.csv	9d5ffdb86f0101ad7079ecd45eb6560d59c36ce4	202439	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/001.csv	31db7fc14e0a3e1e739ea883f63383337f6247e4	222047	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/002.csv	157e61f2c585327ae48a3764dda21ac90e083dc8	224189	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/003.csv	e7cae166fa18772c1ab7ef991e0f62149c052aea	209450	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/004.csv	ad29bc2b655560323167cbe4afd2c73445be19e3	232265	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/005.csv	932a78c7c34b5285d8a0bcfbda28913af725bd83	215130	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/006.csv	56dc2664b67cbcbaa331eb032adafcc255ac0590	254615	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/007.csv	5ef83db5520e99459bc9c40e232489a5a743ac53	214649	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/train/008.csv	eef1537928f17df530a44f86886169daaebc8455	233902	1	NA	NA	NA	NA
+data/so101/pick_and_place/empty/validation/001.csv	b7707f8718d5aeea52006a6dac7ee34d0191a709	208750	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/test/001.csv	7d40201a6fbf0113fa0ea66abcf270c0a581c163	301060	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/001.csv	edae1ad3142ede90e0f0b078bd7a03a9ed2a735e	362518	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/002.csv	986a9d3fce6b0c47dfe3b87afe425fde707fa35b	461826	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/003.csv	9736a82a030d614f0d6605c1bb43b942e8ecc3d6	284293	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/004.csv	8e70ceb895a58c4fcd8d1bec0ebfb495accb6d5b	331315	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/005.csv	c2fbb40b3b1500001a025ead8251149da827d110	321289	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/006.csv	12fd144818144defb4b5ada693b5f050de4b9062	363281	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/007.csv	46187e5f2510e4fa9c45ca4bac98cc4f3d4c1c56	306988	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/train/008.csv	6e9538f5385e92a45c5f48848c257c915b02914a	335538	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_no_force/validation/001.csv	71f184936ca2b713e26efbac9650b6dc0620fc34	321140	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/test/001.csv	95cf94e8b30b3eba314cdc6701bbbcbfe2e5b61c	428687	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/001.csv	8a9cff228d3a58b5815cb77acd8e87c2e2fbc365	337209	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/002.csv	4c6be92426f44573c6fe308a49d234787215d7f2	320473	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/003.csv	64b08763f44559b28bd71c21779cd56d793e2122	318518	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/004.csv	767093c0a1978bfd66c14a61a3d2faa010ba7a93	360009	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/005.csv	2f2fef367f201f6a827f5bfac982d193261e3633	350957	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/006.csv	17da5822d433aaa119d54b7cf95cbb7785551e60	366959	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/007.csv	b1d8756496d2078701908190f0c29d218bb3f1d1	396167	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/train/008.csv	3376f4ecc4b8b8173ce9e817255e331faaa74b1e	410055	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_200g/validation/001.csv	90c1b6300df17bcd31d8b83b6e872335004ca337	421811	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/test/001.csv	ef83759095e11de7a88b4d331d965138272767c0	349274	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/001.csv	71ecf1a1274bec3957cbd8e534a79977fe9840ce	362478	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/002.csv	89fd016021e1b4bf65c1098ccad43b7a4f7c26f1	393958	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/003.csv	8ee7f99ab7c57007d4a79187eba55ff09c3ec3ac	421393	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/004.csv	c6445f89172771e5ca059bbdef28e8abd473b421	348029	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/005.csv	ba6deb2ae2b5b22f4d3c08c2060a327f6a4dc8c5	296055	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/006.csv	1d29024529366f57702ec8f25bb30a572b2d6687	357767	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/007.csv	546f569a6de5068fd3403dfeec3d2c52ccfef170	332063	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/train/008.csv	35bead04311115f9c480fde3343d0ad3569bac8b	362956	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_300g/validation/001.csv	0f2fbd62353dbaebf31fe6302e91cfbc9db52563	342138	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/test/001.csv	77a978cdf60505e7bc31e02b516522b3116461ee	332026	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/001.csv	9232c025b5291deaff9550665f40a2a205e51a0c	391556	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/002.csv	0a71be9b2700ebeea2a4a3a6bcad6ab673f98109	363896	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/003.csv	e45824389c03f3beed8d8eda8e1a3f014638d7af	381487	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/004.csv	0e16ec3e7ab32fac1c65f6de41480cdb70945b1b	391122	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/005.csv	1c149bffcf8c0e98d94cea5174568dad6751c955	422789	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/006.csv	39befb2ff97c74d75e0488007e49198d220c15e8	370791	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/007.csv	1332e2d3c8e9c277b80f47ff2daca91958e4eb51	317205	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/train/008.csv	656eb6dbc51c8ec9eadf1f5fc0fabf491dd450d3	370070	1	NA	NA	NA	NA
+data/weight/go_up_and_stay_still_with_object_400g/validation/001.csv	5a228f13eee9ce3311caf0498d2defe1afedc46f	403817	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/test/001.csv	96e174bd93ca90a30f4f64d9bb31e26e6723906a	367313	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/001.csv	eb3ab85429972bb4471407decdcf874ec13b5ded	314974	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/002.csv	46793ea42f11abd84cd875bce8583aa9c271a8e4	355745	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/003.csv	5ca775533a470a935a4d5780bef53af67bd375c8	317132	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/004.csv	d0c4ebd1ccc628fe55390259e27f12af09f51700	345470	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/005.csv	2e219712684e4b00af9d0ad6f06a3a53300e16d0	387002	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/006.csv	f44b828e22006e100ae614e25469d7e6f897646e	354869	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/007.csv	8ed3150b41131480d6fd64e89fad44de61db0f3d	358434	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/train/008.csv	20bef810646c383cddf04a33d6abff28eb90e102	350809	1	NA	NA	NA	NA
+data/weight/pick_place_no_force/validation/001.csv	46679cc84fd42f93f55fc61ebe5dca1c628f4d8f	305654	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/test/001.csv	2d39a801364a072d4c4cce7650268491d88b1beb	290393	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/001.csv	7d9170fb5bcb1b7f86b5f9d0e1f4c9953ec3f046	269238	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/002.csv	bc24f9a956257dacfc860467d7a55c80f7df72f9	285320	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/003.csv	b17f8f1ff773460fd743380595f4b92ce0ffb070	315620	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/004.csv	1635868f6af9af0c141b1dca2dffc3927b3137de	333575	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/005.csv	abb514241e0d9c00822c46bac91d90acbb3deee4	296629	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/006.csv	f1434039133b007ab9efb2d5166b3e993d807c54	316786	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/007.csv	53049e1e0eecff0e66b825bb070ab8234c63e010	298124	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/train/008.csv	9a52f58da89c97f80127840c42f4b51878abc0fb	300783	1	NA	NA	NA	NA
+data/weight/pick_place_object_200g/validation/001.csv	54ea5836972d5c62497fba9199ee93426a29beb4	364716	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/test/001.csv	70419ccdb21b57aff35fa8ab2662f23c262a456a	316854	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/001.csv	b55111b8cbd3c65563eadf48db0e2df06e218319	322555	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/002.csv	6c3c828d517b3fa01293cf692ca28e4d187e0345	327696	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/003.csv	90ea0e7ce1555025e2b3dc5fa4a555d053906af1	314998	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/004.csv	251b7f54a093f5208e5239e8a3ce9a94f8fe38ba	320219	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/005.csv	5224519663f293b7dc93b5818af5763dbe843c14	334021	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/006.csv	bde6eef2dbfca5938411c236430768f8dabaa0e0	347103	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/007.csv	a37af105d36ad420cbdec2fbc64d8b819c047f13	303474	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/train/008.csv	252a87215e04e27a41164782364077abb4f683af	314322	1	NA	NA	NA	NA
+data/weight/pick_place_object_300g/validation/001.csv	47bc34f6ef3a83d4ad2c50bc7afa2650a80f47bd	328640	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/test/001.csv	2290cb0679dba4178aa8fb2bef7af779997847cf	333473	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/001.csv	7251a96d025ce60704427137ecfd70a6032d5df8	325889	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/002.csv	6d157b68f26b63fad216482b86e828b327b3e0e8	340018	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/003.csv	686674d0ffea705a41ee05d07f5e8bbc06a356a8	348663	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/004.csv	e5da58cddf612fcc6c290a2192176fcd3bc6710f	349237	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/005.csv	8d8786fb52fe1313d9d53f2324075c00b048fc78	344397	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/006.csv	9edaa9221566840066bc94862361c97a4461b8f6	335610	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/007.csv	7cb36184c7960e93d4227853789cc2317c5d1b20	322252	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/train/008.csv	ba08c8808c062470d85e83da9b61c032af603481	368111	1	NA	NA	NA	NA
+data/weight/pick_place_object_400g/validation/001.csv	22c12c321937e8825c7e27a32fecec37e8b5ec1f	359920	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/test/001.csv	50895028548e6a28baafc0da9099198aa6125c07	304099	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/001.csv	860db392ec34533ac89d4db5aeb4e6b9de0150c3	399046	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/002.csv	408a291deec8edb4bebe143502ac1e2dc1e9c3ed	394259	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/003.csv	c58bb4705930b0a0e5dabf317bb6578c358ce05f	301364	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/004.csv	a1a7245b09fb78a1dd58099bf4b6078d5dcb2f2b	342490	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/005.csv	200fc41a83d1a4f4a1da8acd2714b709fb9d5d96	330200	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/006.csv	9923fbf86a66fee1db679195b450b5476e288b39	404747	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/007.csv	7bd94147caccf53f942e5bba640e62aadfd74148	432005	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/train/008.csv	cf3fa13f1fd53d7e30ec2cd36e2848960424ef85	297277	1	NA	NA	NA	NA
+data/weight/pick_place_object_500g/validation/001.csv	d9985fd812a8f07c561855529e4a67ea22760f88	361999	1	NA	NA	NA	NA
+eval_motor_condition_baselines.py	ea5077b4aa5d3b2f01d6cfa82e1937d8fc1f7748	25497	1	643	4199	NA	NA
+evaluate_actuator.py	77867d02fdcc90c669a624e006d09d8bb8e214db	51138	1	1239	9102	NA	NA
+evaluate_actuator_franka.py	3ea352730b207335d7ed7a750a8d7046a7f21dfd	35460	1	886	5925	NA	NA
+evaluate_actuator_so101.py	4f67398e172747a47da45091202a04ff9f6f47b2	32860	1	849	5754	NA	NA
+infer_actuator.py	efe622994f04be577cc239b7dd5cbc2ab0f3482c	26924	1	624	5579	NA	NA
+models/__init__.py	61b58f8cfc040baaaaa8031e2b8a902e7700962f	4194	1	142	312	NA	NA
+models/base.py	0fee71a07884e6457762819e26a1e484688449c2	6654	1	204	1071	NA	NA
+models/gru.py	aeaf2f7a9b99ea52947b834b3591acdf6ef32ea1	6751	1	186	842	NA	NA
+models/lnn.py	cc8098294b3e433defc65536f651805a1fa149d5	7918	1	211	991	NA	NA
+models/lstm.py	995e4d1c01166340c1cd148a11933f027dc7b676	7790	1	202	1081	NA	NA
+models/mlp.py	b1fb38f39db6a9f2f5388cb3f653717b6124f6dd	2255	1	60	161	NA	NA
+models/transformer.py	56789a798f4a52519e2e63a195a33dc3282b9177	12001	1	327	1520	NA	NA
+render_rollout.py	a34174e935fac3a17e596cd269a7585b2388b130	18605	0	445	3306	NA	NA
+requirements.txt	f743d9827d1cd34840c75f7ed7d5a656eac53d5c	153	1	NA	NA	NA	NA
+robot/LICENSE	56176e869be64e1d991839d0af4e552fd45f6ccb	11347	1	NA	NA	NA	NA
+robot/assets/Plate.stl	d496b76b9debdc4767872e96865bc3fe5faa162f	354484	1	NA	NA	NA	NA
+robot/assets/gripper_left_palm.stl	c3f5a5ab256bbead8d6d71892fdc2d715b0e8fa4	134184	1	NA	NA	NA	NA
+robot/assets/gripper_right_palm.stl	5b906d6ac6b99a1f12a976d76ae2c2e2b1de31fb	135684	1	NA	NA	NA	NA
+robot/assets/link1.stl	3a3a6cf7bc85ac86b90df28cad5472e264590af3	1068884	1	NA	NA	NA	NA
+robot/assets/link2.stl	45aa1bcba61c25ea19f4eb1a2ca70974db6509bd	393384	1	NA	NA	NA	NA
+robot/assets/link3.stl	d336b7662a460be0925539a8531ce318e0ce72b1	920684	1	NA	NA	NA	NA
+robot/assets/link4.stl	65a4136276232c93cddf2dc2c71215fbace11990	781984	1	NA	NA	NA	NA
+robot/assets/link5.stl	37dcdc65505da8516825a749bb7e966abf4f6b47	647984	1	NA	NA	NA	NA
+robot/open_manipulator_x.xml	ac875b28f61db6120029ebfed98e7f71f9d0c764	4127	1	NA	53	joint1,joint2,joint3,joint4,gripper_left_joint,gripper_right_joint	motor,motor,motor,motor,motor
+robot/scene.xml	dd47e016d6398153193d5c01ec42b2716d96a65a	891	1	NA	14	NA	NA
+robot_franka/LICENSE	d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe	10173	1	NA	NA	NA	NA
+robot_franka/README.md	61384389b1e8ca92d93ea3f5292ada2139de4b7f	627	1	NA	NA	NA	NA
+robot_franka/assets/finger_0.obj	104cf631a225dad6a0bdc8f5cf31dc994c75216f	87872	1	NA	NA	NA	NA
+robot_franka/assets/finger_1.obj	31364d4804285e0594878adf0972d543453caff1	64651	1	NA	NA	NA	NA
+robot_franka/assets/hand.stl	4e820902eba7b9d959a2e0cc8091f4b0f09ed77a	10084	1	NA	NA	NA	NA
+robot_franka/assets/hand_0.obj	d211d88e9235bcf0aef55944c0a4dd442e6043bc	9091	1	NA	NA	NA	NA
+robot_franka/assets/hand_1.obj	88e32af1cf1e84c6c1a01506481630393b90b8dc	121863	1	NA	NA	NA	NA
+robot_franka/assets/hand_2.obj	1611d55faf3a901e13e51e499c19d9fff438c7db	596001	1	NA	NA	NA	NA
+robot_franka/assets/hand_3.obj	3fcd6f303523ad716ae56013a9b06acdd8b413d6	902145	1	NA	NA	NA	NA
+robot_franka/assets/hand_4.obj	0b308459702bf47c8e1a17b60486a6f9c6aa77f2	151988	1	NA	NA	NA	NA
+robot_franka/assets/link0.stl	def070c7077c0ddb33bbe16cd6c75f19dd318734	10084	1	NA	NA	NA	NA
+robot_franka/assets/link0_0.obj	49d5e9f85dc38178073cfe0ff0cc007f9e0ea5fc	296497	1	NA	NA	NA	NA
+robot_franka/assets/link0_1.obj	6bce09cfb9561bf387ab052a2ec0d0b514cfa269	103978	1	NA	NA	NA	NA
+robot_franka/assets/link0_10.obj	b1475760a6c8bcd12252f74b55482faaf5202359	343308	1	NA	NA	NA	NA
+robot_franka/assets/link0_11.obj	b4c3117c70af56a581e50a6758c60c2368d211cb	22295	1	NA	NA	NA	NA
+robot_franka/assets/link0_2.obj	33fb68f14f85785ce5399a4a2e806ef30aeda624	590892	1	NA	NA	NA	NA
+robot_franka/assets/link0_3.obj	2960c9116f94d3d71caa28efd2a4928997c8edaf	47588	1	NA	NA	NA	NA
+robot_franka/assets/link0_4.obj	5218f67d8acfc17bf5b66b5d340b87ff557dff73	211200	1	NA	NA	NA	NA
+robot_franka/assets/link0_5.obj	91dd8aff8f2d604d5b19f9d5b4fd9ef90944e740	17023	1	NA	NA	NA	NA
+robot_franka/assets/link0_7.obj	68bcdf9cee7a61b10bd0b64b45cee82adb8da6c9	30699	1	NA	NA	NA	NA
+robot_franka/assets/link0_8.obj	51f418a02bc35ae501e2243ffff81457c2fc85b4	3263194	1	NA	NA	NA	NA
+robot_franka/assets/link0_9.obj	3f809da9d0f0764dfa780b231edf9a0e8f729ce8	105629	1	NA	NA	NA	NA
+robot_franka/assets/link1.obj	f49e713092445a09b81f03552acf9e9d1b43b18e	3274995	1	NA	NA	NA	NA
+robot_franka/assets/link1.stl	426bcf2d7a04e067e01ab198d0ccfef63c6846e8	15084	1	NA	NA	NA	NA
+robot_franka/assets/link2.obj	a1d5d92c7bf6549927ae704fa98cffeb512ad040	3295608	1	NA	NA	NA	NA
+robot_franka/assets/link2.stl	b369f1599a3c1356611716621f998bd8b5a8863b	15084	1	NA	NA	NA	NA
+robot_franka/assets/link3.stl	25162eeedf286d1e27fdd4ba38950ae90678bb0f	15084	1	NA	NA	NA	NA
+robot_franka/assets/link3_0.obj	039065e91d8e92ed12aed91f3540c36c605197b1	3046804	1	NA	NA	NA	NA
+robot_franka/assets/link3_1.obj	6ce40eb74eabd150e7a066198f983baf8e8ed042	65260	1	NA	NA	NA	NA
+robot_franka/assets/link3_2.obj	00f2e27de6e5dbe773f7b056ba722421733bb08e	83591	1	NA	NA	NA	NA
+robot_franka/assets/link3_3.obj	428533ad0c7ba766f46a8ff572527b277c5b3928	457684	1	NA	NA	NA	NA
+robot_franka/assets/link4.stl	76c8c33c3e1e6c184f8c3693b390892c25b179e3	15084	1	NA	NA	NA	NA
+robot_franka/assets/link4_0.obj	d497e1d381adb44779b39d0273d3ee3e27eb2d3a	83486	1	NA	NA	NA	NA
+robot_franka/assets/link4_1.obj	32d853f4dc53639324923eadfd6eca1c0c101350	3148001	1	NA	NA	NA	NA
+robot_franka/assets/link4_2.obj	77b8a6d245b45955ecea73c18c80fffb977f23f6	455522	1	NA	NA	NA	NA
+robot_franka/assets/link4_3.obj	5f46aea8f9520cc60387d94fadc241a544de1ec7	67497	1	NA	NA	NA	NA
+robot_franka/assets/link5_0.obj	b81d9466e2c535ab2c8e1a4d665d3e2d361eedbe	824158	1	NA	NA	NA	NA
+robot_franka/assets/link5_1.obj	902daf327ca4d9388977bdc1f126e40d70945216	63174	1	NA	NA	NA	NA
+robot_franka/assets/link5_2.obj	d598fc55e7da0843f957d664d79a6da3416d68c0	3856621	1	NA	NA	NA	NA
+robot_franka/assets/link5_collision_0.obj	6d6eb5203b88af66dd209f3866755fdaf718b22d	3861	1	NA	NA	NA	NA
+robot_franka/assets/link5_collision_1.obj	2eeeeea1709d0fe8f5232ee81544b1d520f0f5e1	2412	1	NA	NA	NA	NA
+robot_franka/assets/link5_collision_2.obj	6b563bff798a9b4607e3ae7e4e2847f13c0bda0b	3786	1	NA	NA	NA	NA
+robot_franka/assets/link6.stl	2e9594a873f97e572ec68a4e0ab6d65f41f5007e	10084	1	NA	NA	NA	NA
+robot_franka/assets/link6_0.obj	a1816531102045e49d1bb7e533df8eb1dea2e87f	157563	1	NA	NA	NA	NA
+robot_franka/assets/link6_1.obj	7548d77d2984209889c7fa4c4afc36427783d021	27106	1	NA	NA	NA	NA
+robot_franka/assets/link6_10.obj	9ff9ebdc5ce9055b2c2b0abb83de8d3fd6a04b83	368502	1	NA	NA	NA	NA
+robot_franka/assets/link6_11.obj	4fdbfcd4255c063a62f3425ef15ecd03d511978d	32653	1	NA	NA	NA	NA
+robot_franka/assets/link6_12.obj	e5e59fa4b6d69d7f9133f9761456432c928d6902	3894	1	NA	NA	NA	NA
+robot_franka/assets/link6_13.obj	e3e7a2e37284f9c66845b24708b5f3b20216cfd6	3798	1	NA	NA	NA	NA
+robot_franka/assets/link6_14.obj	3a28c781c3de90a5b23c1d78e1faf357888f5ec7	444469	1	NA	NA	NA	NA
+robot_franka/assets/link6_15.obj	154c260c3664c349a83ea86cec2586368544a5c8	668552	1	NA	NA	NA	NA
+robot_franka/assets/link6_16.obj	ef541608c6e1722dc09c3752a06675110fbef7d7	3675358	1	NA	NA	NA	NA
+robot_franka/assets/link6_2.obj	6281d594fdad7ea84c116a2d515eca74fe87711d	9916	1	NA	NA	NA	NA
+robot_franka/assets/link6_3.obj	212943b17bd21713eab8279ad905b8323d366e09	11943	1	NA	NA	NA	NA
+robot_franka/assets/link6_4.obj	17aff9f4a6d4103e35ae723c927a0749eaa67df3	13846	1	NA	NA	NA	NA
+robot_franka/assets/link6_5.obj	af8b5cc59cb1c5c9c22993b7f2481b9e6baf63cb	11841	1	NA	NA	NA	NA
+robot_franka/assets/link6_6.obj	db6f0d570a3f5bbfc52d0e12424f10dd3f79298b	12597	1	NA	NA	NA	NA
+robot_franka/assets/link6_7.obj	eb3a586c82ae32cfb63546b83a0d9142fdb8e9af	4382	1	NA	NA	NA	NA
+robot_franka/assets/link6_8.obj	dc28c6d1d77f68a5796234a9702b6aa8776b5b60	9131	1	NA	NA	NA	NA
+robot_franka/assets/link6_9.obj	56421f8d7f1dbc11460641e60fd419c83442de7b	17616	1	NA	NA	NA	NA
+robot_franka/assets/link7.stl	0532d057507637533d25f4b3ed451f213685a61d	10084	1	NA	NA	NA	NA
+robot_franka/assets/link7_0.obj	f87d32aa31656ceb036a4bedfddba0d9378b1336	1362355	1	NA	NA	NA	NA
+robot_franka/assets/link7_1.obj	762c0a8583367c5450efcfc74007c80d6b25ae14	121358	1	NA	NA	NA	NA
+robot_franka/assets/link7_2.obj	2a35c5f8240c9fa0b163e201b01a458e3af8fa08	208907	1	NA	NA	NA	NA
+robot_franka/assets/link7_3.obj	8ff85cf7722b24050e56cc4af50eeb24d48eb8c8	123684	1	NA	NA	NA	NA
+robot_franka/assets/link7_4.obj	2cdad2df7a5771fc0a1440992a5738ab9613a1d5	85732	1	NA	NA	NA	NA
+robot_franka/assets/link7_5.obj	860d25fc767ed54c5c5ab92981de716a88496dc2	226402	1	NA	NA	NA	NA
+robot_franka/assets/link7_6.obj	9c00fa0369770bbefdcc6e423b7e99e83aa69b77	99900	1	NA	NA	NA	NA
+robot_franka/assets/link7_7.obj	19d7b0f6621e64114fc0ca49f87e8ebeade4d713	792162	1	NA	NA	NA	NA
+robot_franka/panda.xml	0d51ae3a52fdd48d35e22c18f3c3adbdaf2e6cd5	14438	1	NA	230	joint1,joint2,joint3,joint4,joint5,joint6,joint7,finger_joint1,finger_joint2	general,general,general,general,general,general,general,general
+robot_franka/scene.xml	4b322a111cc8ed315e0692c8ca1bb920b03a3abb	865	1	NA	14	NA	NA
+robot_so101/LICENSE	16ed6b59adaa1c13e36ee02dbe13e41ec8812603	11366	1	NA	NA	NA	NA
+robot_so101/README.md	4f128eb0a13df750d9d8d17d124b7191a98ed8d1	1271	1	NA	NA	NA	NA
+robot_so101/assets/base_motor_holder_so101_v1.stl	cac2b8dd98d3d8a6dcdf429b36aaa4b576d82041	1877084	1	NA	NA	NA	NA
+robot_so101/assets/base_so101_v2.stl	ed10aa61d1181f8001c908ee5cae5c4f970ba417	471584	1	NA	NA	NA	NA
+robot_so101/assets/motor_holder_so101_base_v1.stl	9eaf67243a5ffc2dacb3fbd026b4c0620adcdd66	1129384	1	NA	NA	NA	NA
+robot_so101/assets/motor_holder_so101_wrist_v1.stl	d0aa18b15a9cd63f41fa4d48e82df7a3b618c75d	1052184	1	NA	NA	NA	NA
+robot_so101/assets/moving_jaw_so101_v1.stl	7e8736686592072cf34c7f6e2e6e88f8a3ba60bb	1413584	1	NA	NA	NA	NA
+robot_so101/assets/rotation_pitch_so101_v1.stl	5c05dee570623f62c4ab7597d76c7bdea20eacea	883684	1	NA	NA	NA	NA
+robot_so101/assets/sts3215_03a_no_horn_v1.stl	2a89597702f5ec6849b6b1b894c867b35b98ca42	865884	1	NA	NA	NA	NA
+robot_so101/assets/sts3215_03a_v1.stl	fe05403dbfac7a26822b8c8cd0fc3d5288a69fc8	954084	1	NA	NA	NA	NA
+robot_so101/assets/under_arm_so101_v1.stl	480e0583c8bb27ff9affefbebee72b784fb054c8	1975884	1	NA	NA	NA	NA
+robot_so101/assets/upper_arm_so101_v1.stl	9c0f9b275a51f720476e529c92193f4f69d4784c	1303484	1	NA	NA	NA	NA
+robot_so101/assets/waveshare_mounting_plate_so101_v2.stl	4dba1f22b01ab9afef2466872fcb3e1efca89e38	62784	1	NA	NA	NA	NA
+robot_so101/assets/wrist_roll_follower_so101_v1.stl	123ce374ad3efc240e4d7022f31314e59fe4b0c0	1439884	1	NA	NA	NA	NA
+robot_so101/assets/wrist_roll_pitch_so101_v2.stl	ac5172a35e6da3e9fdea21e25803f23cc61e31f1	2699784	1	NA	NA	NA	NA
+robot_so101/so101_new_calib.xml	ee235d7e313a9cd9ab56a98dd707c61c97f1e44a	13921	1	NA	105	shoulder_pan,shoulder_lift,elbow_flex,wrist_flex,wrist_roll,gripper	position,position,position,position,position,position
+robot_so101/so101_torque_scene.xml	48a09a900d9587ac10667b2ab5fd311f930da0bd	14125	1	NA	113	shoulder_pan,shoulder_lift,elbow_flex,wrist_flex,wrist_roll,gripper	motor,motor,motor,motor,motor,motor
+scripts/eval_force_sensor.sh	11b9314d93a9aceba40ba6633665cf3d4a42a5a7	403	1	10	NA	NA	NA
+scripts/eval_franka_lift_hold.sh	81dc6c2fb131fc18019b3b92c809e0411def5dc4	434	1	10	NA	NA	NA
+scripts/eval_lift_hold.sh	df1dd462e85831fb3357808c00543602a609ebf2	388	1	10	NA	NA	NA
+scripts/eval_motor_condition.sh	966d083b55f4cb61ccf6fee99d92eacfc1553f50	418	1	10	NA	NA	NA
+scripts/eval_no_load_no_gripper.sh	00640657fa09d66b653b4cbd94570d8d6a445b81	433	1	10	NA	NA	NA
+scripts/eval_no_load_with_gripper.sh	13711daf87aae05baea6bb4943b72b94cc9671fd	443	1	10	NA	NA	NA
+scripts/eval_pick_place.sh	d0b6ffd0ab2286152f1296d7505e4dc057cdef8b	393	1	10	NA	NA	NA
+scripts/eval_so101_extended.sh	d0b8c657a9609d9461fb5cd058cbc13c354f6ca7	422	1	10	NA	NA	NA
+scripts/eval_so101_weight.sh	1fd27d8791de59d393585d9d53e9afa2a6e7ca64	409	1	10	NA	NA	NA
+scripts/eval_weight_all.sh	f211501c394658d4fc7a22ca16e9ea90541e20da	393	1	10	NA	NA	NA
+scripts/train_force_sensor.sh	8d22e024a883f8234fd9d8074063e7d3b8d2d488	333	1	9	NA	NA	NA
+scripts/train_franka_lift_hold.sh	4f94e4e2aa7f1f2827c98e112b290a8f27ac0c87	341	1	8	NA	NA	NA
+scripts/train_franka_lift_hold_ft1.sh	64aa67d98cdf76e240081fa4e63c7b7626e7edd1	357	1	8	NA	NA	NA
+scripts/train_franka_lift_hold_ft2.sh	716b25c782eaae46190ec78b9011041999c1c885	357	1	8	NA	NA	NA
+scripts/train_lift_hold.sh	646cc3723c4ce97d4f4d4ae1b1c6d2ad3eae9eaf	321	1	9	NA	NA	NA
+scripts/train_motor_condition.sh	4dfcbe0d111997a89f61e67e9e2a2d1a85a75fb4	345	1	9	NA	NA	NA
+scripts/train_no_load_no_gripper.sh	18c01c02d0d400c48a21fb8c7c0eb1e8c3702f18	357	1	9	NA	NA	NA
+scripts/train_no_load_no_gripper_ft.sh	fea65f3737b8e2f0a98b739e10ca1df4dbd348d2	354	1	8	NA	NA	NA
+scripts/train_no_load_with_gripper.sh	194167556a112d0a3c03c43dce912715ac9e2f4f	365	1	9	NA	NA	NA
+scripts/train_pick_place.sh	9d2037ad1494e05ca0195373dd8d4870886bc092	325	1	9	NA	NA	NA
+scripts/train_so101_extended.sh	6db7c5057fe381276acca1a7a64e50cf012556c8	332	1	8	NA	NA	NA
+scripts/train_so101_extended_ft.sh	f38646a33885d870dcb47b13a03d1a2b028eef7c	344	1	8	NA	NA	NA
+scripts/train_so101_weight.sh	bd1d8c0edc9154719e1977cd516fca32780fcfeb	324	1	8	NA	NA	NA
+scripts/train_weight_all.sh	61d20541c43ae79255d213cb0cf824dfb0709219	325	1	9	NA	NA	NA
+scripts/train_weight_all_ft1.sh	e34b3f75cc687d59ed2bb7b4fc51e48c3d32d199	326	1	8	NA	NA	NA
+scripts/train_weight_all_ft2.sh	d81612b18667b02ea4b2091d28461f1e405bdaf5	326	1	8	NA	NA	NA
+train_actuator_diffsim.py	f596964d85cb37ea6124def8d9188fbbe89340e4	147029	1	2619	20374	NA	NA
+train_actuator_diffsim_franka.py	4cc988588c15f19b35de4944aa648332e7dba08e	92574	1	1803	14357	NA	NA
+train_actuator_diffsim_so101.py	77b36d3a1e669c6af9de79c8768fa300fa709443	96208	1	1873	14165	NA	NA

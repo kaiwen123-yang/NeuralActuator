@@ -1,0 +1,34 @@
+{
+  "command": "bash run_wsl.sh all",
+  "exit": 0,
+  "run": "NA-R1-fs5CvLBA",
+  "device": "RTX 5080 Laptop GPU",
+  "os": "Windows WSL2 / Ubuntu 22.04.5",
+  "cuda_driver_max": "13.1",
+  "driver": "592.01",
+  "GPU": 0,
+  "XLA_PYTHON_CLIENT_PREALLOCATE": false,
+  "pip_check": "pass",
+  "selftest": "pass",
+  "test_r1": "pass",
+  "gpu_check": "synchronous GPU matmul 64 x 64 passed",
+  "MJX": "7 groups on GPU",
+  "EGL": "OSMesa not used. EGL + Mesa llvmpipe, offscreen 384x240.",
+  "log_sha256": {
+    "console.log": "f627d68379103d1608efb7d9b7c02622aab8a5231828c3f3578023bb40808379",
+    "gpu_check.txt": "dbc8680aa39b4b08b60616b0bd9589be93ea2448b6382f1aaeb0203414d2a9b2",
+    "environment.txt": "411460776e9fbecce942edc8b0fa379cacaf0808fcf6f57751ecc1fa536df7f9",
+    "egl.log": "2c3e83802b0b71bf53a360b5833fa3cc9bf79efa56c50016666e780b5e7d6cbd",
+    "host-check.log": "b378b6e8827422d9c9eb2c7172fc6ff3836005af200d29104c789e87fd3674b5",
+    "resources.log": "349a554e1deffea6db2c2710741c95603208630a4b3058e8fd231342d1e080d1",
+    "all.log": "22772c28d6212ca4803bcc95f5574134d769b2c4a7b87c3ff570539219c55bd0",
+    "gpu-all.csv": "27c9276b6c5111e837f2c4a0106ac2c3924ab4b26c18516a929f9844f065d0af",
+    "benchmark.log": "2e6889e941de258caf1f7848480073007af297029efcb5b4550b0e6286e4051d"
+  },
+  "notes": [
+    "Optional Warp modules were absent. The original backend was MJX.",
+    "XLA used its wider autotuning search after restrictive hints.",
+    "MJX mesh coplanarity warnings. Original XML was retained and contact disabled by the upstream evaluator.",
+    "First auxiliary download failed with curl 56. Separate retry succeeded and hashes matched."
+  ]
+}

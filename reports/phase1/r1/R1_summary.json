@@ -1,0 +1,24 @@
+{
+  "stage": "R1",
+  "mode": "all",
+  "checked_task_counts": {
+    "weight_all": 9,
+    "force_sensor": 12,
+    "no_load_no_gripper": 8,
+    "no_load_with_gripper": 2,
+    "motor_condition": 4,
+    "so101_weight": 6,
+    "franka_lift_hold": 5
+  },
+  "weight_and_direction_rollout_mae_N": {
+    "xyz_100_N": 0.03217686148388378,
+    "xyz_300_N": 0.12027471205066595,
+    "xyz_600_N": 0.09178226247232246,
+    "z_full_N": 0.30992889582767463,
+    "z_tagged_N": 0.2087540107780153,
+    "six_direction_contact_100_N": 0.3973099042971929,
+    "six_direction_reference_100_N": 0.0012553690620791258
+  },
+  "force_only_frames": 718,
+  "scope": "Artifact checks only. Original-paper and release agreement require separate comparison."
+}

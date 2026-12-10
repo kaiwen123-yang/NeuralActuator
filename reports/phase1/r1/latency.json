@@ -1,0 +1,62 @@
+{
+  "model": "omx_weight_all_ema.pkl",
+  "sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+  "parameters": 1441838,
+  "param_MiB": 5.500175476074219,
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "jax": "0.6.2",
+  "warmup": 30,
+  "repeats": 1000,
+  "history": 8,
+  "features": 36,
+  "results": [
+    {
+      "scope": "model",
+      "batch": 1,
+      "cold_ms": 2958.955021,
+      "mean_ms": 0.549988271,
+      "p50_ms": 0.348591,
+      "p95_ms": 1.4000096499999999,
+      "p99_ms": 1.48282507,
+      "max_ms": 1.543736,
+      "sync_samples_s": 1818.2205925624185,
+      "queued_samples_s": 8168.624190321886
+    },
+    {
+      "scope": "model",
+      "batch": 32,
+      "cold_ms": 2838.009835,
+      "mean_ms": 0.9874378829999999,
+      "p50_ms": 1.3110335,
+      "p95_ms": 1.5842248999999997,
+      "p99_ms": 3.6248767499999994,
+      "max_ms": 5.675784,
+      "sync_samples_s": 32407.10180449903,
+      "queued_samples_s": 190205.66933080813
+    },
+    {
+      "scope": "force_only_step",
+      "batch": 1,
+      "cold_ms": 1451.929921,
+      "mean_ms": 1.151267476,
+      "p50_ms": 1.0613670000000002,
+      "p95_ms": 1.57335615,
+      "p99_ms": 3.065877099999999,
+      "max_ms": 6.818568,
+      "sync_samples_s": 868.6078785743446,
+      "queued_samples_s": 2570.2163443110753
+    }
+  ],
+  "memory": {
+    "num_allocs": 216280,
+    "bytes_in_use": 5851648,
+    "peak_bytes_in_use": 142575872,
+    "largest_alloc_size": 33554432,
+    "bytes_limit": 12820856832,
+    "bytes_reserved": 0,
+    "peak_bytes_reserved": 0,
+    "largest_free_block_bytes": 0,
+    "pool_bytes": 274726912,
+    "peak_pool_bytes": 274726912
+  }
+}
