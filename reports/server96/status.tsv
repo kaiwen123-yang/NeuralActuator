@@ -1,5 +1,5 @@
 code	job	title	table	status	run_id	epoch	events	window	last_test	started	finished	training_exit	evaluation_exit	checkpoint_sha256	metrics
-W1	weight_all	载荷首训	V	training	W1-weight_all-znegww3m	NA	NA	NA	NA	2026-12-11T19:38:29+08:00	NA	NA	NA	NA	NA
+W1	weight_all	载荷首训	V	training	W1-weight_all-znegww3m	9	10	128	NA	2026-12-11T19:38:29+08:00	NA	NA	NA	NA	NA
 W2	weight_all_ft1	载荷第一阶段微调	V	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 W3	weight_all_ft2	载荷第二阶段微调	V	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 W4	no_load_no_gripper_ft	固定夹爪空载微调	III	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
