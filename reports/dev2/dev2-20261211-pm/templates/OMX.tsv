@@ -1,0 +1,161 @@
+trial_id	platform	task	policy	slot	planned_g	bc_history	na_context	action_dim	measured_g	object_id	center_of_mass	contact_height_mm	device_config	tool_config	session	boot_id	clock_map	run_order	prep_pose	command_log	feedback_log	expert_manifest	bc_train_loads_g	pretrain_loads_g	actuator_sha256	normalizer_sha256	frozen_before_sha256	frozen_after_sha256	policy_sha256	policy_seed	config_sha256	actual_action_spec	action_ts_index	prediction_log	force_reference	reference_calibration	force_frame	success_rule_id	hold_time_s	drop_zone_id	start_ns	end_ns	release_ns	success	failure_type	protection_code	protection_ts_ns	intervention	video_id	video_sync	raw_manifest_sha256	inclusion_decision	exclusion_reason	review_id	notes	state
+OMX-LA-01	OMX	lift_hold	position	1	400	8		5																																																unrun
+OMX-LA-02	OMX	lift_hold	position	2	400	8		5																																																unrun
+OMX-LA-03	OMX	lift_hold	position	3	400	8		5																																																unrun
+OMX-LA-04	OMX	lift_hold	position	4	400	8		5																																																unrun
+OMX-LA-05	OMX	lift_hold	position	5	400	8		5																																																unrun
+OMX-LA-06	OMX	lift_hold	position	6	400	8		5																																																unrun
+OMX-LA-07	OMX	lift_hold	position	7	400	8		5																																																unrun
+OMX-LA-08	OMX	lift_hold	position	8	400	8		5																																																unrun
+OMX-LA-09	OMX	lift_hold	position	9	400	8		5																																																unrun
+OMX-LA-10	OMX	lift_hold	position	10	400	8		5																																																unrun
+OMX-LA-11	OMX	lift_hold	position	11	400	8		5																																																unrun
+OMX-LA-12	OMX	lift_hold	position	12	400	8		5																																																unrun
+OMX-LA-13	OMX	lift_hold	position	13	400	8		5																																																unrun
+OMX-LA-14	OMX	lift_hold	position	14	400	8		5																																																unrun
+OMX-LA-15	OMX	lift_hold	position	15	400	8		5																																																unrun
+OMX-LA-16	OMX	lift_hold	position	16	400	8		5																																																unrun
+OMX-LA-17	OMX	lift_hold	position	17	400	8		5																																																unrun
+OMX-LA-18	OMX	lift_hold	position	18	400	8		5																																																unrun
+OMX-LA-19	OMX	lift_hold	position	19	400	8		5																																																unrun
+OMX-LA-20	OMX	lift_hold	position	20	400	8		5																																																unrun
+OMX-LA-21	OMX	lift_hold	position	21	400	8		5																																																unrun
+OMX-LA-22	OMX	lift_hold	position	22	400	8		5																																																unrun
+OMX-LA-23	OMX	lift_hold	position	23	400	8		5																																																unrun
+OMX-LA-24	OMX	lift_hold	position	24	400	8		5																																																unrun
+OMX-LA-25	OMX	lift_hold	position	25	400	8		5																																																unrun
+OMX-LA-26	OMX	lift_hold	position	26	400	8		5																																																unrun
+OMX-LA-27	OMX	lift_hold	position	27	400	8		5																																																unrun
+OMX-LA-28	OMX	lift_hold	position	28	400	8		5																																																unrun
+OMX-LA-29	OMX	lift_hold	position	29	400	8		5																																																unrun
+OMX-LA-30	OMX	lift_hold	position	30	400	8		5																																																unrun
+OMX-LA-31	OMX	lift_hold	position	31	400	8		5																																																unrun
+OMX-LA-32	OMX	lift_hold	position	32	400	8		5																																																unrun
+OMX-LA-33	OMX	lift_hold	position	33	400	8		5																																																unrun
+OMX-LA-34	OMX	lift_hold	position	34	400	8		5																																																unrun
+OMX-LA-35	OMX	lift_hold	position	35	400	8		5																																																unrun
+OMX-LA-36	OMX	lift_hold	position	36	400	8		5																																																unrun
+OMX-LA-37	OMX	lift_hold	position	37	400	8		5																																																unrun
+OMX-LA-38	OMX	lift_hold	position	38	400	8		5																																																unrun
+OMX-LA-39	OMX	lift_hold	position	39	400	8		5																																																unrun
+OMX-LA-40	OMX	lift_hold	position	40	400	8		5																																																unrun
+OMX-LB-01	OMX	lift_hold	position_frozen_force	1	400	8	9	5																																																unrun
+OMX-LB-02	OMX	lift_hold	position_frozen_force	2	400	8	9	5																																																unrun
+OMX-LB-03	OMX	lift_hold	position_frozen_force	3	400	8	9	5																																																unrun
+OMX-LB-04	OMX	lift_hold	position_frozen_force	4	400	8	9	5																																																unrun
+OMX-LB-05	OMX	lift_hold	position_frozen_force	5	400	8	9	5																																																unrun
+OMX-LB-06	OMX	lift_hold	position_frozen_force	6	400	8	9	5																																																unrun
+OMX-LB-07	OMX	lift_hold	position_frozen_force	7	400	8	9	5																																																unrun
+OMX-LB-08	OMX	lift_hold	position_frozen_force	8	400	8	9	5																																																unrun
+OMX-LB-09	OMX	lift_hold	position_frozen_force	9	400	8	9	5																																																unrun
+OMX-LB-10	OMX	lift_hold	position_frozen_force	10	400	8	9	5																																																unrun
+OMX-LB-11	OMX	lift_hold	position_frozen_force	11	400	8	9	5																																																unrun
+OMX-LB-12	OMX	lift_hold	position_frozen_force	12	400	8	9	5																																																unrun
+OMX-LB-13	OMX	lift_hold	position_frozen_force	13	400	8	9	5																																																unrun
+OMX-LB-14	OMX	lift_hold	position_frozen_force	14	400	8	9	5																																																unrun
+OMX-LB-15	OMX	lift_hold	position_frozen_force	15	400	8	9	5																																																unrun
+OMX-LB-16	OMX	lift_hold	position_frozen_force	16	400	8	9	5																																																unrun
+OMX-LB-17	OMX	lift_hold	position_frozen_force	17	400	8	9	5																																																unrun
+OMX-LB-18	OMX	lift_hold	position_frozen_force	18	400	8	9	5																																																unrun
+OMX-LB-19	OMX	lift_hold	position_frozen_force	19	400	8	9	5																																																unrun
+OMX-LB-20	OMX	lift_hold	position_frozen_force	20	400	8	9	5																																																unrun
+OMX-LB-21	OMX	lift_hold	position_frozen_force	21	400	8	9	5																																																unrun
+OMX-LB-22	OMX	lift_hold	position_frozen_force	22	400	8	9	5																																																unrun
+OMX-LB-23	OMX	lift_hold	position_frozen_force	23	400	8	9	5																																																unrun
+OMX-LB-24	OMX	lift_hold	position_frozen_force	24	400	8	9	5																																																unrun
+OMX-LB-25	OMX	lift_hold	position_frozen_force	25	400	8	9	5																																																unrun
+OMX-LB-26	OMX	lift_hold	position_frozen_force	26	400	8	9	5																																																unrun
+OMX-LB-27	OMX	lift_hold	position_frozen_force	27	400	8	9	5																																																unrun
+OMX-LB-28	OMX	lift_hold	position_frozen_force	28	400	8	9	5																																																unrun
+OMX-LB-29	OMX	lift_hold	position_frozen_force	29	400	8	9	5																																																unrun
+OMX-LB-30	OMX	lift_hold	position_frozen_force	30	400	8	9	5																																																unrun
+OMX-LB-31	OMX	lift_hold	position_frozen_force	31	400	8	9	5																																																unrun
+OMX-LB-32	OMX	lift_hold	position_frozen_force	32	400	8	9	5																																																unrun
+OMX-LB-33	OMX	lift_hold	position_frozen_force	33	400	8	9	5																																																unrun
+OMX-LB-34	OMX	lift_hold	position_frozen_force	34	400	8	9	5																																																unrun
+OMX-LB-35	OMX	lift_hold	position_frozen_force	35	400	8	9	5																																																unrun
+OMX-LB-36	OMX	lift_hold	position_frozen_force	36	400	8	9	5																																																unrun
+OMX-LB-37	OMX	lift_hold	position_frozen_force	37	400	8	9	5																																																unrun
+OMX-LB-38	OMX	lift_hold	position_frozen_force	38	400	8	9	5																																																unrun
+OMX-LB-39	OMX	lift_hold	position_frozen_force	39	400	8	9	5																																																unrun
+OMX-LB-40	OMX	lift_hold	position_frozen_force	40	400	8	9	5																																																unrun
+OMX-PA-01	OMX	pick_place	position	1	500	8		5																																																unrun
+OMX-PA-02	OMX	pick_place	position	2	500	8		5																																																unrun
+OMX-PA-03	OMX	pick_place	position	3	500	8		5																																																unrun
+OMX-PA-04	OMX	pick_place	position	4	500	8		5																																																unrun
+OMX-PA-05	OMX	pick_place	position	5	500	8		5																																																unrun
+OMX-PA-06	OMX	pick_place	position	6	500	8		5																																																unrun
+OMX-PA-07	OMX	pick_place	position	7	500	8		5																																																unrun
+OMX-PA-08	OMX	pick_place	position	8	500	8		5																																																unrun
+OMX-PA-09	OMX	pick_place	position	9	500	8		5																																																unrun
+OMX-PA-10	OMX	pick_place	position	10	500	8		5																																																unrun
+OMX-PA-11	OMX	pick_place	position	11	500	8		5																																																unrun
+OMX-PA-12	OMX	pick_place	position	12	500	8		5																																																unrun
+OMX-PA-13	OMX	pick_place	position	13	500	8		5																																																unrun
+OMX-PA-14	OMX	pick_place	position	14	500	8		5																																																unrun
+OMX-PA-15	OMX	pick_place	position	15	500	8		5																																																unrun
+OMX-PA-16	OMX	pick_place	position	16	500	8		5																																																unrun
+OMX-PA-17	OMX	pick_place	position	17	500	8		5																																																unrun
+OMX-PA-18	OMX	pick_place	position	18	500	8		5																																																unrun
+OMX-PA-19	OMX	pick_place	position	19	500	8		5																																																unrun
+OMX-PA-20	OMX	pick_place	position	20	500	8		5																																																unrun
+OMX-PA-21	OMX	pick_place	position	21	500	8		5																																																unrun
+OMX-PA-22	OMX	pick_place	position	22	500	8		5																																																unrun
+OMX-PA-23	OMX	pick_place	position	23	500	8		5																																																unrun
+OMX-PA-24	OMX	pick_place	position	24	500	8		5																																																unrun
+OMX-PA-25	OMX	pick_place	position	25	500	8		5																																																unrun
+OMX-PA-26	OMX	pick_place	position	26	500	8		5																																																unrun
+OMX-PA-27	OMX	pick_place	position	27	500	8		5																																																unrun
+OMX-PA-28	OMX	pick_place	position	28	500	8		5																																																unrun
+OMX-PA-29	OMX	pick_place	position	29	500	8		5																																																unrun
+OMX-PA-30	OMX	pick_place	position	30	500	8		5																																																unrun
+OMX-PA-31	OMX	pick_place	position	31	500	8		5																																																unrun
+OMX-PA-32	OMX	pick_place	position	32	500	8		5																																																unrun
+OMX-PA-33	OMX	pick_place	position	33	500	8		5																																																unrun
+OMX-PA-34	OMX	pick_place	position	34	500	8		5																																																unrun
+OMX-PA-35	OMX	pick_place	position	35	500	8		5																																																unrun
+OMX-PA-36	OMX	pick_place	position	36	500	8		5																																																unrun
+OMX-PA-37	OMX	pick_place	position	37	500	8		5																																																unrun
+OMX-PA-38	OMX	pick_place	position	38	500	8		5																																																unrun
+OMX-PA-39	OMX	pick_place	position	39	500	8		5																																																unrun
+OMX-PA-40	OMX	pick_place	position	40	500	8		5																																																unrun
+OMX-PB-01	OMX	pick_place	position_frozen_force	1	500	8	9	5																																																unrun
+OMX-PB-02	OMX	pick_place	position_frozen_force	2	500	8	9	5																																																unrun
+OMX-PB-03	OMX	pick_place	position_frozen_force	3	500	8	9	5																																																unrun
+OMX-PB-04	OMX	pick_place	position_frozen_force	4	500	8	9	5																																																unrun
+OMX-PB-05	OMX	pick_place	position_frozen_force	5	500	8	9	5																																																unrun
+OMX-PB-06	OMX	pick_place	position_frozen_force	6	500	8	9	5																																																unrun
+OMX-PB-07	OMX	pick_place	position_frozen_force	7	500	8	9	5																																																unrun
+OMX-PB-08	OMX	pick_place	position_frozen_force	8	500	8	9	5																																																unrun
+OMX-PB-09	OMX	pick_place	position_frozen_force	9	500	8	9	5																																																unrun
+OMX-PB-10	OMX	pick_place	position_frozen_force	10	500	8	9	5																																																unrun
+OMX-PB-11	OMX	pick_place	position_frozen_force	11	500	8	9	5																																																unrun
+OMX-PB-12	OMX	pick_place	position_frozen_force	12	500	8	9	5																																																unrun
+OMX-PB-13	OMX	pick_place	position_frozen_force	13	500	8	9	5																																																unrun
+OMX-PB-14	OMX	pick_place	position_frozen_force	14	500	8	9	5																																																unrun
+OMX-PB-15	OMX	pick_place	position_frozen_force	15	500	8	9	5																																																unrun
+OMX-PB-16	OMX	pick_place	position_frozen_force	16	500	8	9	5																																																unrun
+OMX-PB-17	OMX	pick_place	position_frozen_force	17	500	8	9	5																																																unrun
+OMX-PB-18	OMX	pick_place	position_frozen_force	18	500	8	9	5																																																unrun
+OMX-PB-19	OMX	pick_place	position_frozen_force	19	500	8	9	5																																																unrun
+OMX-PB-20	OMX	pick_place	position_frozen_force	20	500	8	9	5																																																unrun
+OMX-PB-21	OMX	pick_place	position_frozen_force	21	500	8	9	5																																																unrun
+OMX-PB-22	OMX	pick_place	position_frozen_force	22	500	8	9	5																																																unrun
+OMX-PB-23	OMX	pick_place	position_frozen_force	23	500	8	9	5																																																unrun
+OMX-PB-24	OMX	pick_place	position_frozen_force	24	500	8	9	5																																																unrun
+OMX-PB-25	OMX	pick_place	position_frozen_force	25	500	8	9	5																																																unrun
+OMX-PB-26	OMX	pick_place	position_frozen_force	26	500	8	9	5																																																unrun
+OMX-PB-27	OMX	pick_place	position_frozen_force	27	500	8	9	5																																																unrun
+OMX-PB-28	OMX	pick_place	position_frozen_force	28	500	8	9	5																																																unrun
+OMX-PB-29	OMX	pick_place	position_frozen_force	29	500	8	9	5																																																unrun
+OMX-PB-30	OMX	pick_place	position_frozen_force	30	500	8	9	5																																																unrun
+OMX-PB-31	OMX	pick_place	position_frozen_force	31	500	8	9	5																																																unrun
+OMX-PB-32	OMX	pick_place	position_frozen_force	32	500	8	9	5																																																unrun
+OMX-PB-33	OMX	pick_place	position_frozen_force	33	500	8	9	5																																																unrun
+OMX-PB-34	OMX	pick_place	position_frozen_force	34	500	8	9	5																																																unrun
+OMX-PB-35	OMX	pick_place	position_frozen_force	35	500	8	9	5																																																unrun
+OMX-PB-36	OMX	pick_place	position_frozen_force	36	500	8	9	5																																																unrun
+OMX-PB-37	OMX	pick_place	position_frozen_force	37	500	8	9	5																																																unrun
+OMX-PB-38	OMX	pick_place	position_frozen_force	38	500	8	9	5																																																unrun
+OMX-PB-39	OMX	pick_place	position_frozen_force	39	500	8	9	5																																																unrun
+OMX-PB-40	OMX	pick_place	position_frozen_force	40	500	8	9	5																																																unrun

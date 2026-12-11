@@ -1,0 +1,13 @@
+name	kind	parent	child	xyz_m	rpy_rad	axis_local	zero_axis_world	lower	upper	mimic	ratio
+world_to_base_link	fixed	world	base_link	0 0 0	0 0 0						NA
+joint1	revolute	base_link	link1	0 0 0.123	0 0 0	0 0 1	0 0 1	-2.6179938	2.6179938		NA
+joint2	revolute	link1	link2	0 0 0	1.5707963 -0.1357866 -3.1415926	0 0 1	-4.996258e-08 1 2.654825e-08	0	3.1415926		NA
+joint3	revolute	link2	link3	0.28503 0 0	0 0 -1.7938494	0 0 1	-4.996258e-08 1 2.654825e-08	-2.9670597	0		NA
+joint4	revolute	link3	link4	-0.02198 -0.25575 0	1.5707963 0 0	0 0 1	0.9961947 7.425352e-08 0.08715575	-2.3561944	2.3561944		NA
+joint5	revolute	link4	link5	0 0 0	-1.5707963 0 0	0 0 1	-4.996258e-08 1 2.654825e-08	-1.5620696	1.5620696		NA
+joint6	revolute	link5	link6	0 -0.0963 0	1.5707963 0 0	0 0 1	0.9961947 7.425352e-08 0.08715575	-2.9670597	2.9670597		NA
+flange_joint	fixed	link6	flange_link	0 0 0	0 0 0						NA
+gripper_base_joint	fixed	flange_link	gripper_base	0 0 0.0045	0 0 0						NA
+gripper	prismatic	gripper_base	gripper_link	0 0 0	0 0 0	0 0 1	0.9961947 7.425352e-08 0.08715575	0	0.1		NA
+gripper_joint1	prismatic	gripper_base	gripper_link1	0 0 0.138	1.5707963 0 0	0 0 1	1.033484e-07 -1 -2.187759e-08	0	0.05	gripper	0.5
+gripper_joint2	prismatic	gripper_base	gripper_link2	0 0 0.138	1.5707963 0 -3.1415926	0 0 -1	5.463323e-08 -1 -7.993412e-08	-0.05	0	gripper	-0.5

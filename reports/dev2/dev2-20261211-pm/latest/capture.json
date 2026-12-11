@@ -1,0 +1,34 @@
+{
+  "snapshot": "R2M-XI-20261211-191052-ksga2nwd",
+  "run": "NA-R2-motor-tqxGtdns",
+  "queue": "motor-queue-B7k07Rw1",
+  "started": "2026-12-11T19:10:52+08:00",
+  "stage": "periodic",
+  "files": {
+    "best_train": {
+      "file": "motor_condition_params_best_train.pkl",
+      "bytes": 11567807,
+      "sha256": "d97defbf3c8d50d1693dce64fb0454e67a24cf7b87aba48e9e70d04b2974c4b5",
+      "source_modified": "2026-12-11T19:01:04.921+08:00",
+      "dual_source_match": true,
+      "copy_verified": true
+    },
+    "best_test": {
+      "file": "motor_condition_params_best_test.pkl",
+      "bytes": 11567807,
+      "sha256": "4010182eb878aca6b57c8e202b6f1eb5f32f086550097fca709a83313cdf190c",
+      "source_modified": "2026-12-11T02:56:13.174+08:00",
+      "dual_source_match": true,
+      "copy_verified": true
+    },
+    "last": {
+      "file": "motor_condition_params_last.pkl",
+      "bytes": 11567807,
+      "sha256": "0d782577a1a1d6af5120713ebb5df379a771df9167138253bf1725cf09c71a78",
+      "source_modified": "2026-12-11T19:10:21.232+08:00",
+      "dual_source_match": true,
+      "copy_verified": true
+    }
+  },
+  "read_verified": "2026-12-11T19:10:53+08:00"
+}

@@ -1,0 +1,195 @@
+{
+  "asof": "2026-12-11T18:49:53+08:00",
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config": "0cdcff7f78b5d2867431378768245de0534813c3da31ce6c42681babc482954b",
+  "run": "NA-R2-motor-tqxGtdns",
+  "queue": "motor-queue-B7k07Rw1",
+  "events": [
+    "2026-12-10T22:35:08+08:00\tmotor\tstart"
+  ],
+  "exit_code": null,
+  "produced": false,
+  "evaluation_logs": false,
+  "completed_evaluations": 0,
+  "train_events": 26254,
+  "last_step": 26253,
+  "first_time": "2026-12-10T22:37:12.187+08:00",
+  "last_time": "2026-12-11T18:49:49.456+08:00",
+  "last_loss": 0.03741266578435898,
+  "last_tau_step": 26253,
+  "missing_train": 0,
+  "nonfinite_train": 0,
+  "latest_complete_test": {
+    "step": 26200,
+    "wall": "2026-12-11T18:47:33.786+08:00",
+    "train": 0.03492246940732002,
+    "val": 727.903076171875,
+    "accuracy": 0.9974318742752075,
+    "console_precision_pct": "99.4",
+    "console_recall_pct": "100.0",
+    "auc": 0.9999995231628418,
+    "J1_deg": 0.2095610499382019,
+    "J2_deg": 0.19188569486141205,
+    "J3_deg": 0.17940272390842438,
+    "J4_deg": 0.19535234570503235,
+    "Grip_mm": 0.06866379827260971,
+    "pick_place_empty_N_2dp": 0.07,
+    "pick_place_object_200g_N_2dp": 0.19,
+    "pick_place_empty_degrade_N_2dp": 0.17,
+    "pick_place_object_200g_degrade_N_2dp": 0.31,
+    "restricted200_N_3dp": "0.314",
+    "position_pass": true,
+    "class_pass": false,
+    "force_pass": false,
+    "all_pass": false
+  },
+  "counts": {
+    "tests": 262,
+    "position": 125,
+    "classification": 133,
+    "both": 80,
+    "force": 0,
+    "unknown_force": 0,
+    "all_pass": 0,
+    "min_restricted200_N_display": 0.31
+  },
+  "first154": {
+    "tests": 154,
+    "position": 21,
+    "classification": 61,
+    "both": 10,
+    "force": 0,
+    "unknown_force": 0,
+    "all_pass": 0,
+    "min_restricted200_N_display": 0.31
+  },
+  "alerts": {
+    "nan": 0,
+    "skipped": 0,
+    "oom": 0,
+    "error": 0
+  },
+  "files": {
+    "train.log": {
+      "bytes": 8438908,
+      "modified": "2026-12-11T18:49:51.961+08:00"
+    },
+    "log.txt": {
+      "bytes": 1788030,
+      "modified": "2026-12-11T18:49:41.946+08:00"
+    },
+    "TensorBoard": {
+      "bytes": 61365383,
+      "modified": "2026-12-11T18:49:51.960+08:00"
+    },
+    "motor.log": {
+      "bytes": 8441348,
+      "modified": "2026-12-11T18:49:51.961+08:00"
+    },
+    "events.tsv": {
+      "bytes": 38,
+      "modified": "2026-12-10T22:35:08.878+08:00"
+    },
+    "motor_condition_params_best_test.pkl": {
+      "bytes": 11567807,
+      "modified": "2026-12-11T02:56:13.174+08:00",
+      "sha256": "4010182eb878aca6b57c8e202b6f1eb5f32f086550097fca709a83313cdf190c"
+    },
+    "motor_condition_params_best_train.pkl": {
+      "bytes": 11567807,
+      "modified": "2026-12-11T18:37:00.911+08:00",
+      "sha256": "cbf83c4c3b548233a0bb680c48a2892e3b4b967df1288871832f3bbce1b407e7"
+    },
+    "motor_condition_params_best_val.pkl": {
+      "bytes": 11567807,
+      "modified": "2026-12-11T02:09:47.194+08:00",
+      "sha256": "0747b4dc1bd9318c5447a4e41a94be18526ac9422343106d66d5489954eb8725"
+    },
+    "motor_condition_params_last.pkl": {
+      "bytes": 11567807,
+      "modified": "2026-12-11T18:47:11.375+08:00",
+      "sha256": "156aca65d35cd80a0dff4473a3c27dd9092720e737accaca506681721a0d6ebc"
+    }
+  },
+  "service": {
+    "Restart": "no",
+    "RuntimeMaxUSec": "infinity",
+    "MainPID": "1650329",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStartTimestamp": "Thu 2026-12-10 22:35:07 CST",
+    "ExecMainStatus": "0",
+    "MemoryCurrent": "3366035456",
+    "MemoryHigh": "9663676416",
+    "MemoryMax": "10737418240",
+    "MemorySwapMax": "268435456",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "processes": {
+    "launcher": {
+      "pid": 1650329,
+      "elapsed_s": 72885,
+      "stat": "Ss",
+      "cpu_pct_lifetime": 0.0,
+      "rss_KiB": 3896,
+      "start_local": "Thu Dec 10 22:35:07 2026"
+    },
+    "serial": {
+      "pid": 1650346,
+      "elapsed_s": 72885,
+      "stat": "S",
+      "cpu_pct_lifetime": 0.0,
+      "rss_KiB": 3888,
+      "start_local": "Thu Dec 10 22:35:07 2026"
+    },
+    "monitor": {
+      "pid": 1650347,
+      "elapsed_s": 72885,
+      "stat": "S",
+      "cpu_pct_lifetime": 0.3,
+      "rss_KiB": 14456,
+      "start_local": "Thu Dec 10 22:35:07 2026"
+    },
+    "observer": {
+      "pid": 1650348,
+      "elapsed_s": 72885,
+      "stat": "S",
+      "cpu_pct_lifetime": 0.0,
+      "rss_KiB": 113252,
+      "start_local": "Thu Dec 10 22:35:07 2026"
+    },
+    "gpu": {
+      "pid": 1650405,
+      "elapsed_s": 72884,
+      "stat": "Sl",
+      "cpu_pct_lifetime": 0.0,
+      "rss_KiB": 21768,
+      "start_local": "Thu Dec 10 22:35:08 2026"
+    },
+    "trainer": {
+      "pid": 1650579,
+      "elapsed_s": 72881,
+      "stat": "Rl",
+      "cpu_pct_lifetime": 100.0,
+      "rss_KiB": 3033568,
+      "start_local": "Thu Dec 10 22:35:11 2026"
+    }
+  },
+  "cgroup_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "total_KiB": {
+    "MemTotal": 16091940,
+    "MemAvailable": 9942056,
+    "SwapTotal": 2097148,
+    "SwapFree": 427960
+  },
+  "last_board": "2026/12/11 18:49:51.411, 100, 4401, 1404, 60.76, 73",
+  "last_process": "2026-12-11T18:49:52+08:00\tmotor_condition\t4378\t2962\t9741\t417"
+}

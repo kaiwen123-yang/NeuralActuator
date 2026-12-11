@@ -1,0 +1,4 @@
+case	task	index_zero	error	p_normal
+best_test-ema	pick_place_empty_degrade	0	FN	0.6977840662002563
+best_test-ema	pick_place_empty_degrade	1	FN	0.5392757654190063
+best_test-ema	pick_place_object_200g_degrade	0	FN	0.6911523938179016

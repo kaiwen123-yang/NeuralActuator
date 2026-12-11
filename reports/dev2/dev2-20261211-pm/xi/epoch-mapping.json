@@ -1,0 +1,23 @@
+{
+  "best_train": {
+    "inferred_zero_based_epoch": 25979,
+    "event": "Loss/Train_Total",
+    "value": 0.01857123151421547,
+    "recorded": "2026-12-11T18:37:00.867+08:00",
+    "mtime_minus_event_s": 0.0433
+  },
+  "best_test": {
+    "inferred_zero_based_epoch": 5600,
+    "event": "Condition/Test_Accuracy_J3",
+    "value": 1.0,
+    "recorded": "2026-12-11T02:56:13.151+08:00",
+    "mtime_minus_event_s": 0.023
+  },
+  "last": {
+    "inferred_zero_based_epoch": 26100,
+    "event": "Loss/Train_Total",
+    "value": 0.04165543243288994,
+    "recorded": "2026-12-11T18:42:32.330+08:00",
+    "mtime_minus_event_s": 0.7823
+  }
+}

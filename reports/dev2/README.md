@@ -1,10 +1,12 @@
 # NeuralActuator 第一阶段 · 第二开发平台
 
-**2026-12-11　[R2-M 三个检查点与 Table XI 复核](motor-xi-20261211/)**　best_train 的 raw 与 EMA 均为 5,062/5,062，分类达到原表和官方发布水平。原始力阈值未通过，训练未停止。
+**2026-12-11 晚间 · [第二平台独立复核](dev2-20261211-pm/)**　原始 R2-M 持续运行。分列冻结模型与常规测试、原始早停和终点验收。已核对 H 版资料与历史记录，提供仅处理文件的工具和表 XIII 两套空表。
+
+**2026-12-11 上午　[R2-M 三个检查点与 Table XI 复核](motor-xi-20261211/)**　best_train 的 raw 与 EMA 均为 5,062/5,062，分类达到原表和官方发布水平。原始力阈值未通过，训练未停止。
 
 **2026-12-10　原生 Ubuntu 已完成 R0、R1 和 21 条直接前向。** R2-W 零基第 2000 轮首次 256 步更新因 GPU 内存不足退出。R2-M 已按用户安排独立启动。当前是阶段性记录，不是第一阶段最终验收。
 
-[最新复核](review-20261210/) · [载荷结果与失败证据](review-20261210/weight-final/) · [工况训练](review-20261210/motor-400/) · [直接前向](review-20261210/direct/) · [实拍与仿真](video/) · [来源与环境](r0/) · [七组复算](r1/) · [每日记录](../../daily/2026-12-10.md)
+[12 月 10 日复核](review-20261210/) · [载荷结果与失败证据](review-20261210/weight-final/) · [工况训练](review-20261210/motor-400/) · [直接前向](review-20261210/direct/) · [实拍与仿真](video/) · [来源与环境](r0/) · [七组复算](r1/) · [每日记录](../../daily/2026-12-10.md)
 
 [完整路线](reproduction/route.md) · [阶段验收](reproduction/acceptance.md) · [逐表清单](reproduction/tables.md) · [问题文档](reproduction/issues.md) · [原始资料](reproduction/sources.md)
 

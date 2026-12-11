@@ -1,0 +1,12 @@
+test_failure_rejected (__main__.ReceiptTest) ... ok
+test_live_queue_rejected (__main__.ReceiptTest) ... ok
+test_missing_receipt_rejected (__main__.ReceiptTest) ... ok
+test_pidfd (__main__.ReceiptTest) ... ok
+test_tampering_rejected (__main__.ReceiptTest) ... ok
+test_unexpected_stage_rejected (__main__.ReceiptTest) ... ok
+test_valid_files (__main__.ReceiptTest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.033s
+
+OK

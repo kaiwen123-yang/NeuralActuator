@@ -1,0 +1,25 @@
+{
+  "initial_head": "2466c99312829ede189e8458c14509305a47cda8",
+  "preflight_index_sha256": "622f7c472dc96d35662f80ef527c121193021d338668a49e4cbcf1680a159ffc",
+  "blobs_verified": 342,
+  "github_main": "44ffc12d3b288c44d6e182362c52f4722054731e",
+  "merge_base": "3554a8920aab04fd163617612570aa161c795651",
+  "start_ahead": 8,
+  "start_behind": 4,
+  "main_only_commits": [
+    "cf42a8bc",
+    "0d769a75",
+    "b345cb4b",
+    "44ffc12d"
+  ],
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "release": "541a93aac4368e73883e86a51f31a7add6bde059",
+  "nad": "88838bce278e381a830a71af83e27dfbb1dac414",
+  "launch_pid": 1650329,
+  "trainer_pid": 1650579,
+  "observer_unit": "na-xi-readback-b7k07rw1.service",
+  "started": "2026-12-11T19:01:14+08:00",
+  "pid": 1650329,
+  "observer": 1767793,
+  "mode": "pidfd"
+}

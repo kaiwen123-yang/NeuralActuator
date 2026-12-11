@@ -1,0 +1,27 @@
+test_01_units (__main__.Check) ... ok
+test_02_sign_conflict (__main__.Check) ... ok
+test_03_state (__main__.Check) ... ok
+test_04_timestamps (__main__.Check) ... ok
+test_05_pairs (__main__.Check) ... ok
+test_06_command (__main__.Check) ... ok
+test_07_nine (__main__.Check) ... ok
+test_08_split (__main__.Check) ... ok
+test_09_gap (__main__.Check) ... ok
+test_10_future (__main__.Check) ... ok
+test_11_proxy (__main__.Check) ... ok
+test_12_missing (__main__.Check) ... ok
+test_13_nan (__main__.Check) ... ok
+test_14_bounds (__main__.Check) ... ok
+test_15_fault (__main__.Check) ... ok
+test_16_stale (__main__.Check) ... ok
+test_17_force (__main__.Check) ... ok
+test_18_bad_tx (__main__.Check) ... ok
+test_19_duplicate (__main__.Check) ... ok
+test_20_invalid (__main__.Check) ... ok
+test_21_cli (__main__.Check) ... ok
+test_22_original_features (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.846s
+
+OK
