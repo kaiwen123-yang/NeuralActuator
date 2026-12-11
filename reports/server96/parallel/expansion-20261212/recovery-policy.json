@@ -1,0 +1,19 @@
+{
+  "authorized_on": "2026-12-12",
+  "source": "explicit user selection in this task",
+  "eligible_interrupted": [
+    "F1",
+    "F2"
+  ],
+  "number_of_new_official_attempts_authorized_per_interrupted_job": 1,
+  "retain_original_run_ids": true,
+  "require_new_run_directories": true,
+  "seed_by_job": {
+    "F1": 0,
+    "F2": 0
+  },
+  "resume_from_checkpoint": false,
+  "S1_numeric_failure": "preserve, no restart in this acceleration batch",
+  "no_timed_automation": true,
+  "diagnostic_and_formal_services_separated": true
+}

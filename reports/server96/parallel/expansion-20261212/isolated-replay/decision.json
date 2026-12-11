@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-12T02:02:52+08:00",
+  "group": "widths-h0kh8kyp",
+  "selected_width": 6,
+  "codes": [
+    "P1",
+    "U1",
+    "U2",
+    "F1",
+    "F2"
+  ],
+  "additional_slots": 5,
+  "formal_admission": false,
+  "setup": {
+    "at": "2026-12-12T01:35:43+08:00",
+    "group": "widths-h0kh8kyp",
+    "incumbent": {
+      "W1": "W1-weight_all-znegww3m"
+    },
+    "codes": [
+      "P1",
+      "U1",
+      "U2",
+      "F1",
+      "F2"
+    ],
+    "cpus": {
+      "P1": "24-27",
+      "U1": "28-31",
+      "U2": "48-51",
+      "F1": "32-39",
+      "F2": "40-47"
+    },
+    "allocation": {
+      "P1": 0.06,
+      "U1": 0.095,
+      "U2": 0.095,
+      "F1": 0.14,
+      "F2": 0.135
+    },
+    "profiles": {
+      "P1": "P1-a4z7x9j1",
+      "U1": "U1-l8nj86ey",
+      "U2": "U2-i8en4fah",
+      "F1": "no_load_no_gripper-o3ko61eh",
+      "F2": "no_load_with_gripper-k6lj9w4z"
+    }
+  },
+  "totals": [
+    {
+      "jobs": 4,
+      "slots": 3,
+      "short_s": 167.0721139907837,
+      "long_s": 157.8444468975067,
+      "total_matched_s": 324.9165608882904,
+      "total_candidate_s": 324.804162979126,
+      "W1_actual_events": 53,
+      "speed_vs_four_on_packet": 1.0
+    },
+    {
+      "jobs": 5,
+      "slots": 4,
+      "short_s": 167.7350823879242,
+      "long_s": 137.0562720298767,
+      "total_matched_s": 304.7913544178009,
+      "total_candidate_s": 304.7138476371765,
+      "W1_actual_events": 51,
+      "speed_vs_four_on_packet": 1.066029453194077
+    },
+    {
+      "jobs": 6,
+      "slots": 5,
+      "short_s": 131.19463419914246,
+      "long_s": 101.46761727333069,
+      "total_matched_s": 232.66225147247314,
+      "total_candidate_s": 232.56720852851868,
+      "W1_actual_events": 37,
+      "speed_vs_four_on_packet": 1.3965160176692097
+    }
+  ],
+  "definition": "Same candidate updates and same minimum epochs per incumbent, two orders, short and longest windows. Excess resident progress is included in the table, not called equal work.",
+  "run_sha256": "c150bf4d0c5f10b4feeeb501451ab9b1349c80c5fcc2bb1d7678bca2fd991b87"
+}

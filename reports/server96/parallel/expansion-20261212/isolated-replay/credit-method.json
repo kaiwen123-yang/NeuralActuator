@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-12T02:02:54+08:00",
+  "reference_periods": [
+    [
+      1797010070.0,
+      1797010378.0
+    ],
+    [
+      1797010403.0,
+      1797010538.0
+    ]
+  ],
+  "reference_median_seconds": {
+    "train": 2.755460023880005,
+    "val": 3.6617889404296875,
+    "test": 61.200987339019775
+  },
+  "reference_interval_counts": {
+    "train": 102,
+    "val": 9,
+    "test": 2
+  },
+  "note": "Estimated catch-up time at W1 alone, using fractional overlap and ordinary/validation/test original event intervals. This is a sensitivity estimate, not an observed end-to-end speedup."
+}
