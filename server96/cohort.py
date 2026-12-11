@@ -7,7 +7,10 @@ PROFILES={'S1':(.28,'24-31'),'F1':(.14,'32-39'),'F2':(.135,'40-47')}
 def mps(query):
     assert os.environ['CUDA_MPS_PIPE_DIRECTORY']==str(ROOT/'mps/pipe')
     assert os.environ['CUDA_MPS_LOG_DIRECTORY']==str(ROOT/'mps/logs')
-    return sp.check_output(['nvidia-cuda-mps-control'],input=query+'\n',text=True,stderr=sp.STDOUT).strip()
+    with (STATE/'private-mps-ui.lock').open('a') as handle:
+        fcntl.flock(handle,fcntl.LOCK_EX)
+        return sp.check_output(['nvidia-cuda-mps-control'],input=query+'\n',text=True,stderr=sp.STDOUT).strip()
+mps.serialized=True
 def servers():
     reply=mps('get_server_list')
     assert all(x.isdigit() for x in reply.split()),reply

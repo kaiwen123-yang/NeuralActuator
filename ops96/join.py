@@ -12,7 +12,8 @@ def serialized_control(query):
     with (STATE/'private-mps-ui.lock').open('a') as f:
         fcntl.flock(f,fcntl.LOCK_EX)
         return _original_control(query)
-cohort.mps=serialized_control
+if not getattr(_original_control,'serialized',False):
+    cohort.mps=serialized_control
 
 def pidfd(pid):
     if hasattr(os,'pidfd_open'):return os.pidfd_open(pid)
