@@ -1,0 +1,53 @@
+{
+  "platform": "D54",
+  "code": "F1",
+  "chain": "R2-F",
+  "title": "固定夹爪空载首训",
+  "table": "III",
+  "job": "no_load_no_gripper",
+  "run_id": null,
+  "created_at": "2026-12-11T20:19:43+08:00",
+  "git": "ffb3b0bcd39fe2a4766857c9611029afdd2db357",
+  "upstream_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+  "dataset_sha256": "e573c6b6bc394f89638d1cb85ca4cbc4c05ef23a9576af9edbf971e75b45becc",
+  "parent": null,
+  "parent_checkpoint_sha256": null,
+  "checkpoint_sha256": null,
+  "selection_rule": "best_test",
+  "parameter_variant": "raw",
+  "epoch": null,
+  "training_exit_code": null,
+  "evaluation_exit_code": null,
+  "metrics_file": null,
+  "training_verified": false,
+  "status": "failed",
+  "seed": 0,
+  "max_epochs": 100000,
+  "batch": 16,
+  "argv": [
+    "bash",
+    "scripts/train_no_load_no_gripper.sh",
+    "0"
+  ],
+  "environment_sha256": "be5be912af967238da302ca8cdd0c7f8688cbb07f7b526d697ee28a6bba22097",
+  "failure_type": "CalledProcessError",
+  "failure_at": "2026-12-11T20:19:43+08:00",
+  "resources_after": {
+    "at": "2026-12-11T20:19:43+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 2,
+    "total_mib": 97887.0,
+    "free_mib": 92250.625,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 4212.73828125,
+    "cgroup_memory_events": "low 0\nhigh 3091749\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 332.8435859680176
+  }
+}

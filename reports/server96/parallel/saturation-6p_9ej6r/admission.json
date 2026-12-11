@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-11T20:22:14+08:00",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "primary_run": "W1-weight_all-znegww3m",
+  "qualified": true,
+  "lanes": [
+    "S1",
+    "F1",
+    "F2"
+  ],
+  "projected_gpu_process_mib": 85662.0,
+  "reserve_after_1gib_overhead": 11201.0,
+  "sum_of_peak_rss_mib": 41992.94,
+  "measured_speed_ratio": {
+    "128": 1.5525928271052156,
+    "320": 1.5595968575496606
+  },
+  "checks": [
+    {
+      "code": "W1",
+      "case": "weight_all-sivpiiil",
+      "attempts": 12,
+      "events_sha256": "e282cdb60fbe3785c47d447389830abc6f95f4836e323609193c6aabd5443270",
+      "receipt_sha256": "afd80b58fe1a76b8ed4005222acd1622040d91f2f8d72e22207678c3780b6a1b",
+      "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+      "exit_code": 0,
+      "max_abs_loss_delta": 4.63674609818554e-09,
+      "all_attempts_within_abs_1e_minus_5": true,
+      "max_accepted_abs_loss_delta": 4.63674609818554e-09,
+      "max_relative_loss_delta": 2.676723678511376e-11,
+      "max_abs_parameter_change_delta": 0.0,
+      "decisions_match": true
+    },
+    {
+      "code": "S1",
+      "case": "force_sensor-8bj8y48s",
+      "attempts": 82,
+      "events_sha256": "82f42101640ed4d3b7a717bda05ea36b87c4efafd9bc969c98838808ea4756a0",
+      "receipt_sha256": "fc3be69791143e2112cd820b2a40f4b89191c718cde286fe0259bca31fe694cf",
+      "config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+      "exit_code": 0,
+      "max_abs_loss_delta": 5.247389263729474e-05,
+      "all_attempts_within_abs_1e_minus_5": false,
+      "max_accepted_abs_loss_delta": 4.624118332685612e-08,
+      "max_relative_loss_delta": 4.850547580194659e-07,
+      "max_abs_parameter_change_delta": 0.0,
+      "decisions_match": true
+    },
+    {
+      "code": "F1",
+      "case": "no_load_no_gripper-o3ko61eh",
+      "attempts": 6,
+      "events_sha256": "76e9e6343e13fb053a471db6f1ec73d5ea906b332a6d7476c4590c202e026ee4",
+      "receipt_sha256": "24075b564e5a8958339f08975668c2e3c9c5a8d4e95433758d361f7ae5490b90",
+      "config_sha256": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+      "exit_code": 0
+    },
+    {
+      "code": "F2",
+      "case": "no_load_with_gripper-k6lj9w4z",
+      "attempts": 29,
+      "events_sha256": "a4ad9f88270f66fc9084775601ba7b09f26c267c40dff03b3f51aebe9a4ab3e1",
+      "receipt_sha256": "695afc41b8a90cd3baef91006d2b16ca0a2aeb65734fe1e14289daf296b442d5",
+      "config_sha256": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad",
+      "exit_code": 0
+    }
+  ],
+  "resource_note": "Independent training jobs. Simultaneous load probes use two W1 replicas and one S1, not formal results."
+}

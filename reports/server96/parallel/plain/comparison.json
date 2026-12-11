@@ -1,0 +1,27 @@
+{
+  "job": "force_sensor",
+  "stage": "diagnostic throughput only",
+  "mode": "independent CUDA contexts",
+  "window": 128,
+  "w1_ordinary_steps": [
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    451
+  ],
+  "w1_solo_s": 1.3981696367263794,
+  "w1_overlap_s": 2.8684486150741577,
+  "s1_calls": 13,
+  "s1_solo_s": 1.518679667264223,
+  "s1_overlap_s": 3.181355925897757,
+  "normalized_total": 0.9647992788390272,
+  "diagnostic_exit_code": -15,
+  "intended_termination": true,
+  "reason": "Ordinary dual process timing complete. No credit for long-window checks or training."
+}

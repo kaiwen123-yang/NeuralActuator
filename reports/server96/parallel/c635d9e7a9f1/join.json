@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-11T20:22:14+08:00",
+  "cohort": "f975fa845e31",
+  "commit": "c2811dc5c1eab61314f9d1b94c84b736a77bedf3",
+  "jobs": [
+    "S1",
+    "F1"
+  ],
+  "reason": "Concurrent control queries failed before either author process existed. Serialize control access."
+}
