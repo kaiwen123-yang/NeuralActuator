@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-11T19:16:42+08:00",
+  "asof": "2026-12-11T19:20:16+08:00",
   "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
   "config": "0cdcff7f78b5d2867431378768245de0534813c3da31ce6c42681babc482954b",
   "run": "NA-R2-motor-tqxGtdns",
@@ -11,43 +11,43 @@
   "produced": false,
   "evaluation_logs": false,
   "completed_evaluations": 0,
-  "train_events": 26832,
-  "last_step": 26831,
+  "train_events": 26906,
+  "last_step": 26905,
   "first_time": "2026-12-10T22:37:12.187+08:00",
-  "last_time": "2026-12-11T19:16:41.838+08:00",
-  "last_loss": 0.051896631717681885,
-  "last_tau_step": 26831,
+  "last_time": "2026-12-11T19:20:13.101+08:00",
+  "last_loss": 0.04752955213189125,
+  "last_tau_step": 26905,
   "missing_train": 0,
   "nonfinite_train": 0,
   "latest_complete_test": {
-    "step": 26800,
-    "wall": "2026-12-11T19:15:22.589+08:00",
-    "train": 0.03354857116937637,
-    "val": 843.2845458984375,
+    "step": 26900,
+    "wall": "2026-12-11T19:20:00.589+08:00",
+    "train": 0.048141349107027054,
+    "val": 908.0642700195312,
     "accuracy": 1.0,
     "console_precision_pct": "100.0",
     "console_recall_pct": "100.0",
     "auc": 1.0,
-    "J1_deg": 0.16856737434864044,
-    "J2_deg": 0.2456253319978714,
-    "J3_deg": 0.2096201330423355,
-    "J4_deg": 0.21948876976966858,
-    "Grip_mm": 0.06296654045581818,
+    "J1_deg": 0.1968173086643219,
+    "J2_deg": 0.3931516110897064,
+    "J3_deg": 0.2556977868080139,
+    "J4_deg": 0.25216972827911377,
+    "Grip_mm": 0.05527660995721817,
     "pick_place_empty_N_2dp": 0.07,
     "pick_place_object_200g_N_2dp": 0.19,
     "pick_place_empty_degrade_N_2dp": 0.16,
     "pick_place_object_200g_degrade_N_2dp": 0.31,
-    "restricted200_N_3dp": "0.314",
+    "restricted200_N_3dp": "0.313",
     "position_pass": true,
     "class_pass": true,
     "force_pass": false,
     "all_pass": false
   },
   "counts": {
-    "tests": 268,
-    "position": 131,
-    "classification": 138,
-    "both": 85,
+    "tests": 269,
+    "position": 132,
+    "classification": 139,
+    "both": 86,
     "force": 0,
     "unknown_force": 0,
     "all_pass": 0,
@@ -71,20 +71,20 @@
   },
   "files": {
     "train.log": {
-      "bytes": 8624465,
-      "modified": "2026-12-11T19:16:41.841+08:00"
+      "bytes": 8648752,
+      "modified": "2026-12-11T19:20:15.604+08:00"
     },
     "log.txt": {
-      "bytes": 1827029,
-      "modified": "2026-12-11T19:16:39.332+08:00"
+      "bytes": 1832266,
+      "modified": "2026-12-11T19:20:00.598+08:00"
     },
     "TensorBoard": {
-      "bytes": 62733790,
-      "modified": "2026-12-11T19:16:41.841+08:00"
+      "bytes": 62914122,
+      "modified": "2026-12-11T19:20:15.604+08:00"
     },
     "motor.log": {
-      "bytes": 8626905,
-      "modified": "2026-12-11T19:16:41.841+08:00"
+      "bytes": 8651192,
+      "modified": "2026-12-11T19:20:15.604+08:00"
     },
     "events.tsv": {
       "bytes": 38,
@@ -107,8 +107,8 @@
     },
     "motor_condition_params_last.pkl": {
       "bytes": 11567807,
-      "modified": "2026-12-11T19:15:00.158+08:00",
-      "sha256": "751ebbd81a563e7099c07180ec1e8638584af5b459e96c50945dce6d359c13c0"
+      "modified": "2026-12-11T19:19:38.222+08:00",
+      "sha256": "a02d92389cf110c9c29b34821e2a409c163d1bd1c0758368700cf5445d1b56c9"
     }
   },
   "service": {
@@ -119,7 +119,7 @@
     "NRestarts": "0",
     "ExecMainStartTimestamp": "Thu 2026-12-10 22:35:07 CST",
     "ExecMainStatus": "0",
-    "MemoryCurrent": "3327062016",
+    "MemoryCurrent": "3327508480",
     "MemoryHigh": "9663676416",
     "MemoryMax": "10737418240",
     "MemorySwapMax": "268435456",
@@ -129,7 +129,7 @@
   "processes": {
     "launcher": {
       "pid": 1650329,
-      "elapsed_s": 74495,
+      "elapsed_s": 74708,
       "stat": "Ss",
       "cpu_pct_lifetime": 0.0,
       "rss_KiB": 3896,
@@ -137,7 +137,7 @@
     },
     "serial": {
       "pid": 1650346,
-      "elapsed_s": 74495,
+      "elapsed_s": 74708,
       "stat": "S",
       "cpu_pct_lifetime": 0.0,
       "rss_KiB": 3888,
@@ -145,7 +145,7 @@
     },
     "monitor": {
       "pid": 1650347,
-      "elapsed_s": 74495,
+      "elapsed_s": 74708,
       "stat": "S",
       "cpu_pct_lifetime": 0.3,
       "rss_KiB": 14456,
@@ -153,7 +153,7 @@
     },
     "observer": {
       "pid": 1650348,
-      "elapsed_s": 74495,
+      "elapsed_s": 74708,
       "stat": "S",
       "cpu_pct_lifetime": 0.0,
       "rss_KiB": 113252,
@@ -161,7 +161,7 @@
     },
     "gpu": {
       "pid": 1650405,
-      "elapsed_s": 74494,
+      "elapsed_s": 74707,
       "stat": "Sl",
       "cpu_pct_lifetime": 0.0,
       "rss_KiB": 21768,
@@ -169,15 +169,15 @@
     },
     "trainer": {
       "pid": 1650579,
-      "elapsed_s": 74491,
+      "elapsed_s": 74704,
       "stat": "Rl",
       "cpu_pct_lifetime": 100.0,
-      "rss_KiB": 2993428,
+      "rss_KiB": 2993376,
       "start_local": "Thu Dec 10 22:35:11 2026"
     }
   },
   "cgroup_bytes": {
-    "memory.current": 3327062016,
+    "memory.current": 3327250432,
     "memory.peak": 7853797376,
     "memory.swap.current": 0
   },
@@ -191,10 +191,10 @@
   },
   "total_KiB": {
     "MemTotal": 16091940,
-    "MemAvailable": 10147036,
+    "MemAvailable": 10161712,
     "SwapTotal": 2097148,
     "SwapFree": 427960
   },
-  "last_board": "2026/12/11 19:16:41.681, 100, 4401, 1404, 61.14, 72",
-  "last_process": "2026-12-11T19:16:41+08:00\tmotor_condition\t4378\t2923\t9943\t417"
+  "last_board": "2026/12/11 19:20:15.742, 100, 4401, 1404, 61.10, 72",
+  "last_process": "2026-12-11T19:20:14+08:00\tmotor_condition\t4378\t2923\t9936\t417"
 }
