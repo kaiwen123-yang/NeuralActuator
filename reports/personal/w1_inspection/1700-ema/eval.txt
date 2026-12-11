@@ -1,0 +1,51 @@
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link2" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link3" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link4" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link5" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+Loading model from $R1/NA-R2-weight-spWRrjM9/code/NeuralActuator/outputs/weight_all_params_best_test.pkl...
+  Using EMA parameters from checkpoint
+  Checkpoint carries feature normalization stats, applying at network input
+Loading MuJoCo model from robot/scene.xml...
+  Set timestep: 0.004250s (data_dt=0.0170s / sim_step_size=4)
+  Solver: NEWTON, contact disabled
+
+Loading task data...
+Skipped CUDA versions constraints check due to the JAX_SKIP_CUDA_CONSTRAINTS_CHECK env var being set.
+  Warming up JIT... $ENV/lib/python3.10/site-packages/jax/_src/ops/scatter.py:108: FutureWarning: scatter inputs have incompatible types: cannot safely cast value from dtype=float64 to dtype=float32 with jax_numpy_dtype_promotion='standard'. In future JAX releases this will result in an error.
+  warnings.warn(
+done
+  [1/9] pick_place_no_force... @893: J1=4.6° J2=4.3° J3=3.9° J4=5.2° Grip=1.4mm Force=0.08N (1.52s)
+  [2/9] pick_place_200g... @696: J1=4.0° J2=4.3° J3=6.0° J4=5.6° Grip=2.2mm Force=0.29N (1.46s)
+  [3/9] pick_place_300g... @755: J1=5.3° J2=6.5° J3=11.4° J4=3.6° Grip=1.5mm Force=0.21N (1.41s)
+  [4/9] pick_place_400g... @788: J1=7.9° J2=9.3° J3=12.7° J4=5.5° Grip=1.8mm Force=0.31N (1.57s)
+  [5/9] pick_place_500g... @718: J1=15.2° J2=12.1° J3=11.5° J4=3.8° Grip=2.0mm Force=0.41N (1.60s)
+  [6/9] go_up_stay_no_force... @730: J1=4.2° J2=16.0° J3=28.9° J4=6.4° Grip=1.6mm Force=0.17N (1.66s)
+  [7/9] go_up_stay_200g... @1020: J1=3.5° J2=3.2° J3=13.1° J4=3.6° Grip=2.3mm Force=0.16N (1.69s)
+  [8/9] go_up_stay_300g... @844: J1=3.0° J2=6.3° J3=21.4° J4=4.9° Grip=2.3mm Force=0.29N (3.15s)
+  [9/9] go_up_stay_400g... @795: J1=2.9° J2=8.4° J3=10.8° J4=4.5° Grip=1.5mm Force=0.44N (1.72s)
+
+================================================================================
+AVERAGE MAE across all tasks (by window size):
+================================================================================
+Window     J1 (deg)   J2 (deg)   J3 (deg)   J4 (deg)   J5 (mm)   
+----------------------------------------------------------------------
+10         0.47       0.51       0.87       0.59       0.56      
+100        4.70       4.29       5.65       3.31       0.84      
+200        4.92       5.87       8.67       4.16       1.07      
+300        4.53       6.81       9.73       4.67       1.37      
+400        4.16       7.13       9.68       4.88       1.47      
+500        4.80       7.61       10.14      4.66       1.52      
+600        5.42       7.87       10.97      4.37       1.64      
+----------------------------------------------------------------------
+Full       5.61       7.82       13.28      4.79       1.84      
+
+Results saved to $WORK/w1-inspection/1700-ema/weight_all_eval.json
+LaTeX table saved to $WORK/w1-inspection/1700-ema/weight_all_eval_table.tex

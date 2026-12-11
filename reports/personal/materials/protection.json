@@ -1,0 +1,28 @@
+{
+  "prior_sha256": "369c01cf0a58a429f4286581bc80fa0a8934ff903a43bd5d1736c7fc4fb1f71b",
+  "post_sha256": "8c3f8ecf3039dc1bbdffaa6e7658dd70b7c1c4caeebd811c07e253693373667b",
+  "prior": 1737,
+  "post": 1738,
+  "same_size_mtime_and_sha256": 1737,
+  "changes_to_old_files": 0,
+  "additional_files": [
+    {
+      "path": "NA-R2-weight-spWRrjM9/test_detail.tsv",
+      "bytes": 169801,
+      "mtime": "2026-12-11T19:04:09.037374+08:00",
+      "sha256": "1f5652290e38c462ea45fb02b81403df3ec2ab958a5e0861c534fc41c4c22bd4",
+      "creator": null,
+      "used_for_acceptance": false,
+      "rows": 19,
+      "columns": 440,
+      "matching_event_fields": 8322,
+      "first_epoch": 100,
+      "last_epoch": 1900,
+      "scalar_stream_sha256": "425623b114a978d308ab6a22f13956bc31ebb15da43c56cc14b84bd0e6385af2"
+    }
+  ],
+  "exclusions": [
+    ".git",
+    "__pycache__"
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "start": "2026-12-11T18:54:37+08:00",
+    "end": "2026-12-11T18:55:16+08:00",
+    "exit": 0,
+    "argv": [
+      "$ENV/bin/python",
+      "evaluate_actuator.py",
+      "--model_path",
+      "$R1/extra_weights/omx_weight_all.pkl",
+      "--config",
+      "$PROJECT/reports/personal/parameter_tracks/internal_ema.yaml",
+      "--output",
+      "$WORK/raw_file/weight_all_eval.json",
+      "--dump_rollout",
+      "$WORK/raw_file/weight_all_rollouts"
+    ],
+    "track": "raw_file.ema_params",
+    "model_sha256": "851befafe0b33e330914eb6c1ad98a8bf26cab75778d7afc4a76ef2c725e12f3",
+    "eval_sha256": "375aa033b41c59c7238c6e057c33768e361d43875c0f2ef31ef2ba528d6a666e",
+    "log_sha256": "15e2d2fcfe2fd2cb18c4d05dda2743c171db37f78a9e7bdd6b4209b5b47eeda0",
+    "result_sha256": "5f16993ae880563f12ba2b1fd6484716388313d9f7076ff816a505f3aea99729"
+  },
+  {
+    "start": "2026-12-11T18:55:16+08:00",
+    "end": "2026-12-11T18:55:54+08:00",
+    "exit": 0,
+    "argv": [
+      "$ENV/bin/python",
+      "evaluate_actuator.py",
+      "--model_path",
+      "$R1/upstream/NeuralActuator/checkpoints/omx_weight_all_ema.pkl",
+      "--config",
+      "$PROJECT/reports/personal/parameter_tracks/internal_ema.yaml",
+      "--output",
+      "$WORK/ema_file/weight_all_eval.json",
+      "--dump_rollout",
+      "$WORK/ema_file/weight_all_rollouts"
+    ],
+    "track": "ema_file.ema_params",
+    "model_sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+    "eval_sha256": "375aa033b41c59c7238c6e057c33768e361d43875c0f2ef31ef2ba528d6a666e",
+    "log_sha256": "805f2bdd7aeefc50b8b7519b61721db99a1c107ba1951d804ba5e50ef9c22b06",
+    "result_sha256": "beec6d505614986c05b585a600b7b4fbb075d69eb98171ec3c62799795226a80"
+  }
+]

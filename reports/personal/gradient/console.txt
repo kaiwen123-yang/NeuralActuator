@@ -1,0 +1,23 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+Loading $SRC/data/weight/pick_place_no_force/train/001.csv...
+  Gripper GT: aperture -11.0--4.3mm -> q -0.0110--0.0043m
+  Found 759 samples with -999 sentinel (no force sensor) -> force_valid=0
+  Loaded 1 trajectories with boundaries: [(0, 759)]
+  Force valid ratio per channel: x=0.0% y=0.0% z=0.0% (759 samples)
+$HOME/research/NA-runs/.na-py310/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$HOME/research/NA-runs/.na-py310/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link2" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$HOME/research/NA-runs/.na-py310/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link3" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$HOME/research/NA-runs/.na-py310/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link4" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$HOME/research/NA-runs/.na-py310/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link5" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+{'H': 64, 'loss': 0.021621332167943347, 'ctrl_l2': 0.53300467724571, 'theta_l2': 1.6607243526713682, 'ctrl_shape': '64x5', 'ctrl_gradient_sha256': 'fa8ff7555743e4791e80aa1e0981560a918610c97b199bbd84a376c18134d3bc', 'theta_gradient_f64_sha256': 'e60d0e83d1cd92dd7c49fc7c74d3cd57fc28094485f4ec11c38b15a7422f229e', 'wall_incl_compile_s': 175.968}
+{'H': 128, 'loss': 0.02133171151434661, 'ctrl_l2': 0.9989207309668802, 'theta_l2': 3.732225399852316, 'ctrl_shape': '128x5', 'ctrl_gradient_sha256': '06fac9e67d267de634ff99ffc5b2aea5dda31d2379eda97eb33bfca9706cbf61', 'theta_gradient_f64_sha256': '28aeae19067fbad334aceedcb7e52ba52cdfc4d00a4f090bfbaf4f53a9df08e0', 'wall_incl_compile_s': 149.919}
+{'H': 256, 'loss': 0.013175670831217484, 'ctrl_l2': 0.5170484042391144, 'theta_l2': 2.4435251751257443, 'ctrl_shape': '256x5', 'ctrl_gradient_sha256': '3d58a3b3c249c8f4c0092fe1585e14c369803c9ff2fa1c639f7258eead8366da', 'theta_gradient_f64_sha256': 'ead21b437979ac348f27c85e4f35ed6456aec22045a5ab9984c59ab45e685cc9', 'wall_incl_compile_s': 153.139}
+{'H': 320, 'loss': 0.01099849375038836, 'ctrl_l2': 0.41947984348159245, 'theta_l2': 2.0156482867431373, 'ctrl_shape': '320x5', 'ctrl_gradient_sha256': '73293909bb8618c48e59aaf485ded1ec72d0450febd32222181e9913a4d2616b', 'theta_gradient_f64_sha256': 'f6a9d577e37e2316da0591646165666d10eef347c8ad42ffca2f3131fd07f744', 'wall_incl_compile_s': 161.112}
+{'H': 500, 'loss': 0.00887829406889764, 'ctrl_l2': 0.2934359046133497, 'theta_l2': 0.6505564532499185, 'ctrl_shape': '500x5', 'ctrl_gradient_sha256': '7972cbdb63710463fa4ecff1e2f24d8335430ab58f21a80dffe42a04a07cdcfd', 'theta_gradient_f64_sha256': '1a383aee76e544c8aacadaabd6268c3b989ce6b23c539a2fd16c2bf74b3663ff', 'wall_incl_compile_s': 172.263}
+Complete. No optimizer steps.

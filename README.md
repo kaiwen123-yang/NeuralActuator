@@ -1,3 +1,11 @@
+# NeuralActuator 个人电脑离线复现
+
+**2026-12-11 个人分支。** [本轮结论与验收](reports/personal/README.md) · [离线交互报告](reports/personal/index.html) · [论文逐表矩阵](reports/personal/matrix.md) · [补充 24 次评估](reports/personal/r3r/README.md) · [三平台只读核验](reports/personal/crosscheck/README.md) · [当日日志](daily/2026-12-11-personal.md)
+
+本分支只做原论文复现。[新增入口](personal/README.md)独立于历史队列。原设备、行为克隆实机、PiPER H 接电脑与 NX、基线冻结均未通过验收。以下内容是 12 月 10 日主分支历史说明，保留原始工作记录。不要在本机启动旧队列、整链训练或 R3-I。
+
+---
+
 # NeuralActuator 复现与 PiPER H 实验
 
 先在 Windows 电脑的 **WSL2** 中用官方数据和模型复现论文。核对离线结果后，连接 PiPER H 做只读采集与实机迁移。最后在 Jetson Orin NX 16GB 上验证同一套模型。

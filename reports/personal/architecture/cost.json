@@ -1,0 +1,10 @@
+{
+  "backend": "cpu",
+  "jax": "0.6.2",
+  "batch": 1,
+  "checkpoint": "omx_weight_all_ema.pkl",
+  "lowered_flops": 24780820.0,
+  "transcendentals": 22695.0,
+  "forward_only": true,
+  "source": "JAX lower().cost_analysis(), CPU graph, no compilation timing"
+}

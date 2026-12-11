@@ -1,0 +1,14 @@
+test_dual_mapping_on_known_label (__main__.PhysicalChecks) ... ok
+test_jacobian_by_kinematic_difference (__main__.PhysicalChecks) ... ok
+test_no_fabricated_parameters (__main__.PhysicalChecks) ... ok
+test_observer_inputs_without_acceleration (__main__.PhysicalChecks) ... ok
+test_rne_cross_check (__main__.PhysicalChecks) ... ok
+test_figure_trial_identification (__main__.ReportChecks) ... ok
+test_missing_results_remain_unknown (__main__.ReportChecks) ... ok
+test_native_granularity (__main__.ReportChecks) ... ok
+test_prefix_metrics (__main__.ReportChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.142s
+
+OK

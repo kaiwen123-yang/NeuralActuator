@@ -1,0 +1,16 @@
+test_bc_loss_and_eq31 (personal.bc.test_reconstruction.BC) ... ok
+test_causal_alignment (personal.bc.test_reconstruction.BC) ... ok
+test_gradient_stops_before_frontend (personal.bc.test_reconstruction.BC) ... ok
+test_refuse_incomplete_training (personal.bc.test_reconstruction.BC) ... ok
+test_reject_missing_command_time_or_bad_hash (personal.bc.test_reconstruction.BC) ... ok
+test_reject_missing_duplicate_nonhardware_trials (personal.bc.test_reconstruction.BC) ... ok
+test_reject_partial_or_leaky_force (personal.bc.test_reconstruction.BC) ... ok
+test_analytical_soft_iou_and_reduction (personal.bc.test_reconstruction.Visual) ... ok
+test_exponential_and_saturation (personal.bc.test_reconstruction.Visual) ... ok
+test_six_frames_need_real_geometry (personal.bc.test_reconstruction.Visual) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.431s
+
+OK
+Skipped CUDA versions constraints check due to the JAX_SKIP_CUDA_CONSTRAINTS_CHECK env var being set.

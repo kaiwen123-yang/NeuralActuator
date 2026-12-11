@@ -1,0 +1,61 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+Loading model from $R1/extra_weights/so101_weight_extended.pkl...
+  Checkpoint carries feature normalization stats, applying at network input
+Loading MuJoCo model from robot_so101/so101_torque_scene.xml...
+  Set timestep: 0.003210s (data_dt=0.0160s / sim_step_size=5)
+  Solver: NEWTON, contact disabled (aligned with training)
+
+Loading task data...
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "sts3215_03a_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "motor_holder_so101_base_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "rotation_pitch_so101_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "upper_arm_so101_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "under_arm_so101_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "motor_holder_so101_wrist_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "sts3215_03a_no_horn_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "wrist_roll_pitch_so101_v2" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "wrist_roll_follower_so101_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "moving_jaw_so101_v1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+  Warming up JIT... 2026-12-11 18:51:32.536408: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:32.536469: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:32.536503: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:32.536508: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:32.536513: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:32.536518: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:32.536524: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+done
+  [1/10] go_up_and_stay_still_empty... @663: J1=1.0° J2=0.8° J3=0.5° J4=0.8° J5=0.5° J6=0.8° Force=0.00N (1.55s)
+  [2/10] go_up_and_stay_still_200g... @735: J1=0.7° J2=1.4° J3=1.9° J4=1.9° J5=1.5° J6=0.9° Force=0.14N (1.56s)
+  [3/10] go_up_and_stay_still_300g... @757: J1=0.5° J2=2.0° J3=0.8° J4=0.7° J5=1.1° J6=0.8° Force=0.22N (1.54s)
+  [4/10] go_up_and_stay_still_400g... @795: J1=1.4° J2=1.4° J3=1.4° J4=0.9° J5=1.5° J6=0.5° Force=0.42N (1.64s)
+  [5/10] go_up_and_stay_still_500g... @771: J1=0.5° J2=0.9° J3=0.7° J4=0.8° J5=1.4° J6=1.4° Force=0.49N (3.60s)
+  [6/10] pick_and_place_empty... @558: J1=0.9° J2=0.7° J3=1.0° J4=0.7° J5=1.0° J6=1.0° Force=0.00N (1.54s)
+  [7/10] pick_and_place_200g... @523: J1=0.9° J2=1.3° J3=0.8° J4=1.0° J5=0.9° J6=1.7° Force=0.22N (1.92s)
+  [8/10] pick_and_place_300g... @538: J1=0.9° J2=1.0° J3=0.8° J4=0.8° J5=0.8° J6=1.7° Force=0.47N (1.73s)
+  [9/10] pick_and_place_400g... @528: J1=0.6° J2=0.8° J3=1.7° J4=1.4° J5=1.0° J6=1.1° Force=0.37N (2.18s)
+  [10/10] pick_and_place_500g... @681: J1=0.8° J2=0.5° J3=0.7° J4=1.0° J5=0.9° J6=1.1° Force=0.24N (2.51s)
+
+==========================================================================================
+AVERAGE MAE across all tasks (by window size):
+==========================================================================================
+Window     J1 (deg)   J2 (deg)   J3 (deg)   J4 (deg)   J5 (deg)   J6 (deg)  Force (N) 
+------------------------------------------------------------------------------------------
+100        0.71       1.12       0.92       1.20       1.01       1.05      0.14      
+300        0.78       1.16       1.03       1.17       0.95       0.97      0.25      
+500        0.80       1.16       0.99       1.00       1.05       1.04      0.27      
+------------------------------------------------------------------------------------------
+Full       0.81       1.08       1.03       1.00       1.07       1.10      0.26      
+
+Results saved to $WORK/so101_extended/so101_extended_eval.json
+LaTeX table saved to $WORK/so101_extended/so101_extended_eval_table.tex

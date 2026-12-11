@@ -1,0 +1,95 @@
+{
+  "code": {
+    "pinned": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "later": "541a93aac4368e73883e86a51f31a7add6bde059",
+    "pinned_files": 694,
+    "later_files": 775,
+    "text_files_scanned": {
+      "3926da3d8631fbe7d7f42ac6f6d116608a001d03": 87,
+      "541a93aac4368e73883e86a51f31a7add6bde059": 117
+    },
+    "query": "imitation|behavio[u]?r[ _-]?clon|visual.supervision|silhouette|SAM3|VGGT|L_BC|EasyHeC|expert.demo|\\bBC.policy",
+    "matching_files": [],
+    "identical_csv_count": 485
+  },
+  "release": {
+    "project_page": "https://frank-zy-dou.github.io/projects/NeuralActuator/index.html",
+    "page_sha256": "edf3ba613ae95540b5432280d139f0a39cad78f13841bb9272c24fcdbe2de672",
+    "code_links": [
+      "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/NeuralActuator"
+    ],
+    "github_release": "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/releases/tag/neuralactuator-weights-v1.0",
+    "github_weights": {
+      "franka_lift_hold.pkl": "sha256:0894168cac986744b76d7d4e19d1995401cff4579aff63f49c54f7de447d64dd",
+      "mjwarp_omx_explicit_s0.pkl": "sha256:1cdff9eacea22affdc39d6212504625a1584e36f3b2ff3aa84f0faf4c5c37d50",
+      "mjwarp_omx_explicit_s0.pt": "sha256:366a9083e36feb28d668d4c4dd69d4cd0d636e71ad8263d9751a66818509136d",
+      "mjwarp_omx_explicit_s1.pkl": "sha256:72660138a3670f33859ceb9baec459e04979a2a75a6a989f6dd77a8092f4d647",
+      "mjwarp_omx_explicit_s1.pt": "sha256:9b41ef6d148d48f5006540ae278784619072ae44b61452f723b777340d42cc13",
+      "mjwarp_omx_explicit_s2.pkl": "sha256:e5e8a1f80aa9c1404988f2ea5de27deb7774a44829032d896c6b6fa61706f884",
+      "mjwarp_omx_explicit_s2.pt": "sha256:4a2d7a63f57ba5d3274bf4f3ad73af8b9738e9e8cc851345d5dbb97389ba0f27",
+      "mjwarp_omx_implicit_s0.pkl": "sha256:c83d66d751138b251f982b8fbc4e44594c41e81b142e04665598a63834d6d29e",
+      "mjwarp_omx_implicit_s0.pt": "sha256:69110a8fae00bc01580a8fb762a35cc0143c5348efe22f63e62c93196a663811",
+      "mjwarp_omx_implicit_s1.pkl": "sha256:18b2e790508da2686c93a2f1c6c0805ce5d55aa3c47746ff7cb7a476c7b27c94",
+      "mjwarp_omx_implicit_s1.pt": "sha256:78516e2db55337316394631f622e446fd0b9ccbec48173beb72d9ca29f0dda5b",
+      "mjwarp_omx_implicit_s2.pkl": "sha256:aea706da0d8ecdf385568e5bdf664d3fb3e76272f3399aceccae18bb6fc123e6",
+      "mjwarp_omx_implicit_s2.pt": "sha256:ae632f38a0c35b1db7831aa2916069ebde0df37502bf19d55aeb3b93ff1aa9d5",
+      "omx_force_sensor.pkl": "sha256:edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+      "omx_motor_condition.pkl": "sha256:1a4886b324fc51d0867dd5156599c03a373d6df03f02e2f089c285c64d67a291",
+      "omx_newton_explicit_seed0.pt": "sha256:1a8eae7436073730a649c45f7d1187e4e71cd8b5cf339aaf291c249f41b22294",
+      "omx_newton_explicit_seed0_flax.pkl": "sha256:9367b9b1c832382adeaaed28f83a5030be749c2d749dbd85000d498d2671ae9e",
+      "omx_newton_explicit_seed1.pt": "sha256:8288bd76c5c565f032fd0c6f584424fa0d1cc8580788fe20d30c196196e3eedb",
+      "omx_newton_explicit_seed1_flax.pkl": "sha256:d4201c09332300bc6b3344016981745026c7431805f86ab891be5d9a6e44750f",
+      "omx_newton_explicit_seed2.pt": "sha256:c3e088a77d2a8f129716945c8cd1ee7a0335daa91bc75aef0999f55a10151c9b",
+      "omx_newton_explicit_seed2_flax.pkl": "sha256:fbf630db2ce2b7b91218cb74bf9c3fb06c63ee25d2afb47f96b1e6f92954840c",
+      "omx_newton_implicit_seed0.pt": "sha256:e22cf94a927ed4476c66775600577ed9a19b02d046772df9f8defeabc5fdd6d1",
+      "omx_newton_implicit_seed0_flax.pkl": "sha256:9f2cee6db6415924e887ad0e1b3aa980954205de90094ba62ac27df953e9c701",
+      "omx_newton_implicit_seed1.pt": "sha256:1d9c20927c472ee0b78223fe7ef84690aec82b020283b36825dbe522eed82e9a",
+      "omx_newton_implicit_seed1_flax.pkl": "sha256:a95b5bc94776dd92e6b71854cc6249e7231a8b02db3d46fc3ce10e93d6310c3d",
+      "omx_newton_implicit_seed2.pt": "sha256:c728dade3f9d77d6cc8cc57467ac2f6d9046fbfdbbe4e009cb751cd91cb46709",
+      "omx_newton_implicit_seed2_flax.pkl": "sha256:267c035b068fca81d23bf637945a7f3a3be1bab45056119a9d28dfecedc4edf5",
+      "omx_no_load_no_gripper.pkl": "sha256:4c5426ea22c1d46c1aad12cd094e0614540934f2d6445940118519372e6c8848",
+      "omx_no_load_with_gripper.pkl": "sha256:ad5a99e6373b1b341b649425134dde1f1dbb3e8d754a98054805842b021f2d62",
+      "omx_pick_place.pkl": "sha256:ab62e141700fa67230170f758a79dc15ef24ff264d8669ba61a3b0d745c30acd",
+      "omx_weight_all.pkl": "sha256:851befafe0b33e330914eb6c1ad98a8bf26cab75778d7afc4a76ef2c725e12f3",
+      "omx_weight_all_ema.pkl": "sha256:e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+      "so101_weight.pkl": "sha256:3389cf2f41bf2e97e3ebb59cf7439a7da87308006696d922d700cc2b46d3f1f6",
+      "so101_weight_extended.pkl": "sha256:42ddb7d96faa6fd36da820e78dedfa0fc3a59a9871115bbde3f2b0e26663eacf",
+      "so101_weight_residual.pkl": "sha256:e81e86a2a2f190e6163157ea0ac4232f9388070aad0dd0a355f10772ca76096d"
+    },
+    "hf_nad_sha": "88838bce278e381a830a71af83e27dfbb1dac414",
+    "hf_model_sha": "cd58d48d465450ffb734ed8ba22e48266ccdb2f2",
+    "hf_nad_formats": {
+      "": 1,
+      ".md": 1,
+      ".csv": 485,
+      ".parquet": 8,
+      ".mp4": 430
+    },
+    "hf_nad_paths_with_100g": [],
+    "hf_checkpoints": [
+      "franka_lift_hold.pkl",
+      "omx_force_sensor.pkl",
+      "omx_motor_condition.pkl",
+      "omx_no_load_no_gripper.pkl",
+      "omx_no_load_with_gripper.pkl",
+      "omx_pick_place.pkl",
+      "omx_weight_all.pkl",
+      "omx_weight_all_ema.pkl",
+      "so101_weight.pkl",
+      "so101_weight_extended.pkl",
+      "so101_weight_residual.pkl"
+    ]
+  },
+  "visual": {
+    "clips_checked": 9,
+    "video_minus_csv_range_s": [
+      -1.1648396650950117,
+      8.756070931752522
+    ],
+    "appendix_C_sequence_identified": false,
+    "masks_verified": false,
+    "joint_refinement_run": false,
+    "soft_iou": null,
+    "runtime_s": null
+  }
+}

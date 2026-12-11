@@ -1,0 +1,20 @@
+{
+  "image": "https://arxiv.org/html/2607.11734v2/Figs/fig_motor_condition.png",
+  "image_sha256": "382f2bca6cab630a65161bf3a93f49bcf227f3504c2917618eff11a3a98e8d7c",
+  "files": 40,
+  "unique_goal_pos3": 40,
+  "unique_goal_pos1_5": 40,
+  "duration_ge_25s": 8,
+  "spans_both_half_radian_ticks": 0,
+  "held_out_files": 4,
+  "omx_files_scanned": 350,
+  "duration_and_range_candidates": [
+    {
+      "file": "data/force_unlabeled/backward_forward/train/003.csv",
+      "duration_s": 26.259490489959717,
+      "q3_min": -1.1336166389911784,
+      "q3_max": 1.2793454356138605,
+      "transitions": 1
+    }
+  ]
+}

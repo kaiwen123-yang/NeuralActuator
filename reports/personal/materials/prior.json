@@ -1,0 +1,20 @@
+{
+  "r1": 46,
+  "steps": 38544,
+  "windows": 212,
+  "r1_d": 21,
+  "measured_steps": 15037,
+  "artifacts_and_csv_match": true,
+  "log_hashes": {
+    "console.log": true,
+    "gpu_check.txt": true,
+    "environment.txt": true,
+    "egl.log": true,
+    "host-check.log": true,
+    "resources.log": true,
+    "all.log": true,
+    "gpu-all.csv": true,
+    "benchmark.log": true
+  },
+  "previous_1737": "369c01cf0a58a429f4286581bc80fa0a8934ff903a43bd5d1736c7fc4fb1f71b"
+}

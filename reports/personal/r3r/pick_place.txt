@@ -1,0 +1,49 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+Loading model from $R1/extra_weights/omx_pick_place.pkl...
+  Checkpoint carries feature normalization stats, applying at network input
+Loading MuJoCo model from robot/scene.xml...
+  Set timestep: 0.004250s (data_dt=0.0170s / sim_step_size=4)
+  Solver: NEWTON, contact disabled
+
+Loading task data...
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link2" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link3" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link4" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+$ENV/lib/python3.10/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link5" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+  Warming up JIT... 2026-12-11 18:51:05.399007: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:05.399055: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:05.399059: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:05.399065: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:05.399070: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+2026-12-11 18:51:05.399075: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+done
+  [1/5] pick_place_no_force... @893: J1=1.1° J2=0.8° J3=1.2° J4=0.9° Grip=0.2mm Force=0.00N (1.53s)
+  [2/5] pick_place_object_200g... @696: J1=1.0° J2=0.9° J3=1.4° J4=1.2° Grip=0.2mm Force=0.22N (1.45s)
+  [3/5] pick_place_object_300g... @755: J1=1.2° J2=1.1° J3=0.9° J4=1.5° Grip=0.2mm Force=0.08N (1.45s)
+  [4/5] pick_place_object_400g... @788: J1=1.1° J2=2.0° J3=1.5° J4=1.9° Grip=0.2mm Force=0.14N (1.44s)
+  [5/5] pick_place_object_500g... @718: J1=1.7° J2=1.4° J3=1.6° J4=1.1° Grip=0.3mm Force=0.09N (1.46s)
+
+================================================================================
+AVERAGE MAE across all tasks (by window size):
+================================================================================
+Window     J1 (deg)   J2 (deg)   J3 (deg)   J4 (deg)   J5 (mm)   
+----------------------------------------------------------------------
+10         0.75       0.35       0.25       0.21       0.24      
+100        1.76       2.06       0.87       0.91       0.27      
+200        1.28       2.08       1.35       1.18       0.30      
+300        1.23       1.77       1.28       1.36       0.27      
+400        1.26       1.52       1.27       1.31       0.26      
+500        1.15       1.36       1.17       1.34       0.23      
+600        1.12       1.26       1.19       1.38       0.20      
+----------------------------------------------------------------------
+Full       1.22       1.24       1.32       1.32       0.22      
+
+Results saved to $WORK/pick_place/pick_place_eval.json
+LaTeX table saved to $WORK/pick_place/pick_place_eval_table.tex

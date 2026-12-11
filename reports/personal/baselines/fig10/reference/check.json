@@ -1,0 +1,175 @@
+{
+  "kind": "official_direct",
+  "author": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "parameter_field": "params",
+  "config": "configs/force_sensor.yaml",
+  "checkpoint": "checkpoints/omx_force_sensor.pkl",
+  "input_identification": "Fig. 10 first 500 steps via raster input only",
+  "paper_snapshot_verified": false,
+  "rollout_steps": 1272,
+  "compared_steps": 1000,
+  "output_ticks": [
+    [
+      [
+        [
+          248,
+          76,
+          657,
+          370
+        ],
+        266,
+        564,
+        [
+          100,
+          0.25
+        ],
+        [
+          358,
+          -0.5
+        ]
+      ],
+      [
+        [
+          719,
+          492,
+          1172,
+          800
+        ],
+        739,
+        1070,
+        [
+          579,
+          0
+        ],
+        [
+          720,
+          -2
+        ]
+      ],
+      [
+        [
+          1258,
+          492,
+          1683,
+          800
+        ],
+        1278,
+        1586,
+        [
+          500,
+          0.4
+        ],
+        [
+          741,
+          -0.2
+        ]
+      ],
+      [
+        [
+          1776,
+          492,
+          2201,
+          800
+        ],
+        1795,
+        2104,
+        [
+          554,
+          0.2
+        ],
+        [
+          788,
+          -0.4
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          198,
+          1000,
+          607,
+          1297
+        ],
+        215,
+        513,
+        [
+          1022,
+          1
+        ],
+        [
+          1266,
+          -1
+        ]
+      ],
+      [
+        [
+          719,
+          1005,
+          1172,
+          1310
+        ],
+        739,
+        1070,
+        [
+          1010,
+          2
+        ],
+        [
+          1286,
+          -2
+        ]
+      ],
+      [
+        [
+          1277,
+          1008,
+          1685,
+          1305
+        ],
+        1295,
+        1592,
+        [
+          1020,
+          0.25
+        ],
+        [
+          1245,
+          -0.5
+        ]
+      ],
+      [
+        [
+          1787,
+          1008,
+          2190,
+          1309
+        ],
+        1805,
+        2098,
+        [
+          1022,
+          0.5
+        ],
+        [
+          1285,
+          -0.5
+        ]
+      ]
+    ]
+  ],
+  "sha256": {
+    "checkpoints/omx_force_sensor.pkl": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+    "infer_actuator.py": "629d1f58103ecf047b7a9bf1cc462b43af40190f270629f58c3d006514217b8d",
+    "evaluate_actuator.py": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+    "configs/force_sensor.yaml": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+    "data/force_sensor/force_x_minus/test/001.csv": "4ea7edffb7093ea0a8ad334036af5ee3ececa7565586daf9ff059cc0ece01c62",
+    "R1-D/force_x_minus.npz": "43358695a21ff5f3ba901f28c9fa2930313c8c32b33f7c1cdbe43e90337d12d7",
+    "new_MJX/force_x_minus.npz": "ba2cc77f87bbb7bd13744adf8cc06113b8979e6509225ccfce4cc0618875289b",
+    "outputs/force_sensor_rollouts/force_x_minus_rollout.npz": "81d36adf153777ae3634290056683fa0883c305197490bfe7c368f42d1fbe279",
+    "data/force_sensor/force_y_minus/test/001.csv": "7bb6ebe6863730809d1e5886c9af6d885aad3876476b95c7f18f70f1acbf9e37",
+    "R1-D/force_y_minus.npz": "141941142f2a89494111a45b12b9289ff415fc01ecdc04d1234d2cf2fbd01579",
+    "new_MJX/force_y_minus.npz": "13fea7407546fb360c5d2b9e4163e0dfdd0b52f543cb283a1cc5bfabc22df05f",
+    "outputs/force_sensor_rollouts/force_y_minus_rollout.npz": "e989208b47bd2be346142a204f0858b0b84ddb6010444ca5bcc894bcd6f44cf4"
+  }
+}

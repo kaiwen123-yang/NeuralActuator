@@ -1,0 +1,9 @@
+task	n	field	unit	cpu_infer_vs_R1_gpu_mean_abs	cpu_infer_vs_R1_gpu_max_abs
+force_x_minus	544	sim_q	rad	1.9345653e-05	7.098913e-05
+force_x_minus	544	sim_q	m	4.853492e-09	3.8649887e-07
+force_x_minus	544	force_pred	N	0.00033083948	0.0031041503
+force_x_minus	544	gate	probability	2.0815813e-05	0.0020753741
+force_y_minus	728	sim_q	rad	1.3897078e-05	5.2258372e-05
+force_y_minus	728	sim_q	m	2.5649678e-07	1.0235235e-06
+force_y_minus	728	force_pred	N	0.0002648789	0.0020106882
+force_y_minus	728	gate	probability	4.22146e-06	0.00081819296

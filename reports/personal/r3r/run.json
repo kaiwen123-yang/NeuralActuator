@@ -1,0 +1,132 @@
+{
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "gpu": {
+    "start": "2026-12-11T18:50:24+08:00",
+    "end": "2026-12-11T18:50:30+08:00",
+    "argv": [
+      "$ENV/bin/python",
+      "-B",
+      "$PROJECT/gpu_check.py"
+    ],
+    "exit": 0,
+    "log": "gpu.txt",
+    "log_sha256": "71f903686a8cd29fa229eceb6f0908d805adfb46dab04c2f406438a45c0e40d2"
+  },
+  "jobs": [
+    {
+      "group": "weight_all",
+      "model": "omx_weight_all.pkl",
+      "model_sha256": "851befafe0b33e330914eb6c1ad98a8bf26cab75778d7afc4a76ef2c725e12f3",
+      "config": "weight_all.yaml",
+      "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+      "parameter_key": "params",
+      "variant": "raw",
+      "start": "2026-12-11T18:50:30+08:00",
+      "end": "2026-12-11T18:50:59+08:00",
+      "argv": [
+        "$ENV/bin/python",
+        "evaluate_actuator.py",
+        "--model_path",
+        "$R1/extra_weights/omx_weight_all.pkl",
+        "--config",
+        "$SRC/configs/weight_all.yaml",
+        "--output",
+        "$WORK/weight_all/weight_all_eval.json",
+        "--dump_rollout",
+        "$WORK/weight_all/weight_all_rollouts"
+      ],
+      "exit": 0,
+      "log": "weight_all.txt",
+      "log_sha256": "40b1d4d222b69991432a2cb52ab34a476e96929fca7151aebcdc664160c3a768",
+      "steps": 7239,
+      "tasks": 9,
+      "windows": 45,
+      "inputs": [
+        9,
+        36
+      ],
+      "script_sha256": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+      "data_dt": 0.017,
+      "outputs": "effort, gated XYZ, raw XYZ, gate, condition",
+      "result_sha256": "f60d01e2a4f154a217540a495fcc406b9fe7a993ff0527b09f7fe1a1867aeaf6"
+    },
+    {
+      "group": "pick_place",
+      "model": "omx_pick_place.pkl",
+      "model_sha256": "ab62e141700fa67230170f758a79dc15ef24ff264d8669ba61a3b0d745c30acd",
+      "config": "pick_place.yaml",
+      "config_sha256": "d9630f97b8d8fbcad180475da756adbfcba4356b37569c13f80fe0f91c0a5215",
+      "parameter_key": "params",
+      "variant": "raw",
+      "start": "2026-12-11T18:50:59+08:00",
+      "end": "2026-12-11T18:51:22+08:00",
+      "argv": [
+        "$ENV/bin/python",
+        "evaluate_actuator.py",
+        "--model_path",
+        "$R1/extra_weights/omx_pick_place.pkl",
+        "--config",
+        "$SRC/configs/pick_place.yaml",
+        "--output",
+        "$WORK/pick_place/pick_place_eval.json",
+        "--dump_rollout",
+        "$WORK/pick_place/pick_place_rollouts"
+      ],
+      "exit": 0,
+      "log": "pick_place.txt",
+      "log_sha256": "43783ec1b41c54a181be0246577c6cdf2cc4c8f9188f2d34f415c47a3bb2a2ec",
+      "steps": 3850,
+      "tasks": 5,
+      "windows": 25,
+      "inputs": [
+        9,
+        36
+      ],
+      "script_sha256": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+      "data_dt": 0.017,
+      "outputs": "effort, gated XYZ, raw XYZ, gate, condition",
+      "result_sha256": "735105740efbb6e098dc806a197564cc2748219f7ade1f63a4337d0e34b52eca"
+    },
+    {
+      "group": "so101_extended",
+      "model": "so101_weight_extended.pkl",
+      "model_sha256": "42ddb7d96faa6fd36da820e78dedfa0fc3a59a9871115bbde3f2b0e26663eacf",
+      "config": "so101_extended.yaml",
+      "config_sha256": "8152db80590b888572a302fc6b0f1968339332c91410e10b07411b9630c597c9",
+      "parameter_key": "params",
+      "variant": "raw",
+      "start": "2026-12-11T18:51:22+08:00",
+      "end": "2026-12-11T18:52:02+08:00",
+      "argv": [
+        "$ENV/bin/python",
+        "evaluate_actuator_so101.py",
+        "--model_path",
+        "$R1/extra_weights/so101_weight_extended.pkl",
+        "--config",
+        "$SRC/configs/so101_extended.yaml",
+        "--output",
+        "$WORK/so101_extended/so101_extended_eval.json",
+        "--dump_rollout",
+        "$WORK/so101_extended/so101_extended_rollouts"
+      ],
+      "exit": 0,
+      "log": "so101_extended.txt",
+      "log_sha256": "ec3ee58d775a71413f07dea55a155022aa13340838af82b5661773101b0845dd",
+      "steps": 6549,
+      "tasks": 10,
+      "windows": 46,
+      "inputs": [
+        9,
+        42
+      ],
+      "script_sha256": "00fa0ead45aafa5f99d048f495a4f30658015db7093962ac54c64161350a345a",
+      "data_dt": 0.01605,
+      "outputs": "effort, gated XYZ, raw XYZ, gate, condition",
+      "result_sha256": "2ffa77304606bf605a323afb68ffbdc10dd68f60b8dabdc0a2473ab5a2fe89b8"
+    }
+  ],
+  "tasks": 24,
+  "windows": 116,
+  "steps": 17638,
+  "scoring_sha256": "c2d75a010088fcfef68d783c85f05fdf61c59a1b55337958eaedac484aa63f2b"
+}

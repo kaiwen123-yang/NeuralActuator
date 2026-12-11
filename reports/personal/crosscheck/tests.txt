@@ -1,0 +1,49 @@
+test_all_16_configs_schema (__main__.EvidenceTests) ... ok
+test_artifact_source_mismatch (__main__.EvidenceTests) ... ok
+test_best_test_not_best_train_for_motor (__main__.EvidenceTests) ... ok
+test_cannot_substitute_release_model (__main__.EvidenceTests) ... ok
+test_correct_digest_wrong_length (__main__.EvidenceTests) ... ok
+test_correct_digest_wrong_task (__main__.EvidenceTests) ... ok
+test_distinguish_missing_model_from_missing_evaluation (__main__.EvidenceTests) ... ok
+test_duplicate_json_and_nonfinite (__main__.EvidenceTests) ... ok
+test_duplicate_result_across_different_runs (__main__.EvidenceTests) ... ok
+test_duplicate_run_is_not_double_counted (__main__.EvidenceTests) ... ok
+test_fork_is_not_sequential_parent (__main__.EvidenceTests) ... ok
+test_incorrect_parent_hash (__main__.EvidenceTests) ... ok
+test_missing_model_bytes_even_with_digest (__main__.EvidenceTests) ... ok
+test_missing_model_digest (__main__.EvidenceTests) ... ok
+test_missing_training_chain (__main__.EvidenceTests) ... ok
+test_no_unverified_models_even_with_clean_public_evidence (__main__.EvidenceTests) ... ok
+test_real_failure_cannot_pass (__main__.EvidenceTests) ... ok
+test_real_two_branches_fail_closed (__main__.EvidenceTests) ... ok
+test_reserialized_result_is_still_duplicate (__main__.EvidenceTests) ... ok
+test_task_count_in_checkpoint_list (__main__.EvidenceTests) ... ok
+test_termination_must_be_proven (__main__.EvidenceTests) ... ok
+test_train_only_no_evaluation (__main__.EvidenceTests) ... ok
+test_wrong_ema_config (__main__.EvidenceTests) ... ok
+test_wrong_result_file_digest (__main__.EvidenceTests) ... ok
+test_wrong_training_config (__main__.EvidenceTests) ... ok
+test_d54_code_fix_is_not_a_diagnostic_receipt (__main__.ServerTests) ... ok
+test_d54_peak_mismatch (__main__.ServerTests) ... ok
+test_d54_rejects_swapped_paper_delta (__main__.ServerTests) ... ok
+test_d54_rejects_tampered_release_exit (__main__.ServerTests) ... ok
+test_d54_release_is_not_training_or_completed_diagnostic (__main__.ServerTests) ... ok
+test_d54_skip_miscount_cannot_pass (__main__.ServerTests) ... ok
+test_dev2_changed_file_rejected (__main__.ServerTests) ... ok
+test_dev2_three_captures_same_training (__main__.ServerTests) ... ok
+test_diagnostic_without_summary_cannot_pass (__main__.ServerTests) ... ok
+test_inherited_dev2_branch_does_not_replace_server_r0 (__main__.ServerTests) ... ok
+test_server_no_motor_claim (__main__.ServerTests) ... ok
+test_server_r0_does_not_duplicate_legacy_or_complete_training (__main__.ServerTests) ... ok
+test_server_reordered_split (__main__.ServerTests) ... ok
+test_server_scripts_are_not_diagnostics (__main__.ServerTests) ... ok
+test_server_wrong_parent (__main__.ServerTests) ... ok
+test_server_wrong_split (__main__.ServerTests) ... ok
+test_two_real_w1_attempts_not_training (__main__.ServerTests) ... ok
+test_weight_inventory_is_not_training (__main__.ServerTests) ... ok
+test_wrong_ema_content_hash (__main__.ServerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 1.086s
+
+OK

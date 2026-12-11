@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuralActuator 复现记录 · 2026.12.11</title>
+<style>
+:root{--paper:#f4f6f5;--ink:#142e34;--muted:#50686c;--line:#d8e1df;--teal:#006d66;--orange:#a64a19;--deep:#112d36;--serif:Georgia,"Songti SC",serif}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,nav>div,footer{width:min(1320px,92%);margin:auto}header{background:var(--deep);color:white;border-bottom:4px solid #67d9bd}header>div{padding:23px 0 25px}header p{color:#bce2dd;margin:4px 0 0}
+.head,.row,.controls,.legend,.tabs,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.head,.spread{justify-content:space-between}.stamp{font:13px Consolas,monospace;letter-spacing:1px;color:#a8d9d9}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(26px,3vw,40px)/1.22 Georgia,"Microsoft Yahei",serif;letter-spacing:-.8px}h1 small{font:400 18px "Microsoft Yahei",sans-serif;letter-spacing:2px;margin-left:14px}h2{font-size:23px;letter-spacing:-.3px;line-height:1.46}h3{font-size:17px;line-height:1.5}p+p{margin-top:9px}a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}header a{color:#aff5e2}
+button,select,input{font:inherit;font-size:14px;color:var(--ink);border:1px solid #cad6d4;background:#fff;border-radius:7px;padding:7px 12px;max-width:100%}button,select,summary{cursor:pointer}button:hover{border-color:var(--teal);color:var(--teal)}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #59cdb8;outline-offset:2px}
+nav{background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.tabs{gap:28px;flex-wrap:nowrap;overflow-x:auto}.tabs button{border-radius:0;padding:14px 0 11px;border:none;border-bottom:3px solid transparent;color:var(--muted);white-space:nowrap;font-size:15px}.tabs button.on{border-color:var(--teal);color:var(--teal);font-weight:700}.tabs button:hover{color:var(--teal)}
+main{padding:23px 0 16px}section[hidden]{display:none}section>*+*{margin-top:18px}.panel,.card,details{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.panel>*+*,.card>*+*{margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid.wide{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:white;padding:15px 19px;border:1px solid var(--line);border-radius:10px}.kpi strong{display:block;font:500 34px/1.4 var(--serif);color:var(--teal)}.kpi em{font:400 14px "Microsoft Yahei";margin-left:6px;color:var(--muted)}
+.note,.quiet,footer{color:var(--muted);font-size:13px}.note{background:#ecf7f3;border-left:3px solid #158d7e;padding:10px 14px;color:#194f49}.warn{background:#fff4e9;border-color:#d9844a;color:#873f1d}.status{display:inline-block;border-radius:4px;padding:2px 7px;font-size:12px;background:#e5eff5;color:#2a5871;white-space:nowrap}.hold{color:#8e451b;background:#fff0dc}.pass{background:#dff5ed;color:#00654f}.fail{color:#9e3628;background:#ffe8e3}code,.mono{font:13px/1.6 Consolas,monospace;word-break:break-all}.num{font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-width:100%;border:1px solid #e0e6e4;border-radius:8px;max-height:560px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap}td,th{border-bottom:1px solid #e6ebe9;padding:8px 11px;text-align:right}th{color:var(--muted);font-weight:600;background:#f4f7f6;position:sticky;top:0;z-index:2}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}tbody tr:hover{background:#eff8f5}tr.selected{background:#e4f4ef}.wrap td,.wrap th{white-space:normal;text-align:left;vertical-align:top}.wrap td:first-child{white-space:nowrap}
+summary{display:flex;gap:14px;align-items:center;list-style:none;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:var(--teal)}details[open]>summary:after{content:'−'}details{padding:14px 18px}details+details{margin-top:8px}details[open] summary{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.title{flex:1;font-weight:600}.id{font:600 16px Georgia,serif;color:var(--teal);min-width:54px}.states{font:13px Consolas,monospace;letter-spacing:2px}
+dl{margin:12px 0;display:grid;grid-template-columns:140px 1fr;font-size:14px}dt,dd{border-top:1px solid #e9eeec;margin:0;padding:8px;overflow-wrap:anywhere}dt{color:var(--muted)}.flexfill{flex:1}.legend{font-size:13px;color:var(--muted);gap:16px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+svg{display:block;width:100%;overflow:visible}svg text{font:12px "Segoe UI","Microsoft Yahei",sans-serif;fill:var(--muted)}.chart{margin:14px 5px 6px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{border-left:2px solid #bbcfc9;padding:4px 12px}.step:first-child{border-color:var(--teal)}.step b{display:block;margin-bottom:5px}.step p{font-size:13px;margin-top:6px;color:var(--muted)}.controls label{display:flex;align-items:center;gap:7px;max-width:100%;font-size:14px}.controls select{min-width:90px}.result{margin-top:14px}.result>div+div{margin-top:14px}.strong{font-weight:600;color:var(--teal)}.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.chain>div{background:#eff6f3;padding:14px;border-radius:8px;min-width:0;font-size:14px}.chain b{display:block}.chain p{margin-top:4px;color:var(--muted);font-size:13px}.chain .mono{font-size:12px}
+.cm{display:grid;grid-template-columns:68px 1fr 1fr;gap:4px;font-size:13px;align-items:stretch;text-align:center}.cm>div{padding:6px;border-radius:7px;align-content:center}.cm .pass,.cm .fail{font-size:18px}.tiny{font-size:12px;line-height:1.5}.below{margin-top:12px}footer{padding:10px 0 25px}a.btn{padding:5px 12px;border:1px solid #78a5a2;border-radius:6px;text-decoration:none}.tdlink{padding:0;border:none;background:transparent;color:var(--teal);font-size:13px;text-decoration:underline;text-underline-offset:3px}.big{font-size:17px;font-weight:600}.tagline{letter-spacing:1.5px;color:var(--teal);font-size:12px;font-weight:bold}
+@media(max-width:950px){.grid,.grid.wide{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.kpis,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{gap:19px}.kpi{padding:12px}.id{min-width:35px}.panel{padding:16px}}
+@media(max-width:560px){main,header>div,nav>div,footer{width:94%}h1 small{display:block;margin:6px 0 0;font-size:15px}body{font-size:14px}header>div{padding:17px 0}.head{gap:9px}.kpis{gap:7px}.kpi strong{font-size:27px}.kpi em{font-size:12px}.panel,details{padding:12px}.steps,.chain{grid-template-columns:1fr}h2{font-size:19px}dl{grid-template-columns:91px 1fr}dd,dt{padding:6px;font-size:13px}summary{gap:6px;flex-wrap:wrap}.title{min-width:120px}.states{letter-spacing:0}.controls{gap:8px}.controls select{min-width:0;max-width:78vw}.stamp{font-size:11px}.chart{margin:9px 0}.tabs button{font-size:14px}svg text{font-size:14px}}
+@media print{nav,.controls,button,footer{display:none!important}.panel,.card,details{break-inside:avoid}.scroll{max-height:none;overflow:visible}body{background:#fff}header{background:#fff;color:#000}.grid,.grid.wide{grid-template-columns:1fr}table{font-size:9px}td,th{padding:4px}}
+</style></head><body>
+<header><div><div class="head"><h1>NeuralActuator<small>原论文复现记录</small></h1><div class="stamp">2026.12.11　/　CST · UTC+8</div></div>
+<p>离线实验与三平台核验　·　<a href="https://arxiv.org/html/2607.11734v2" target="_blank" rel="noopener">arXiv v2</a>　·　作者代码 3926da3</p></div></header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main><noscript>本页使用本地 JavaScript 展示离线数据，请在启用脚本的浏览器打开。</noscript>
+<section id="overview"></section><section id="paper" hidden></section><section id="replay" hidden></section><section id="trains" hidden></section><section id="compare" hidden></section><section id="experiments" hidden></section><section id="sources" hidden></section>
+</main><footer>数据已嵌入本文件，打开时无需联网。证据链接指向 GitHub、arXiv 或作者发布页，访问私有仓库需要相应权限。空缺均显示为「—」。</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+const pages={overview:'项目总览',paper:'逐表矩阵',replay:'权重回放',trains:'训练与显存',compare:'跨平台差异',experiments:'基线与重建',sources:'来源与验收'};
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(label,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
+const blank=x=>x==null||x===''||x==='NA';
+const fmt=(x,n=5)=>blank(x)?'—':Number(x).toFixed(n);
+const no=x=>blank(x)?'—':Number(x).toLocaleString('en-US');
+const diff=(x,n=5)=>blank(x)?'—':(+x>0?'+':'')+fmt(x,n);
+const span=(x,c='')=>'<span class="status '+c+'">'+esc(x)+'</span>';
+const badge=x=>span(x,x.includes('失败')?'fail':x.includes('已经验收')?'pass':x.includes('等待')?'hold':'');
+const note=(s,w=false)=>'<div class="note '+(w?'warn':'')+'">'+s+'</div>';
+const panel=(s,tag='')=>'<div class="panel '+tag+'">'+s+'</div>';
+const table=(heads,rows,cl='')=>'<div class="scroll"><table class="'+cl+'"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+(blank(x)?'—':x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const select=(id,title,items)=>'<label>'+title+'<select id="'+id+'">'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></label>';
+const opt=(id,opts,fn)=>{$(id).onchange=fn;$(id).innerHTML=opts.map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join('')};
+const colors=['#007b70','#c65c29','#4976b4','#9662a1'];
+function show(key){if(!pages[key])key='overview';Object.keys(pages).forEach(id=>{$(id).hidden=id!==key;$('tab_'+id).classList.toggle('on',key===id);$('tab_'+id).setAttribute('aria-pressed',String(key===id))});window.scrollTo(0,0)}
+$('tabs').innerHTML=Object.entries(pages).map(([k,v])=>'<button id="tab_'+k+'" data-id="'+k+'">'+v+'</button>').join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id;show(b.dataset.id)});window.onhashchange=()=>show(location.hash.slice(1));
+function bars(names,groups,precision=4,unit='N'){
+ const mx=Math.max(...groups.flatMap(g=>g.values))*1.25||1,lines=groups.length,dy=lines*23+20,H=dy*names.length+12;
+ let s='<svg viewBox="0 0 500 '+H+'" role="img" aria-label="'+esc(groups.map(g=>g.title).join(' 与 ')+' '+unit)+'">';
+ names.forEach((name,i)=>{let y=9+dy*i;s+='<text x="0" y="'+(y+lines*11+2)+'">'+esc(name)+'</text>';groups.forEach((g,l)=>{let z=y+l*23,w=334*g.values[i]/mx;s+='<rect x="84" y="'+z+'" width="'+w+'" height="15" fill="'+colors[l]+'" rx="2"/><text x="'+(92+w)+'" y="'+(z+12)+'">'+fmt(g.values[i],precision)+'</text>'})});
+ return '<div class="chart">'+legend(groups.map(g=>g.title)) +s+'</svg></div>'
+}
+function legend(labels){return '<div class="legend">'+labels.map((x,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+esc(x)+'</span>').join('')+'</div>'}
+function graph(data,names,unit='损失'){
+ const pts=data.filter(a=>a[1]!=null),vals=pts.flatMap(a=>a.slice(1)).filter(x=>x!=null),max=Math.max(0,...vals)||1,min=Math.min(0,...vals),last=pts[pts.length-1][0]||1;
+ const X=x=>48+x/last*499,Y=y=>202-166*(y-min)/(max-min);
+ let s='<svg viewBox="0 0 568 235" role="img" aria-label="'+esc(unit)+'"><text x="4" y="16">'+esc(unit)+'</text>';
+ for(let i=0;i<=4;i++){let y=min+(max-min)*i/4,yp=Y(y);s+='<path d="M48 '+yp+'H547" stroke="#dce6e4"/><text text-anchor="end" x="43" y="'+(yp+4)+'">'+fmt(y,max-min<5?2:1)+'</text><text text-anchor="middle" x="'+X(last*i/4)+'" y="222">'+Math.round(last*i/4)+'</text>'}
+ names.forEach((name,k)=>{let line=pts.filter(a=>a[k+1]!=null).map(a=>X(a[0]).toFixed(2)+','+Y(a[k+1]).toFixed(2)).join(' ');s+='<polyline points="'+line+'" fill="none" stroke="'+colors[k]+'" stroke-width="1.25" stroke-linejoin="round" opacity=".91"/>'});
+ return legend(names)+'<div class="chart">'+s+'</svg></div>'
+}
+const W=D.fifth.filter(r=>r.track==='ema_file.params'&&r.window!=='full'),kpi=(label,n,u,b)=>'<div class="kpi"><div>'+label+'</div><strong>'+n+'<em>'+u+'</em></strong><div class="quiet">'+b+'</div></div>';
+
+const devPM=D.dev+'dev2-20261211-pm/',srvStage='@@SERVER@@';
+function judge(){return D.verified+' / 8'}
+const phase=[
+ ['离线实验','已运行待验收','官方评估完成，原配置训练待核齐。'],
+ ['原设备与 BC','等待原始材料','缺指定示教、原前端和实机试次。'],
+ ['PiPER H 与电脑','等待设备','仅有历史数据与接口核查。'],
+ ['PiPER H 与 NX','未启动','无部署与受控试验结果。'],
+ ['验收与冻结','未启动','各阶段证据尚未齐备。']
+];
+const threeRows=W.map(x=>{const v=D.serverMeans.find(y=>x.window===y.window&&y.subset==='loaded');return [x.window,x.paper_N,fmt(x.original_MAE_N,8),fmt(x.dev2_N,8),fmt(v.xyz_N,8),diff(x.delta_N,5)]});
+const machineTable=table(['平台','工作与最近证据','原始记录'],[
+ ['个人电脑','RTX 5080 Laptop · WSL2。七组原有滚动与直接前向已验摘要，新增三个模型、梯度、基线与快照诊断。',link('R3-R 记录',D.mine+'r3r/run.json')],
+ ['第二平台','RTX 3060 Laptop · 原生 Linux。19:20:16 记录 26,906 个 R2-M 训练事件，最新冻结模型分类全对，早停的力条件未通过。',link('工况快照',devPM+'latest/README.md')],
+ ['96 GB 服务器','RTX PRO 6000 · D54。已提交 21 条 R1 滚动。'+srvStage,link('服务器记录',D.server+'STATUS.md')]
+],'wrap');
+$('overview').innerHTML='<div class="spread"><div><div class="tagline">阶段一　/　离线实验</div><h2>10 组发布权重已复算，论文整体验收仍待完成</h2></div>'+badge('已运行待验收')+'</div>'+
+'<div class="kpis">'+kpi('原有 R1 回放','46','次','7 个模型 · 38,544 步')+kpi('新增 R3-R','24','次','3 个模型 · 17,638 步')+kpi('原文核对','15','张主表','附录 A–F · '+no(D.cells.length)+' 条数值记录')+kpi('原配置训练验收',judge(),'链',D.verifiedJobs+' / 16 份配置核齐原件')+'</div>'+
+'<div class="grid wide">'+panel('<div class="spread"><h3>表 V　七项载荷的三轴力误差</h3>'+link('原文 ↗',D.paper+'#S4.T5')+'</div><div class="quiet">单位 N　·　按任务等权　·　越低越好</div>'+
+bars(W.map(x=>x.window+' 步'),[{title:'个人电脑 · R1-W',values:W.map(x=>+x.original_MAE_N)},{title:'论文公布均值',values:W.map(x=>+x.paper_N)}])+
+note('首 100 步只有 300 / 700 帧标载，四条抓放均未标载。三台设备得到相近结果，切换文件和内部 EMA 参数都没有消除差异。')+'<div class="row"><button id="goCmp">比较三台设备 →</button>'+link('16 项排查记录',D.mine+'comparison/README.md')+'</div>')+
+panel('<h3>本轮核验要点</h3><div>'+span('表 XI','pass')+' <b>传统分类器 12 个指标均符合显示精度。</b><p class="quiet">阈值、SVM、随机森林用 152 个测试窗。神经网络逐帧判对 5,062 帧，论文为 91%。</p></div><div>'+span('表 VII','hold')+' <b>ID-Linear 仅为公式重建。</b><p class="quiet">本机 0.70349 N，原文 1.41 N。摩擦回差、观测器增益与传统误报阈值缺失。</p></div><div>'+span('表 II')+' <b>五个窗口均取得裁剪前梯度。</b><p class="quiet">同一轨迹的 64 与 128 步参数梯度余弦 −0.883，原文 0.96。原表的参数快照与批次未知。</p></div><div>'+span('表 XIII','hold')+' <b>行为克隆仅完成接口检验。</b><p class="quiet">7,176 对八帧窗口，缺完整示教和实机判据。未执行机器人试次。</p></div><button id="goPaper">打开逐表矩阵 →</button>')+'</div>'+
+panel('<h3>五阶段验收</h3><div class="steps">'+phase.map((x,i)=>'<div class="step"><b>0'+(i+1)+'　'+x[0]+'</b>'+badge(x[1])+'<p>'+x[2]+'</p></div>').join('')+'</div>')+
+panel('<h3>设备分工与进展</h3>'+machineTable+'<p class="quiet">按已推送的记录核验，不代表远端实时进程状态。数字仅表示有明确分母的检查项。未给整篇论文折算完成率。</p>');
+$('goCmp').onclick=()=>{location.hash='compare'};$('goPaper').onclick=()=>{location.hash='paper'};
+$('paper').innerHTML=panel('<div class="spread"><h2>逐表矩阵与附录</h2>'+link('完整 TSV',D.mine+'matrix.tsv')+'</div><p class="quiet">展开查看每项的 20 个字段。字母允许并列，G 只涉及明确验收的子项。</p><div class="controls">'+select('classFilter','状态',['所有分类',...Object.keys(D.states)])+'<input id="paperSearch" type="search" aria-label="搜索矩阵" placeholder="查表号、模型或任务" class="flexfill"><button id="clearPaper">重置</button></div><div class="legend">'+Object.entries(D.states).map(([k,v])=>'<span><b>'+k+'</b> '+v+'</span>').join('')+'</div><div id="match" class="quiet"></div>')+'<div id="findings"></div>'+
+panel('<div class="spread"><h2>逐格数值</h2>'+link('1,405 条明细',D.mine+'cells.tsv')+'</div><div class="controls">'+select('cellTable','表号',D.nums.slice(0,20))+select('cellState','范围',['全部记录','有计算值','缺项'])+'<span id="cellCount" class="quiet"></span></div><div id="cellResults"></div><p class="quiet">差值为项目减原文。此表含原表平均、统计对照及重建诊断，不能据此计算复现率。表 21 是非数值分类，见附录 E。自训练栏仅列中途快照。表 V 用本机 1700 轮 best_test 普通参数，表 XI 用第二平台 19:10:52 的 best_train 普通参数。</p>');
+function cells(){
+ let n=$('cellTable').selectedIndex+1,st=$('cellState').selectedIndex;
+ let r=D.cells.filter(x=>+x.table===n&&(!st||(st===1?!blank(x.measured):blank(x.measured))));
+ $('cellCount').textContent=r.length+' 条记录';
+ $('cellResults').innerHTML=table(['任务或方法','步数或单位','指标','原文','实测或诊断','差值','中途自训','来源'],r.map(x=>[esc(x.task),x.window,x.metric,x.paper,fmt(x.measured,6),diff(x.delta,6),fmt(x.self_snapshot),x.source]));
+}
+$('cellTable').value='V';$('cellTable').onchange=$('cellState').onchange=cells;cells();
+function matrix(){
+ const code=$('classFilter').value,q=$('paperSearch').value.trim().toLowerCase(),list=D.matrix.filter(r=>(code==='所有分类'||r.分类.includes(code))&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));
+ $('match').textContent='显示 '+list.length+' / '+D.matrix.length+' 个条目';
+ $('findings').innerHTML=list.map(r=>'<details><summary><span class="id">'+r.编号+'</span><span class="title">'+r.项目+'</span><span class="states">'+r.分类+'</span>'+badge(r.进展)+'</summary>'+note(esc(r.独立重建或统计))+
+ '<dl>'+Object.entries(r).slice(7).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><div class="row">'+link('原文章节 ↗',D.paper+'#'+r.锚点)+link('实验证据 ↗',r.证据)+(r.锚点.includes('.T')?'<button data-num="'+r.锚点.split('.T')[1]+'">查看数值</button>':'')+'</div></details>').join('')||note('当前筛选没有匹配项。');
+ $('findings').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('cellTable').selectedIndex=+b.dataset.num-1;$('cellState').selectedIndex=0;cells();$('cellTable').scrollIntoView({block:'center'})});
+}
+$('classFilter').onchange=$('paperSearch').oninput=matrix;$('clearPaper').onclick=()=>{$('classFilter').selectedIndex=0;$('paperSearch').value='';matrix()};matrix();
+function cm(g){return g?'<div class="cm"><div></div><div>门控关闭</div><div>门控打开</div><div>标签阴</div><div class="pass">TN '+no(g.tn)+'</div><div class="fail">FP '+no(g.fp)+'</div><div>标签阳</div><div class="fail">FN '+no(g.fn)+'</div><div class="pass">TP '+no(g.tp)+'</div></div><p class="quiet">标签模长 &gt; 0.01 N，门控 &gt; 0.5。按帧累加。缺测转零的阴性与实物无接触须区分。</p>':note('该任务无有效力监督，不展示门控成绩。')}
+function tasktable(list){
+ const fields=['J1_deg','J2_deg','J3_deg','J4_deg','J5_deg','J6_deg','J7_deg','finger_mm','jaw_deg','xyz_N','Fx_N','Fy_N','Fz_N','tp','tn','fp','fn'].filter(k=>list.some(x=>!blank(x[k])));
+ const name=k=>k.replace('finger_mm','单指 mm').replace('jaw_deg','夹爪 °').replace('_deg',' °').replace('xyz_N','三轴 N').replace('_N',' N');
+ return table(['任务','窗口','步数',...fields.map(name)],list.map(x=>[x.task,x.window,x.n,...fields.map(k=>k.length===2?x[k]:fmt(x[k],5))]))
+}
+$('replay').innerHTML=panel('<div class="spread"><h2>发布模型回放</h2><div class="quiet">点实验名查看各轴、夹爪与门控</div></div><div class="controls">'+select('platform','平台',['全部平台','个人电脑','第二平台','96 GB 服务器'])+select('kind','实验类型',['全部类型','R1','R3-R','R1-D'])+'<span class="quiet" id="totalRuns"></span></div><div id="groupRows"></div>')+'<div id="sample"></div>'+panel('<h3>补充评估的全部有效窗口</h3><div class="controls">'+select('windowMode','口径',['项目窗口 116 条','作者窗口 152 条'])+select('groupFilter','权重',['全部','weight_all','pick_place','so101_extended'])+select('windowFilter','步数',['全部','10','100','200','300','400','500','600','full'])+'</div><div id="windowRows"></div><p class="quiet">两种口径重叠 110 条。项目另核 6 条 SO-101 的 600 步前缀，作者另列 42 条 OMX 短前缀。并集 158 条。三组共用 19 份不同 CSV，24 为模型×任务次数。</p>');
+function runs(){
+ let p=$('platform').value,k=$('kind').value,rr=D.runs.filter(x=>(p==='全部平台'||p===x.platform)&&(k==='全部类型'||k===x.kind));
+ if(k==='R1-D'){showDirect(p);return}
+ $('totalRuns').textContent=rr.length+' 组记录，各机相同任务不累加';
+ $('groupRows').innerHTML=rr.length?table(['实验','设备','任务','有效步','臂轴 °','单指 mm','夹爪 °','三轴 N','Fz N','来源'],rr.map((x,i)=>{let r=x.mean;return ['<button class="tdlink" data-run="'+i+'">'+x.label+'</button>',x.platform,r.tasks,no(r.steps),fmt(r.arm_deg,4),fmt(r.finger_mm,4),fmt(r.jaw_deg,4),fmt(r.xyz_N),fmt(r.Fz_N),link('TSV',x.link)]})):note('该设备没有此类已提交记录。',true);
+ function detail(i){let x=rr[i];if(!x){$('sample').innerHTML='';return}
+ let r=x.mean,keys=Object.keys(r).filter(k=>/^J\d_deg$/.test(k)&&!blank(r[k]));
+ $('sample').innerHTML='<div class="grid">'+panel('<h3>'+x.label+' · '+x.platform+'</h3>'+bars(keys.map(k=>k.split('_')[0]),[{title:'各臂关节全程 MAE（°）',values:keys.map(k=>Number(r[k]))}],4,'°'))+panel('<h3>接触门控混淆矩阵</h3>'+cm(x.gate))+'</div>'+panel('<h3>逐任务全程 MAE</h3>'+tasktable(x.tasks)+'<p class="quiet">OMX 单指为滑块坐标，SO-101 夹爪为旋转角。Franka 重放夹爪且目标含未来状态，此处只作离线分析。</p>','below');
+ $('groupRows').querySelectorAll('button').forEach((b,j)=>b.closest('tr').classList.toggle('selected',+i===j))}
+ $('groupRows').querySelectorAll('button').forEach(b=>b.onclick=()=>{detail(+b.dataset.run);$('sample').scrollIntoView({block:'center'})});detail(0);
+}
+function showDirect(p){
+ $('sample').innerHTML='';let a=D.direct.filter(x=>x.platform===p||p==='全部平台');
+ $('totalRuns').textContent='R1-D · 实测状态直接前向，不滚动位置';
+ $('groupRows').innerHTML=a.length?table(['任务','设备','步数','三轴 N','Fz N','来源'],a.map(x=>[x.task,x.platform,x.n,fmt(x.xyz),fmt(x.z),link('TSV',x.link)])):note('未见该平台提交实测状态直接前向。',true)
+}
+function windows(){
+ let w=$('windowFilter').value,g=$('groupFilter').value,arr=($('windowMode').selectedIndex?D.official:D.wx).filter(x=>(g==='全部'||x.group===g)&&(w==='全部'||x.window===w));
+ $('windowRows').innerHTML=arr.length?'<span class="quiet">'+arr.length+' 条</span>'+tasktable(arr.map(x=>({...x,task:x.group+' · '+x.task}))):note('没有符合条件的有效窗口。')
+}
+$('platform').onchange=$('kind').onchange=runs;$('windowMode').onchange=$('windowFilter').onchange=$('groupFilter').onchange=windows;runs();windows();
+
+const chains={'R2-W':['OMX 载荷与空载微调','W1 → W2 → W3，W1 → W4'],'R2-S':['六向接触与参考','S1 独立首训'],'R2-F':['空载轨迹','F1、F2 独立首训'],'R2-M':['J3 工况识别','第二平台 · 独立首训'],'R2-O':['SO-101 六任务','O1 独立首训'],'R2-P':['Franka 举持','P1 → P2 → P3'],'R2-U':['OMX 载荷子集','U1、U2 独立首训'],'R2-X':['SO-101 十任务','X1 → X2']};
+const configName=x=>link(x,D.up+'configs/'+x+'.yaml');
+function configs(){
+ let k=$('chainFilter').value;
+ $('jobs').innerHTML=table(['链 / 项','原配置与用途','批量','训练 / 验证 / 测试','窗口课程','选模','状态'],D.jobs.filter(x=>k==='全部'||x.id===k).map(x=>{
+ let y=D.configs.find(r=>r.job===x.job);return [x.id+' · '+x.server_code,configName(x.job)+'<br>'+D.labels[x.job],y.batch_size,y.train+' / '+y.val+' / '+y.test,(y.curriculum_steps==='NA'?'':y.curriculum_steps+' → ')+y.rollout_steps,x.selection,esc(x.state)]}),'wrap')
+}
+function curve(){let i=$('curves').selectedIndex,t=D.curves[i];$('plot').innerHTML=graph(t,['训练总损失','验证总损失'])+'<p class="quiet">横轴为原日志零基轮次，纵轴为原始损失。'+no(t.length)+' 个记录点，最后记录第 '+no(t[t.length-1][0])+' 轮。'+(i===2?'按第二平台已提交的抽样间隔展示。工况验证标签存在默认全正常问题。':'原队列在首次 256 步更新时失败。')+'</p>'}
+$('trains').innerHTML=panel('<div class="spread"><h2>8 条训练链 · 16 份配置</h2>'+link('逐配置摘要与哈希',D.mine+'crosscheck/jobs.tsv')+'</div><div class="chain">'+Object.entries(chains).map(([id,x])=>'<div><b>'+id+'　'+x[0]+'</b><p>'+x[1]+'</p></div>').join('')+'</div>'+note('W4 的父权重是 W1 的 best_test。W3 的父权重是 W2。所有配置按实际 YAML 读取父模型。跨设备依赖逐项核验，旧失败事件和中途快照保留。')+'<div class="controls">'+select('chainFilter','训练链',['全部',...Object.keys(chains)])+link('只读验收结果',D.mine+'crosscheck/status.json')+'</div><div id="jobs"></div>')+
+'<div class="grid wide">'+panel('<h3>已提交的训练曲线</h3><div class="controls">'+select('curves','日志',['个人电脑 · R2-W','第二平台 · R2-W','第二平台 · R2-M'])+'</div><div id="plot"></div><div class="legend">'+link('本机训练数据',D.old+'supplement_20261210/tables/r2_training.tsv')+link('第二平台载荷',D.dev+'review-20261210/weight-final/learning.tsv')+link('第二平台工况',devPM+'loss.tsv')+'</div>')+
+panel('<h3>显存与退出证据</h3>'+table(['设备与任务','观察','记录'],[['个人 R2-W',badge('运行失败'),'整卡峰值 7,725 MiB'],['第二平台 R2-W',badge('运行失败'),'整卡容量 6,144 MiB'],['第二平台 R2-M',badge('训练中'),'进程 4,378 MiB'],['D54',span('已核输入'),'整卡容量 97,887 MiB']],'wrap')+
+'<p>两次 W1 失败都发生于第 2,000 轮。单次申请约 6.52 GiB，不能把申请大小、整卡采样峰值或 GPU 总容量当成最低显存需求。</p><div class="quiet">'+srvStage+' '+link('D54 证据',D.server+'STATUS.md')+'</div>')+'</div>'+
+panel('<div class="spread"><h3>D54 · 批量反向传播预检</h3>'+link('服务器诊断与状态',D.server+'STATUS.md')+'</div>'+table(['诊断与日志','窗口','批量','尝试','非有限跳过','有效更新','整卡峰值 GiB','进程峰值 GiB','编译 s'],D.serverActivity.diagnostics.flatMap(x=>(x.windows||[]).map(r=>[link(x.job,D.server+'diagnostic/'+x.directory+'/windows.tsv'),r.window,r.batch,r.attempts,r.skipped_nonfinite,r.attempts-r.skipped_nonfinite,fmt(r.card_mib/1024,2),fmt(r.process_mib/1024,2),fmt(r.compile_s,2)])))+note('首次 W1 诊断退出 1，无 OOM。第二次在原优化器规则下区分跳过与实际更新。峰值是同步预检采样，未计作正式训练。'))+
+panel('<h3>载荷首训的四组中途检查点</h3><p class="quiet">同轮次按 CPU 双精度评估。两个训练过程的权重不同，差值包含训练轨迹差异。仅为失败现场诊断，不能作为整链最终值。</p>'+
+table(['本机快照','首 100 N','首 300 N','首 600 N','有载全程 N','第二平台全程 N','本机减第二平台 N','最差轴均值 °','单指 mm'],D.r2.map(x=>[link(x.case,D.mine+'w1_inspection/'+x.case+'/means.tsv'),...['F100_N','F300_N','F600_N','full_7_N','dev2_7_N'].map(k=>fmt(x[k])),diff(x.personal_minus_dev2_N),fmt(x.max_mean_arm_deg),fmt(x.finger_mm)])))+
+panel('<div class="spread"><h3>第二平台 · 工况快照</h3>'+link('19:10:52 核验',devPM+'latest/README.md')+'</div>'+
+table(['选择与参数','推定轮次','正确率 %','FP','FN','最差轴 °','单指 mm','最大三轴 N','全部早停条件'],D.motor.map(x=>[x.case,x.step,fmt(100*x.accuracy,4),x.fp,x.fn,fmt(x.worst_deg),fmt(x.worst_grip_mm),fmt(x.worst_force_N),x.stop_if_applied==='True'?'通过':'未通过']))+
+note('19:20:16 的原始日志有 26,906 个训练事件。最近完整测试为 26,900 轮，受限 200 g 的 Force 为 0.313 N。269 次完整测试均未通过全部力条件。快照、最近测试和最终退出分别记录。',true));
+$('chainFilter').onchange=configs;configs();$('curves').onchange=curve;curve();
+$('compare').innerHTML=panel('<div class="spread"><h2>表 V 的三台设备对照</h2>'+link('891 个匹配指标',D.mine+'comparison/three_hosts.tsv')+'</div>'+
+table(['步数','原表 N','个人 N','第二平台 N','服务器 N','个人减原表 N'],threeRows)+
+note('同权重、同配置、同任务。三组均保留原表显示的平均值作参考。不要用逐项显示值重新求均后替换原表平均。')+
+table(['组别','共同窗口','D54 与本机三轴 MAE 最大差 N','D54 与第二平台最大差 N'],Object.entries(D.three.summary).map(([n,r])=>[n,r.windows,fmt(r.max_abs_xyz_vs_pc,8),fmt(r.max_abs_xyz_vs_dev2,8)])))+
+panel('<h3>同一组载荷 · 改变统计口径会怎样</h3><p class="quiet">保留原始 F。下面的直接前向、t+1、向量模和 Fz 只用于诊断，不能替代三轴分量平均。</p>'+table(['步数','标载 / 全部','三轴 N','Fz N','向量误差模 N','对齐下一帧 N','实测前向 N','FP / FN'],W.map(x=>[x.window,no(x.tagged)+' / '+no(x.all_steps),fmt(x.original_MAE_N),fmt(x.fz_N),fmt(x.mean_vector_error_N),fmt(x.t1_xyz_N),fmt(D.fifth.find(t=>t.track==='measured'&&t.window===x.window).task_equal_N),x.fp+' / '+x.fn]))+
+'<h3>两个文件的四组参数树</h3>'+table(['发布文件及参数键','100 步 N','300 步 N','600 步 N','全程 N'],['ema_file.params','raw_file.params','ema_file.ema_params','raw_file.ema_params'].map(k=>[(k.startsWith('ema')?'omx_weight_all_ema.pkl':'omx_weight_all.pkl')+' · '+k.split('.')[1],...D.fifth.filter(x=>x.track===k).map(x=>fmt(x.task_equal_N,6))]))+
+'<p class="quiet">四组参数逐叶不相同，归一化均值和标准差相同。'+link('两两距离',D.mine+'parameter_tracks/distances.tsv')+'　'+link('16 项排查',D.mine+'comparison/README.md')+'</p>')+
+panel('<h3>个人电脑与第二平台 · 全部可比指标</h3>'+table(['类型','组别','指标','数量','平均绝对差','最大绝对差','最差任务','窗口'],D.diff.map(x=>[x.mode,x.group,x.metric,x.paired,fmt(x.mean_abs,8),fmt(x.max_abs,8),x.task_at_max,x.window_at_max]))+'<p class="quiet">R1 为 212 个位置与力窗口，R1-D 另按 21 个全程实测前向结果比对。'+link('2,097 个原始差值',D.mine+'comparison/platform_cells.tsv')+'</p>')+
+panel('<h3>推理耗时与参数规模</h3>'+table(['平台','模式','批量','平均 ms','P95 ms','同步样本/s','排队样本/s'],D.timings.map(x=>[x.platform==='dev2'?'第二平台':'个人',x.scope,x.batch,fmt(x.mean_ms,4),fmt(x.p95_ms,4),fmt(x.sync_samples_s,1),fmt(x.queued_samples_s,1)]))+
+'<p class="quiet">OMX 参数量 1,441,838，FP32 存储 5.50018 MiB。每种模式预热 30 次，逐次同步 1,000 次。模型前向与包含状态处理的单步不混用。服务器未参与该计时对照。</p>');
+
+$('experiments').innerHTML=panel('<div class="spread"><h2>表 VII　传统测力对照</h2>'+link('重建条件与逐任务结果',D.mine+'baselines/README.md')+'</div>'+
+table(['方法','首 100 步 · 论文 N','本项目 N','差值 N','证据性质'],D.base.filter(x=>x.task==='mean').map(x=>[x.method,fmt(x.paper_N,2),fmt(x.result_N),diff(x.result_minus_paper_N),x.method==='NeuralActuator'?'作者发布权重':x.method==='ID-Linear'?'论文公式重建':'缺少参数']))+
+note('ID-Linear 用 80 条自由运动训练轨迹拟合。只有一轴斜率为负，论文报告两轴。两条空载全程误差为 0.47592 N，缺少传统误报阈值。其余两法的参数没有用试凑值补齐。',true)+
+'<details><summary>七项逐任务对照</summary>'+table(['任务','线性原文 N','线性重建 N','网络原文 N','网络实测 N'],D.base.filter(x=>x.method==='ID-Linear'&&x.task!=='mean').map(x=>{const y=D.base.find(y=>y.task===x.task&&y.method==='NeuralActuator');return [x.task,x.paper_N,fmt(x.result_N),y.paper_N,fmt(y.result_N)]}))+'</details>')+
+panel('<h3>图 10　实测电流与驱动代理量</h3><div class="controls">'+select('traceSel','数据',['−X 接触','−Y 接触'])+select('jointSel','关节',['J1','J2','J3','J4'])+link('原图输入定位依据',D.mine+'baselines/fig10/reference/current_match.tsv')+'</div><div class="grid" id="traces"></div><p class="quiet">横轴为从 0 开始的步号，取各自前 500 步。原图电流与测试输入的最大图距小于 0.68 像素。驱动量来自公开模型，未经实体力矩传感器标定。</p>')+
+panel('<h3>表 XI　按原始决策单位统计</h3>'+table(['方法','决策单位','数量','准确率 %','精确率 %','召回率 %','AUC'],['threshold','svm','random_forest','ours'].map((m,i)=>{let r=D.xi.filter(x=>x.method===m);return [['阈值','SVM','随机森林','NeuralActuator'][i],i===3?'帧':'64 步窗',r[0].n,...r.map(x=>fmt(x.local,4))]}))+note('三种传统法的 12 格达到论文显示精度。其训练集为 16 条、601 个窗口，神经网络使用 32 条训练记录。阈值法全部判正常，原程序精确率按 0 记。')+link('逐窗核对',D.mine+'baselines/xi/windows.tsv'))+
+panel('<div class="spread"><h3>表 II　多步梯度诊断</h3>'+link('损失、样本和梯度定义',D.mine+'gradient/README.md')+'</div>'+
+table(['步数','原文输入范数','本次输入范数','原文参数范数','本次参数范数','原文余弦','本次余弦'],D.grad.map(r=>[r.H,r.v2_ctrl_l2,fmt(r.ctrl_l2),r.v2_theta_l2,fmt(r.theta_l2),r.v2_cos128,fmt(r.cos128)]))+
+'<p>固定同一普通参数树和第一条空载抓放训练轨迹，B=1。对作者损失的仿真器输入和网络参数求导。原始快照和批次未公开，以上是独立诊断。</p>')+
+'<div class="grid">'+panel('<h3>表 XIII　冻结前端与策略</h3><p>执行器输入为当前及过去 8 帧，策略输入为当前及过去 7 帧。位置分支 40→5，加入预测力为 64→5。7,176 对窗口通过接口检查。</p>'+note('缺 100 g、原始专家命令时序和判据。无正式 BC 自训与实机成绩。',true)+link('数据与接口',D.mine+'bc/README.md'))+
+panel('<h3>附录 C　视觉监督</h3><p>核验九对实拍和遥测，时长差 −1.165 至 +8.756 秒。作者的六张非连续帧、SAM3 掩码、内参与优化设置未齐。</p>'+note('原文联合优化 IoU 0.8515 是轮廓对齐结果。本轮未产生可比图像成绩。')+link('校验与损失接口',D.gh+'/blob/codex/personal-offline-reproduction/personal/bc/visual.py'))+'</div>';
+function traces(){const k=$('jointSel').selectedIndex+1,task=$('traceSel').selectedIndex?'force_y_minus':'force_x_minus',a=D.traces.filter(x=>x.task===task);$('traces').innerHTML='<div>'+graph(a.map(x=>[+x.index0,+x['current'+k+'_mA']]),['实测电流'],'mA')+'</div><div>'+graph(a.map(x=>[+x.index0,+x['MJX_tau'+k]]),['MJX 驱动量'],'N·m')+'</div>'}
+$('traceSel').onchange=$('jointSel').onchange=traces;traces();
+$('sources').innerHTML=panel('<h2>证据与验收边界</h2>'+note('正式 R2 验收需要完整的训练链、真实的训练和评估退出状态、正确父模型、原始配置与数据身份、逐项任务和本机原件。GitHub 上的摘要不能取代模型文件。未向服务器发起训练。')+
+table(['分支','提交','提交时间 · 北京'],D.refs.map(x=>[x.branch,link(x.commit.slice(0,12),D.gh+'/commit/'+x.commit),x.committed_at.slice(0,19).replace('T',' ')]))+
+'<div class="legend">'+link('只读验收说明',D.mine+'crosscheck/README.md')+link('所有失败测试',D.mine+'crosscheck/tests.txt')+link('阶段日记',D.gh+'/blob/codex/personal-offline-reproduction/daily/2026-12-11-personal.md')+link('后续任务',D.mine+'next.md')+'</div>')+
+panel('<h3>数据与权重身份</h3><p>485 个文件路径、474 个不同的内容哈希。8 份 Parquet 共 '+no(D.packing.rows)+' 行，逐列与 CSV 核对 '+no(D.packing.numeric_entries)+' 个数值，超差 '+no(D.packing.different)+' 个。OMX 实际合计 90.5458 分钟，原表约 94.52 分钟。</p><div class="legend">'+
+link('作者固定提交',D.up+'README.md')+link('原始数据', 'https://huggingface.co/datasets/frankzydou/NAD/tree/88838bce278e381a830a71af83e27dfbb1dac414')+link('485 份摘要',D.mine+'materials/csv.tsv')+link('重复文件',D.mine+'materials/duplicates.tsv')+link('原始权重清单',D.mine+'architecture/models.tsv')+'</div>'+
+table(['发布模型','参数','输入','输出通道数','归一化','SHA-256 前 16 位'],D.files.map(x=>[link(x.checkpoint,x.source),no(x.parameters),x.tokens==='NA'?'配置缺失':x.tokens+' × '+x.dim,x.effort==='NA'?'—':x.effort+' / 3 / 3 / 1 / '+x.condition,x.normalized==='True'?'是':'否','<code>'+x.sha256.slice(0,16)+'</code>']))+
+'<p class="quiet">输出顺序为驱动量、门控后三维力、原始三维力、接触概率、工况向量。SO-101 残差模型仅核验文件，未强行套用其他评估配置。</p>')+
+panel('<h3>实验代号和来源</h3>'+table(['代号','含义','凭据'],[
+ ['R0','固定源码、数据、环境和模型身份',link('材料清单',D.mine+'materials/dataset.json')],
+ ['R1-W/S/F/G/M/O/P','载荷、测力、固定夹爪、活动夹爪、工况、SO-101、Franka',link('滚动数据',D.old+'r1/README.md')],
+ ['R1-D','实测状态逐帧前向。P9 为前九帧诊断，F21 为 21 条成对比较。',link('21 条结果',D.old+'supplement_20261210/README.md')],
+ ['R1-T / R1-V','时延与视频对照。相机按相对进度展示，不据此测接触延迟。',link('原视频',D.old+'video/README.md')],
+ ['R2','按 YAML 从头训练与父模型微调，八链定义见训练页。',link('核验程序',D.mine+'crosscheck/README.md')],
+ ['R3-R','三份发布权重补评，模型与任务配对单独计数。',link('输入和窗口',D.mine+'r3r/README.md')],
+ ['R4','项目整体验收与冻结，尚未达成。',link('待办与材料',D.mine+'next.md')]
+ ],'wrap')+'<p class="quiet">论文与附录取自 Dou 等，NeuralActuator，arXiv:2607.11734v2，CC BY 4.0。表号、指标和原文数值据此整理。中文说明、复算、换算、曲线及差值为本项目记录。</p>');
+show(location.hash.slice(1));
+</script></body></html>

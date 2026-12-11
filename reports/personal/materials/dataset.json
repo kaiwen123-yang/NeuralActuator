@@ -1,0 +1,91 @@
+{
+  "sources": {
+    "datasets-hf": "88838bce278e381a830a71af83e27dfbb1dac414",
+    "models-hf": "cd58d48d465450ffb734ed8ba22e48266ccdb2f2",
+    "release-tree": "541a93aac4368e73883e86a51f31a7add6bde059",
+    "training": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "v2_html_sha256": "968e00fec163fcd1fb83828480a3da04e8cb3ccc350212108479e8c4cd6d7c3d"
+  },
+  "groups": {
+    "force_sensor": {
+      "paths": 120,
+      "unique": 120,
+      "frames": 74020,
+      "span_s": 1258.8021974563599
+    },
+    "force_unlabeled": {
+      "paths": 100,
+      "unique": 100,
+      "frames": 119933,
+      "span_s": 2047.9882304668427
+    },
+    "franka": {
+      "paths": 35,
+      "unique": 34,
+      "frames": 32538,
+      "span_s": 519.4482886791229
+    },
+    "motor_condition": {
+      "paths": 40,
+      "unique": 40,
+      "frames": 49898,
+      "span_s": 847.5968964099884
+    },
+    "so101": {
+      "paths": 100,
+      "unique": 100,
+      "frames": 65916,
+      "span_s": 1057.1601462364197
+    },
+    "weight": {
+      "paths": 90,
+      "unique": 90,
+      "frames": 74841,
+      "span_s": 1278.3614814281464
+    }
+  },
+  "total": {
+    "paths": 485,
+    "unique": 474,
+    "frames": 417146,
+    "span_s": 7009.35724067688
+  },
+  "distinct": {
+    "paths": 474,
+    "unique": 474,
+    "frames": 400929,
+    "span_s": 6733.516357183456
+  },
+  "omx": {
+    "paths": 350,
+    "unique": 340,
+    "frames": 318692,
+    "span_s": 5432.748805761337
+  },
+  "omx_distinct": {
+    "paths": 340,
+    "unique": 340,
+    "frames": 303404,
+    "span_s": 5171.737415075302
+  },
+  "omx_no_nominal": {
+    "paths": 330,
+    "unique": 330,
+    "frames": 290159,
+    "span_s": 4945.658993721008
+  },
+  "nominal_identical_common": 10,
+  "six_task_so101": {
+    "paths": 60,
+    "unique": 60,
+    "frames": 40426,
+    "span_s": 648.3685338497162
+  },
+  "HF_suffix": {
+    "": 1,
+    ".md": 1,
+    ".csv": 485,
+    ".parquet": 8,
+    ".mp4": 430
+  }
+}

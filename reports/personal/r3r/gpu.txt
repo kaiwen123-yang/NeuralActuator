@@ -1,0 +1,11 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+jax 0.6.2
+jaxlib 0.6.2
+mujoco 3.17.0
+mujoco-mjx 3.17.0
+flax 0.10.7
+optax 0.2.9
+CUDA_VISIBLE_DEVICES 0 JAX devices [CudaDevice(id=0)]
+2026-12-11 18:50:29.585758: W external/xla/xla/service/gpu/autotuning/dot_search_space.cc:200] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs?Working around this by using the full hints set instead.
+Synchronized GPU matrix multiplication passed. This is not a model benchmark.

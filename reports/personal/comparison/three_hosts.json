@@ -1,0 +1,32 @@
+{
+  "commit": "420845f3234b58c5c3e0deb7f6d9e1e5a6cd3b37",
+  "summary": {
+    "weight_all": {
+      "tasks": 9,
+      "steps": 7239,
+      "windows": 45,
+      "max_abs_xyz_vs_pc": 4.108250141143799e-05,
+      "max_abs_xyz_vs_dev2": 0.000294731929898262
+    },
+    "force_sensor": {
+      "tasks": 12,
+      "steps": 7798,
+      "windows": 54,
+      "max_abs_xyz_vs_pc": 2.0444393157958984e-05,
+      "max_abs_xyz_vs_dev2": 5.835294723510742e-05
+    }
+  },
+  "videos": [
+    {
+      "path": "pick_place_500g.mp4",
+      "frames": 120,
+      "sha256": "ab387c0828d134a04ad0b274e404823a395ed98ae2ad489a64ee54f8715ad2e4"
+    },
+    {
+      "path": "force_x_plus.mp4",
+      "frames": 120,
+      "sha256": "17e1ed6897531ef891d584027fb7a486302a889316b6c002cdf1ad0b5ad1d786"
+    }
+  ],
+  "cells": 891
+}

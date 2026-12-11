@@ -1,0 +1,102 @@
+============================================================
+Motor Condition Detection - Baseline Evaluation
+Window-level evaluation (window_size=64)
+============================================================
+
+[Training Data]
+  Total: 601 windows
+  Normal: 339, Degraded: 262
+
+[Test Data]
+  pick_place_empty/001: 48 windows (NORMAL)
+  pick_place_object_200g/001: 41 windows (NORMAL)
+  pick_place_empty_degrade/001: 34 windows (DEGRADED)
+  pick_place_object_200g_degrade/001: 29 windows (DEGRADED)
+  Total: 152 windows (Normal: 89, Degraded: 63)
+
+Features (20): Basic(6), Tracking(3), Temporal(4), Frequency(3), Physics(3), Multi-scale(1)
+Train shape: (601, 20), Test shape: (152, 20)
+
+------------------------------------------------------------
+Baseline 1: Mean Current Threshold
+------------------------------------------------------------
+  Threshold (from train): 431.5 mA
+  Test Accuracy:  58.6%
+  Test Precision: 0.0%
+  Test Recall:    0.0%
+  Test AUC-ROC:   0.451
+
+------------------------------------------------------------
+Baseline 2: SVM with Rich Features (21D)
+------------------------------------------------------------
+  Test Accuracy:  59.9%
+  Test Precision: 52.6%
+  Test Recall:    31.7%
+  Test AUC-ROC:   0.621
+
+------------------------------------------------------------
+Baseline 3: Random Forest with Rich Features (21D)
+------------------------------------------------------------
+  Test Accuracy:  67.1%
+  Test Precision: 62.3%
+  Test Recall:    52.4%
+  Test AUC-ROC:   0.721
+  Top 5 features: [('current_vel_ratio', np.float64(0.071)), ('skew_current', np.float64(0.065)), ('current_during_motion', np.float64(0.064)), ('mean_current', np.float64(0.058)), ('kurt_current', np.float64(0.056))]
+
+============================================================
+Summary of All Baselines
+============================================================
+  Threshold: Acc=58.6%, Prec=0.0%, Rec=0.0%, AUC=0.451
+  SVM: Acc=59.9%, Prec=52.6%, Rec=31.7%, AUC=0.621
+  RF: Acc=67.1%, Prec=62.3%, Rec=52.4%, AUC=0.721
+
+  Best Baseline: RF
+
+============================================================
+LaTeX Tables
+============================================================
+
+% === APPENDIX TABLE: Baseline Methods Comparison ===
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Comparison of baseline methods for motor condition detection.} We evaluate window-level classification using: (1) current magnitude thresholding, (2) SVM with handcrafted features, and (3) Random Forest with handcrafted features. Features include mean current, current std, current-velocity ratio, tracking error, and current during motion. All methods are evaluated on the same test set.}
+  \label{tab:motor-condition-baselines}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Method} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{AUC-ROC} \\
+    \midrule
+    Threshold & 58.6\% & 0.0\% & 0.0\% & 0.451 \\
+    SVM & 59.9\% & 52.6\% & 31.7\% & 0.621 \\
+    RF & 67.1\% & 62.3\% & 52.4\% & 0.721 \\
+    \midrule
+    \textbf{Ours} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{1.000} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+% === MAIN TABLE: All Baselines vs Ours ===
+\begin{wraptable}{r}{0.45\columnwidth}
+\vspace{-4.5mm}
+  \centering
+  \caption{\textbf{Motor condition detection.}}
+  \label{tab:motor-condition-detection}
+  \vspace{-1.5mm}
+\hspace{-4mm}
+  \resizebox{0.47\columnwidth}{!}{
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Metric} & Thres. & SVM & RF & \textbf{Ours} \\
+    \midrule
+    Accuracy  & 58.6\% & 59.9\% & 67.1\% & \textbf{100.0\%} \\
+    Precision & 0.0\% & 52.6\% & 62.3\% & \textbf{100.0\%} \\
+    Recall    & 0.0\% & 31.7\% & 52.4\% & \textbf{100.0\%} \\
+    AUC-ROC   & 0.45 & 0.62 & 0.72 & \textbf{1.00} \\
+    \bottomrule
+  \end{tabular}
+  }
+\vspace{-4mm}
+\end{wraptable}
+
+
+Results saved to $XI/official.json

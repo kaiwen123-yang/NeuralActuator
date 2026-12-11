@@ -1,0 +1,8 @@
+# Preserve hashed upstream console bytes and fixed-width columns on every platform.
+r3r/*.txt -text whitespace=-blank-at-eol
+parameter_tracks/*.txt -text whitespace=-blank-at-eol
+w1_inspection/*/eval.txt -text whitespace=-blank-at-eol
+*.tsv text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.html text eol=lf

@@ -1,0 +1,11 @@
+task	field	unit	n	cpu_infer_vs_R1_gpu_mean_abs	cpu_infer_vs_R1_gpu_max_abs
+go_up_stay_400g	sim_q	rad	795	1.714376e-05	0.0007438734
+go_up_stay_400g	sim_q	m	795	2.0947611e-07	2.2696331e-06
+go_up_stay_400g	force_pred	N	795	0.00019043701	0.08260584
+go_up_stay_400g	cond	score	795	9.882456e-05	0.017848074
+go_up_stay_400g	gate	probability	795	1.9568317e-08	1.4305115e-06
+pick_place_500g	sim_q	rad	718	1.2389903e-05	0.0001180172
+pick_place_500g	sim_q	m	718	1.7733555e-07	8.7730587e-07
+pick_place_500g	force_pred	N	718	4.639743e-05	0.024738133
+pick_place_500g	cond	score	718	2.2802335e-05	0.0024558306
+pick_place_500g	gate	probability	718	2.1465607e-05	0.006815672
