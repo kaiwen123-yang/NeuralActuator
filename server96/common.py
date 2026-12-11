@@ -42,9 +42,9 @@ def write(p,data):
     tmp.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False,indent=2)+'\n')
     tmp.replace(p)
 def read(p):
-    return json.loads(Path(p).read_text())
+    return json.loads(Path(p).read_text(encoding='utf-8'))
 def tsv(p):
-    with Path(p).open() as f: return list(csv.DictReader(f,delimiter='\t'))
+    with Path(p).open(encoding='utf-8') as f: return list(csv.DictReader(f,delimiter='\t'))
 def source_ok(src=SRC):
     assert git(src,'rev-parse','HEAD')==REV
     assert not git(src,'status','--porcelain','--untracked-files=no')

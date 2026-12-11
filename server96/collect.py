@@ -4,7 +4,7 @@ import argparse,hashlib,io,json,re,subprocess as sp,tarfile,os
 KIT=Path(__file__).resolve().parents[1]
 BRANCH='codex/server96-original-reproduction'
 def git(*args):
-    return sp.check_output(['git',*args],cwd=KIT,text=True).strip()
+    return sp.check_output(['git',*args],cwd=KIT,text=True,encoding='utf-8').strip()
 def allowed(n):
     p=PurePosixPath(n)
     if '.part.' in n or not re.fullmatch(r'[a-zA-Z0-9_./-]+',n) or '..' in p.parts or n.startswith('/') or any(s.startswith('.') for s in p.parts):return False
@@ -36,7 +36,7 @@ def main():
     assert not git('diff','--cached','--name-only')
     ssh=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=15',args.host]
     prefix='cd '+args.root+' && '
-    listing=sp.check_output(ssh+[prefix+'find reports daily -type f -size -25M -exec sha256sum {} +'],text=True)
+    listing=sp.check_output(ssh+[prefix+'find reports daily -type f -size -25M -exec sha256sum {} +'],text=True,encoding='utf-8')
     changes={}
     for s in listing.splitlines():
         h,n=s.split('  ',1)

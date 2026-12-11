@@ -18,7 +18,7 @@ def render():
     ds=sorted((read(p) for p in (OUT/'diagnostic').glob('*/summary.json')),key=lambda d:d['at'])
     dates=[read(OUT/'r0/gpu.json')['at']]+[d['at'] for d in ds]
     for k,m in manifest.items():
-        dates.extend(v for v in [m.get('created_at'),m.get('finished'),m.get('training_finished'),progress[k].get('at')] if v)
+        dates.extend(v for v in [m.get('created_at'),m.get('training_started'),m.get('finished'),m.get('training_finished'),progress[k].get('at')] if v)
     status={'training':'训练中','preparing':'准备中','blocked_parent':'缺少父模型','blocked_diagnostic':'诊断未过',
         'failed':'失败','evaluating':'评估中','evaluation_incomplete':'评估未过','complete':'完成'}
     desc='全部 15 项已完成本机核验' if len(passed)==15 else '阶段报告'
@@ -37,7 +37,7 @@ def render():
         for r in d['windows']:
             lines.append(f"|[{r['job']}](diagnostic/{d['directory']}/windows.tsv)|{r['window']}|{r['batch']}|{r['card_mib']/1024:.2f}|{r['process_mib']/1024:.2f}|{r['rss_mib']/1024:.2f}|{r['cpu_pct']:.0f}|{r['lower_s']:.2f}|{r['compile_s']:.2f}|{r['first_sync_s']:.3f}|{r['next_sync_s']:.3f}|{r['skipped_nonfinite']}|")
     if not ds:lines.append('|待预检结束|—|—|—|—|—|—|—|—|—|—|—|')
-    lines+=['','预检只证明所测形状在当时的资源下可执行。正式训练是否跨窗，看下表的首次训练事件。历史两台电脑均只记录到零基 1999，在 2000 轮申请约 6.52 GiB 失败。D54 的 W1 从随机初始化开始。首次外围诊断将参数未变化误判为失败，随后汇总时间键重复。保留[该次现场](diagnostic/weight_all-oss6r5e1/exit.json)，另开目录核对原始优化器跳过标志。','',
+    lines+=['','预检只证明所测形状在当时的资源下可执行。下表以 TensorBoard 已写入的训练损失事件确认正式训练是否跑完该轮。原始训练日志不含逐轮优化器跳过标志，无法由损失事件单独确定该轮是否改变参数。历史两台电脑均只记录到零基 1999，在 2000 轮申请约 6.52 GiB 失败。D54 的 W1 从随机初始化开始。首次外围诊断将参数未变化误判为失败，随后汇总时间键重复。保留[该次现场](diagnostic/weight_all-oss6r5e1/exit.json)，另开目录核对原始优化器跳过标志。','',
        '## 正式训练和评估','',
        '|编号|实验|原配置|父项|上限|批量|状态|最近零基轮次|首次 256 / 320|训练退出 / 主评估退出|',
        '|---|---|---|---|---:|---:|---|---:|---|---|']
