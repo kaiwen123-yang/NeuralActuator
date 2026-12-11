@@ -5,7 +5,7 @@
     "gpu_pct": 100,
     "rss_mib": 7897.15,
     "cpu_pct": 607.27,
-    "cgroup_mib": 114799.44,
+    "cgroup_mib": 115873.49,
     "compute_processes": 5
   },
   "run": {
@@ -14,7 +14,7 @@
     "gpu_pct": 100,
     "rss_mib": 7897.15,
     "cpu_pct": 607.27,
-    "cgroup_mib": 114799.44,
+    "cgroup_mib": 115873.49,
     "compute_processes": 5
   }
 }
