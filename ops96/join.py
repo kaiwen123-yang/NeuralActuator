@@ -14,6 +14,16 @@ def serialized_control(query):
         return _original_control(query)
 cohort.mps=serialized_control
 
+def pidfd(pid):
+    if hasattr(os,'pidfd_open'):return os.pidfd_open(pid)
+    import ctypes,platform,re
+    assert platform.machine()=='x86_64'
+    header=Path('/usr/include/x86_64-linux-gnu/asm/unistd_64.h').read_text()
+    number=int(re.search(r'(?m)^#define __NR_pidfd_open\s+(\d+)',header)[1])
+    fd=ctypes.CDLL(None,use_errno=True).syscall(number,int(pid),0)
+    if fd<0:raise OSError(ctypes.get_errno(),'pidfd_open')
+    return fd
+
 def validate_failed(code):
     before=read(STATE/'jobs'/(code+'.json'))
     assert before==read(PUBLIC/'r2'/code/'manifest.json')
@@ -32,7 +42,7 @@ def join(first):
         prev=read(STATE/('group-'+first+'.json'))
         assert prev['qualified'] and prev['cohort']==first
         assert psutil.pid_exists(prev['coordinator_pid'])
-        original_fd=os.pidfd_open(prev['coordinator_pid'])
+        original_fd=pidfd(prev['coordinator_pid'])
         assert read(STATE/'jobs/F2.json')['status']=='training'
         assert read(STATE/'jobs/W1.json')['status']=='training'
         assert cohort.servers()=={prev['server']}
@@ -66,7 +76,7 @@ def join(first):
             # Make the next worker wait for its predecessor's training subprocess.
             changed=Changes()
             changed.add(STATE/'jobs',MOVED|CLOSE)
-            procfd=os.pidfd_open(jobs[code].pid)
+            procfd=pidfd(jobs[code].pid)
             while True:
                 if receipt.exists() and read(receipt)['status']!='preparing':break
                 events=select.select([changed.fd,procfd],[],[])[0]
