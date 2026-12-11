@@ -1,0 +1,47 @@
+{
+  "all": {
+    "card_mib": 58835.44,
+    "process_mib": 58192.0,
+    "gpu_pct": 99,
+    "rss_mib": 11379.29,
+    "cpu_pct": 867.56,
+    "cgroup_mib": 101702.34,
+    "compute_processes": 1
+  },
+  "run": {
+    "card_mib": 1303.44,
+    "process_mib": 660.0,
+    "gpu_pct": 2,
+    "rss_mib": 1792.68,
+    "cpu_pct": 468.62,
+    "cgroup_mib": 95676.9,
+    "compute_processes": 1
+  },
+  "128": {
+    "card_mib": 9669.44,
+    "process_mib": 9026.0,
+    "gpu_pct": 99,
+    "rss_mib": 7911.25,
+    "cpu_pct": 734.37,
+    "cgroup_mib": 101702.34,
+    "compute_processes": 1
+  },
+  "256": {
+    "card_mib": 26059.44,
+    "process_mib": 25416.0,
+    "gpu_pct": 99,
+    "rss_mib": 9389.17,
+    "cpu_pct": 867.56,
+    "cgroup_mib": 97733.77,
+    "compute_processes": 1
+  },
+  "320": {
+    "card_mib": 58835.44,
+    "process_mib": 58192.0,
+    "gpu_pct": 99,
+    "rss_mib": 11379.29,
+    "cpu_pct": 722.67,
+    "cgroup_mib": 99329.21,
+    "compute_processes": 1
+  }
+}

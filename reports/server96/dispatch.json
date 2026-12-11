@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-11T19:38:26+08:00",
+  "concurrent_gpu_training": 1,
+  "diagnostic_peaks": {
+    "W1": {
+      "all": {
+        "card_mib": 30159.44,
+        "process_mib": 29516.0,
+        "gpu_pct": 99,
+        "rss_mib": 10469.98,
+        "cpu_pct": 1030.63,
+        "cgroup_mib": 104386.11,
+        "compute_processes": 1
+      },
+      "run": {
+        "card_mib": 1303.44,
+        "process_mib": 660.0,
+        "gpu_pct": 1,
+        "rss_mib": 1787.52,
+        "cpu_pct": 561.02,
+        "cgroup_mib": 95701.46,
+        "compute_processes": 1
+      },
+      "128": {
+        "card_mib": 5573.44,
+        "process_mib": 4930.0,
+        "gpu_pct": 99,
+        "rss_mib": 7860.54,
+        "cpu_pct": 746.09,
+        "cgroup_mib": 101777.23,
+        "compute_processes": 1
+      },
+      "256": {
+        "card_mib": 13771.44,
+        "process_mib": 13128.0,
+        "gpu_pct": 99,
+        "rss_mib": 9030.24,
+        "cpu_pct": 1030.63,
+        "cgroup_mib": 102931.68,
+        "compute_processes": 1
+      },
+      "320": {
+        "card_mib": 30159.44,
+        "process_mib": 29516.0,
+        "gpu_pct": 99,
+        "rss_mib": 10469.98,
+        "cpu_pct": 761.94,
+        "cgroup_mib": 104386.11,
+        "compute_processes": 1
+      }
+    },
+    "S1": {
+      "all": {
+        "card_mib": 58835.44,
+        "process_mib": 58192.0,
+        "gpu_pct": 99,
+        "rss_mib": 11379.29,
+        "cpu_pct": 867.56,
+        "cgroup_mib": 101702.34,
+        "compute_processes": 1
+      },
+      "run": {
+        "card_mib": 1303.44,
+        "process_mib": 660.0,
+        "gpu_pct": 2,
+        "rss_mib": 1792.68,
+        "cpu_pct": 468.62,
+        "cgroup_mib": 95676.9,
+        "compute_processes": 1
+      },
+      "128": {
+        "card_mib": 9669.44,
+        "process_mib": 9026.0,
+        "gpu_pct": 99,
+        "rss_mib": 7911.25,
+        "cpu_pct": 734.37,
+        "cgroup_mib": 101702.34,
+        "compute_processes": 1
+      },
+      "256": {
+        "card_mib": 26059.44,
+        "process_mib": 25416.0,
+        "gpu_pct": 99,
+        "rss_mib": 9389.17,
+        "cpu_pct": 867.56,
+        "cgroup_mib": 97733.77,
+        "compute_processes": 1
+      },
+      "320": {
+        "card_mib": 58835.44,
+        "process_mib": 58192.0,
+        "gpu_pct": 99,
+        "rss_mib": 11379.29,
+        "cpu_pct": 722.67,
+        "cgroup_mib": 99329.21,
+        "compute_processes": 1
+      }
+    }
+  },
+  "rationale": "Only single-process training shapes measured. Simultaneous XLA compilation and full test peaks unverified.",
+  "priority": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "S1",
+    "F1",
+    "F2",
+    "P1",
+    "P2",
+    "P3",
+    "O1",
+    "U1",
+    "U2",
+    "X1",
+    "X2"
+  ],
+  "external": [
+    "R2-M"
+  ]
+}

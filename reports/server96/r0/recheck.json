@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-11T19:38:26+08:00",
+  "base": "2466c99312829ede189e8458c14509305a47cda8",
+  "upstream_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "source_files": 643,
+  "csv_paths": 485,
+  "unique_csv": 474,
+  "weights": 11,
+  "yaml": 16,
+  "server_jobs": 15,
+  "csv_sha256": "ddead49803813837ac1b56724508bf1ddb57c78e63395ceaf1b9f619a00a0662",
+  "source_sha256": "7642e58d0974f5d3bc0925a1abd997e02b6f0360912860d5d49937ce32b8850d"
+}
