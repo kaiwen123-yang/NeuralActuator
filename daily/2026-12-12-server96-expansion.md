@@ -35,3 +35,9 @@ P1 Franka 与 U1、U2 两个 OMX 子集分别使用原配置、种子和机器�
 |U2|U2-pick_place-471shviy|0|16|02:03:21|
 
 新增正式进程进入训练专用 MPS 服务，未和之前的诊断客户端混用。原三项与五项候选的 GPU 资源不能重复计数。原有跨机清单的路径仍指向各自的真实运行目录。旧 F1/F2 的记录与检查点保存在[历史尝试](../reports/server96/parallel/expansion-20261212/old-attempts/)及服务器原实验区。S1 数值失败状态不变。新增任务的初始预检与状态汇总均不调整作者超参数。GitHub 保存脱敏证据、脚本和报告，不上传大型权重和原始轨迹。
+
+## 02:09　正式运行核查
+
+02:09:20–21 的六项现场快照为 W1 第 4400 轮、F1 新运行第 46 轮、F2 新运行第 45 轮、P1 第 7 轮、U1 第 40 轮、U2 第 39 轮。均采用零基编号，起点独立。所有已写入的训练和验证损失均为有限值。W1 保持原 PID 41479 与 256 步窗口，尚未到 5000 轮。其余任务当前为 128 步。
+
+新 F1、F2 的前 20 条训练损失与各自旧运行同轮比较，最大绝对差为 0。这个结果核对了原种子重训的起步过程，没有将旧轮次、优化器或采样器带入新任务，也不保证之后逐位相同。[重训早期对照](../reports/server96/parallel/expansion-20261212/production/restart-comparison.tsv) · [六项正式进度](../reports/server96/parallel/expansion-20261212/production/live.tsv) · [资源记录](../reports/server96/parallel/expansion-20261212/production/resources.json)。
