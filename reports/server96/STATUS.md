@@ -1,6 +1,6 @@
 # NeuralActuator　D54 原始复现阶段报告
 
-最近证据时间为 2026-12-12 02:03:22（北京时间）。正式训练及两种参数评估通过 **0/15** 项。尚未取得通过完整核验的自训模型。快照中正在处理 W1、F1、F2、P1、U1、U2。
+最近证据时间为 2026-12-12 02:10:25（北京时间）。正式训练及两种参数评估通过 **0/15** 项。尚未取得通过完整核验的自训模型。快照中正在处理 W1、F1、F2、P1、U1、U2。
 
 ## 环境和输入
 
@@ -39,19 +39,19 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 
 |编号|实验|原配置|父项|上限|批量|状态|最近零基轮次|首次 256 / 320|训练退出 / 主评估退出|
 |---|---|---|---|---:|---:|---|---:|---|---|
-|[W1](r2/W1/manifest.json)|载荷首训|weight_all|无|100000|16|训练中|4321|2000 / 未见|— / —|
+|[W1](r2/W1/manifest.json)|载荷首训|weight_all|无|100000|16|训练中|4400|2000 / 未见|— / —|
 |W2|载荷第一阶段微调|weight_all_ft1|W1|30000|16|待执行|—|未见 / 未见|— / —|
 |W3|载荷第二阶段微调|weight_all_ft2|W2|15000|16|待执行|—|不适用 / 未见|— / —|
 |W4|固定夹爪空载微调|no_load_no_gripper_ft|W1|30000|12|待执行|—|未见 / 不适用|— / —|
 |[S1](r2/S1/manifest.json)|六向接触外力|force_sensor|无|100000|32|失败|2445|2000 / 未见|1 / —|
-|[F1](r2/F1/manifest.json)|固定夹爪空载首训|no_load_no_gripper|无|100000|16|训练中|—|未见 / 不适用|— / —|
-|[F2](r2/F2/manifest.json)|活动夹爪空载|no_load_with_gripper|无|100000|16|训练中|—|未见 / 不适用|— / —|
-|[P1](r2/P1/manifest.json)|Franka 举持首训|franka_lift_hold|无|9000|16|训练中|—|不适用 / 不适用|— / —|
+|[F1](r2/F1/manifest.json)|固定夹爪空载首训|no_load_no_gripper|无|100000|16|训练中|60|未见 / 不适用|— / —|
+|[F2](r2/F2/manifest.json)|活动夹爪空载|no_load_with_gripper|无|100000|16|训练中|59|未见 / 不适用|— / —|
+|[P1](r2/P1/manifest.json)|Franka 举持首训|franka_lift_hold|无|9000|16|训练中|15|不适用 / 不适用|— / —|
 |P2|Franka 第一阶段微调|franka_lift_hold_ft1|P1|1400|16|待执行|—|不适用 / 不适用|— / —|
 |P3|Franka 第二阶段微调|franka_lift_hold_ft2|P2|5000|16|待执行|—|不适用 / 不适用|— / —|
 |O1|SO-101 载荷|so101_weight|无|100000|16|待执行|—|未见 / 未见|— / —|
-|[U1](r2/U1/manifest.json)|举持子集|lift_hold|无|100000|16|训练中|—|未见 / 未见|— / —|
-|[U2](r2/U2/manifest.json)|抓放子集|pick_place|无|100000|16|训练中|—|未见 / 未见|— / —|
+|[U1](r2/U1/manifest.json)|举持子集|lift_hold|无|100000|16|训练中|55|未见 / 未见|— / —|
+|[U2](r2/U2/manifest.json)|抓放子集|pick_place|无|100000|16|训练中|53|未见 / 未见|— / —|
 |X1|SO-101 扩展首训|so101_extended|无|100000|16|待执行|—|未见 / 未见|— / —|
 |X2|SO-101 扩展微调|so101_extended_ft|X1|15000|16|待执行|—|未见 / 未见|— / —|
 
@@ -59,7 +59,7 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 
 ### W1　载荷首训
 
-最近训练损失 0.7881，第 4320 轮验证损失 9.6745。最近正式测试为第 4300 轮，现有 43 次测试。[训练事件](r2/W1/milestones.tsv)。
+最近训练损失 1.0534，第 4400 轮验证损失 5.7601。最近正式测试为第 4400 轮，现有 44 次测试。[训练事件](r2/W1/milestones.tsv)。
 
 ![训练与验证曲线](r2/W1/training.png)
 
@@ -74,19 +74,34 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 ### F1　固定夹爪空载首训
 
 当前训练从随机初始化独立开始，编号 F1-no_load_no_gripper-sfnjxv2c。原运行 F1-no_load_no_gripper-oy5x3wx8 保存在[历史记录](parallel/expansion-20261212/old-attempts/F1/F1-no_load_no_gripper-oy5x3wx8/)，二者分别计数。
+最近训练损失 14.665，第 60 轮验证损失 42.834。最近正式测试为第 — 轮，现有 0 次测试。[训练事件](r2/F1/milestones.tsv)。
+
+![训练与验证曲线](r2/F1/training.png)
 
 ### F2　活动夹爪空载
 
 当前训练从随机初始化独立开始，编号 F2-no_load_with_gripper-ejbilzih。原运行 F2-no_load_with_gripper-zw1rcl6c 保存在[历史记录](parallel/expansion-20261212/old-attempts/F2/F2-no_load_with_gripper-zw1rcl6c/)，二者分别计数。
+最近训练损失 34.13，第 50 轮验证损失 48.084。最近正式测试为第 — 轮，现有 0 次测试。[训练事件](r2/F2/milestones.tsv)。
+
+![训练与验证曲线](r2/F2/training.png)
 
 ### P1　Franka 举持首训
 
+最近训练损失 64.675，第 10 轮验证损失 65.598。最近正式测试为第 — 轮，现有 0 次测试。[训练事件](r2/P1/milestones.tsv)。
+
+![训练与验证曲线](r2/P1/training.png)
 
 ### U1　举持子集
 
+最近训练损失 144.53，第 50 轮验证损失 136.21。最近正式测试为第 — 轮，现有 0 次测试。[训练事件](r2/U1/milestones.tsv)。
+
+![训练与验证曲线](r2/U1/training.png)
 
 ### U2　抓放子集
 
+最近训练损失 105.13，第 50 轮验证损失 136.22。最近正式测试为第 — 轮，现有 0 次测试。[训练事件](r2/U2/milestones.tsv)。
+
+![训练与验证曲线](r2/U2/training.png)
 
 ## 论文对照与下一阶段
 

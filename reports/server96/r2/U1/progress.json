@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-12T02:10:25+08:00",
+  "epoch": 55,
+  "events": 56,
+  "train_loss": 144.52537536621094,
+  "last_validation_epoch": 50,
+  "validation_loss": 136.20848083496094,
+  "test_count": 0,
+  "last_test_epoch": null,
+  "best_logged_test_epoch": null,
+  "best_logged_max_deg": null,
+  "first_logged_epoch_per_window": {
+    "128": 0
+  },
+  "current_window": 128,
+  "latest_event_at": "2026-12-12T02:10:24+08:00",
+  "missing_train_events": 0,
+  "all_logged_train_finite": true
+}

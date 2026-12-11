@@ -1,0 +1,3 @@
+code	old_run	new_run	old_seed	new_seed	first_compared	last_compared	old_epoch0_loss	new_epoch0_loss	absolute_loss_delta_epoch0	max_abs_early_loss_delta
+F1	F1-no_load_no_gripper-oy5x3wx8	F1-no_load_no_gripper-sfnjxv2c	0	0	0	19	29.556779861450195	29.556779861450195	0.0	0.0
+F2	F2-no_load_with_gripper-zw1rcl6c	F2-no_load_with_gripper-ejbilzih	0	0	0	19	41.95893859863281	41.95893859863281	0.0	0.0
