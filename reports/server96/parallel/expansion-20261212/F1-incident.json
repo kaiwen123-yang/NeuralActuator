@@ -1,0 +1,65 @@
+{
+  "code": "F1",
+  "run_id": "F1-no_load_no_gripper-oy5x3wx8",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+  "finished": "2026-12-12T01:26:18+08:00",
+  "train_exit": 134,
+  "evaluation_exit": null,
+  "last_finite_epoch": 2934,
+  "loss": 0.2717643976211548,
+  "last_test_epoch": 2900,
+  "last_test_mae": 1.9085288047790527,
+  "last_grip_mm": 0.12310874462127686,
+  "error": "CUDA_ERROR_ILLEGAL_ADDRESS; shared MPS fatal fault and device context teardown",
+  "checkpoints": [
+    {
+      "file": "no_load_no_gripper_params_best_test.pkl",
+      "sha256": "e6dcc52b8c53cdba0a6bc700a0bd5041d8674bebd4e9c24ee767250790d5599e",
+      "raw_sha256": "d313c58c12880535000246ff6718d22ce7d9d9c4025bfda0d60d8dd60829817f",
+      "ema_sha256": "4e2ac538a431e24d1eeefec9efd8bd5af6c2a94025ba2af91f2ed8dbc31f9928",
+      "payload_keys": [
+        "ema_params",
+        "feature_mean",
+        "feature_std",
+        "params"
+      ]
+    },
+    {
+      "file": "no_load_no_gripper_params_best_train.pkl",
+      "sha256": "ca32461dade622225588e4a90e2b238fc2c9fcaee1143b3d1a3cf74734f73d4a",
+      "raw_sha256": "0961aee266741eb7ecb702daa2e6604f9404bbfcb711806014566bbe5e10f5bf",
+      "ema_sha256": "27950acab13747354d206bbce20e40f9b9d47e0ba89c9186ab92e9e86cbde1b3",
+      "payload_keys": [
+        "ema_params",
+        "feature_mean",
+        "feature_std",
+        "params"
+      ]
+    },
+    {
+      "file": "no_load_no_gripper_params_best_val.pkl",
+      "sha256": "e6dcc52b8c53cdba0a6bc700a0bd5041d8674bebd4e9c24ee767250790d5599e",
+      "raw_sha256": "d313c58c12880535000246ff6718d22ce7d9d9c4025bfda0d60d8dd60829817f",
+      "ema_sha256": "4e2ac538a431e24d1eeefec9efd8bd5af6c2a94025ba2af91f2ed8dbc31f9928",
+      "payload_keys": [
+        "ema_params",
+        "feature_mean",
+        "feature_std",
+        "params"
+      ]
+    },
+    {
+      "file": "no_load_no_gripper_params_last.pkl",
+      "sha256": "7232e4224a9c94efb7213e0f34aecbb4fede39c37e5ca16415f7b6b96825aaea",
+      "raw_sha256": "b8443d9c9288c21ba7cf5137832ca5b8322b5757cab18f7e833a11f60073376c",
+      "ema_sha256": "c6fcecd09113dff03aa01864c40e3e510c6531785d7ec78f8c05170b1fda6c68",
+      "payload_keys": [
+        "ema_params",
+        "feature_mean",
+        "feature_std",
+        "params"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T01:29:37+08:00",
+  "probe_pid": 62910,
+  "first_client_exit": "2026-12-12T01:26:16.065+08:00",
+  "fatal_gpu_error_and_teardown": "2026-12-12T01:26:16.161+08:00",
+  "probe_attempts": 89,
+  "probe_updates": 0,
+  "action": "Assistant sent process termination to a still-attached diagnostic MPS client. Fatal fault propagated to F1 and F2 immediately after this.",
+  "impacted": [
+    "F1",
+    "F2"
+  ],
+  "unaffected_original_process": "W1",
+  "different_failure": "S1 earlier NaN exit",
+  "server_log_sha256": "8b466f79f66afe1a5f037c9aa5f1a17b0189622765c74eb8b3b0084286b5e1aa",
+  "control_log_sha256": "23dc8728ede5c8fdb3c6e707e98dd8b3b91d5e8ddca52f71aa9288ae1fd42ee0",
+  "sanitized_evidence": [
+    "[2026-12-12 01:26:16.065 Server 44048] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 62910, Context ID: 1} exit",
+    "[2026-12-12 01:26:16.065 Server 44048] Client {PID: 62910, Context ID: 1} exiting. Number of active client contexts is 2.",
+    "[2026-12-12 01:26:16.161 Server 44048] Client {PID: 48750, Context: 1} encountered a fatal GPU error.",
+    "[2026-12-12 01:26:16.161 Server 44048] Server has begun teardown sequence to handle a fatal GPU error.",
+    "[2026-12-12 01:26:16.161 Server 44048] Client {PID: 48750, Context ID: 1} on device 0 to be torn down",
+    "[2026-12-12 01:26:16.161 Server 44048] Client {PID: 49541, Context ID: 1} on device 0 to be torn down",
+    "[2026-12-12 01:26:16.161 Server 44048] All clients belonging to error trigging process 48750 will be torn down",
+    "[2026-12-12 01:26:16.161 Server 44048] Client {PID: 48750, Context ID: 1} on the error-trigging process 48750 to be torn down",
+    "[2026-12-12 01:26:16.161 Server 44048] All clients belonging to error trigging process 49541 will be torn down",
+    "[2026-12-12 01:26:16.161 Server 44048] Client {PID: 49541, Context ID: 1} on the error-trigging process 49541 to be torn down",
+    "[2026-12-12 01:26:16.161 Server 44048] 48750",
+    "[2026-12-12 01:26:16.161 Server 44048] 49541",
+    "[2026-12-12 01:26:16.181 Server 44048] Server failed to receive command: the remote procedural call between the MPS server and the MPS client failed, assuming client {PID: 62910, Context ID: 0} exit",
+    "[2026-12-12 01:26:16.181 Server 44048] Client process 62910 disconnected"
+  ]
+}

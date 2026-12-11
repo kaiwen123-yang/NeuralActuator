@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-12T01:33:05+08:00",
+  "A_exit": 0,
+  "B_exit": 0,
+  "second_client_verified_after_first_exited": 6,
+  "private_test_service_drained": true,
+  "formal_MPS_clients": 0,
+  "external_signals": false,
+  "raw_sha256": "13a88c11dec8c93521fc9928efdab8940f86f878528dec4ede576ccd59795220"
+}

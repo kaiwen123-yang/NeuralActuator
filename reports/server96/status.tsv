@@ -1,11 +1,11 @@
 code	job	title	table	status	run_id	epoch	events	window	last_test	started	finished	training_exit	evaluation_exit	checkpoint_sha256	metrics
-W1	weight_all	载荷首训	V	training	W1-weight_all-znegww3m	1150	1151	128	1100	2026-12-11T19:38:29+08:00	NA	NA	NA	NA	NA
+W1	weight_all	载荷首训	V	training	W1-weight_all-znegww3m	4000	4001	256	4000	2026-12-11T19:38:29+08:00	NA	NA	NA	NA	NA
 W2	weight_all_ft1	载荷第一阶段微调	V	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 W3	weight_all_ft2	载荷第二阶段微调	V	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 W4	no_load_no_gripper_ft	固定夹爪空载微调	III	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
-S1	force_sensor	六向接触外力	IV	training	S1-force_sensor-bn1cm4f2	102	103	128	100	2026-12-11T20:22:17+08:00	NA	NA	NA	NA	NA
-F1	no_load_no_gripper	固定夹爪空载首训	III	training	F1-no_load_no_gripper-oy5x3wx8	107	108	128	100	2026-12-11T20:22:20+08:00	NA	NA	NA	NA	NA
-F2	no_load_with_gripper	活动夹爪空载	III	training	F2-no_load_with_gripper-zw1rcl6c	198	199	128	100	2026-12-11T20:19:45+08:00	NA	NA	NA	NA	NA
+S1	force_sensor	六向接触外力	IV	failed	S1-force_sensor-bn1cm4f2	2445	2446	256	2400	2026-12-11T20:22:17+08:00	NA	1	NA	NA	NA
+F1	no_load_no_gripper	固定夹爪空载首训	III	failed	F1-no_load_no_gripper-oy5x3wx8	2934	2935	192	2900	2026-12-11T20:22:20+08:00	NA	134	NA	NA	NA
+F2	no_load_with_gripper	活动夹爪空载	III	failed	F2-no_load_with_gripper-zw1rcl6c	3695	3696	192	3600	2026-12-11T20:19:45+08:00	NA	134	NA	NA	NA
 P1	franka_lift_hold	Franka 举持首训	IX	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 P2	franka_lift_hold_ft1	Franka 第一阶段微调	IX	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 P3	franka_lift_hold_ft2	Franka 第二阶段微调	IX	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA

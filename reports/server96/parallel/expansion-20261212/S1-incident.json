@@ -1,0 +1,20 @@
+{
+  "run_id": "S1-force_sensor-bn1cm4f2",
+  "checked_at": "2026-12-12T01:09:13+08:00",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+  "last_finite_epoch": 2445,
+  "last_train_loss": 60.58649444580078,
+  "first_nan": 2446,
+  "last_fatal": 2495,
+  "nan_streak": 50,
+  "total_nan_warnings": 49,
+  "training_exit_code": 1,
+  "finished": "2026-12-12T01:03:05+08:00",
+  "last_test_epoch": 2400,
+  "last_test_raw": 16.260604858398438,
+  "last_test_ema": 51.13898468017578,
+  "oom_signal": false,
+  "root_cause": "not established",
+  "evaluated_as_complete": false
+}
