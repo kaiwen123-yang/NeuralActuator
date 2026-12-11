@@ -101,6 +101,30 @@ def recheck_extra(work):
     valid=[r for r in project if r['source']=='official']
     assert {(r['group'],r['task'],r['window']) for r in valid}.issubset(
             {(r['group'],r['task'],str(r['window'])) for r in windows})
+    # One row per (checkpoint, task, horizon). Keep R1-compatible values on overlaps.
+    combined={(r['group'],r['task'],r['window']):dict(r) for r in project}
+    for r in windows:
+        key=(r['group'],r['task'],str(r['window']))
+        if key in combined:
+            for metric in ('arm_deg','xyz_N','Fx_N','Fy_N','Fz_N','gate_mean'):
+                np.testing.assert_allclose(float(combined[key][metric]),r[metric],rtol=1e-5,atol=2e-5)
+        else:
+            combined[key]=dict(r,source='official')
+    ids={(r['group'],r['task']):r for r in read(folder/'artifacts.tsv')}
+    export=[]
+    for key,r in combined.items():
+        group,task,w=key
+        item=ids[group,task]
+        origin='NPZ-only' if r['source']=='NPZ-only' else 'official-only' if w in ('10','200','400') else 'common'
+        export.append(dict(group=group,task=task,window=w,n=r['n'],coverage=origin,
+                          **{k:r.get(k) for k in ['J1_deg','J2_deg','J3_deg','J4_deg','J5_deg','arm_deg',
+                              'finger_mm','jaw_deg','xyz_N','Fx_N','Fy_N','Fz_N','gate_mean','gate_open',
+                              'tp','tn','fp','fn','precision','recall','fpr','f1','brier']},
+                          log=group+'.txt',csv=item['source'],
+                          **{k:item[k] for k in ['model','model_sha256','config','config_sha256','parameter_key',
+                              'csv_sha256','rollout_sha256','json_sha256']}))
+    assert len(export)==158
+    tab(folder/'ledger.tsv',sorted(export,key=lambda r:(r['group'],r['task'],int(r['window']) if r['window']!='full' else 10**6)))
     save(folder/'window_counts.json',dict(project=len(project),official=len(windows),common=len(valid),
         project_only=len(project)-len(valid),official_only=len(windows)-len(valid),
         unique_with_full=len(windows)+len(project)-len(valid)))

@@ -62,4 +62,4 @@ git archive 420845f3234b58c5c3e0deb7f6d9e1e5a6cd3b37 reports/server96 | tar xf -
 "$PY" -B personal/verify_delivery.py
 ```
 
-compare_runs.py 需要原始 r3r 和 ema 文件。只需查看页面或逐格明细时，直接打开 index.html、matrix.tsv、cells.tsv，无需安装 Python。report.py 要求审核用远端引用一致，避免以过期的 dev2 抽样冒充另一份提交。历史报告可在独立副本中使用其固定 refs 和相同的原始证据。check_html.py 支持通过 --chrome 指定已安装 Chromium 浏览器，运行时启用离线模式。
+compare_runs.py 需要原始 r3r 和 ema 文件。只需查看页面或逐格明细时，直接打开 index.html、matrix.tsv、cells.tsv，无需安装 Python。report.py 校验输入是否匹配审核快照中的提交对象，避免以过期的 dev2 抽样冒充另一份提交。历史报告可在独立副本中使用其固定 refs 和相同的原始证据。check_html.py 支持通过 --chrome 指定已安装 Chromium 浏览器，运行时启用离线模式。

@@ -22,7 +22,7 @@
 
 [项目窗口](windows.tsv)为 100、300、500、600 和 full，116 条中 110 条与原始 JSON 一一比对，另 6 条为 SO-101 能够覆盖 600 步的 NPZ 独立复算，4 条短轨迹不补齐。[官方全部窗口](all_official_windows.tsv)覆盖 152 条，包括 OMX 的 10、200、400 步，外加原有前缀及全程。两个口径交集 110 条，[去重并集](window_counts.json)为 158 条。原始 NPZ 与 CSV 对齐检查覆盖任务、N−1、位置下一帧、力当前帧、有限性与门控范围。
 
-[逐任务](tasks.tsv) · [按组和窗口](means.tsv) · [逐项计分和门控](gate.tsv) · [原轨迹、测试文件、模型及配置完整 SHA-256](artifacts.tsv) · [三份命令与退出码](run.json) · [环境](gpu.txt) · [11 个发布文件](weights.tsv) · [网络结构](../architecture/models.tsv)
+[合并口径 158 条含来源与哈希](ledger.tsv) · [逐任务](tasks.tsv) · [按组和窗口](means.tsv) · [逐项计分和门控](gate.tsv) · [原轨迹、测试文件、模型及配置完整 SHA-256](artifacts.tsv) · [三份命令与退出码](run.json) · [环境](gpu.txt) · [11 个发布文件](weights.tsv) · [网络结构](../architecture/models.tsv)
 
 | 实验 | 作者结果 | 完整脱敏日志 |
 |---|---|---|

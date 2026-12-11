@@ -282,6 +282,15 @@ def audit(roots, pinned, local_r3r=None):
         if local_r3r:
             pub = PROJECT / "reports/personal/r3r"
             extra = check_extra(lambda name: file_at(pub, name).read_bytes(), None, local_r3r)
+            for b in branches:
+                if b.key == "personal" and "reports/personal/r3r/run.json" in b.blobs:
+                    published = check_extra(lambda name: b.read("reports/personal/r3r/" + name), b.commit)
+                    require(extra["sha256"] == published["sha256"], "R3-R recorded run mismatch")
+                    files = {name.split("/")[-1]: sha(b.read(name)) for name in b.blobs
+                             if name.startswith("reports/personal/r3r/") and name.endswith((".json",".tsv",".txt"))}
+                    require(files and all(sha(file_at(pub, name).read_bytes()) == h for name,h in files.items()),
+                            "R3-R local files differ from Git")
+                    extra.update(input="Git+local", commit=b.commit, matched_files=len(files))
         else:
             for b in branches:
                 if b.key == "personal" and "reports/personal/r3r/run.json" in b.blobs:
@@ -307,7 +316,9 @@ def audit(roots, pinned, local_r3r=None):
             attempts.setdefault(item["chain"], set()).add(item["run"])
     for ob in (server or {}).get("activity", {}).get("jobs", {}).values():
         if ob["run"]:
-            attempts.setdefault(JOBS[ob["job"]]["chain"]+"/"+ob["job"], set()).add(ob["run"])
+            chain = JOBS[ob["job"]]["chain"]
+            key = chain if ob["job"] == CHAINS[chain][0] else chain+"/"+ob["job"]
+            attempts.setdefault(key, set()).add(ob["run"])
     repeated = {k: sorted(v) for k, v in attempts.items() if len(v) > 1}
     return dict(protocol_sha256=LOCK, upstream=REV, dataset_sha256=PROTOCOL["dataset_sha256"],
                 refs=refs, server96_inputs=server, published_r1=r1, history=history,

@@ -20,6 +20,7 @@ def main(work):
     source={(x['group'],x['task']):(x['n'],x['source']) for x in read(R1/'artifacts.tsv')}
     models={r['config']:r for r in read(OUT/'architecture/models.tsv') if r['checkpoint']!='omx_weight_all.pkl'}
     videos=[]
+    (work/'frames').mkdir(exist_ok=True)
     for group in ('weight_all','force_sensor'):
         folder=d/group
         info=j(folder/'result.json')

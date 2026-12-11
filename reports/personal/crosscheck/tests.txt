@@ -23,12 +23,18 @@ test_train_only_no_evaluation (__main__.EvidenceTests) ... ok
 test_wrong_ema_config (__main__.EvidenceTests) ... ok
 test_wrong_result_file_digest (__main__.EvidenceTests) ... ok
 test_wrong_training_config (__main__.EvidenceTests) ... ok
+test_d54_changed_recheck_fails (__main__.ServerTests) ... ok
 test_d54_code_fix_is_not_a_diagnostic_receipt (__main__.ServerTests) ... ok
+test_d54_dispatch_matches_peak (__main__.ServerTests) ... ok
+test_d54_first_losses_are_not_training_exit (__main__.ServerTests) ... ok
+test_d54_launch_cannot_claim_checkpoint_early (__main__.ServerTests) ... ok
 test_d54_peak_mismatch (__main__.ServerTests) ... ok
 test_d54_rejects_swapped_paper_delta (__main__.ServerTests) ... ok
 test_d54_rejects_tampered_release_exit (__main__.ServerTests) ... ok
 test_d54_release_is_not_training_or_completed_diagnostic (__main__.ServerTests) ... ok
 test_d54_skip_miscount_cannot_pass (__main__.ServerTests) ... ok
+test_d54_w1_started_not_completed_and_personal_git (__main__.ServerTests) ... ok
+test_d54_wrong_curriculum_fails (__main__.ServerTests) ... ok
 test_dev2_changed_file_rejected (__main__.ServerTests) ... ok
 test_dev2_three_captures_same_training (__main__.ServerTests) ... ok
 test_diagnostic_without_summary_cannot_pass (__main__.ServerTests) ... ok
@@ -44,6 +50,6 @@ test_weight_inventory_is_not_training (__main__.ServerTests) ... ok
 test_wrong_ema_content_hash (__main__.ServerTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 1.086s
+Ran 50 tests in 1.830s
 
 OK

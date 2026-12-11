@@ -73,8 +73,11 @@ def build(work):
     refs={r['branch']:r for r in audit['refs']}
     devsha=refs['codex/dev2-native-20261210']['commit']
     server=refs['codex/server96-original-reproduction']
-    assert devsha==git(ROOT,'rev-parse','origin/codex/dev2-native-20261210')
-    assert server['commit']==git(ROOT,'rev-parse','origin/codex/server96-original-reproduction')
+    # Rebuilding an old report remains possible after remote branches advance.
+    for rel in ('r1/tasks.tsv','r1/means.tsv','r1/gate.tsv','r1/latency.json','review-20261210/weight-final/learning.tsv',
+                'review-20261210/direct/tasks.tsv','dev2-20261211-pm/loss.tsv','dev2-20261211-pm/latest/table-xi.tsv'):
+        assert git(ROOT,'hash-object','--no-filters',str(dev/rel))==git(ROOT,'rev-parse',devsha+':reports/dev2/'+rel),rel
+    assert git(ROOT,'rev-parse',server['commit']+':reports/server96/r1')==git(ROOT,'rev-parse','420845f:reports/server96/r1')
     devpath=portal('reports/dev2/',devsha)
     mine=portal('reports/personal/')
     old=portal('reports/phase1/',refs['main']['commit'])
@@ -98,6 +101,8 @@ def build(work):
     d['three']=j(OUT/'comparison/three_hosts.json')
     d['serverMeans']=read(d54/'weight_all/means.tsv')
     d['serverActivity']=audit['server96_inputs'].get('activity',{})
+    server_milestones=git(ROOT,'show',server['commit']+':reports/server96/r2/W1/milestones.tsv')
+    d['milestones']=list(csv.DictReader(server_milestones.splitlines(),delimiter='\t'))
     d['traces']=read(OUT/'baselines/fig10/reference/trace.tsv')
     for group in ('weight_all','force_sensor'):
         d['runs']+=full_records(d54/group,{group:CODE[group]},'96 GB 服务器',d['server']+'r1/'+group+'/','R1')

@@ -53,6 +53,9 @@ RELEASE_PIN = "420845f3234b58c5c3e0deb7f6d9e1e5a6cd3b37"
 PM_PIN = "6df2d40531f4d9c026278d41e310aae8cc06c50e"
 D54_DIAG_PIN = "49b17a2c14ace5ab1f21646db251abb7263d2928"
 D54_W1_PIN = "8bcd0f13999f243641c3c4a80b94bf58210c5037"
+D54_LAUNCH_PIN = "622a73f819f767360abcc35e8250f903365f4b45"
+D54_FREEZE_PIN = "533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc"
+PERSONAL_PIN = "5346ac7d5dcc3fdb68af788bbe37a45afdc8a7a1"
 
 
 class ServerTests(unittest.TestCase):
@@ -215,6 +218,83 @@ class ServerTests(unittest.TestCase):
             return doc
         snap.json = altered
         with self.assertRaisesRegex(ValueError, "peak"):
+            inspect_d54(snap)
+
+    def test_d54_w1_started_not_completed_and_personal_git(self):
+        doc = audit({}, dict(PIN, dev2=PM_PIN, server96=D54_LAUNCH_PIN, personal=PERSONAL_PIN))
+        self.assertFalse(doc["errors"])
+        self.assertEqual(doc["supplemental_r3r"]["tasks"], 24)
+        self.assertEqual(doc["supplemental_r3r"]["commit"], PERSONAL_PIN)
+        self.assertEqual(len(doc["multiple_run_ids"]["weight"]), 3)
+        self.assertEqual(doc["jobs"][0]["run"], "W1-weight_all-znegww3m")
+        self.assertIsNone(doc["jobs"][0]["train_exit"])
+        self.assertIsNone(doc["jobs"][0]["eval_exit"])
+        self.assertFalse(doc["formal_candidates"])
+        self.assertFalse(doc["all_r2_verified"])
+        a = doc["server96_inputs"]["activity"]
+        self.assertEqual(list(a["reported_status"].values()).count("pending"), 14)
+        self.assertIsNone(a["jobs"]["W1"]["progress"])
+        self.assertEqual(a["jobs"]["W1"]["reported"], "training")
+        last = a["diagnostics"][-1]
+        self.assertEqual((last["job"],last["attempts"],last["rejected"],last["accepted_updates"]),
+                         ("force_sensor", 82,76,6))
+
+    def test_d54_changed_recheck_fails(self):
+        snap = Snapshot("server96", D54_LAUNCH_PIN)
+        old = snap.json
+        def corrupt(path):
+            item = old(path)
+            if path.endswith("/recheck.json"):
+                item["csv_sha256"] = token("corrupt")
+            return item
+        snap.json = corrupt
+        with self.assertRaisesRegex(ValueError, "R0 recheck"):
+            inspect_d54(snap)
+
+    def test_d54_launch_cannot_claim_checkpoint_early(self):
+        snap = Snapshot("server96", D54_LAUNCH_PIN)
+        old = snap.json
+        def corrupt(path):
+            item = old(path)
+            if path.endswith("/W1/manifest.json"):
+                item["checkpoint_sha256"] = token("missing")
+            return item
+        snap.json = corrupt
+        with self.assertRaisesRegex(ValueError, "incomplete state"):
+            inspect_d54(snap)
+
+    def test_d54_dispatch_matches_peak(self):
+        snap = Snapshot("server96", D54_LAUNCH_PIN)
+        old = snap.json
+        def corrupt(path):
+            item = old(path)
+            if path.endswith("/dispatch.json"):
+                item["diagnostic_peaks"]["S1"]["320"]["card_mib"] += 1
+            return item
+        snap.json = corrupt
+        with self.assertRaisesRegex(ValueError, "dispatch peak"):
+            inspect_d54(snap)
+
+    def test_d54_first_losses_are_not_training_exit(self):
+        data, runs = inspect_d54(Snapshot("server96", D54_FREEZE_PIN))
+        w = data["jobs"]["W1"]
+        self.assertFalse(runs or w["original_files_verified"] or data["issues"])
+        self.assertEqual((w["progress"]["epoch"], w["progress"]["events"], w["progress"]["current_window"]),
+                         (9,10,128))
+        self.assertEqual(w["progress"]["test_count"], 0)
+        self.assertIsNone(w["train_exit"])
+        self.assertIsNone(w["eval_exit"])
+
+    def test_d54_wrong_curriculum_fails(self):
+        snap = Snapshot("server96", D54_FREEZE_PIN)
+        old = snap.json
+        def corrupt(path):
+            item = old(path)
+            if path.endswith("/W1/progress.json"):
+                item["current_window"] = 256
+            return item
+        snap.json = corrupt
+        with self.assertRaisesRegex(ValueError, "curriculum"):
             inspect_d54(snap)
 
     def test_server_wrong_parent(self):

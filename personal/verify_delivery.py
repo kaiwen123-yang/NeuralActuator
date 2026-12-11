@@ -51,6 +51,11 @@ def check():
     meta=j('gradient/setup.json')
     assert float(g[1]['cos128'])==1. and meta['H64_fd_relative_error']<1e-6 and meta['optimizer_updates']==0
     checks['derivative_windows']=len(g)
+    ledger=read('r3r/ledger.tsv')
+    from collections import Counter
+    assert len(set((x['group'],x['task'],x['window']) for x in ledger))==len(ledger)==158
+    assert Counter(x['coverage'] for x in ledger)=={'common':110,'NPZ-only':6,'official-only':42}
+    assert all(len(x['csv_sha256'])==len(x['config_sha256'])==len(x['model_sha256'])==64 for x in ledger)
     raw=read('r3r/artifacts.tsv')
     assert len({r['csv_sha256'] for r in raw})==19
     for p in ('r3r/windows.tsv','r3r/all_official_windows.tsv'):

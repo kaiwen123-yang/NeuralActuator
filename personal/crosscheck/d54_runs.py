@@ -243,12 +243,17 @@ def check_job(branch, code, manifests, configs, local):
     require(re.fullmatch("[0-9a-f]{40}", m["git"]) and is_hash(m["environment_sha256"]),
             "D54 project/environment ID")
     require(git(PROJECT, "merge-base", branch.commit, m["git"]) == m["git"], "D54 run commit")
+    require(m["environment_sha256"] == sha(branch.read(ROOT+"r0/requirements.txt")), "D54 dependency hash")
     state = m["status"]
     require(state in LABELS and state != "pending", "D54 state")
     if run:
         require(re.fullmatch(code+"-"+job+"-[A-Za-z0-9_-]+", run), "D54 run ID")
     else:
         require(state in ("blocked_parent", "blocked_diagnostic", "failed"), "D54 missing run ID")
+    if m.get("training_started"):
+        expected_root = "runs/"+run+"/code/NeuralActuator"
+        require(m["training_path"] == expected_root and m["output_path"] == expected_root+"/outputs",
+                "D54 run paths")
     if parent is None:
         require(m["parent_checkpoint_sha256"] is None and not m.get("parent_run_id"), "D54 scratch parent")
     elif state in ("training", "evaluating", "evaluation_incomplete", "complete"):
@@ -258,13 +263,21 @@ def check_job(branch, code, manifests, configs, local):
                 and m["parent_run_id"] == prev["run_id"], "D54 parent link")
     folder = ROOT+"r2/"+code+"/"
     entry = dict(job=job, code=code, state=LABELS[state], reported=state, run=run, git=m["git"],
+                 config_sha256=m["config_sha256"], split_sha256=m["dataset_sha256"], seed=m["seed"],
+                 environment_sha256=m["environment_sha256"], argv=m["argv"], batch=m["batch"],
+                 max_epochs=m["max_epochs"], parameter_variant=m["parameter_variant"],
                  train_exit=m["training_exit_code"], eval_exit=m["evaluation_exit_code"],
                  model_sha256=m["checkpoint_sha256"], parent_sha256=m["parent_checkpoint_sha256"],
                  path=folder+"manifest.json", started=m.get("training_started"), finished=m.get("finished"),
                  progress=check_progress(branch, code, cfg), results={}, original_files_verified=False)
+    if folder+"sampled_peaks.json" in branch.blobs:
+        entry["training_peaks"] = branch.json(folder+"sampled_peaks.json")["all"]
+        require(entry["training_peaks"]["card_mib"] >= entry["training_peaks"]["process_mib"] >= 0,
+                "D54 training peak")
     if state != "complete":
         if state in ("preparing", "training"):
-            require(entry["train_exit"] is None and not m["training_verified"], "D54 incomplete state")
+            require(entry["train_exit"] is None and entry["eval_exit"] is None and
+                    m["checkpoint_sha256"] is None and not m["training_verified"], "D54 incomplete state")
         return entry
     require(m["training_verified"] is True and zero(entry["train_exit"]) and zero(entry["eval_exit"])
             and m["stop_reason"] in ("budget", "author_early_stop") and
@@ -341,8 +354,19 @@ def inspect_d54(branch, local=None):
     for folder in sorted({p.split("/")[3] for p in files if p.startswith(ROOT+"diagnostic/")}):
         out["diagnostics"].append(diagnostics(branch, folder))
     out["diagnostics"].sort(key=lambda row: row.get("started", row.get("at","")))
+    if ROOT+"r0/recheck.json" in files:
+        before, after = (branch.json(ROOT+"r0/"+f+".json") for f in ("verified", "recheck"))
+        begin, end = before.pop("at"), after.pop("at")
+        require(begin <= end and before == after, "D54 R0 recheck")
+        out["recheck"] = dict(at=end, csv_sha256=after["csv_sha256"], source_sha256=after["source_sha256"])
     if ROOT+"dispatch.json" in files:
         d = branch.json(ROOT+"dispatch.json")
+        require("recheck" in out and d["at"] >= out["recheck"]["at"], "D54 launch without recheck")
+        for code in ("W1","S1"):
+            match = [r for r in out["diagnostics"] if r["job"] == CODES[code] and "at" in r]
+            require(match and match[-1]["at"] <= d["at"] and d["diagnostic_peaks"][code] ==
+                    branch.json(ROOT+"diagnostic/"+match[-1]["directory"]+"/peak.json"),
+                    "D54 dispatch peak mismatch")
         require(d["external"] == ["R2-M"] and d["priority"] == ORDERS and d["concurrent_gpu_training"] == 1,
                 "D54 queue scope")
         out["dispatch"] = dict(at=d["at"], priority=d["priority"], external=d["external"])
@@ -363,8 +387,19 @@ def inspect_d54(branch, local=None):
         out["reported_status"] = {k: row["status"] for k, row in rows.items()}
         for c, row in rows.items():
             require(row["job"] == CODES[c] and row["status"] in LABELS, "D54 status identity")
-            if row["status"] != manifests.get(c, {}).get("status", "pending"):
+            item = manifests.get(c, {})
+            if row["status"] != item.get("status", "pending"):
                 out["issues"].append(c+" 状态表与清单不同步")
+            mapping = dict(run_id="run_id", training_exit="training_exit_code",
+                           evaluation_exit="evaluation_exit_code", started="training_started",
+                           checkpoint_sha256="checkpoint_sha256", metrics="metrics_file")
+            expected = {k: str(item[x]) if item.get(x) is not None else "NA" for k,x in mapping.items()}
+            progress = out["jobs"].get(c, {}).get("progress") or {}
+            for k, field in dict(epoch="epoch", events="events", window="current_window",
+                                 last_test="last_test_epoch").items():
+                expected[k] = str(progress[field]) if progress.get(field) is not None else "NA"
+            if any(row[k] != value for k, value in expected.items()):
+                out["issues"].append(c+" 运行编号、时间或退出状态与清单不同步")
     candidates = []
     if ROOT+"server_queue_exit.json" in files:
         q = branch.json(ROOT+"server_queue_exit.json")
