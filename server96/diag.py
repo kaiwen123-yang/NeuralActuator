@@ -3,13 +3,16 @@ from common import *
 import time, resource, numpy as np, yaml, jax
 job=sys.argv[1]
 jax.config.update('jax_compilation_cache_dir',str(ROOT/'cache'/'diagnostics'/job))
-assert job in ('weight_all','force_sensor')
+assert job in ('weight_all','force_sensor','no_load_no_gripper','no_load_with_gripper','lift_hold','pick_place')
 dest=Path.cwd()
 sys.path.insert(0,str(dest))
 import train_actuator_diffsim as trainer
 cfg=yaml.safe_load(Path('configs',job+'.yaml').read_text())
-assert (cfg['curriculum_steps'],cfg['curriculum_epochs'],cfg['rollout_steps'])==([128,256],[2000,5000],320)
-assert cfg['batch_size']==(16 if job=='weight_all' else 32)
+windows=cfg['curriculum_steps']+[cfg['rollout_steps']]
+assert cfg['curriculum_epochs']==[2000,5000] and windows in ([128,256,320],[128,192,256])
+assert not cfg.get('resume_from')
+exercise_eval=os.environ.get('NA96_VALIDATION_PROBE')=='1'
+assert cfg['batch_size']==(32 if job=='force_sensor' else 16)
 device=jax.devices()[0]
 assert jax.default_backend()=='gpu' and device.platform=='gpu'
 results=[]
@@ -25,13 +28,13 @@ class Windows:
         assert len(it)==cfg['epochs'] and kw['desc']=='Training'
     def set_postfix(self,*a,**kw): pass
     def __iter__(self):
-        for h,e in ((128,1),(256,2001),(320,5001)):
+        for h,e in zip(windows,(1,2001,5001)):
             phase(h)
             log(event='enter',window=h,diagnostic_index=e)
             start=len(results)
-            for offset in range(1,225):
+            for offset in range(0 if exercise_eval and h==windows[-1] else 1,225):
                 index=e-1+offset
-                if index%10==0:continue
+                if index%10==0 and offset!=0:continue
                 yield index
                 assert results[-1]['window']==h
                 if sum(r['accepted'] for r in results[start:])>=2:break
@@ -97,7 +100,7 @@ if __name__=='__main__':
               '--log_dir','diagnostic-logs','--model_out','diagnostic-outputs/params.pkl']
     try:trainer.main()
     except Finished:
-        assert [r['window'] for r in results if r['accepted']]==[128,128,256,256,320,320]
+        assert [r['window'] for r in results if r['accepted']]==[h for h in windows for _ in range(2)]
         assert [r['step_after'] for r in results]==list(range(1,len(results)+1))
         log(event='passed',updates=len(results))
         write(dest/'passed.json',dict(at=now(),job=job,process=os.getpid(),updates=results))

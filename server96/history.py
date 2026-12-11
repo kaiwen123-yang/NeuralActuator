@@ -2,12 +2,15 @@
 from common import *
 import math
 from tensorboard.backend.event_processing.event_file_loader import LegacyEventFileLoader
+_streams={}
 def events(logdir):
     paths=list(logdir.glob('run_*/events.out.tfevents.*'))
     if not paths:return {}
     assert len(paths)==1,paths
-    allrows={}
-    for event in LegacyEventFileLoader(str(paths[0])).Load():
+    path=paths[0]
+    if path not in _streams:_streams[path]=(LegacyEventFileLoader(str(path)),{})
+    loader,allrows=_streams[path]
+    for event in loader.Load():
         if not event.HasField('summary'):continue
         for value in event.summary.value:
             tag=value.tag
@@ -51,6 +54,9 @@ def snapshot(run,out,item,draw=False):
         latest_event_at=datetime.fromtimestamp(last['time'],timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
         missing_train_events=last['epoch']+1-len(rows),all_logged_train_finite=all(math.isfinite(r['Loss/Train_Total']) for r in rows))
     write(out/'progress.json',digest)
+    if (run/'exit.json').exists():
+        for path in list(_streams):
+            if path.is_relative_to(folder):_streams.pop(path,None)
     if draw and len(rows)>1:
         from figures96 import training
         training(out,rows,tests,item)

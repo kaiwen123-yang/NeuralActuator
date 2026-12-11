@@ -9,7 +9,7 @@ def allowed(n):
     p=PurePosixPath(n)
     if '.part.' in n or not re.fullmatch(r'[a-zA-Z0-9_./-]+',n) or '..' in p.parts or n.startswith('/') or any(s.startswith('.') for s in p.parts):return False
     if n.startswith('daily/'):return bool(re.fullmatch(r'daily/20\d\d-\d\d-\d\d-server96-tracking.md',n))
-    if not n.startswith(('reports/r0/','reports/r1/','reports/r2/','reports/diagnostic/')) and n not in (
+    if not n.startswith(('reports/r0/','reports/r1/','reports/r2/','reports/diagnostic/','reports/parallel/')) and n not in (
             'reports/status.tsv','reports/dispatch.json','reports/server_queue_exit.json','reports/comparison.tsv','reports/overview.png'):return False
     return p.suffix in ('.tsv','.json','.jsonl','.png','.mp4') or n=='reports/r0/requirements.txt'
 def target(n):

@@ -26,6 +26,10 @@ def wait_idle():
 
 def observe(cmd,cwd,dest,diagnostic=False):
     dest.mkdir(exist_ok=True,parents=True)
+    if os.environ.get('NA96_COHORT'):
+        from cohort import observe_lane
+        assert not diagnostic
+        return observe_lane(cmd,cwd,dest)
     initial=wait_idle()
     write(dest/'launch.json',dict(at=now(),resource=initial,env=env_info(),cwd=str(cwd),cmd=cmd,
         git=git(KIT,'rev-parse','HEAD'),scripts={p.name:sha(p) for p in HERE.glob('*.py')}))

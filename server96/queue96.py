@@ -1,4 +1,4 @@
-"""Single GPU queue. No wall-clock training limit. Never resumes a partial run."""
+"""Original-only queue with optional independently qualified workers. No wall-clock training limit. Never resumes a partial run."""
 from common import *
 from audit import audit
 from measure import observe,wait_idle,check_free
@@ -69,19 +69,24 @@ def record(m):
         print(json.dumps(dict(at=now(),code=m['code'],status=m['status'],run_id=m['run_id']),ensure_ascii=False),file=f)
     print(now(),m['code'],m['status'])
 
-def schedule():
+def schedule(only=None):
+    if only is not None:
+        from cohort import verify_lane
+        verify_lane(only)
+        assert only not in PARENTS and not (STATE/'jobs'/(only+'.json')).exists()
     gate=read(STATE/'gate.json')
     assert gate['jobs']==sha(PUBLIC/'r0/jobs.json') and gate['source']==sha(PUBLIC/'r0/files.tsv')
     items=read(PUBLIC/'r0/jobs.json')
     existing=[read(p) for p in (STATE/'jobs').glob('*.json')]
-    assert all(m['status'] not in ('training','evaluating','preparing') for m in existing),'Check existing process and run before any continuation'
+    assert only or all(m['status'] not in ('training','evaluating','preparing') for m in existing),'Check existing process and run before any continuation'
     assert set(items)==set(JOBS)|{'external-M'}
     diag={k:read(STATE/(JOBS[k][0]+'.diagnostic.json')) for k in ['W1','S1']}
-    write(PUBLIC/'dispatch.json',dict(at=now(),concurrent_gpu_training=1,
+    if only is None:write(PUBLIC/'dispatch.json',dict(at=now(),concurrent_gpu_training=1,
         diagnostic_peaks={k:v['peaks'] for k,v in diag.items()},
         rationale='Only single-process training shapes measured. Simultaneous XLA compilation and full test peaks unverified.',
         priority=list(JOBS),external=['R2-M']))
     for code,(job,title,table) in JOBS.items():
+        if only and code!=only:continue
         if (STATE/'jobs'/(code+'.json')).is_file():continue
         item=items[code]
         assert job==item['job']
@@ -103,13 +108,20 @@ def schedule():
             m.update(status='blocked_diagnostic',reason=diag[code]['directory'])
             record(m);continue
         try:
-            assert audit(STATE/'recheck')==items
-            assert sha(STATE/'recheck/files.tsv')==gate['source']
-            wait_idle()
+            checks=STATE/('recheck-'+code if only else 'recheck')
+            assert audit(checks)==items and sha(checks/'files.tsv')==gate['source']
+            if only:
+                verify_lane(code)
+                m.update(execution='MPS',allocation_fraction=float(os.environ['XLA_CLIENT_MEM_FRACTION']),
+                         cpu_affinity=sorted(os.sched_getaffinity(0)),cohort=os.environ['NA96_COHORT'])
+            else:wait_idle()
             run=attempt(ROOT/'runs',code+'-'+job)
             m.update(run_id=run.name);record(m)
             src=run/'code/NeuralActuator'
-            sp.run(['git','-C',str(SRC.parent),'worktree','add','--detach',str(run/'code'),REV],check=True)
+            import fcntl
+            with (STATE/'worktree-create.lock').open('a') as handle:
+                fcntl.flock(handle,fcntl.LOCK_EX)
+                sp.run(['git','-C',str(SRC.parent),'worktree','add','--detach',str(run/'code'),REV],check=True)
             source_ok(src)
             (src/'outputs').mkdir(exist_ok=True)
             if prev:
@@ -169,6 +181,9 @@ def schedule():
                 m['resource_exhausted']='RESOURCE_EXHAUSTED' in txt
                 m['nan_abort']='FATAL ERROR: Loss is NaN' in txt
             record(m)
+    if only:
+        final=read(STATE/'jobs'/(only+'.json'))
+        return 0 if final['status']=='complete' else 2
     finished=[read(STATE/'jobs'/(k+'.json')) for k in JOBS]
     write(PUBLIC/'server_queue_exit.json',dict(at=now(),scope='D54 seven chains only',outside='R2-M',
         verified=sum(m['status']=='complete' for m in finished),statuses={m['code']:m['status'] for m in finished}))

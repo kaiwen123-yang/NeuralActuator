@@ -37,6 +37,13 @@ def render():
         for r in d['windows']:
             lines.append(f"|[{r['job']}](diagnostic/{d['directory']}/windows.tsv)|{r['window']}|{r['batch']}|{r['card_mib']/1024:.2f}|{r['process_mib']/1024:.2f}|{r['rss_mib']/1024:.2f}|{r['cpu_pct']:.0f}|{r['lower_s']:.2f}|{r['compile_s']:.2f}|{r['first_sync_s']:.3f}|{r['next_sync_s']:.3f}|{r['skipped_nonfinite']}|")
     if not ds:lines.append('|待预检结束|—|—|—|—|—|—|—|—|—|—|—|')
+    groups=sorted((OUT/'parallel').glob('*/start.json'))
+    if groups:
+        g=read(groups[-1])
+        a=g['measured_speed_ratio']
+        lines+=['','## 并行调度与证据','',
+          '原主队列仍负责 W1 及余下依赖项。本轮以项目独立 MPS 服务并发启动的配置为 '+ '、'.join(g['lanes'])+'，实际运行状态见下表。并发会延长单个任务每轮的时间。','',
+          '在现有 W1 旁并发三个隔离负载后，128 步和 320 步压力段的折算吞吐分别为单进程的 '+f"{a['128']:.2f}、{a['320']:.2f} 倍。后者只有新负载切入 320 步，原进程按实际课程运行。两组均为短时对照，未用来反推整条队列完成日。峰值按独立进程叠加估算，另留 1 GiB 后预留 "+f"{g['reserve_after_1gib_overhead']/1024:.2f} GiB。原始串行派发记录保留。[并行证据](parallel/)。"]
     lines+=['','预检只证明所测形状在当时的资源下可执行。下表以 TensorBoard 已写入的训练损失事件确认正式训练是否跑完该轮。原始训练日志不含逐轮优化器跳过标志，无法由损失事件单独确定该轮是否改变参数。历史两台电脑均只记录到零基 1999，在 2000 轮申请约 6.52 GiB 失败。D54 的 W1 从随机初始化开始。首次外围诊断将参数未变化误判为失败，随后汇总时间键重复。保留[该次现场](diagnostic/weight_all-oss6r5e1/exit.json)，另开目录核对原始优化器跳过标志。','',
        '## 正式训练和评估','',
        '|编号|实验|原配置|父项|上限|批量|状态|最近零基轮次|首次 256 / 320|训练退出 / 主评估退出|',
