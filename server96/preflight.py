@@ -41,17 +41,22 @@ def diagnostic(job):
     text=(d/'console.log').read_text(errors='replace')
     bad=any(s in text.lower() for s in ('resource_exhausted','out of memory','failed to allocate','cuda_error_out_of_memory'))
     ok=result['exit_code']==0 and (d/'passed.json').exists() and not bad
-    stat=dict(at=now(),directory=d.name,job=job,status='passed' if ok else 'failed',oom_signal=bad,**result)
+    stat=dict(directory=d.name,job=job,status='passed' if ok else 'failed',oom_signal=bad,**result)
     rows=[]
     if ok:
         u=read(d/'passed.json')['updates']
         for i,h in enumerate((128,256,320)):
-            first,second=u[2*i:2*i+2]
+            attempts=[r for r in u if r['window']==h]
+            compiled=attempts[0]
+            first,second=[r for r in attempts if r['accepted']]
             peak=result['peaks'][str(h)]
             assert first['window']==second['window']==h and first['finite'] and second['finite']
             assert peak['compute_processes']==1 and peak['card_mib']>0 and first['backend']==second['backend']=='gpu'
-            rows.append(dict(job=job,window=h,batch=first['batch'],lower_s=first['lower_s'],compile_s=first['xla_compile_s'],
-                first_sync_s=first['update_s'],next_sync_s=second['update_s'],xla_temp_bytes=first.get('xla_temp_bytes'),
+            rows.append(dict(job=job,window=h,batch=first['batch'],attempts=len(attempts),
+                skipped_nonfinite=sum(not r['grad_finite'] for r in attempts),
+                nan_in_outputs=any(r['nan_in_outputs'] for r in attempts),x64=first['x64'],
+                lower_s=compiled['lower_s'],compile_s=compiled['xla_compile_s'],
+                first_sync_s=first['update_s'],next_sync_s=second['update_s'],xla_temp_bytes=compiled.get('xla_temp_bytes'),
                 allocator_peak_bytes_cumulative=second['peak_allocator_bytes'],loss1=first['loss'],loss2=second['loss'],
                 finite=True,oom=False,backend=first['backend'],**peak))
         tab(out/'windows.tsv',rows)

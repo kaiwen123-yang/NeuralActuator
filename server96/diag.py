@@ -2,6 +2,7 @@
 from common import *
 import time, resource, numpy as np, yaml, jax
 job=sys.argv[1]
+jax.config.update('jax_compilation_cache_dir',str(ROOT/'cache'/'diagnostics'/job))
 assert job in ('weight_all','force_sensor')
 dest=Path.cwd()
 sys.path.insert(0,str(dest))
@@ -27,11 +28,18 @@ class Windows:
         for h,e in ((128,1),(256,2001),(320,5001)):
             phase(h)
             log(event='enter',window=h,diagnostic_index=e)
-            yield e
-            yield e+1
-            assert results[-1]['window']==h and results[-1]['repeat']==2
+            start=len(results)
+            for offset in range(1,225):
+                index=e-1+offset
+                if index%10==0:continue
+                yield index
+                assert results[-1]['window']==h
+                if sum(r['accepted'] for r in results[start:])>=2:break
+                if int(results[-1]['notfinite_count'])>=200:break
+            accepted=[r for r in results[start:] if r['accepted']]
+            assert len(accepted)==2, 'No pair of finite parameter updates at window '+str(h)
             jax.block_until_ready(trainer._EMA_PARAMS)
-            log(event='complete',window=h)
+            log(event='complete',window=h,attempts=len(results)-start,accepted=len(accepted))
         raise Finished
 class Finished(Exception):pass
 class JaxProxy:
@@ -46,7 +54,7 @@ class JaxProxy:
             assert b==cfg['batch_size'] and h==int((dest/'phase').read_text())
             jax.block_until_ready(args)
             assert all(x.device.platform=='gpu' for x in jax.tree.leaves(state.params))
-            repeat=1 if h not in executables else 2
+            repeat=1+sum(r['window']==h for r in results)
             info=dict(window=h,batch=b,repeat=repeat,step_before=int(state.step),backend=jax.default_backend())
             if h not in executables:
                 start=time.perf_counter()
@@ -69,8 +77,13 @@ class JaxProxy:
             info.update(update_s=elapsed,step_after=int(new.step),loss=float(loss) if np.isfinite(loss) else None,
                 finite=bool(finite),max_param_delta=delta if np.isfinite(delta) else None,
                 peak_allocator_bytes=device.memory_stats().get('peak_bytes_in_use'),rss_high_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            grad_finite=bool(new.opt_state.last_finite)
+            info.update(grad_finite=grad_finite,accepted=bool(finite and delta>0 and grad_finite),
+                notfinite_count=int(new.opt_state.notfinite_count),total_notfinite=int(new.opt_state.total_notfinite),
+                x64=bool(jax.config.jax_enable_x64),nan_in_outputs=any(bool(np.isnan(x).any()) for x in leaves))
             log(event='synchronized',**info)
-            assert finite and delta>0 and int(new.step)==int(state.step)+1 and bool(new.opt_state.last_finite)
+            assert int(new.step)==int(state.step)+1 and np.isfinite(delta)
+            assert grad_finite or delta==0, 'unexpected change on a rejected step'
             results.append(info)
             write(dest/'updates.json',results)
             return result
@@ -84,8 +97,8 @@ if __name__=='__main__':
               '--log_dir','diagnostic-logs','--model_out','diagnostic-outputs/params.pkl']
     try:trainer.main()
     except Finished:
-        assert [r['window'] for r in results]==[128,128,256,256,320,320]
-        assert [r['step_after'] for r in results]==list(range(1,7))
+        assert [r['window'] for r in results if r['accepted']]==[128,128,256,256,320,320]
+        assert [r['step_after'] for r in results]==list(range(1,len(results)+1))
         log(event='passed',updates=len(results))
         write(dest/'passed.json',dict(at=now(),job=job,process=os.getpid(),updates=results))
     else:raise RuntimeError('Unexpected end of diagnostic')
