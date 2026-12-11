@@ -35,7 +35,7 @@
 - [第二平台 6df2d40](https://github.com/kaiwen123-yang/NeuralActuator/tree/6df2d40531f4d9c026278d41e310aae8cc06c50e/reports/dev2/dev2-20261211-pm)于 19:20:16 记录 26,906 条连续训练事件，第 26,900 轮第三轴准确率 100%，受限 200 g 的 Force 为 0.313 N。269 次测试均未通过完整力条件。19:10:52 的 best_train raw 快照在四条轨迹上 5,062 帧全对，最大 Force 0.31703 N。该运行未见真实退出码。
 - [服务器 8bcd0f1](https://github.com/kaiwen123-yang/NeuralActuator/blob/8bcd0f13999f243641c3c4a80b94bf58210c5037/reports/server96/STATUS.md)于 19:27:31 报告 W1 第二次资源预检通过，128/256/320 步各 2 次有效更新，整卡采样峰值 5.44/13.45/29.45 GiB。共 12 次尝试，其中 6 次被原优化器跳过。首轮预检失败保留。
 - [服务器 622a73f](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/STATUS.md)显示，19:38:25 的 S1 三窗检查通过，整卡峰值 9.44/25.45/57.46 GiB，82 次尝试中 76 次被原优化器跳过。预检的跳过比例不能外推到正式课程。19:38:29，W1 从头训练已启动，[原始运行清单](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/r2/W1/manifest.json)标记 W1-weight_all-znegww3m，正式训练与双轨评估通过 0/15 项。
-- [19:41:43 的 W1 记录](https://github.com/kaiwen123-yang/NeuralActuator/blob/533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc/reports/server96/r2/W1/progress.json)显示零基 0–9 共 10 个训练损失事件，当前 128 步，第 9 轮损失 136.2261。未记录完整测试、退出或正式权重，不能据此确认每次优化器均已更新。
+- [19:43:57 的 W1 记录](https://github.com/kaiwen123-yang/NeuralActuator/blob/f0109b4d5a27b3a19fcc8c650df76d9fb53b2b24/reports/server96/r2/W1/progress.json)显示零基 0–99 共 100 个训练损失事件，当前 128 步，第 99 轮损失 118.08054。未记录完整测试、退出或正式权重，不能据此确认每次优化器均已更新。
 
 [验收状态](crosscheck/status.json)与[负面测试](crosscheck/tests.txt)分开。当前完整验收为 0/8 条训练链，不能据此给整篇论文标注进度比例。原始输出和模型留在原设备，不生成本地压缩包。
 

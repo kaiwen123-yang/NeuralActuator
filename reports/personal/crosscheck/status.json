@@ -17,20 +17,20 @@
     },
     {
       "branch": "codex/server96-original-reproduction",
-      "commit": "533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc",
-      "committed_at": "2026-12-11T19:41:47+08:00",
+      "commit": "f0109b4d5a27b3a19fcc8c650df76d9fb53b2b24",
+      "committed_at": "2026-12-11T19:44:14+08:00",
       "present": true
     },
     {
       "branch": "codex/personal-offline-reproduction",
-      "commit": "5346ac7d5dcc3fdb68af788bbe37a45afdc8a7a1",
-      "committed_at": "2026-12-11T19:38:44+08:00",
+      "commit": "d684fcc2518ccfb225261330cbde2fe082ef7e7e",
+      "committed_at": "2026-12-11T19:43:57+08:00",
       "present": true
     }
   ],
   "server96_inputs": {
     "platform": "server96",
-    "commit": "533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc",
+    "commit": "f0109b4d5a27b3a19fcc8c650df76d9fb53b2b24",
     "path": "reports/server96/r0/verified.json",
     "at": "2026-12-11T19:19:11+08:00",
     "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
@@ -768,12 +768,12 @@
           "started": "2026-12-11T19:38:29+08:00",
           "finished": null,
           "progress": {
-            "at": "2026-12-11T19:41:43+08:00",
-            "epoch": 9,
-            "events": 10,
-            "train_loss": 136.22610473632812,
-            "last_validation_epoch": 0,
-            "validation_loss": 175.12228393554688,
+            "at": "2026-12-11T19:43:57+08:00",
+            "epoch": 99,
+            "events": 100,
+            "train_loss": 118.0805435180664,
+            "last_validation_epoch": 90,
+            "validation_loss": 140.26052856445312,
             "test_count": 0,
             "last_test_epoch": null,
             "best_logged_test_epoch": null,
@@ -782,7 +782,7 @@
               "128": 0
             },
             "current_window": 128,
-            "latest_event_at": "2026-12-11T19:41:43+08:00",
+            "latest_event_at": "2026-12-11T19:43:57+08:00",
             "missing_train_events": 0,
             "all_logged_train_finite": true
           },
@@ -794,7 +794,7 @@
             "gpu_pct": 99,
             "rss_mib": 7897.15,
             "cpu_pct": 424.75,
-            "cgroup_mib": 96161.22,
+            "cgroup_mib": 96174.92,
             "compute_processes": 1
           }
         }
@@ -1775,7 +1775,7 @@
   "supplemental_r3r": {
     "platform": "personal",
     "path": "reports/personal/r3r/run.json",
-    "commit": "5346ac7d5dcc3fdb68af788bbe37a45afdc8a7a1",
+    "commit": "d684fcc2518ccfb225261330cbde2fe082ef7e7e",
     "input": "Git+local",
     "sha256": "a46f00d41e9c69a6c5b6c4f1309596199dec66b4471695747eb31b590ffd815e",
     "result_sha256": {
@@ -1789,7 +1789,7 @@
     "steps": 17638,
     "local_npz_verified": true,
     "eligible_for_r2": false,
-    "matched_files": 18
+    "matched_files": 19
   },
   "multiple_run_ids": {
     "weight": [
@@ -1912,7 +1912,7 @@
       "split_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
       "expected_tasks_per_track": 9,
       "verified": false,
-      "commit": "533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc",
+      "commit": "f0109b4d5a27b3a19fcc8c650df76d9fb53b2b24",
       "run": "W1-weight_all-znegww3m",
       "train_exit": null,
       "eval_exit": null,

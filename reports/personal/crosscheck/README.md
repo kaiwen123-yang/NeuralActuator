@@ -21,6 +21,8 @@
 | [server96 8bcd0f1](https://github.com/kaiwen123-yang/NeuralActuator/tree/8bcd0f13999f243641c3c4a80b94bf58210c5037/reports/server96/diagnostic) | 19:28:18 提交，R0 于 19:19:11 重发 | 新 R0 的文件、数据、分配和配置摘要均未变。两次 W1 诊断退出码为 1、0，后一次达到每窗两次有效更新。S1 在 19:27:31 启动预检，仅见日档。没有正式训练清单。 |
 | [server96 622a73f](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/r2/W1/manifest.json) | 19:39:34 提交，19:38:26 复核，19:38:29 启动 W1 | `W1-weight_all-znegww3m` 对应项目代码 `8bcd0f1` 和作者代码 `3926da3`，种子 0，批量 16，随机初始化。配置、划分、环境文件、启动命令与运行编号一致。清单状态为 training，尚无轮次、训练退出码、评估退出码或模型哈希。其余 14 项为 pending。 |
 | [server96 533f6d1](https://github.com/kaiwen123-yang/NeuralActuator/blob/533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc/reports/server96/r2/W1/progress.json) | 19:41:43 的快照，19:41:47 提交 | 同一 W1 已记录零基 0–9 的 10 条连续有限损失事件。里程表公开第 0、9 轮，其中第 9 轮训练损失 136.22610，最近验证为第 0 轮的 175.12228。仍为 128 步，测试次数 0。正式训练整卡与进程峰值分别采样到 5,577.44、4,934 MiB。无正式退出或评估证据。 |
+| [server96 f0109b4](https://github.com/kaiwen123-yang/NeuralActuator/blob/f0109b4d5a27b3a19fcc8c650df76d9fb53b2b24/reports/server96/r2/W1/progress.json) | 19:43:57 的快照，19:44:14 提交 | 同一 W1 共 100 条连续有限损失事件，零基第 99 轮损失 118.08054，最近验证为第 90 轮的 140.26053。当前 128 步，完整测试、训练退出、正式评估仍缺。 |
+| [个人分支 d684fcc](https://github.com/kaiwen123-yang/NeuralActuator/tree/d684fcc2518ccfb225261330cbde2fe082ef7e7e/reports/personal/r3r) | 19:43:57 提交 | 在个人首次推送基础上新增 158 条去重窗口及逐项来源。19 份 TSV、JSON 和日志与本地字节一致。 |
 | [个人分支 5346ac7](https://github.com/kaiwen123-yang/NeuralActuator/tree/5346ac7d5dcc3fdb68af788bbe37a45afdc8a7a1/reports/personal/r3r) | 19:38:44 提交，独立 R3-R 运行于 18:50–18:52 | 3 个普通参数检查点分别计 9、5、10 条任务。实际 17,638 步、116 个项目窗口，另按作者 JSON 核对 152 个窗口。两种列表有共同项，不能直接相加。24 份本地 NPZ、模型与配置标识、脚本摘要、日志、退出码、任务与门控计数均已核验。 |
 
 两个平台的 R1 各有 46 条、38,544 步、212 个有效窗口，各自核对原评估 JSON、逐任务来源与指标。R1-D 各有 21 条、15,037 步，dev2 另报 99 个窗口。公开提交没有远端模型原件，该平台摘要和本机原件核验的范围不同。`status.json` 中 `refs` 表示本次读取时的远程跟踪分支，个人分支的 [R3-R](../r3r/run.json) 用 `input=Git+local` 标出，18 份已提交的 JSON、TSV 与文本日志同本机逐字节一致。
@@ -57,7 +59,7 @@
 | 256 | 15 | 13 | 2 | 25.45 | 24.82 | 135.88 |
 | 320 | 13 | 11 | 2 | 57.46 | 56.83 | 138.13 |
 
-[预检后复核](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/r0/recheck.json)的 643 文件与数据哈希均未改变。[调度清单](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/dispatch.json)和两次通过的诊断峰值逐项相同。正式 GPU 队列限定单进程、15 项，不含 R2-M。S1 的资源诊断与训练分列。截至 19:41:43，S1 正式训练仍待执行，W1 已进入在训状态，未取得完成评估的模型。10 条损失事件无法证明发生了 10 次有效参数变化。两台电脑历史 W1 失败与 D54 独立首训共 3 个运行编号，均未计入正式链完成数。
+[预检后复核](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/r0/recheck.json)的 643 文件与数据哈希均未改变。[调度清单](https://github.com/kaiwen123-yang/NeuralActuator/blob/622a73f819f767360abcc35e8250f903365f4b45/reports/server96/dispatch.json)和两次通过的诊断峰值逐项相同。正式 GPU 队列限定单进程、15 项，不含 R2-M。S1 的资源诊断与训练分列。截至 19:43:57，S1 正式训练仍待执行，W1 已进入在训状态，未取得完成评估的模型。100 条损失事件无法证明发生了 100 次有效参数变化。两台电脑历史 W1 失败与 D54 独立首训共 3 个运行编号，均未计入正式链完成数。
 
 ## 统一口径与通过条件
 
@@ -92,8 +94,8 @@ JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES="" "$P" -B "$C/release_trees.py" "$R" > "
 python3 -B personal/crosscheck/audit.py \
   --pin main=44ffc12d3b288c44d6e182362c52f4722054731e \
   --pin dev2=6df2d40531f4d9c026278d41e310aae8cc06c50e \
-  --pin server96=533f6d1bf760e618b6fd9c79a7a69ac4e636c2fc \
-  --pin personal=5346ac7d5dcc3fdb68af788bbe37a45afdc8a7a1
+  --pin server96=f0109b4d5a27b3a19fcc8c650df76d9fb53b2b24 \
+  --pin personal=d684fcc2518ccfb225261330cbde2fe082ef7e7e
 ```
 
 ## 以后接入正式结果
