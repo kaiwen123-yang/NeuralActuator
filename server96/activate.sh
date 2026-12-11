@@ -1,0 +1,11 @@
+# Source in bash. All changes are confined to this process and its children.
+export NA_ROOT="${NA_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+export PATH="$NA_ROOT/py310/bin:/usr/local/cuda/bin:/usr/bin:/bin"
+unset PYTHONPATH PYTHONHOME XLA_FLAGS JAX_ENABLE_X64 JAX_DEFAULT_MATMUL_PRECISION
+export CUDA_VISIBLE_DEVICES=0 JAX_PLATFORMS=cuda JAX_PLATFORM_NAME=gpu
+export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+export XLA_PYTHON_CLIENT_PREALLOCATE=false MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
+export XDG_CACHE_HOME="$NA_ROOT/cache" TMPDIR="$NA_ROOT/tmp" MPLCONFIGDIR="$NA_ROOT/cache/mpl"
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
+export TZ=Asia/Shanghai
+umask 077
