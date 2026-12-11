@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T19:13:37+08:00",
+  "at": "2026-12-11T19:19:12+08:00",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
   "driver": "595.58.03",
   "compute_capability": [
@@ -11,7 +11,7 @@
   "free_mib": 97251.75,
   "cpu_max": "2500000 100000",
   "memory_max": 128849018880,
-  "anon_mib": 784.44140625,
+  "anon_mib": 782.80859375,
   "cgroup_memory_events": "low 0\nhigh 3091749\nmax 0\noom 0\noom_kill 0\n",
-  "disk_free_gib": 326.7953643798828
+  "disk_free_gib": 327.65684509277344
 }
