@@ -1,0 +1,26 @@
+{
+  "threshold": {
+    "accuracy": 0.586,
+    "precision": 0.0,
+    "recall": 0.0,
+    "auc_roc": 0.45
+  },
+  "svm": {
+    "accuracy": 0.599,
+    "precision": 0.526,
+    "recall": 0.317,
+    "auc_roc": 0.62
+  },
+  "random_forest": {
+    "accuracy": 0.6709999999999999,
+    "precision": 0.623,
+    "recall": 0.524,
+    "auc_roc": 0.72
+  },
+  "ours": {
+    "accuracy": 0.91,
+    "precision": 0.845,
+    "recall": 0.9620000000000001,
+    "auc_roc": 0.95
+  }
+}

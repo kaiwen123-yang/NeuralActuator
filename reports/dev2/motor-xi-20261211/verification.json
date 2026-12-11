@@ -1,0 +1,21 @@
+{
+  "experiment": "R2-M-XI",
+  "device": "CPU",
+  "code": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "snapshots": 3,
+  "trained_cases": 6,
+  "official_cases": 1,
+  "per_case_n": 5062,
+  "normal": 2949,
+  "restricted": 2113,
+  "rollouts": 28,
+  "windows": 140,
+  "frame_evaluations": 35434,
+  "gpu_R1_classification_agrees": true,
+  "all_confusions_verified": true,
+  "auc_verified_tolerance": 1e-07,
+  "reference": "arXiv v2 S4.T11",
+  "baseline_script_sha256": "7ff36dc894df54f516b272d1a0b1466ec0d2fd70ea5b9fa8ee31466ff2444ce4",
+  "all_baseline_cells_within_display": true,
+  "repeated_test_trajectories": true
+}

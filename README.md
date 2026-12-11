@@ -1,5 +1,7 @@
 # NeuralActuator 原论文及跨平台实机复现
 
+**2026-12-11　[R2-M 三个检查点与 Table XI 复核](reports/dev2/motor-xi-20261211/)**　best_train 的 raw 与 EMA 均为 5,062/5,062，分类达到原表和官方发布水平。原始力阈值未通过，训练未停止。
+
 **当前只进行原论文复现。** 五阶段验收和原始基线冻结后，等待用户单独确定后续研究方向。本分支使用第二开发平台原生 Linux 和本机 GPU。原作者仓库只读，历史 WSL 结果与本平台结果分别保存。
 
 [五阶段路线](reports/dev2/reproduction/route.md) · [验收台账](reports/dev2/reproduction/acceptance.md) · [Table I–XV 与附录](reports/dev2/reproduction/tables.md) · [原始问题记录](reports/dev2/reproduction/issues.md) · [资料与公开实现](reports/dev2/reproduction/sources.md)
