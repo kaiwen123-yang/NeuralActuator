@@ -68,7 +68,7 @@ def render():
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备、PiPER H 电脑端和 NX 均未在本轮操作。','',
      '## 现场查看','',
      '在发布电脑执行下列命令。tmux 任务名为 na96-original，实时状态以服务器进程与文件为准。','',
-     '```powershell','ssh d54 "cd /root/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
+     '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':
     (OUT/'STATUS.md').write_text(render(),encoding='utf-8')
