@@ -1,0 +1,14 @@
+{
+  "RENDERER": "NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2",
+  "VENDOR": "NVIDIA Corporation",
+  "VERSION": "4.6.0 NVIDIA 595.58.03",
+  "mujoco": "3.17.0",
+  "python": "3.10.22",
+  "backend": "egl",
+  "shape": [
+    240,
+    384,
+    3
+  ],
+  "std": 27.584135898363343
+}

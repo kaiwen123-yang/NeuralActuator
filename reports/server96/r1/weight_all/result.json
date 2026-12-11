@@ -1,0 +1,26 @@
+{
+  "job": "weight_all",
+  "group": "weight_all",
+  "mode": "MJX rollout",
+  "stage": "R1",
+  "variant": "release",
+  "checkpoint_sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+  "base_eval_config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "eval_config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "evaluation_exit_code": 0,
+  "n_tasks": 9,
+  "n_steps": 7239,
+  "windows": 45,
+  "paper_cells": 126,
+  "within_display_precision": 7,
+  "unavailable": 0,
+  "dev2_max_abs_delta": {
+    "Fz_N": 0.0008841976523399353,
+    "J1_deg": 0.0007710255959645085,
+    "J2_deg": 0.0015286288863690656,
+    "J3_deg": 0.0007319785667453393,
+    "J4_deg": 0.0006318902222405276,
+    "finger_mm": 0.00030798371881246567,
+    "xyz_N": 0.000294731929898262
+  }
+}
