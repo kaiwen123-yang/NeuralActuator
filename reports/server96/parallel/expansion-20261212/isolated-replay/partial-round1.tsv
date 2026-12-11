@@ -1,0 +1,4 @@
+horizon	jobs	updates_each	min_resident_events	actual_resident_events	candidate_seconds	matched_seconds
+short	4	10	10	12	72.40188670158386	72.42946743965149
+short	5	10	10	12	72.48808479309082	72.4954104423523
+short	6	10	10	10	65.62059283256531	65.65100646018982
