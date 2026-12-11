@@ -1,0 +1,35 @@
+{
+  "train_windows": 601,
+  "test_windows": 152,
+  "test_normal": 89,
+  "test_degraded": 63,
+  "n_features": 20,
+  "baselines": {
+    "threshold": {
+      "accuracy": 0.5855263157894737,
+      "precision": 0.0,
+      "recall": 0.0,
+      "auc_roc": 0.4508649901908328,
+      "threshold": 431.53484375000005
+    },
+    "svm": {
+      "accuracy": 0.5986842105263158,
+      "precision": 0.5263157894736842,
+      "recall": 0.31746031746031744,
+      "auc_roc": 0.6214553237025147
+    },
+    "random_forest": {
+      "accuracy": 0.6710526315789473,
+      "precision": 0.6226415094339622,
+      "recall": 0.5238095238095238,
+      "auc_roc": 0.721330479757446
+    }
+  },
+  "best_baseline": "RF",
+  "ours": {
+    "accuracy": 0.999012248103536,
+    "precision": 0.9976392822947291,
+    "recall": 0.999999999952674,
+    "auc_roc": 1.0
+  }
+}
