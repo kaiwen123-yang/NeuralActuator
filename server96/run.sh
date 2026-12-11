@@ -14,7 +14,7 @@ test -x py310/bin/python
 test "$PWD/py310/bin/python" = "$(command -v python)"
 test -z "$(git -C project status --porcelain -- server96 offline)"
 export NA96_AFFINITY="${NA96_AFFINITY:-0-21}"
-taskset -pc "$NA96_AFFINITY" $
+taskset -pc "$NA96_AFFINITY" "$BASHPID"
 if [[ ! -e state/gate.json ]]; then
     python "$here/preflight.py"
 fi
