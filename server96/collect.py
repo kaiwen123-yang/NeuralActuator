@@ -65,6 +65,13 @@ def main():
                 changed.append(path.relative_to(KIT).as_posix())
     print('Fetched',len(changed),'files')
     if args.push:
+        assert git('remote','get-url','--push','origin').removesuffix('.git') in (
+            'https://github.com/kaiwen123-yang/NeuralActuator','git@github.com:kaiwen123-yang/NeuralActuator')
+        from report import render
+        status=KIT/'reports/server96/STATUS.md'
+        summary=render().encode('utf-8')
+        verify('STATUS.md',summary)
+        status.write_bytes(summary)
         remote=git('ls-remote','--heads','origin',BRANCH).split()[0]
         assert remote==git('rev-parse','HEAD'), 'Review branch divergence before publishing'
         sums={s.split('  ',1)[1]:s.split('  ',1)[0] for s in listing.splitlines()}
@@ -73,6 +80,7 @@ def main():
             if allowed(n) and target(n).is_file() and digest(target(n))==h:
                 verify(n,target(n).read_bytes())
                 permitted.add(target(n).relative_to(KIT).as_posix())
+        permitted.add('reports/server96/STATUS.md')
         paths=sorted(permitted)
         for i in range(0,len(paths),80):git('add','--',*paths[i:i+80])
         staged=git('diff','--cached','--name-only').splitlines()

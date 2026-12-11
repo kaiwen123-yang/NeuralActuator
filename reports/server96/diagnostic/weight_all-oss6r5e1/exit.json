@@ -1,0 +1,52 @@
+{
+  "exit_code": 1,
+  "elapsed_s": 163.18,
+  "at": "2026-12-11T19:17:21+08:00",
+  "samples": 1571,
+  "peaks": {
+    "all": {
+      "card_mib": 5573.44,
+      "process_mib": 4930.0,
+      "gpu_pct": 99,
+      "rss_mib": 7860.2,
+      "cpu_pct": 714.5,
+      "cgroup_mib": 101817.95,
+      "compute_processes": 1
+    },
+    "run": {
+      "card_mib": 1303.44,
+      "process_mib": 660.0,
+      "gpu_pct": 1,
+      "rss_mib": 1788.37,
+      "cpu_pct": 423.93,
+      "cgroup_mib": 96530.32,
+      "compute_processes": 1
+    },
+    "128": {
+      "card_mib": 5573.44,
+      "process_mib": 4930.0,
+      "gpu_pct": 99,
+      "rss_mib": 7860.2,
+      "cpu_pct": 714.5,
+      "cgroup_mib": 101817.95,
+      "compute_processes": 1
+    }
+  },
+  "after": {
+    "at": "2026-12-11T19:17:21+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 0,
+    "total_mib": 97887.0,
+    "free_mib": 97251.75,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 790.78125,
+    "cgroup_memory_events": "low 0\nhigh 3091749\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 327.68134689331055
+  }
+}

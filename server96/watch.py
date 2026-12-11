@@ -71,15 +71,55 @@ def refresh(draw=False):
     tmp=ledger.with_suffix('.tmp')
     tmp.write_text('\n'.join(notes)+'\n');tmp.replace(ledger)
     print(stamp,dict(status),active)
+def observe_events():
+    from signals96 import Changes,CLOSE,MODIFY,MOVED
+    import re
+    changes=Changes()
+    state_id=changes.add(STATE,CLOSE|MOVED)
+    run_id=None;current=None;signature=None;day=None;last_publication=None
+    def train_log():
+        jobs=[read(p) for p in (STATE/'jobs').glob('*.json')]
+        active=[j for j in jobs if j['status']=='training']
+        if not active:return None
+        assert len(active)==1
+        return ROOT/'runs'/active[0]['run_id']/'console.log'
+    def process(force=False):
+        nonlocal current,run_id,signature,day,last_publication
+        if force:
+            new=train_log()
+            if new!=current:
+                current=new;signature=None
+                run_id=changes.add(current.parent,MODIFY|CLOSE) if current else None
+        counter=0
+        if current and current.exists():
+            with current.open('rb') as f:
+                f.seek(max(0,current.stat().st_size-24576))
+                hits=re.findall(rb'\|\s*(\d+)/\d+\s*\[',f.read())
+                if hits:counter=int(hits[-1])
+        today=now()[:10]
+        # The author's progress bar advances only as the training loop runs.
+        boundaries=(1,10,20,100,1900,1999,2000,2001,2010,4999,5000,5001,5010,6001,12001)
+        key=(counter//100,sum(counter>=b for b in boundaries))
+        if not force and signature==key and day==today:return
+        signature=key
+        end=(STATE/'queue.exit').exists()
+        refresh(draw=True)
+        publish=(str(current),counter//1000,sum(counter>=b for b in (10,100,1900,2001,5001,6001,12001)),today)
+        if force or last_publication!=publish:
+            write(STATE/'report-ready.json',dict(at=now(),counter=counter,end=end,
+                  event='queue_exit' if end else 'state_change' if force else 'training_progress'))
+            last_publication=publish
+        day=today
+    process(True)
+    if (STATE/'queue.exit').exists():
+        process(True);return
+    while True:
+        for wd,mask,name in changes.take():
+            force=wd==state_id and name in ('events.jsonl','queue.exit')
+            if not force and not (wd==run_id and name=='console.log'):continue
+            try:process(force)
+            except Exception:traceback.print_exc()
+            if force and name=='queue.exit':return
 if __name__=='__main__':
     if '--once' in sys.argv:refresh(True)
-    else:
-        n=0
-        while True:
-            try:
-                end=(STATE/'queue.exit').exists() or (PUBLIC/'server_queue_exit.json').exists()
-                refresh(n%5==0 or end)
-                if end:break
-            except Exception:traceback.print_exc()
-            n+=1
-            time.sleep(120)
+    else:observe_events()

@@ -1,0 +1,74 @@
+"""Rebuild a Chinese progress report from collected evidence. Does not change a training record."""
+from common import *
+import statistics
+OUT=KIT/'reports/server96'
+def fmt(a):
+    if a is None:return '—'
+    if isinstance(a,float):return f'{a:.5g}'
+    return str(a)
+def render():
+    config=read(OUT/'r0/jobs.json')
+    manifest={k:read(OUT/'r2'/k/'manifest.json') if (OUT/'r2'/k/'manifest.json').exists() else {} for k in JOBS}
+    progress={k:read(OUT/'r2'/k/'progress.json') if (OUT/'r2'/k/'progress.json').exists() else {} for k in JOBS}
+    passed=[k for k,v in manifest.items() if v.get('status')=='complete' and v.get('training_verified') and
+        v.get('training_exit_code')==v.get('evaluation_exit_code')==0 and v.get('checkpoint_sha256')
+        and all((OUT/'r2'/k/p/'result.json').exists() for p in ('raw','ema'))]
+    verified=[k for k,v in manifest.items() if v.get('training_verified') and v.get('checkpoint_sha256')]
+    active=[k for k,v in manifest.items() if v.get('status') in ('preparing','training','evaluating')]
+    ds=sorted((read(p) for p in (OUT/'diagnostic').glob('*/summary.json')),key=lambda d:d['at'])
+    dates=[read(OUT/'r0/gpu.json')['at']]+[d['at'] for d in ds]
+    for k,m in manifest.items():
+        dates.extend(v for v in [m.get('created_at'),m.get('finished'),m.get('training_finished'),progress[k].get('at')] if v)
+    status={'training':'训练中','preparing':'准备中','blocked_parent':'缺少父模型','blocked_diagnostic':'诊断未过',
+        'failed':'失败','evaluating':'评估中','evaluation_incomplete':'评估未过','complete':'完成'}
+    desc='全部 15 项已完成本机核验' if len(passed)==15 else '阶段报告'
+    lines=['# NeuralActuator　D54 原始复现'+desc,'',
+       '最近证据时间为 '+max(dates).replace('T',' ').split('+')[0]+'（北京时间）。'+
+       f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
+       ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
+       '## 环境和输入','',
+       'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12，MuJoCo / MJX 3.17.0。GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
+       '原始版本 3926da3。核验 643 个文件、485 条 CSV 路径、474 个内容对象、11 份公开权重和 16 份原始配置。保留原始重复和划分。Franka 训练与测试重合一组、验证与训练重合 30 份，无法用该分数证明数据独立。详见 [R0](r0/verified.json) 和 [原始划分](r0/splits.tsv)。','',
+       '## 同进程滚动预检','',
+       '每个配置使用各自独立进程，保留状态切换窗口。表内为 NVML 整卡和进程采样峰值、进程树 RSS 峰值及峰值 CPU 百分比。单核记为 100%。时间单位为秒，显存和主存单位为 GiB。两次同步均要求参数实际改变。原优化器跳过非有限梯度的次数另列，不能把跳过计为有效更新。','',
+       '|任务|步数|批量|整卡|进程|RSS|CPU %|计算图转换|XLA 编译|首次有效更新|再次有效更新|跳过|',
+       '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for d in ds:
+        for r in d['windows']:
+            lines.append(f"|[{r['job']}](diagnostic/{d['directory']}/windows.tsv)|{r['window']}|{r['batch']}|{r['card_mib']/1024:.2f}|{r['process_mib']/1024:.2f}|{r['rss_mib']/1024:.2f}|{r['cpu_pct']:.0f}|{r['lower_s']:.2f}|{r['compile_s']:.2f}|{r['first_sync_s']:.3f}|{r['next_sync_s']:.3f}|{r['skipped_nonfinite']}|")
+    if not ds:lines.append('|待预检结束|—|—|—|—|—|—|—|—|—|—|—|')
+    lines+=['','预检只证明所测形状在当时的资源下可执行。正式训练是否跨窗，看下表的首次训练事件。历史两台电脑均只记录到零基 1999，在 2000 轮申请约 6.52 GiB 失败。D54 的 W1 从随机初始化开始。首次外围诊断将参数未变化误判为失败，随后汇总时间键重复。保留[该次现场](diagnostic/weight_all-oss6r5e1/exit.json)，另开目录核对原始优化器跳过标志。','',
+       '## 正式训练和评估','',
+       '|编号|实验|原配置|父项|上限|批量|状态|最近零基轮次|首次 256 / 320|训练退出 / 主评估退出|',
+       '|---|---|---|---|---:|---:|---|---:|---|---|']
+    for k,(job,name,table) in JOBS.items():
+        m=manifest[k];c=config[k];s=c['settings'];z=progress[k];f=z.get('first_logged_epoch_per_window',{})
+        link='['+k+'](r2/'+k+'/manifest.json)' if m else k
+        state=status.get(m.get('status'),'待执行')
+        first=' / '.join(str(f.get(str(w),'未见')) if w in s.get('curriculum_steps',[])+[s['rollout_steps']] else '不适用' for w in (256,320))
+        lines.append(f"|{link}|{name}|{job}|{c['parent'] or '无'}|{s['epochs']}|{s['batch_size']}|{state}|{fmt(z.get('epoch',m.get('epoch')))}|{first}|{fmt(m.get('training_exit_code'))} / {fmt(m.get('evaluation_exit_code'))}|")
+    lines+=['','每个编号链接到独立清单。W4 使用 W1 的 best_test，W3 从首轮使用 320 步。测试参与原始选模和早停。OMX 的提示文字写 forceZ，实际判断采用任务的 Force。按作者发布说明读取 best_test，末次载荷微调 W3 以 EMA 为主。外部 R2-M 未在 D54 计分。','']
+    for k,m in manifest.items():
+        if not m:continue
+        z=progress[k]
+        lines.append(f"### {k}　{JOBS[k][1]}")
+        lines.append('')
+        if z:
+            lines.append(f"最近训练损失 {fmt(z['train_loss'])}，第 {fmt(z['last_validation_epoch'])} 轮验证损失 {fmt(z['validation_loss'])}。最近正式测试为第 {fmt(z['last_test_epoch'])} 轮，现有 {z['test_count']} 次测试。[训练事件](r2/{k}/milestones.tsv)。")
+            if (OUT/'r2'/k/'training.png').is_file():lines+=['',f'![训练与验证曲线](r2/{k}/training.png)']
+        if k in passed:
+            v=m['parameter_variant'];data=read(OUT/'r2'/k/v/'result.json')
+            lines+=['',f"主参数为 {v}。[{data['n_tasks']} 个任务](r2/{k}/{v}/tasks.tsv)共 {data['n_steps']} 步。选中检查点 SHA-256 为 `{m['checkpoint_sha256']}`。"]
+            if data['paper_cells']:lines.append(f"原表逐格在显示精度内的有 {data['within_display_precision']} / {data['paper_cells']}，其中未覆盖 {data['unavailable']} 格。")
+        if m.get('status') in ('failed','evaluation_incomplete','blocked_parent','blocked_diagnostic'):
+            lines+=['','待核验的失败或依赖为 '+str(m.get('failure_type') or m.get('failed_variants') or m.get('reason'))+'。原始错误与资源采样保存在该次实验目录。']
+        lines.append('')
+    lines+=['## 论文对照与下一阶段','',
+     '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
+     '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备、PiPER H 电脑端和 NX 均未在本轮操作。','',
+     '## 现场查看','',
+     '在发布电脑执行下列命令。tmux 任务名为 na96-original，实时状态以服务器进程与文件为准。','',
+     '```powershell','ssh d54 "cd /root/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
+    return '\n'.join(lines)+'\n'
+if __name__=='__main__':
+    (OUT/'STATUS.md').write_text(render(),encoding='utf-8')
