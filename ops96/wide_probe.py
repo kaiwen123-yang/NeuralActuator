@@ -17,6 +17,8 @@ def spec(code):
     if 'WIDE_FRACTION' in os.environ:fraction=float(os.environ['WIDE_FRACTION'])
     return job,suffix,fraction,cpus
 def child(code):
+    from wide_safety import require_diagnostic_service
+    require_diagnostic_service()
     import jax
     job,suffix,frac,cpus=spec(code)
     dest=Path.cwd()
@@ -117,6 +119,8 @@ def child(code):
     else:raise RuntimeError('Diagnostic did not finish its windows')
     finally:synchronize()
 def launch(code):
+    from wide_safety import require_diagnostic_service
+    require_diagnostic_service()
     job,suffix,fraction,cpus=spec(code)
     cpus=os.environ.get('WIDE_CPUS',cpus)
     src=SRC;source_ok(src)
@@ -128,8 +132,8 @@ def launch(code):
     else:assert not any((ROOT/'runs').glob(code+'-*'))
     dest=attempt(ROOT/'wide',code)
     link_inputs(dest)
-    from wide_registry import reserve
-    if os.environ.get('WIDE_COMPILE_ONLY')!='1' and os.environ.get('WIDE_DIAGNOSTICS_ONLY')!='1':reserve(code,dest,'timing_replay' if os.environ.get('WIDE_TIMED')=='1' else 'shape_and_evaluation_precheck')
+    # Old shared-service reservations are historical data only.
+    # A disposable client is never admitted to a formal MPS service.
     baseline=[int(x) for x in os.environ['WIDE_INCUMBENTS'].split(',')]
     assert all(Path('/proc',str(i)).exists() for i in baseline)
     from wide_safety import servers

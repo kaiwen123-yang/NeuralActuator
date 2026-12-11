@@ -22,6 +22,7 @@ test "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader | xargs)" = '4
 base="$root/wide-services/formal-$(date +%s)"
 umask 077
 mkdir -p "$base"/{pipe,logs}
+printf '%s\n' '{"purpose":"formal_only","disposable_clients_permitted":false}' > "$base/purpose.json"
 export CUDA_MPS_PIPE_DIRECTORY="$base/pipe" CUDA_MPS_LOG_DIRECTORY="$base/logs"
 printf '%s\n' "$base" > state/current-wide-production.txt
 nvidia-cuda-mps-control -d

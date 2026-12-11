@@ -68,6 +68,7 @@ def free_slot(c,ident):
 def service(g):
     assert Path(os.environ['CUDA_MPS_PIPE_DIRECTORY']).resolve()==Path(g['pipe']) and Path(g['pipe']).resolve().parent.parent==ROOT/'wide-services'
     assert Path(g['pipe']).parent.name.startswith('formal-')
+    assert read(Path(g['pipe']).parent/'purpose.json')==dict(purpose='formal_only',disposable_clients_permitted=False)
     assert int((Path(g['pipe'])/'nvidia-cuda-mps-control.pid').read_text())==g['daemon']
     assert str(psutil.Process(g['daemon']).environ().get('CUDA_MPS_PIPE_DIRECTORY'))==g['pipe']
 def verify_lane(c):

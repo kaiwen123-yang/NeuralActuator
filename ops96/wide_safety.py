@@ -5,6 +5,14 @@ from pathlib import Path
 import os,time,sys,ctypes,fcntl,subprocess as sp,json
 ROOT=Path(os.environ['NA_ROOT']).resolve()
 class CooperativeStop(Exception):pass
+def require_diagnostic_service():
+    assert os.environ.get('WIDE_DIAGNOSTICS_ONLY')=='1','formal/test MPS mixing is prohibited'
+    parent=Path(os.environ['CUDA_MPS_PIPE_DIRECTORY']).resolve().parent
+    assert parent.parent==ROOT/'wide-services' and not parent.name.startswith('formal-')
+    marker=parent/'purpose.json'
+    assert marker.is_file() and json.loads(marker.read_text())['purpose']=='diagnostics_only'
+    # Fail before any JAX initialization if an operator accidentally chose the formal endpoint.
+    assert (parent/'pipe/control').is_socket()
 def control(q):
     pipe=Path(os.environ['CUDA_MPS_PIPE_DIRECTORY']).resolve()
     assert pipe.is_relative_to(ROOT/'wide-services') and not pipe.is_relative_to(ROOT/'mps')
@@ -19,6 +27,7 @@ def clients(server):
     reply=control('get_client_list '+str(server));assert all(x.isdigit() for x in reply.split()),reply
     return set(map(int,reply.split()))
 def registered():
+    require_diagnostic_service()
     s=servers()
     assert len(s)==1 and os.getpid() in clients(next(iter(s))), 'private MPS client registration absent: no training dispatch'
     return next(iter(s))
@@ -43,6 +52,7 @@ def safe_boundary():
 def selftest():
     """Two tiny diagnostic-only clients. One exits voluntarily after a sync;
     the other validates CUDA arithmetic afterward. No training client is attached."""
+    require_diagnostic_service()
     import numpy as np,jax,jax.numpy as jnp
     from signals96 import Changes,MOVED,CLOSE
     from common import write,now
