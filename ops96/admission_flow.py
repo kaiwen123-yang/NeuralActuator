@@ -8,7 +8,7 @@ import mix_gate as g
 import fill_policy as fp
 import fill_runtime as rt
 
-LOG=PUBLIC/'parallel/dispatch-20261212'
+LOG=PUBLIC/'parallel/core-20261212'
 FAMILY={'P2':'P1','P3':'P2'}
 SPAN=20
 

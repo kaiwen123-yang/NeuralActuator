@@ -13,7 +13,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 export PYTHONPATH="$tool/ops96:$core/server96" NA96_U1_EXTENSION=1 WIDE_KIT="$core"
 ulimit -c 0
 case "${1:-}" in
-  check) script=test_admission_flow ;;
+  check) script=core_priority ;;
   replay) script=flow_replay ;;
   activate) script=activate_flow ;;
   *) exit 2 ;;
