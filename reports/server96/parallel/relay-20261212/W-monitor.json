@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-12T10:02:38+08:00",
+  "action": "armed",
+  "trigger": "inotify only",
+  "commit": "8ad061b7aa26970389f47ea176d372a5f18e6fdd",
+  "expected_parent": "W1-weight_all-znegww3m",
+  "profile": {
+    "fraction": 0.16,
+    "mib": 17408,
+    "cpus": "0-13",
+    "paths": 9,
+    "method": "CUDA"
+  },
+  "shapes": {
+    "W2": {
+      "parent": "W1",
+      "reference": "W1",
+      "windows": [
+        128,
+        256,
+        320
+      ],
+      "changed_settings": [
+        "epochs",
+        "eval_ema_params",
+        "init_pos_noise_std",
+        "log_dir",
+        "lr",
+        "lr_decay_epochs",
+        "lr_warmup_epochs",
+        "resume_from",
+        "seed",
+        "target_force_threshold",
+        "target_gripper_threshold",
+        "target_mae_threshold"
+      ],
+      "config_sha256": "f313ba80d0a1fc1e6256bd711f6d567201b4679d93c5327900ede237342eef07",
+      "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+      "seed": 0,
+      "budget": 30000,
+      "batch": 16,
+      "resume_from": "outputs/weight_all_params_best_test.pkl"
+    },
+    "W3": {
+      "parent": "W2",
+      "reference": "W1",
+      "windows": [
+        320,
+        320,
+        320
+      ],
+      "changed_settings": [
+        "curriculum_steps",
+        "epochs",
+        "eval_ema_params",
+        "eval_interval",
+        "force_huber_beta",
+        "init_pos_noise_std",
+        "log_dir",
+        "lr",
+        "lr_decay_epochs",
+        "lr_warmup_epochs",
+        "mask_invalid_force",
+        "resume_from",
+        "seed",
+        "target_force_threshold",
+        "target_gripper_threshold",
+        "target_mae_threshold"
+      ],
+      "config_sha256": "0c029125e51d7b55303d3fdbcf2da5bdbbe59b95075c6f5e3eb9b80964923524",
+      "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+      "seed": 0,
+      "budget": 15000,
+      "batch": 16,
+      "resume_from": "outputs/weight_all_ft1_params_best_test.pkl"
+    }
+  },
+  "active_at_check": [
+    "F1",
+    "F2",
+    "P1",
+    "U1",
+    "U2",
+    "W1"
+  ],
+  "group": "def9b7ff6652"
+}

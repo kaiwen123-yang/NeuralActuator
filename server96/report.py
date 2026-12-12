@@ -26,6 +26,7 @@ def render():
        '最近证据时间为 '+max(dates).replace('T',' ').split('+')[0]+'（北京时间）。'+
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
+       '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。按 12 月 12 日 09:58 的采样速度，若全部跑满预算，目标所需吞吐约为当时实测的 2.61 倍。实际受原始早停、父权重及 S1 失败影响。[按实测时间核算与等候条件](parallel/relay-20261212/README.md) · [当日记录](../../daily/2026-12-12-server96-deadline.md)。','',
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12，MuJoCo / MJX 3.17.0。GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        '原始版本 3926da3。核验 643 个文件、485 条 CSV 路径、474 个内容对象、11 份公开权重和 16 份原始配置。保留原始重复和划分。Franka 训练与测试重合一组、验证与训练重合 30 份，无法用该分数证明数据独立。详见 [R0](r0/verified.json) 和 [原始划分](r0/splits.tsv)。','',
@@ -73,7 +74,14 @@ def render():
         if m.get('restart_of'):
             lines.append(f"当前训练从随机初始化独立开始，编号 {m['run_id']}。原运行 {m['restart_of']} 保存在[历史记录](parallel/expansion-20261212/old-attempts/{k}/{m['restart_of']}/)，二者分别计数。")
         if z:
-            lines.append(f"最近训练损失 {fmt(z['train_loss'])}，第 {fmt(z['last_validation_epoch'])} 轮验证损失 {fmt(z['validation_loss'])}。最近正式测试为第 {fmt(z['last_test_epoch'])} 轮，现有 {z['test_count']} 次测试。[训练事件](r2/{k}/milestones.tsv)。")
+            lines.append(f"最近记录的训练损失 {fmt(z['train_loss'])}，第 {fmt(z['last_validation_epoch'])} 轮验证损失 {fmt(z['validation_loss'])}。[训练事件](r2/{k}/milestones.tsv)。")
+            if z.get('test_count') and (OUT/'r2'/k/'tests.tsv').is_file():
+                tests=tsv(OUT/'r2'/k/'tests.tsv')
+                require_row=next(t for t in reversed(tests) if int(t['epoch'])==z['last_test_epoch'])
+                test_max=float(require_row['Test/Max_deg'])
+                lines.append(f"已完成 {z['test_count']} 次训练中测试。最近一次为第 {z['last_test_epoch']} 轮，最差关节均值 {test_max:.4f}°。历史最低为第 {z['best_logged_test_epoch']} 轮的 {z['best_logged_max_deg']:.4f}°。[测试记录](r2/{k}/tests.tsv)。")
+            if m.get('nan_abort') and k=='S1':
+                lines.append('最后一条有限训练损失在第 2445 轮。第 2446 至 2495 轮出现连续 50 次 NaN，作者程序退出 1。中间权重未当作完成结果。')
             if (OUT/'r2'/k/'training.png').is_file():lines+=['',f'![训练与验证曲线](r2/{k}/training.png)']
         if k in passed:
             v=m['parameter_variant'];data=read(OUT/'r2'/k/v/'result.json')

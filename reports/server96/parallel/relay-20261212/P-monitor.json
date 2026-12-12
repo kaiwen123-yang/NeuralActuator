@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-12T10:02:38+08:00",
+  "action": "armed",
+  "trigger": "inotify only",
+  "commit": "8ad061b7aa26970389f47ea176d372a5f18e6fdd",
+  "expected_parent": "P1-franka_lift_hold-egr_mn9i",
+  "profile": {
+    "fraction": 0.06,
+    "mib": 6656,
+    "cpus": "24-27",
+    "paths": 5,
+    "method": "MPS"
+  },
+  "shapes": {
+    "P2": {
+      "parent": "P1",
+      "reference": "P1",
+      "windows": [
+        128
+      ],
+      "changed_settings": [
+        "epochs",
+        "log_dir",
+        "lr",
+        "lr_decay_epochs",
+        "lr_warmup_epochs",
+        "resume_from"
+      ],
+      "config_sha256": "184079ad5efb2d7b7b0309f62d4b83899561b25f4ac3c33ef382e367ed473dd9",
+      "dataset_sha256": "f3a471369bf28ab751f1d9590c1dad6feb5bae261ac43ddc4e70f57051560d09",
+      "seed": 2,
+      "budget": 1400,
+      "batch": 16,
+      "resume_from": "outputs/franka_lift_hold_params_best_test.pkl"
+    },
+    "P3": {
+      "parent": "P2",
+      "reference": "P1",
+      "windows": [
+        128
+      ],
+      "changed_settings": [
+        "epochs",
+        "log_dir",
+        "lr",
+        "lr_decay_epochs",
+        "lr_warmup_epochs",
+        "resume_from",
+        "seed",
+        "vel_loss_weight"
+      ],
+      "config_sha256": "419d751942c888cbf8663ade5d7536fbd8a2dba929b5020cfdf6487c574c8622",
+      "dataset_sha256": "f3a471369bf28ab751f1d9590c1dad6feb5bae261ac43ddc4e70f57051560d09",
+      "seed": 3,
+      "budget": 5000,
+      "batch": 16,
+      "resume_from": "outputs/franka_lift_hold_ft1_params_best_test.pkl"
+    }
+  },
+  "active_at_check": [
+    "F1",
+    "F2",
+    "P1",
+    "U1",
+    "U2",
+    "W1"
+  ],
+  "group": "def9b7ff6652"
+}

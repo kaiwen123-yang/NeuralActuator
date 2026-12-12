@@ -1,16 +1,16 @@
 code	job	title	table	status	run_id	epoch	events	window	last_test	started	finished	training_exit	evaluation_exit	checkpoint_sha256	metrics
-W1	weight_all	载荷首训	V	training	W1-weight_all-znegww3m	7568	7569	320	7500	2026-12-11T19:38:29+08:00	NA	NA	NA	NA	NA
+W1	weight_all	载荷首训	V	training	W1-weight_all-znegww3m	7700	7701	320	7700	2026-12-11T19:38:29+08:00	NA	NA	NA	NA	NA
 W2	weight_all_ft1	载荷第一阶段微调	V	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 W3	weight_all_ft2	载荷第二阶段微调	V	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 W4	no_load_no_gripper_ft	固定夹爪空载微调	III	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 S1	force_sensor	六向接触外力	IV	failed	S1-force_sensor-bn1cm4f2	2445	2446	256	2400	2026-12-11T20:22:17+08:00	NA	1	NA	NA	NA
-F1	no_load_no_gripper	固定夹爪空载首训	III	training	F1-no_load_no_gripper-sfnjxv2c	3800	3801	192	3800	2026-12-12T02:02:56+08:00	NA	NA	NA	NA	NA
-F2	no_load_with_gripper	活动夹爪空载	III	training	F2-no_load_with_gripper-ejbilzih	4735	4736	192	4700	2026-12-12T02:03:03+08:00	NA	NA	NA	NA	NA
-P1	franka_lift_hold	Franka 举持首训	IX	training	P1-franka_lift_hold-egr_mn9i	2700	2701	128	2650	2026-12-12T02:03:09+08:00	NA	NA	NA	NA	NA
+F1	no_load_no_gripper	固定夹爪空载首训	III	training	F1-no_load_no_gripper-sfnjxv2c	3964	3965	192	3900	2026-12-12T02:02:56+08:00	NA	NA	NA	NA	NA
+F2	no_load_with_gripper	活动夹爪空载	III	training	F2-no_load_with_gripper-ejbilzih	4920	4921	192	4900	2026-12-12T02:03:03+08:00	NA	NA	NA	NA	NA
+P1	franka_lift_hold	Franka 举持首训	IX	training	P1-franka_lift_hold-egr_mn9i	2819	2820	128	2800	2026-12-12T02:03:09+08:00	NA	NA	NA	NA	NA
 P2	franka_lift_hold_ft1	Franka 第一阶段微调	IX	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 P3	franka_lift_hold_ft2	Franka 第二阶段微调	IX	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 O1	so101_weight	SO-101 载荷	X	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
-U1	lift_hold	举持子集	载荷子集	training	U1-lift_hold-3ly_p9dq	4029	4030	256	4000	2026-12-12T02:03:15+08:00	NA	NA	NA	NA	NA
-U2	pick_place	抓放子集	载荷子集	training	U2-pick_place-471shviy	4014	4015	256	4000	2026-12-12T02:03:21+08:00	NA	NA	NA	NA	NA
+U1	lift_hold	举持子集	载荷子集	training	U1-lift_hold-3ly_p9dq	4171	4172	256	4100	2026-12-12T02:03:15+08:00	NA	NA	NA	NA	NA
+U2	pick_place	抓放子集	载荷子集	training	U2-pick_place-471shviy	4156	4157	256	4100	2026-12-12T02:03:21+08:00	NA	NA	NA	NA	NA
 X1	so101_extended	SO-101 扩展首训	扩展	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 X2	so101_extended_ft	SO-101 扩展微调	扩展	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
