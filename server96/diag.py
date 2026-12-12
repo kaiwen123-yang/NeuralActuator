@@ -6,7 +6,7 @@ cache=ROOT/'cache'/'diagnostics'/job
 if os.environ.get('NA96_S1_DIAG')=='1':
     assert job=='force_sensor'
     cache=Path(os.environ['JAX_COMPILATION_CACHE_DIR']).resolve()
-    assert cache.is_relative_to(ROOT/'s1-investigation')
+    assert cache.is_relative_to(ROOT/'s1-investigation') or cache.is_relative_to(ROOT/'backfill-mjx310'/'probes')
 jax.config.update('jax_compilation_cache_dir',str(cache))
 assert job in ('weight_all','force_sensor','no_load_no_gripper','no_load_with_gripper','lift_hold','pick_place')
 dest=Path.cwd()

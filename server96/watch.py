@@ -74,7 +74,7 @@ def refresh(draw=False):
     tmp=ledger.with_suffix('.tmp')
     tmp.write_text('\n'.join(notes)+'\n');tmp.replace(ledger)
     print(stamp,dict(status),active)
-def observe_events():
+def observe_events(end_file='queue.exit'):
     """Subscribe to state changes and concurrent console writers using inotify."""
     from signals96 import Changes,CLOSE,MODIFY,MOVED
     import re
@@ -89,7 +89,7 @@ def observe_events():
                     folder=ROOT/'runs'/m['run_id']
                     if folder not in watches.values():
                         watches[changes.add(folder,MODIFY|CLOSE)]=folder
-        end=(STATE/'queue.exit').exists()
+        end=(STATE/end_file).exists()
         today=now()[:10]
         current=watches.get(wd)
         counter=0
@@ -108,15 +108,16 @@ def observe_events():
                   event='queue_exit' if end else 'state_change' if force else 'training_progress'))
             published[wd]=pub
     update(True)
-    if (STATE/'queue.exit').exists():return
-    write(STATE/'observer-ready.json',dict(pid=os.getpid(),at=now(),watching=[d.name for d in watches.values()]))
+    if (STATE/end_file).exists():return
+    write(STATE/('observer-ready.json' if end_file=='queue.exit' else 'observer-310-ready.json'),dict(pid=os.getpid(),at=now(),watching=[d.name for d in watches.values()]))
     while True:
         for wd,mask,name in changes.take():
-            force=wd==state_id and name in ('events.jsonl','queue.exit')
+            force=wd==state_id and name in ('events.jsonl',end_file)
             if not force and not (wd in watches and name=='console.log'):continue
             try:update(force,wd)
             except Exception:traceback.print_exc()
-            if force and name=='queue.exit':return
+            if force and name==end_file:return
 if __name__=='__main__':
     if '--once' in sys.argv:refresh(True)
+    elif '--joined' in sys.argv:observe_events('backfill310.finished')
     else:observe_events()

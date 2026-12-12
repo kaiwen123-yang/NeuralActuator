@@ -4,7 +4,8 @@ from fill_policy import SIX,ALLOWED,PROBES,ACTIVE,plan,budget,cost,RESERVE
 from relay_policy import require
 from measure import procs,check_free
 import psutil,fcntl
-AREA=ROOT/'backfill-20261212'
+import future_env as future
+AREA=future.AREA
 PUB=PUBLIC/'parallel/backfill-20261212'
 ROSTER=STATE/'expanded-def9b7ff6652.json'
 OLD_ID='S1-force_sensor-bn1cm4f2'
@@ -13,9 +14,10 @@ PIPE=ROOT/'wide-services/formal-1797012173/pipe'
 REVISION=git(KIT,'rev-parse','HEAD')
 def manifest(c):
     f=STATE/'jobs'/(c+'.json')
-    return read(f) if f.exists() else {}
+    m=read(f) if f.exists() else {}
+    return {} if future.is_pending(c,m) else m
 def current():
-    return {f.stem:read(f) for f in (STATE/'jobs').glob('*.json')}
+    return {f.stem:m for f in (STATE/'jobs').glob('*.json') if (m:=manifest(f.stem))}
 def roster():
     g=read(ROSTER)
     require(g['name']=='def9b7ff6652' and g['primary_pid']==41479 and g['coordinator']==68785 and g['daemon']==68783,'group changed')
@@ -45,10 +47,16 @@ def register(code,probe=None):
         write(PUB/('registration-'+name.replace('/','-')+'.json'),dict(at=now(),code=name,
               before=before,after=sha(ROSTER),role='cwd verification only',mps_client=False))
 def guard_master():
-    p=psutil.Process(41411)
-    require(p.cmdline()[-1]==str(ROOT/'project/server96/queue96.py') and not (STATE/'queue.exit').exists(),'master no longer waiting')
     w=manifest('W1')
-    require(w['run_id']==SIX['W1'] and w['status'] in ('training','evaluating'),'original queue now owns pending jobs')
+    require(w['run_id']==SIX['W1'],'unexpected W1 identity')
+    if (AREA/'enabled.json').exists():
+        future.ownership()
+        if w['status'] in ('complete','evaluation_incomplete','failed'):
+            require(type(w.get('training_exit_code'))==int,'missing W1 exit')
+            return
+    p=psutil.Process(41411)
+    require(p.cmdline()[-1]==str(ROOT/'project/server96/queue96.py') and not (STATE/'queue.exit').exists(),'legacy driver ended unexpectedly')
+    require(w['status'] in ('training','evaluating'),'unexpected W1 status')
     require(not (ROOT/'runs'/SIX['W1']/'evaluation/raw/launch.json').exists(),'original W1 evaluation in progress')
 def waiting_w1(tasks):
     return tasks['W1']['status']=='evaluating' and not (ROOT/'runs'/SIX['W1']/'evaluation/raw/launch.json').exists()
@@ -97,7 +105,7 @@ def observe_plan(skip=(),floor=0):
     hw=check_free()
     is_old=tasks['S1']['run_id']==OLD_ID
     if is_old:require(tasks['S1']['status']=='failed' and tasks['S1']['training_exit_code']==1,'old S1 changed')
-    r=plan(tasks,hw,used,waiting_w1(tasks),(PUB/'W1-replay.json').is_file(),skip,floor,is_old)
+    r=plan(tasks,hw,used,waiting_w1(tasks),(PUB/'W1-replay.json').is_file(),skip,floor,is_old,owned=(AREA/'enabled.json').exists())
     r.update(owners=sorted(used),anon_mib=round(hw['anon_mib'],1),disk_free_gib=round(hw['disk_free_gib'],1))
     return r
 def before_launch(code,q,shared=True):

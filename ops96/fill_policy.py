@@ -4,12 +4,13 @@ from s1_policy import SIX,DONE
 from relay_policy import require,ready
 BUDGET={'W1':29526,'F1':14326,'F2':13862,'P1':6656,'U1':9932,'U2':9934}
 PARENTS={'P2':'P1','P3':'P2','W2':'W1','W3':'W2','W4':'W1','X2':'X1'}
-PROBES=('O1','X1','X2','W4')
+PROBES=('O1','X1','X2','W4','W2','W3','P2','P3')
 FRACTIONS={'P2':.06,'P3':.06,'W2':.16,'W3':.16,'W4':.115,'O1':.12,'X1':.12,'X2':.12,'replay':.06}
 AFFINITY={'P2':'24-27','P3':'24-27','W2':'0-13','W3':'0-13','W4':'52-57','O1':'58-63','X1':'76-81','X2':'76-81','S1':'64-75','replay':'52-57'}
 ALLOWED=set(SIX)|set(AFFINITY)-{'replay'}
 ACTIVE={'training','preparing','evaluating'}
 S_POOLS=(.28,.25,.24,.23,.22,.21,.20,.195)
+LARGE_POOLS=(.36,.60)
 RESERVE=12000
 BOARD=1024
 def cost(code,q,total):
@@ -34,7 +35,7 @@ def budget(tasks,hw,used,waiting_w1):
             continue
         q=m.get('allocation_fraction',0)
         if k not in BUDGET:
-            require((k=='S1' and q in S_POOLS) or (k!='S1' and q==FRACTIONS[k]),'not a pooled job')
+            require((k=='S1' and q in S_POOLS+LARGE_POOLS) or (k!='S1' and q==FRACTIONS[k]),'not a pooled job')
         caps[k]=max(cost(k,q,hw['total_mib']),math.ceil(used.get(k,0)))
     require(set(used)<=set(caps),'unaccounted process')
     # Charge unused capacity to peers even across training -> raw -> EMA gaps.
@@ -42,7 +43,7 @@ def budget(tasks,hw,used,waiting_w1):
     usable=math.floor(min(measured,hw['total_mib']-BOARD-sum(caps.values())))
     return dict(committed_mib=caps,free_mib=round(hw['free_mib'],2),available_mib=usable,
                 slots=6-len(caps),reserve_mib=RESERVE,total_mib=hw['total_mib'])
-def plan(tasks,hw,used,waiting_w1,done_replay,skip=(),floor=0,s_pending=True):
+def plan(tasks,hw,used,waiting_w1,done_replay,skip=(),floor=0,s_pending=True,owned=False):
     snapshot=budget(tasks,hw,used,waiting_w1)
     allowed=snapshot['available_mib']-RESERVE
     total=hw['total_mib']
@@ -58,13 +59,15 @@ def plan(tasks,hw,used,waiting_w1,done_replay,skip=(),floor=0,s_pending=True):
     hold=dict(snapshot,action=None)
     if hw['disk_free_gib']<=50 or hw['anon_mib']>=56000 or snapshot['slots']<=0:return hold
     # Do not take the legacy queue's own slot once it starts a standalone evaluation.
-    if tasks['W1']['status']!='training' and not waiting_w1:return hold
-    if not used:return hold
+    post_w1=owned and tasks['W1']['status'] in DONE
+    if not post_w1 and tasks['W1']['status']!='training' and not waiting_w1:return hold
+    if not used and not post_w1:return hold
     if waiting_w1 and not done_replay and 'replay' not in skip and allowed>=cost('replay',.06,total):
         return choose('replay',.06)
     next_ready=[k for k in ('W2','W3','P2','P3') if ready_for(k)]
     if s_pending and 'S1' not in skip:
-        options=[q for q in S_POOLS if q>=floor and cost('S1',q,total)<=allowed]
+        candidates=S_POOLS if floor<=.28 else LARGE_POOLS
+        options=[q for q in candidates if q>=floor and cost('S1',q,total)<=allowed]
         if options:
             if snapshot['slots']>1:
                 for k in next_ready:

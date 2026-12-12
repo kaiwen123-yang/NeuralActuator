@@ -8,11 +8,12 @@ def observe_new(cmd,cwd,root,env,baseline,mode,admission=None):
     if mode=='diagnostic':assert set(procs())==set(baseline)|set(map(int,env.get('NA96_PEERS','').split()))
     assert initial['disk_free_gib']>45 and initial['anon_mib']<62000
     assert initial['free_mib']>float(env['XLA_CLIENT_MEM_FRACTION'])*initial['total_mib']+12000
-    keys=['CUDA_VISIBLE_DEVICES','JAX_PLATFORMS','JAX_PLATFORM_NAME','JAX_COMPILATION_CACHE_DIR','XLA_FLAGS','XLA_PYTHON_CLIENT_ALLOCATOR','XLA_PYTHON_CLIENT_PREALLOCATE','XLA_CLIENT_MEM_FRACTION','CUDA_MPS_PIPE_DIRECTORY','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS']
+    keys=['PYTHONPATH','NA96_EXPECTED_MJX','CUDA_VISIBLE_DEVICES','JAX_PLATFORMS','JAX_PLATFORM_NAME','JAX_COMPILATION_CACHE_DIR','XLA_FLAGS','XLA_PYTHON_CLIENT_ALLOCATOR','XLA_PYTHON_CLIENT_PREALLOCATE','XLA_CLIENT_MEM_FRACTION','CUDA_MPS_PIPE_DIRECTORY','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS']
     write(root/'launch.json',dict(at=now(),cmd=cmd,affinity=sorted(os.sched_getaffinity(0)),
          env={k:env[k] for k in keys if k in env},resource=initial,baseline=baseline,mode=mode,cwd=str(cwd),
          git=git(KIT,'rev-parse','HEAD'),scripts={p.name:sha(p) for p in HERE.glob('*.py')}))
     start=time.monotonic(); peaks={}; samples=0
+    libraries=set()
     with (root/'console.log').open('xb') as log,(root/'samples.tsv').open('x',buffering=1) as out:
         p=sp.Popen(cmd,cwd=cwd,stdout=log,stderr=sp.STDOUT,env=env)
         tree=psutil.Process(p.pid)
@@ -28,6 +29,12 @@ def observe_new(cmd,cwd,root,env,baseline,mode,admission=None):
                         t=child.cpu_times();cpu+=t.user+t.system
                     except psutil.NoSuchProcess:pass
                 mypids={ch.pid for ch in children}
+                if env.get('NA96_EXPECTED_MJX') and not libraries:
+                    for child in children:
+                        try:
+                            for line in Path('/proc',str(child.pid),'maps').read_text().splitlines():
+                                if '/libmujoco.so.' in line:libraries.add(Path(line.split()[-1]).name)
+                        except (FileNotFoundError,ProcessLookupError):pass
                 apps=procs()
                 mb=lambda group:sum(v or 0 for k,v in apps.items() if k in group)/2**20
                 # The supervisor holds its registration lock until the first
@@ -58,6 +65,9 @@ def observe_new(cmd,cwd,root,env,baseline,mode,admission=None):
         rc=p.wait()
     write(root/'peak.json',peaks)
     result=dict(exit_code=rc,elapsed_s=round(time.monotonic()-start,3),at=now(),samples=samples,peaks=peaks,after=check_free())
+    if env.get('NA96_EXPECTED_MJX'):
+        result['solver_library']=next(iter(libraries)) if len(libraries)==1 else None
+        result['observed_mujoco_libraries']=sorted(libraries)
     write(root/'exit.json',result)
     return result
 if __name__=='__main__':
