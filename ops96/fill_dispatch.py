@@ -30,6 +30,14 @@ def verify_mps():
     ids=list(map(int,sp.check_output([sys.executable,'-B','-c',query],env=env,text=True).split()))
     require(ids==[68876,68857,69057,69328,69726,70067] and not set(ids)&set(WARDENS),'MPS clients changed')
     return ids
+def handed_off(pid):
+    if pid not in (87780,87789):return False
+    code='P' if pid==87780 else 'W'
+    path=STATE/('next-'+code+'-01.exit')
+    if not path.is_file():return False
+    require(not psutil.pid_exists(pid) and path.read_text().strip()=='143','legacy receiver not released')
+    require(not any(rt.manifest(k) for k in fp.PARENTS),'legacy successor started')
+    return True
 def check_waiter(pid):
     birth,ppid,lock,kit,script,args=WARDENS[pid]
     p=psutil.Process(pid)
@@ -54,6 +62,7 @@ def checks():
     require(sha(s1.LOCAL/'freeze.txt')==read(s1.PUB/'environment.json')['environment_sha256'],'private environment changed')
     require(not git(KIT,'status','--porcelain') and sys.flags.optimize==0 and os.environ['JAX_PLATFORMS']=='cuda','runtime')
     for p in WARDENS:
+        if handed_off(p):continue
         check_waiter(p);fd=pidfd(p)
         try:signal.pidfd_send_signal(fd,0)
         finally:os.close(fd)
@@ -71,8 +80,14 @@ def checks():
 def replace_waiters(stack):
     with (STATE/'successor-registration.lock').open('a') as gate:
         fcntl.flock(gate,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        handles={}
+        handles={};retired=[]
         for pid in WARDENS:
+            if handed_off(pid):
+                name=WARDENS[pid][2]
+                lock=stack.enter_context((STATE/(name+'.lock')).open('a'))
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                retired.append(pid)
+                continue
             fd=pidfd(pid);stack.callback(os.close,fd)
             check_waiter(pid)
             signal.pidfd_send_signal(fd,0)
@@ -91,7 +106,7 @@ def replace_waiters(stack):
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         require(set(OWNERS.values())<=set(procs()),'unexpected GPU change')
         write(rt.PUB/'handoff.json',dict(at=now(),git=rt.REVISION,retired_cpu_waiters=list(WARDENS),
-              active_unchanged=OWNERS,original_mps_server_and_clients=mps,prior_s1=read(s1.STATUS),previous_roster_sha256=sha(rt.ROSTER),
+              already_released=retired,active_unchanged=OWNERS,original_mps_server_and_clients=mps,prior_s1=read(s1.STATUS),previous_roster_sha256=sha(rt.ROSTER),
               scope='waiting CPU event listeners only; no trainers, active evaluations, MPS or original queue'))
 def future_state(stage,**more):
     payload=dict(at=now(),git=rt.REVISION,supervisor_pid=os.getpid(),stage=stage,trigger='inotify and pidfd',**more)
