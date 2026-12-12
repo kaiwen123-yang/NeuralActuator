@@ -50,14 +50,18 @@
 - [CPU 同进程、同一优化器的窗口切换](cpu/cpu-windows.json)依次做了 128、256、320 步各一次更新，batch 32。损失分别为 80.06873、126.00293、114.14600，三次梯度和参数均有限，参数均发生变化，累计跳过 0 次。这是提前构造窗口的诊断。
 - [官方 S1 权重 CPU 滚动复算](cpu/release.json)包含 [12 条轨迹](cpu/release-tasks.tsv)，共 7,798 步。对第二平台的三轴平均力误差最大绝对差为 0.00003791 N。论文表 IV 显示精度内仍为 23 / 216 格。尚无本次自训的表 IV 结果。
 
-## 一次性重训与进度读取
+## 按可用容量接续 S1
 
-12 月 12 日 10:44:10，tmux 会话 `na96-s1-retry` 进入 `waiting_for_release`。当时 97,887 MiB 显存仅余 13,129.44 MiB。旧环境 256 和 320 步的 XLA 临时空间分别为 13,361.74 和 16,702.77 MiB。原六项中五项使用隔离 MPS 服务，另一个进程负责 W1，主队列的独立评估需要空卡。为保全当前作业，本次选择等六项及其评估退出，私有服务结束，整卡无其他计算进程，且至少 94% 显存可用。若其他任务先取得 GPU，则继续等其释放。等待期间无 CUDA 上下文，无定时任务，无训练时长限制。
+**北京时间 11:03:32 起以下新策略生效。** [联合调度器](../backfill-20261212/README.md)已接管原 S1、P 和 W 三个等待程序。当前使用 `na96-backfill`，空出足够容量后即可提前进行 GPU 预检。新策略取消六项全部结束和整卡空闲的常规要求，仍保留独立的空卡后备路径。查看[调度状态](../backfill-20261212/status.json)和 [S1 阶段](restart.json)。
+
+## 初始调度记录（已被联合调度替代）
+
+12 月 12 日 10:44:10，原 tmux 会话 `na96-s1-retry` 进入 `waiting_for_release`。当时 97,887 MiB 显存仅余 13,129.44 MiB。旧环境 256 和 320 步的 XLA 临时空间分别为 13,361.74 和 16,702.77 MiB。原六项中五项使用隔离 MPS 服务，另一个进程负责 W1，主队列的独立评估需要空卡。为保全当前作业，本次选择等六项及其评估退出，私有服务结束，整卡无其他计算进程，且至少 94% 显存可用。若其他任务先取得 GPU，则继续等其释放。等待期间无 CUDA 上下文，无定时任务，无训练时长限制。
 
 [重训入口](../../../../ops96/s1_retry.py)监听 Linux 文件事件。拿到空卡后保留自己的 CUDA 上下文，使主队列在 S1 各子进程交接时仍能识别占用。先重验版本、源文件和官方权重 GPU 滚动，再同进程预检三个窗口，每个窗口要求两次真实同步更新，保留原始 x64，任何跳过均阻止正式派发。通过后再次核验原始数据和配置，保留旧运行和失败报告，再在新运行目录执行 `bash scripts/train_force_sensor.sh 0`。按原配置从头开始，批量 32，上限 100,000 轮，零基第 2000 和 5000 轮切换窗口。原始训练结束后核验 best_train、best_val、best_test、last 和归一化统计，按 best_test 完成 raw、EMA 两种评估。失败保留现场，不循环重试。
 
 ```powershell
-ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && cat reports/parallel/s1-20261212/restart.json && tail -n 8 logs/s1-retry-01.log && cat state/jobs/S1.json"
+ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && cat reports/parallel/s1-20261212/restart.json && cat reports/parallel/backfill-20261212/status.json && cat state/jobs/S1.json"
 ```
 
 核对 [阶段变化](transitions.jsonl) 和 [任务清单](../../r2/S1/manifest.json)。旧编号及其退出码在新训练被实际派发前保留。重训有效性还需看原失败区间、正式 320 步课程、正常结束和完整测试。原六项的环境未改动，本次没有据此推断它们各自的异常梯度比例。

@@ -28,7 +28,7 @@ def render():
        '最近证据时间为 '+max(dates).replace('T',' ').split('+')[0]+'（北京时间）。'+
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
-       '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。按 12 月 12 日 09:58 的采样速度，若全部跑满预算，目标所需吞吐约为当时实测的 2.61 倍。实际受原始早停、父权重及 S1 失败影响。[按实测时间核算与等候条件](parallel/relay-20261212/README.md) · [当日记录](../../daily/2026-12-12-server96-deadline.md)。','',
+       '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。按 12 月 12 日 11:04 采集的六路训练速度，若全部跑满预算，目标所需吞吐约为当时实测的 2.76 倍。S1 已改为按显存和空位接续，仍受依赖和原始早停影响。[补位条件和吞吐核算](parallel/backfill-20261212/README.md) · [当日记录](../../daily/2026-12-12-server96-backfill.md)。','',
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12，MuJoCo / MJX 3.17.0。GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        '原始版本 3926da3。核验 643 个文件、485 条 CSV 路径、474 个内容对象、11 份公开权重和 16 份原始配置。保留原始重复和划分。Franka 训练与测试重合一组、验证与训练重合 30 份，无法用该分数证明数据独立。详见 [R0](r0/verified.json) 和 [原始划分](r0/splits.tsv)。','',
@@ -76,7 +76,9 @@ def render():
         if k=='S1' and (OUT/'parallel/s1-20261212/restart.json').is_file():
             retry=read(OUT/'parallel/s1-20261212/restart.json')
             lines.append('首训已保留。[S1 梯度对照与独立环境](parallel/s1-20261212/README.md)使用官方 MuJoCo / MJX 3.10.0。最近一次[重训调度记录](parallel/s1-20261212/restart.json)为 `'+retry['stage']+'`。等待、预检与正式训练分别记录。')
-            if retry['stage']=='waiting_for_release':
+            if retry['stage']=='waiting_for_capacity':
+                lines.append('等待可用显存和并发空位。允许在其他训练进行时执行 S1 独立 CUDA 预检。正式启动仍须通过 GPU 官方权重复算和全部窗口。')
+            elif retry['stage']=='waiting_for_release':
                 lines.append('当时尚未重启正式训练。等待本轮六项及其评估释放整卡，再执行 GPU 复核。')
         if m.get('restart_of'):
             lines.append(f"当前训练从随机初始化独立开始，编号 {m['run_id']}。原运行 {m['restart_of']} 保存在[历史记录](parallel/expansion-20261212/old-attempts/{k}/{m['restart_of']}/)，二者分别计数。")
@@ -101,7 +103,7 @@ def render():
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备、PiPER H 电脑端和 NX 均未在本轮操作。','',
      '## 现场查看','',
-     '在发布电脑执行下列命令。tmux 任务名为 na96-original，实时状态以服务器进程与文件为准。','',
+     '在发布电脑执行下列命令。tmux 主队列为 na96-original，补位程序为 na96-backfill，实时状态以服务器进程与文件为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':
