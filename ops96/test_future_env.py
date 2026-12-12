@@ -29,15 +29,15 @@ class Route(unittest.TestCase):
         write(self.state/'jobs/S1.json',dict(code='S1',status='failed',run_id=fu.OLD))
     def patch(self,mod,name,val):
         self.stack.enter_context(mock.patch.object(mod,name,val))
-    def test_nine_future_jobs(self):
-        self.assertEqual(len(fu.FUTURE),9)
+    def test_ten_future_jobs(self):
+        self.assertEqual(len(fu.FUTURE),10)
         for c in fu.FUTURE:
             env=fu.worker_env(c)
             self.assertEqual(env['PYTHONPATH'].split(':')[0],str(fu.OVERLAY))
             self.assertEqual(env['NA96_EXPECTED_MJX'],'3.10.0')
             self.assertIn('/bootstrap-cache/'+c,env['JAX_COMPILATION_CACHE_DIR'])
         self.assertNotIn(str(fu.OVERLAY),fu.worker_env('replay')['PYTHONPATH'])
-        for c in (*fu.SIX,'external-M'):
+        for c in (*[v for v in fu.SIX if v!='P1'],'external-M'):
             with self.assertRaises(ValueError):fu.worker_env(c)
     def test_legacy_cannot_claim(self):
         fu.reserve_all();fu.ownership()
@@ -79,7 +79,7 @@ class Route(unittest.TestCase):
         (self.state/'queue.exit').write_text('2')
         d=fd.Dispatcher()
         try:
-            d.skip.add('S1')
+            d.skip.update(('P1','S1'))
             self.assertFalse(d.finish_if_settled())
             self.assertFalse((self.state/'backfill310.finished').exists())
             for c in fu.SIX:write(self.state/'jobs'/(c+'.json'),dict(status='complete'))

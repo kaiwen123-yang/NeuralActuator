@@ -7,6 +7,8 @@ from functools import lru_cache
 import importlib.metadata as md,shutil
 FUTURE=('S1','W2','W3','W4','P2','P3','O1','X1','X2')
 RESERVED=FUTURE[1:]
+FUTURE=FUTURE+('P1',)
+ORIGINAL_RESERVATION_KIT='14de37df72b3461e315c2d8922f81abf015c9af6'
 SCOPE='d54-future-mjx310'
 AREA=ROOT/'backfill-mjx310'
 FREEZE=AREA/'dependencies.txt'
@@ -70,7 +72,7 @@ def import_check(code):
         dataset_sha256=item['dataset_sha256'],parent=item['parent'],environment_sha256=DIGEST if key!='W1' else ORIGINAL,
         cache='isolated',check='CPU imports and mapped library only',gpu_tested=False)))
 def verify_routes():
-    require(set(FUTURE)==set(JOBS)-set(SIX) and sha(STATE/'freeze.txt')==ORIGINAL,'inventory')
+    require(set(FUTURE)==(set(JOBS)-set(SIX))|{'P1'} and sha(STATE/'freeze.txt')==ORIGINAL,'inventory')
     pinned=ROOT/'s1-investigation/retry-01/freeze.txt'
     require(sha(pinned)==DIGEST,'previous S1 check')
     AREA.mkdir(parents=True,exist_ok=True)
@@ -96,7 +98,12 @@ def reservation(c):
                 upstream_commit=REV,environment_sha256=DIGEST,mujoco=VERSION,mjx=VERSION)
 def is_pending(c,m):
     if m.get('owner')==SCOPE or m.get('status')=='pending':
-        require(c in RESERVED and m==reservation(c),'unexpected pending record')
+        expected=reservation(c)
+        if m.get('git')==ORIGINAL_RESERVATION_KIT and m['git']!=revision():
+            receipt=read(RECEIPTS/'handoff.json')
+            require(receipt['git']==ORIGINAL_RESERVATION_KIT and sha(STATE/'jobs'/(c+'.json'))==receipt['pending_reservations'][c],'changed predecessor reservation')
+            expected['git']=ORIGINAL_RESERVATION_KIT
+        require(c in RESERVED and m==expected,'unexpected pending record')
         return True
     return False
 def require_pending(c):

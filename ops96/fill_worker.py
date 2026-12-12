@@ -4,6 +4,7 @@ import shutil,traceback
 import fill_runtime as rt
 import fill_policy as fp
 import future_env as future
+import p1_retry as p1
 from relay_policy import check_parent,check_shapes,check_load_text,require
 from parallel_measure import observe_new
 from preflight import link_inputs
@@ -91,18 +92,26 @@ class Driver:
                 require(peak['min_free_mib']>=fp.RESERVE and peak['process_mib']<=fp.cost(self.code,q,self.ticket['total_mib']),'measured GPU headroom')
                 require(not (dest/'sampler-errors.log').exists(),'telemetry failure')
         return result
+    freeze=future.FREEZE
+    def archive_previous(self):
+        require(self.code=='P1' and not self.ck,'wrong retry')
+        self.allowed()
+        p1.archive(self.key)
     def check(self):
         self.allowed()
-        require(not rt.manifest(self.code) and not list((ROOT/'runs').glob(self.code+'-*')),'duplicate')
-        require(not (PUBLIC/'r2'/self.code/'manifest.json').exists(),'public record')
+        if self.code=='P1':p1.previous()
+        else:
+            require(not rt.manifest(self.code) and not list((ROOT/'runs').glob(self.code+'-*')),'duplicate')
+            require(not (PUBLIC/'r2'/self.code/'manifest.json').exists(),'public record')
+            future.require_pending(self.code)
         require(parent(self.code,self.items)==self.ck,'parent recheck')
-        future.require_pending(self.code)
         proof=read(self.public/'qualified.json')
         require(proof['passed'] and proof['environment_sha256']==future.DIGEST and proof['fraction']==self.q
                 and proof['diag_sha256']==sha(self.private/'shape/passed.json'),'shape gate')
     def metadata(self):
         pm=rt.manifest(fp.PARENTS[self.code]) if self.ck else {}
         return dict(execution='CUDA',allocation_fraction=self.q,launch_generation=future.SCOPE,
+                    restart_of=p1.OLD if self.code=='P1' else None,
                     environment_sha256=future.DIGEST,mujoco=future.VERSION,mjx=future.VERSION,
                     parent_environment_sha256=pm.get('environment_sha256'),
                     qualification_sha256=sha(self.public/'qualified.json'),
@@ -113,6 +122,8 @@ class Driver:
         if self.ck:
             ref=self.items[self.code]['settings']['resume_from']
             require(sha(cwd/ref)==m['parent_checkpoint_sha256']==sha(self.ck),'input checkpoint')
+        if self.code=='P1' and m['status']=='training':
+            require(m['restart_of']==p1.OLD and m['seed']==2 and m['parent'] is None and not list((cwd/'outputs').glob('*.pkl')),'P1 must initialize from seed')
         return self.run(cmd,cwd,dest,m['status'])
     def check_loaded(self,run,m):
         text=(run/'console.log').read_text(errors='replace')
@@ -168,11 +179,13 @@ class Driver:
         if c=='S1':return self.s1()
         if c=='replay':return self.replay()
         self.ck=parent(c,self.items)
-        future.require_pending(c)
+        if c=='P1':p1.previous()
+        else:future.require_pending(c)
         if c in ('P2','P3','W2','W3'):check_shapes(self.items,c)
         self.qualify()
         self.check()
         rt.register(c)
+        if c=='P1':return schedule(only=c,p1_retry=self)
         return schedule(only=c,future_worker=self)
     def s1(self):
         self.allowed()

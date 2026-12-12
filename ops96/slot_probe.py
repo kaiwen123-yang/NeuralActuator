@@ -20,6 +20,7 @@ from common import JOBS, PARENTS, PUBLIC, ROOT, SRC, STATE, now, read, sha, sour
 SPECS = {
     'W2': (16, 0, [2000, 5000], [128, 256, 320]),
     'W3': (16, 0, [2000, 5000], [320, 320, 320]),
+    'P1': (16, 2, [], [128]),
     'P2': (16, 2, [], [128]),
     'P3': (16, 3, [], [128]),
     'W4': (12, 0, [2000, 5000], [128, 192, 256]),
@@ -33,6 +34,9 @@ def schedule(code, cfg):
     boundaries = cfg.get('curriculum_epochs', [])
     lengths = cfg.get('curriculum_steps', []) + [cfg['rollout_steps']]
     assert (cfg['batch_size'], cfg['seed'], boundaries, lengths) == SPECS[code]
+    if code == 'P1':
+        assert not cfg.get('resume_from') and cfg['epochs'] == 9000
+        assert cfg['val_interval'] == 10 and cfg['eval_interval'] == 50 and cfg['eval_ema_params']
     # Deduplicate repeated shapes, retaining their final boundary for the test.
     # Fixed-window Franka first evaluates at epoch 50.
     stages = dict(zip(lengths, [0]+boundaries, strict=True))
@@ -84,6 +88,9 @@ def inputs(code, dest):
     stages = schedule(code, cfg)
     assert cfg['ema_decay'] > 0 and cfg['seed'] == item['seed']
     assert '--seed' not in script.read_text()
+    if code == 'P1':
+        assert 'outputs/franka_lift_hold_params.pkl' in script.read_text()
+        assert not list((dest/'outputs').glob('*.pkl')), 'P1 diagnostic must start without checkpoints'
     assert bool(cfg.get('skip_nonfinite_updates')) == (code[0] != 'P')
     parent_hash = None
     if item['parent']:
@@ -136,6 +143,8 @@ def probe(code):
             assert len(it) == cfg['epochs'] and kwargs['desc'] == 'Training'
             txt = next((dest/'diagnostic-logs').glob('run_*/log.txt')).read_text(errors='replace')
             assert 'Random seed: '+str(cfg['seed']) in txt
+            if code == 'P1':
+                assert 'Loading pretrained params from' not in txt and 'Successfully loaded checkpoint' not in txt
             if cfg.get('resume_from'):
                 from relay_policy import check_load_text
                 check_load_text(txt, code, cfg)

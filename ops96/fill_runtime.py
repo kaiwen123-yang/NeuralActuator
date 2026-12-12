@@ -92,9 +92,10 @@ def identify(tasks,checking_evaluation=False):
         k=table[cwd];cmd=p.cmdline()
         require(k not in used and any('actuator' in s for s in cmd),'unverified client')
         pipe=p.environ().get('CUDA_MPS_PIPE_DIRECTORY')
-        require(pipe==(str(PIPE) if k in ORIGINAL_MPS else None),'wrong service')
-        if k in ORIGINAL_MPS:require(k in g['codes'],'unregistered MPS client')
-        if k not in SIX:require(tasks[k].get('git')==REVISION,'other dispatcher')
+        historical=k in SIX and tasks[k]['run_id']==SIX[k]
+        require(pipe==(str(PIPE) if historical and k in ORIGINAL_MPS else None),'wrong service')
+        if historical and k in ORIGINAL_MPS:require(k in g['codes'],'unregistered MPS client')
+        if not historical:require(tasks[k].get('git')==REVISION,'other dispatcher')
         require(mem is not None and 0<mem<97887*2**20,'invalid process measurement')
         used[k]=mem/2**20
     return used
@@ -105,7 +106,9 @@ def observe_plan(skip=(),floor=0):
     hw=check_free()
     is_old=tasks['S1']['run_id']==OLD_ID
     if is_old:require(tasks['S1']['status']=='failed' and tasks['S1']['training_exit_code']==1,'old S1 changed')
-    r=plan(tasks,hw,used,waiting_w1(tasks),(PUB/'W1-replay.json').is_file(),skip,floor,is_old,owned=(AREA/'enabled.json').exists())
+    enabled=read(AREA/'enabled.json') if (AREA/'enabled.json').exists() else {}
+    retry=enabled.get('p1_retry_of')==SIX['P1'] and enabled.get('git')==REVISION
+    r=plan(tasks,hw,used,waiting_w1(tasks),(PUB/'W1-replay.json').is_file(),skip,floor,is_old,owned=bool(enabled),p1_retry=retry)
     r.update(owners=sorted(used),anon_mib=round(hw['anon_mib'],1),disk_free_gib=round(hw['disk_free_gib'],1))
     return r
 def before_launch(code,q,shared=True):
@@ -118,7 +121,7 @@ def before_launch(code,q,shared=True):
     hw=check_free()
     if shared:
         guard_master()
-        s=budget(tasks,hw,used,waiting_w1(tasks))
+        s=budget(tasks,hw,used,waiting_w1(tasks),launching=code)
         require(s['slots']>=1 and s['available_mib']>=cost(code,q,hw['total_mib'])+RESERVE,'insufficient reserved capacity')
     require(hw['free_mib']>=cost(code,q,hw['total_mib'])+RESERVE and hw['anon_mib']<62000 and hw['disk_free_gib']>45,'insufficient physical capacity')
     return sorted(procs())

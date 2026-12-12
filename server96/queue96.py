@@ -69,8 +69,13 @@ def record(m):
         print(json.dumps(dict(at=now(),code=m['code'],status=m['status'],run_id=m['run_id']),ensure_ascii=False),file=f)
     print(now(),m['code'],m['status'])
 
-def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_worker=None):
-    if future_worker is not None:
+def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_worker=None, p1_retry=None):
+    if p1_retry is not None:
+        if only!='P1' or any(v is not None for v in (s1_retry,successor,backfill,future_worker)) or p1_retry.code!='P1':
+            raise ValueError('Invalid P1 recovery scope')
+        p1_retry.check()
+        successor=p1_retry
+    elif future_worker is not None:
         from future_env import RESERVED,require_pending,FREEZE,DIGEST
         if only not in RESERVED or any(v is not None for v in (s1_retry,successor,backfill)) or future_worker.code!=only:
             raise ValueError('Wrong reserved job')
@@ -97,6 +102,7 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
         from cohort import verify_lane
         verify_lane(only)
         assert only not in PARENTS and not (STATE/'jobs'/(only+'.json')).exists()
+    retry=p1_retry if p1_retry is not None else s1_retry
     gate=read(STATE/'gate.json')
     assert gate['jobs']==sha(PUBLIC/'r0/jobs.json') and gate['source']==sha(PUBLIC/'r0/files.tsv')
     items=read(PUBLIC/'r0/jobs.json')
@@ -110,7 +116,7 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
         priority=list(JOBS),external=['R2-M']))
     for code,(job,title,table) in JOBS.items():
         if only and code!=only:continue
-        if (STATE/'jobs'/(code+'.json')).is_file() and s1_retry is None and future_worker is None:continue
+        if (STATE/'jobs'/(code+'.json')).is_file() and retry is None and future_worker is None:continue
         item=items[code]
         assert job==item['job']
         parent=item['parent']
@@ -148,7 +154,7 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
                 assert m['environment_sha256']==sha(FREEZE)==DIGEST and m['mujoco']==m['mjx']=='3.10.0'
             run=attempt(ROOT/'runs',code+'-'+job)
             m.update(run_id=run.name)
-            if s1_retry is not None:s1_retry.archive_previous()
+            if retry is not None:retry.archive_previous()
             if future_worker is not None:require_pending(code)
             record(m)
             src=run/'code/NeuralActuator'
@@ -171,9 +177,9 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
             assert sha(src/'configs'/(job+'.yaml'))==item['config_sha256']
             assert sha(src/m['argv'][1])==item['script_sha256']
             shutil.copyfile(src/'configs'/(job+'.yaml'),run/'original.yaml')
-            env_file=FREEZE if future_worker is not None else (STATE/'freeze.txt' if s1_retry is None else s1_retry.freeze)
+            env_file=FREEZE if future_worker is not None else (STATE/'freeze.txt' if retry is None else retry.freeze)
             shutil.copyfile(env_file,run/'dependencies.txt')
-            if s1_retry is not None or future_worker is not None:assert sha(run/'dependencies.txt')==m['environment_sha256']
+            if retry is not None or future_worker is not None:assert sha(run/'dependencies.txt')==m['environment_sha256']
             m.update(status='training',training_started=now(),training_path=f"runs/{run.name}/code/NeuralActuator",
                      output_path=f"runs/{run.name}/code/NeuralActuator/outputs")
             record(m)
@@ -212,7 +218,7 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
             # No job or receipt exists before this stage. Never turn an admission
             # or pre-run verification issue into a failed author training result.
             if successor is not None and not m.get('run_id'):raise
-            if (s1_retry is not None or future_worker is not None) and read(STATE/'jobs'/(code+'.json'))['run_id']!=m['run_id']:raise
+            if (retry is not None or future_worker is not None) and read(STATE/'jobs'/(code+'.json'))['run_id']!=m['run_id']:raise
             detail=traceback.format_exc()
             print(detail)
             dest=ROOT/'runs'/m['run_id'] if m['run_id'] else STATE

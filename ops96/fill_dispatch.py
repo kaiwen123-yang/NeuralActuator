@@ -10,10 +10,11 @@ import future_env as future
 from future_env import worker_env as env_for
 from measure import procs,check_free
 from fill_worker import Driver
-PREVIOUS=104048
-PREV_ROOT=ROOT/'backfill-20261212'
-PREV_GIT='ad3a49189433775c2b58033bccf2f1e80135ba27'
-OWNERS={'W1':41479,'F1':68857,'F2':69057,'P1':69328,'U1':69726,'U2':70067}
+import p1_retry as p1
+PREVIOUS=145780
+PREV_ROOT=rt.AREA
+PREV_GIT=future.ORIGINAL_RESERVATION_KIT
+OWNERS={'W1':41479,'F1':68857,'F2':69057,'U1':69726,'U2':70067}
 def pidfd(pid):
     if hasattr(os,'pidfd_open'):return os.pidfd_open(pid)
     # D54 Python 3.10 lacks os.pidfd_open. Read the installed Linux ABI.
@@ -28,7 +29,7 @@ def verify_mps():
     env=dict(os.environ,CUDA_MPS_PIPE_DIRECTORY=str(rt.PIPE),CUDA_MPS_LOG_DIRECTORY=str(rt.PIPE.parent/'logs'))
     query='from wide_safety import servers,clients; s,=servers(); print(s,*sorted(clients(s)))'
     ids=list(map(int,sp.check_output([sys.executable,'-B','-c',query],env=env,text=True).split()))
-    require(ids==[68876,68857,69057,69328,69726,70067] and PREVIOUS not in ids,'MPS clients changed')
+    require(ids==[68876,68857,69057,69726,70067] and PREVIOUS not in ids,'MPS clients changed')
     return ids
 def incumbent_check():
     require(not any((PREV_ROOT/'tickets').iterdir()) and not any((rt.AREA/'tickets').iterdir()),'allocated ticket')
@@ -41,18 +42,20 @@ def incumbent_check():
         require(live[code]['run_id']==fp.SIX[code] and live[code]['status']=='training','incumbent changed')
         require(pid in procs() and Path(psutil.Process(pid).cwd())==ROOT/live[code]['training_path'],'owner changed')
         require(live[code]['environment_sha256']==future.ORIGINAL and 'libmujoco.so.3.17.0' in Path('/proc',str(pid),'maps').read_text(),'live runtime changed')
-    require(not any((STATE/'jobs'/(code+'.json')).exists() for code in future.RESERVED),'new job exists')
+    future.ownership()
+    for code in future.RESERVED:future.require_pending(code)
+    p1.previous()
     require(all(not list((ROOT/'runs').glob(code+'-*')) for code in future.RESERVED),'unclaimed worktree')
 def check_listener():
     p=psutil.Process(PREVIOUS)
-    require(abs(p.create_time()-1797044608.02)<.001 and p.ppid()==104046 and Path(p.cwd())==ROOT,'previous dispatcher identity')
+    require(abs(p.create_time()-1797049133.48)<.001 and p.ppid()==145778 and Path(p.cwd())==ROOT,'previous dispatcher identity')
     require(p.cmdline()==['python','-B','-u',str(ROOT/'kits'/('fill-'+PREV_GIT[:12])/'ops96/fill_dispatch.py'),'takeover'],'unexpected command')
     require(p.status()==psutil.STATUS_SLEEPING and not p.children() and PREVIOUS not in procs(),'not a sleeping CPU-only dispatcher')
     require(str(STATE/'backfill-20261212.lock') in [x.path for x in p.open_files()],'missing owner lock')
     require(any(os.readlink(f)=='anon_inode:inotify' for f in Path('/proc',str(PREVIOUS),'fd').iterdir()),'not on inotify')
     require(read(rt.PUB/'status.json')['workers']==[],'active worker')
 def checks(mode):
-    require(not (rt.AREA/'enabled.json').exists(),'already enabled')
+    require(not (p1.PUB/'handoff.json').exists(),'already enabled')
     for sub in ('events','tickets','rosters','probes'):(rt.AREA/sub).mkdir(parents=True,exist_ok=True)
     require(not git(KIT,'status','--porcelain') and sys.flags.optimize==0 and os.environ['JAX_PLATFORMS']=='cuda','runtime')
     require(sha(s1.LOCAL/'freeze.txt')==future.DIGEST==read(s1.PUB/'environment.json')['environment_sha256'],'S1 freeze')
@@ -66,11 +69,14 @@ def checks(mode):
         require(m['config_sha256']==items[c]['config_sha256'] and m['dataset_sha256']==items[c]['dataset_sha256'],'identity changed')
     sp.run([sys.executable,'-B','-u',str(KIT/'ops96/s1_retry.py'),'check'],env=env_for('S1'),check=True)
     snap=rt.observe_plan()
-    require(set(snap['owners'])==set(fp.SIX) and snap['slots']==0 and not snap['action'],'busy card must select no action')
+    require(set(snap['owners'])==set(OWNERS) and snap['slots']==1 and not snap['action'],'current dispatch changed')
+    tasks=rt.current()
+    test=fp.plan(tasks,check_free(),rt.identify(tasks),False,False,owned=True,p1_retry=True)
+    require(test.get('action')=='P1' and test['fraction']==.06 and test['available_mib']-test['cost_mib']>=fp.RESERVE,'P1 capacity changed')
     if mode=='check':
         rows=future.verify_routes()
-        write(rt.AREA/'checked.json',dict(at=now(),git=rt.REVISION,rows=rows))
-    receipt=read(rt.AREA/'checked.json')
+        write(rt.AREA/('checked-P1-'+rt.REVISION+'.json'),dict(at=now(),git=rt.REVISION,rows=rows))
+    receipt=read(rt.AREA/('checked-P1-'+rt.REVISION+'.json'))
     require(receipt['git']==rt.REVISION and sha(future.FREEZE)==future.DIGEST,'run the checks from this kit')
     require([x['code'] for x in receipt['rows']]==[*future.FUTURE,'replay'],'route check incomplete')
     print('import routes',[(r['code'],r['mjx']) for r in receipt['rows']],snap,flush=True)
@@ -86,18 +92,18 @@ def replace_idle_dispatcher(stack,receipt):
         check_listener()
         signal.pidfd_send_signal(fd,signal.SIGTERM)
         select.select([fd],[],[])
-        for name in ('backfill-20261212','relay-P','relay-W','s1-retry-01'):
+        for name in ('backfill-mjx310','backfill-20261212','relay-P','relay-W','s1-retry-01'):
             lock=stack.enter_context((STATE/(name+'.lock')).open('a'))
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         incumbent_check()
         require(mps==verify_mps(),'unexpected service change')
-        future.reserve_all()
         future.ownership()
-        write(rt.AREA/'enabled.json',dict(at=now(),pid=os.getpid(),git=rt.REVISION))
-        write(future.RECEIPTS/'routes.json',receipt)
-        tab(future.RECEIPTS/'routes.tsv',receipt['rows'])
-        write(future.RECEIPTS/'handoff.json',dict(at=now(),git=rt.REVISION,previous=PREVIOUS,
-             controller=os.getpid(),unchanged=OWNERS,mps=mps,incumbent_version='3.17.0',future_version=future.VERSION,
+        write(p1.PUB/'previous-controller.json',read(rt.AREA/'enabled.json'))
+        write(rt.AREA/'enabled.json',dict(at=now(),pid=os.getpid(),git=rt.REVISION,p1_retry_of=p1.OLD))
+        write(p1.PUB/'routes.json',receipt)
+        tab(p1.PUB/'routes.tsv',receipt['rows'])
+        write(p1.PUB/'handoff.json',dict(at=now(),git=rt.REVISION,previous=PREVIOUS,
+             controller=os.getpid(),old_p1=p1.OLD,unchanged=OWNERS,mps=mps,incumbent_version='3.17.0',future_version=future.VERSION,
              environment_sha256=future.DIGEST,incumbent_environment_sha256=future.ORIGINAL,
              pending_reservations={code:sha(STATE/'jobs'/(code+'.json')) for code in future.RESERVED},
              s1_previous_run=rt.OLD_ID,owner=future.SCOPE,slot_limit=6))
@@ -190,7 +196,7 @@ class Dispatcher:
         tasks=rt.current()
         if any(v['status'] in fp.ACTIVE for v in tasks.values()):return False
         status={c:m['status'] for c,m in tasks.items()}
-        if 'S1' not in self.skip:return False
+        if 'S1' not in self.skip or 'P1' not in self.skip:return False
         if tasks['S1']['run_id']==rt.OLD_ID:status['S1']='retry_held'
         for c in future.RESERVED:
             if c not in tasks and c in self.skip:status[c]='held_before_training'
@@ -231,7 +237,7 @@ class Dispatcher:
 def main(mode):
     require(mode in ('check','takeover'),'unsupported operation')
     with contextlib.ExitStack() as stack:
-        lock=stack.enter_context((STATE/'backfill-mjx310.lock').open('a'))
+        lock=stack.enter_context((STATE/'franka-retry-310.lock').open('a'))
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         receipt=checks(mode)
         dispatcher=Dispatcher()
