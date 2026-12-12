@@ -23,6 +23,13 @@ def pidfd(pid):
     fd=ctypes.CDLL(None,use_errno=True).syscall(nr,pid,0)
     if fd<0:raise OSError(ctypes.get_errno(),'pidfd_open')
     return fd
+def verify_mps():
+    # Read the original formal server's client list in a separate CPU process.
+    env=dict(os.environ,CUDA_MPS_PIPE_DIRECTORY=str(rt.PIPE),CUDA_MPS_LOG_DIRECTORY=str(rt.PIPE.parent/'logs'))
+    query='from wide_safety import servers,clients; s,=servers(); print(s,*sorted(clients(s)))'
+    ids=list(map(int,sp.check_output([sys.executable,'-B','-c',query],env=env,text=True).split()))
+    require(ids==[68876,68857,69057,69328,69726,70067] and not set(ids)&set(WARDENS),'MPS clients changed')
+    return ids
 def check_waiter(pid):
     birth,ppid,lock,kit,script,args=WARDENS[pid]
     p=psutil.Process(pid)
@@ -50,6 +57,7 @@ def checks():
         check_waiter(p);fd=pidfd(p)
         try:signal.pidfd_send_signal(fd,0)
         finally:os.close(fd)
+    verify_mps()
     items=rt.shape_evidence()
     sp.run([sys.executable,'-B','-u',str(KIT/'ops96/s1_retry.py'),'check'],env=env_for('S1'),check=True)
     live=rt.current()
@@ -70,6 +78,7 @@ def replace_waiters(stack):
             signal.pidfd_send_signal(fd,0)
             require(not select.select([fd],[],[],0)[0],'waiter already exited')
             handles[pid]=fd
+        mps=verify_mps()
         before=rt.observe_plan()
         require(not before['action'] and set(before['owners'])==set(fp.SIX),'state changed')
         require(not any(Path(rt.AREA/'tickets').iterdir()),'pending ticket')
@@ -82,7 +91,7 @@ def replace_waiters(stack):
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         require(set(OWNERS.values())<=set(procs()),'unexpected GPU change')
         write(rt.PUB/'handoff.json',dict(at=now(),git=rt.REVISION,retired_cpu_waiters=list(WARDENS),
-              active_unchanged=OWNERS,prior_s1=read(s1.STATUS),previous_roster_sha256=sha(rt.ROSTER),
+              active_unchanged=OWNERS,original_mps_server_and_clients=mps,prior_s1=read(s1.STATUS),previous_roster_sha256=sha(rt.ROSTER),
               scope='waiting CPU event listeners only; no trainers, active evaluations, MPS or original queue'))
 def future_state(stage,**more):
     payload=dict(at=now(),git=rt.REVISION,supervisor_pid=os.getpid(),stage=stage,trigger='inotify and pidfd',**more)
@@ -94,7 +103,7 @@ class Dispatcher:
         self.wd=self.ch.add(STATE,MOVED|CLOSE)
         self.jd=self.ch.add(STATE/'jobs',MOVED|CLOSE)
         self.ed=self.ch.add(rt.AREA/'events',MOVED|CLOSE)
-        self.workers={};self.skip=set();self.floor=0;self.current=None
+        self.workers={};self.skip=set();self.floor=0;self.current=None;self.defer=False
     def note(self,job,**info):
         with (rt.PUB/'dispatch.jsonl').open('a') as f:
             print(json.dumps(dict(at=now(),job=job,**info),allow_nan=False),file=f)
@@ -107,7 +116,9 @@ class Dispatcher:
             write(rt.AREA/'events'/(key+'.exit'),outcome)
             self.note(code,event='worker_exit',**outcome)
             # Exit 75 only precedes any GPU work and rechecks the changed roster.
-            if rc==75:continue
+            if rc==75:
+                self.defer=True
+                continue
             if code=='S1' and rc==76 and m['run_id']==rt.OLD_ID:
                 self.floor=.23 if t['fraction']<.23 else (.28 if t['fraction']<.28 else .60)
                 s1.state('waiting_for_larger_pool',failed_probe=key,minimum_fraction=self.floor)
@@ -158,6 +169,13 @@ class Dispatcher:
         last=None
         while True:
             self.harvest()
+            if self.defer:
+                # A disappearing peer is not a failed training attempt. Wait for
+                # a fresh external state change, not our own ticket completion.
+                self.defer=False
+                list(self.ch.take()) if select.select([self.ch.fd],[],[],0)[0] else None
+                self.wait_event()
+                continue
             if not self.waiting():
                 snap=self.decide()
                 if snap.get('action'):

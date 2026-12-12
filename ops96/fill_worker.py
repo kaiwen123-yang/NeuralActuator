@@ -242,7 +242,10 @@ def entry(key):
         import fcntl
         fcntl.flock(lock,fcntl.LOCK_EX)
         if not t.get('solo'):
-            snap=rt.observe_plan(t['skip'],t['floor'])
+            try:snap=rt.observe_plan(t['skip'],t['floor'])
+            except (rt.psutil.Error,FileNotFoundError,ProcessLookupError,ValueError) as e:
+                print('deferred before any GPU work',type(e).__name__)
+                return 75
             if snap['action']!=code or snap.get('fraction')!=t['fraction']:return 75
         driver=Driver(t)
         driver.lock=lock
