@@ -9,6 +9,11 @@ FUTURE=('S1','W2','W3','W4','P2','P3','O1','X1','X2')
 RESERVED=FUTURE[1:]
 FUTURE=FUTURE+('P1',)
 ORIGINAL_RESERVATION_KIT='14de37df72b3461e315c2d8922f81abf015c9af6'
+EXTENSION=Path(__file__).resolve().parents[1]
+WITH_U1=os.environ.get('NA96_U1_EXTENSION')=='1'
+if WITH_U1:
+    RESERVED+=('U1',)
+    FUTURE+=('U1',)
 SCOPE='d54-future-mjx310'
 AREA=ROOT/'backfill-mjx310'
 FREEZE=AREA/'dependencies.txt'
@@ -20,7 +25,7 @@ def worker_env(code):
     require(code in FUTURE or code=='replay','unregistered code')
     env=dict(os.environ)
     require(not any(k.startswith('CUDA_MPS_') for k in env),'MPS inherited')
-    env['PYTHONPATH']=os.pathsep.join(map(str,[KIT/'ops96',HERE]))
+    env['PYTHONPATH']=os.pathsep.join(map(str,[EXTENSION/'ops96',HERE]))
     if code in FUTURE:
         env['PYTHONPATH']=str(OVERLAY)+os.pathsep+env['PYTHONPATH']
         env['JAX_COMPILATION_CACHE_DIR']=str(AREA/'bootstrap-cache'/code)
@@ -72,7 +77,7 @@ def import_check(code):
         dataset_sha256=item['dataset_sha256'],parent=item['parent'],environment_sha256=DIGEST if key!='W1' else ORIGINAL,
         cache='isolated',check='CPU imports and mapped library only',gpu_tested=False)))
 def verify_routes():
-    require(set(FUTURE)==(set(JOBS)-set(SIX))|{'P1'} and sha(STATE/'freeze.txt')==ORIGINAL,'inventory')
+    require(set(FUTURE)==((set(JOBS)-set(SIX))|{'P1'}|({'U1'} if WITH_U1 else set())) and sha(STATE/'freeze.txt')==ORIGINAL,'inventory')
     pinned=ROOT/'s1-investigation/retry-01/freeze.txt'
     require(sha(pinned)==DIGEST,'previous S1 check')
     AREA.mkdir(parents=True,exist_ok=True)
@@ -111,6 +116,7 @@ def require_pending(c):
     require(p.is_file() and not p.is_symlink() and is_pending(c,read(p)),'no verified reservation')
 def reserve_all():
     """Hold only pending names. The first real manifest atomically replaces each hold."""
+    require(not WITH_U1,'existing reservations must be inherited')
     require(read(STATE/'jobs/S1.json')['run_id']==OLD,'S1 changed')
     for c in RESERVED:
         f=STATE/'jobs'/(c+'.json')
@@ -127,6 +133,9 @@ def ownership():
         f=STATE/'jobs'/(c+'.json')
         require(f.is_file() and not f.is_symlink(),'missing reservation')
         m=read(f)
+        if c=='U1' and m.get('run_id')==SIX['U1']:
+            require(m.get('status')=='failed' and m.get('training_exit_code')==134 and sha(f)=='27671e9c42c1ec89389ec232e4f73806e255ac5f1e44e4eac21c5cc1f353e345','unexpected old U1')
+            continue
         require(is_pending(c,m) or (m.get('run_id') and m.get('git')==revision() and m.get('code')==c
                 and m.get('environment_sha256')==DIGEST and m.get('mujoco')==m.get('mjx')==VERSION),'unverified job owner')
 if __name__=='__main__':

@@ -5,8 +5,8 @@ from relay_policy import require,ready
 BUDGET={'W1':29526,'F1':14326,'F2':13862,'P1':6656,'U1':9932,'U2':9934}
 PARENTS={'P2':'P1','P3':'P2','W2':'W1','W3':'W2','W4':'W1','X2':'X1'}
 PROBES=('P1','O1','X1','X2','W4','W2','W3','P2','P3')
-FRACTIONS={'P1':.06,'P2':.06,'P3':.06,'W2':.16,'W3':.16,'W4':.115,'O1':.12,'X1':.12,'X2':.12,'replay':.06}
-AFFINITY={'P1':'24-27','P2':'24-27','P3':'24-27','W2':'0-13','W3':'0-13','W4':'52-57','O1':'58-63','X1':'76-81','X2':'76-81','S1':'64-75','replay':'52-57'}
+FRACTIONS={'U1':.094,'P1':.06,'P2':.06,'P3':.06,'W2':.16,'W3':.16,'W4':.115,'O1':.12,'X1':.12,'X2':.12,'replay':.06}
+AFFINITY={'U1':'28-31','P1':'24-27','P2':'24-27','P3':'24-27','W2':'0-13','W3':'0-13','W4':'52-57','O1':'58-63','X1':'76-81','X2':'76-81','S1':'64-75','replay':'52-57'}
 ALLOWED=set(SIX)|set(AFFINITY)-{'replay'}
 ACTIVE={'training','preparing','evaluating'}
 S_POOLS=(.28,.25,.24,.23,.22,.21,.20,.195)
@@ -15,6 +15,7 @@ RESERVE=12000
 BOARD=1024
 def cost(code,q,total):
     if code=='P1':return 6900
+    if code=='U1' and q==FRACTIONS['U1']:return math.ceil(total*q)+1024
     if code in BUDGET:return BUDGET[code]
     if code in ('W2','W3'):return 17408
     if code in ('P2','P3','replay'):return 6900
@@ -25,7 +26,15 @@ def budget(tasks,hw,used,waiting_w1,launching=None):
     require(set(used)<=ALLOWED and set(tasks)<=ALLOWED,'unknown GPU participant or job')
     caps={}
     for k,run in SIX.items():
-        if k=='P1' and k not in tasks and launching=='P1':continue
+        if k in ('P1','U1') and k not in tasks and launching==k:continue
+        if k=='U1' and tasks[k]['run_id']!=run:
+            m=tasks[k]
+            require(m.get('restart_of')==run and m.get('seed')==0 and m.get('mujoco')==m.get('mjx')=='3.10.0'
+                and m.get('execution')=='CUDA' and m.get('allocation_fraction')==FRACTIONS[k]
+                and m.get('initialization')=='fresh_original_seed' and m.get('run_id','').startswith('U1-lift_hold-')
+                and m.get('parent') is None and m.get('parent_checkpoint_sha256') is None
+                and m.get('batch')==16 and m.get('max_epochs')==100000,'wrong U1 replacement')
+            continue
         if k=='P1' and tasks[k]['run_id']!=run:
             m=tasks[k]
             require(m.get('restart_of')==run and m.get('seed')==2 and m.get('mujoco')==m.get('mjx')=='3.10.0'

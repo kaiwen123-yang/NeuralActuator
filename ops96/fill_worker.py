@@ -112,6 +112,7 @@ class Driver:
         pm=rt.manifest(fp.PARENTS[self.code]) if self.ck else {}
         return dict(execution='CUDA',allocation_fraction=self.q,launch_generation=future.SCOPE,
                     restart_of=p1.OLD if self.code=='P1' else None,
+                    controller_commit=git(future.EXTENSION,'rev-parse','HEAD'),
                     environment_sha256=future.DIGEST,mujoco=future.VERSION,mjx=future.VERSION,
                     parent_environment_sha256=pm.get('environment_sha256'),
                     qualification_sha256=sha(self.public/'qualified.json'),
@@ -248,7 +249,7 @@ class Retry(s1.Retry):
         check_updates(updates)
         require(updates==read(s1.PUB/'gpu-updates.json'),'diagnostic receipt changed')
     def metadata(self):
-        return dict(super().metadata(),allocation_fraction=self.d.q,admission=self.d.key,launch_generation='event-backfill')
+        return dict(super().metadata(),controller_commit=git(future.EXTENSION,'rev-parse','HEAD'),allocation_fraction=self.d.q,admission=self.d.key,launch_generation='event-backfill')
     def execute(self,cmd,cwd,dest,mode):return self.d.run(cmd,cwd,dest,mode)
 def entry(key):
     t=read(rt.AREA/'tickets'/(key+'.json'))

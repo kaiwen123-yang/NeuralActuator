@@ -108,8 +108,8 @@ def replace_idle_dispatcher(stack,receipt):
              pending_reservations={code:sha(STATE/'jobs'/(code+'.json')) for code in future.RESERVED},
              s1_previous_run=rt.OLD_ID,owner=future.SCOPE,slot_limit=6))
 def future_state(stage,**more):
-    payload=dict(at=now(),git=rt.REVISION,supervisor_pid=os.getpid(),stage=stage,trigger='inotify and pidfd',**more)
-    write(rt.PUB/'status.json',payload)
+    payload=dict(at=now(),git=rt.REVISION,controller_commit=git(future.EXTENSION,'rev-parse','HEAD'),supervisor_pid=os.getpid(),stage=stage,trigger='inotify and pidfd',**more)
+    write((PUBLIC/'parallel/u1-retry-20261212/dispatcher.json') if future.WITH_U1 else (rt.PUB/'status.json'),payload)
     print(payload,flush=True)
 class Dispatcher:
     def __init__(self):
@@ -145,9 +145,9 @@ class Dispatcher:
     def launch(self,t):
         c=t['action'];require(c not in self.workers and c not in self.skip,'duplicate worker')
         key=c+'-'+uuid.uuid4().hex[:12]
-        t=dict(t,key=key,git=rt.REVISION,parent_pid=os.getpid(),skip=sorted(self.skip),floor=self.floor,at=now())
+        t=dict(t,key=key,git=rt.REVISION,controller_commit=git(future.EXTENSION,'rev-parse','HEAD'),parent_pid=os.getpid(),skip=sorted(self.skip),floor=self.floor,at=now())
         write(rt.AREA/'tickets'/(key+'.json'),t)
-        cmd=['taskset','-c',fp.AFFINITY[c],sys.executable,'-B','-u',str(KIT/'ops96/fill_worker.py'),key]
+        cmd=['taskset','-c',fp.AFFINITY[c],sys.executable,'-B','-u',str(future.EXTENSION/'ops96/fill_worker.py'),key]
         with (ROOT/'logs'/('fill-'+key+'.log')).open('xb') as log:
             p=sp.Popen(cmd,cwd=ROOT,stdout=log,stderr=sp.STDOUT,env=env_for(c))
         self.workers[c]=(p,pidfd(p.pid),t)
@@ -179,6 +179,7 @@ class Dispatcher:
         return snap
     def maintain_observer(self):
         if not (STATE/'queue.exit').exists() or self.watcher is not None:return
+        if future.WITH_U1 and psutil.pid_exists(157522):return  # original P1 owner keeps the observer
         # The first observer terminates on legacy queue.exit. Its successor
         # watches the final joint receipt, preserving the original exit code.
         if psutil.pid_exists(47033):
