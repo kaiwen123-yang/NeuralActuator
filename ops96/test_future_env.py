@@ -24,6 +24,7 @@ class Route(unittest.TestCase):
             for name,val in dict(STATE=self.state,ROOT=self.tmp,PUBLIC=self.public,AREA=self.tmp/'area').items():
                 if hasattr(mod,name):self.patch(mod,name,val)
         self.patch(fu,'FREEZE',self.freeze);self.patch(fu,'DIGEST',sha(self.freeze))
+        self.patch(rt,'PUB',self.public/'dispatch')
         self.patch(fu,'RECEIPTS',self.public/'migration')
         write(self.state/'jobs/S1.json',dict(code='S1',status='failed',run_id=fu.OLD))
     def patch(self,mod,name,val):
@@ -84,6 +85,7 @@ class Route(unittest.TestCase):
             for c in fu.SIX:write(self.state/'jobs'/(c+'.json'),dict(status='complete'))
             d.skip.update(fu.RESERVED)
             with contextlib.redirect_stdout(io.StringIO()):self.assertTrue(d.finish_if_settled())
+            self.assertEqual(read(self.public/'dispatch/status.json')['stage'],'ended')
             result=read(self.state/'backfill310.finished')
             self.assertEqual(result['verified'],6)
             self.assertEqual(result['statuses']['S1'],'retry_held')
