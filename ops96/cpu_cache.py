@@ -25,11 +25,11 @@ def copy_keys(src,dst):
         target=dst/f.name
         if os.path.lexists(target):continue
         with os.fdopen(os.open(f,os.O_RDONLY|os.O_NOFOLLOW),'rb') as a:
-            require(os.fstat(a.fileno())==st,'source changed')
+            require(same_file_state(os.fstat(a.fileno()),st),'source changed')
             with tempfile.NamedTemporaryFile(dir=dst,prefix='.preparing-') as b:
                 shutil.copyfileobj(a,b,1024*1024);b.flush()
                 digest=sha(Path(b.name))
-                require(f.lstat()==st and digest==sha(f) and b.tell()==st.st_size,'unstable bytes')
+                require(digest==sha(f) and same_file_state(f.lstat(),st) and b.tell()==st.st_size,'unstable bytes')
                 try:os.link(b.name,target)
                 except FileExistsError:continue
                 prepared.append(dict(key=f.name,bytes=st.st_size,sha256=digest))

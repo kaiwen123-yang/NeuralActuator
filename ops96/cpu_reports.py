@@ -74,7 +74,7 @@ def freeze(job,where):
     dest=where/(c+'.tsv')
     before=path.stat()
     shutil.copyfile(path,dest)
-    require(before==path.stat() and dest.stat().st_size==before.st_size and sha(dest)==sha(path),'test snapshot changed')
+    require(dest.stat().st_size==before.st_size and sha(dest)==sha(path) and same_file_state(before,path.stat()),'test snapshot changed')
     require(read(STATE/'jobs'/(c+'.json'))['run_id']==m['run_id'],'run changed')
     return name,c,mode,dest,m,key
 

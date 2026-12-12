@@ -29,3 +29,7 @@ def events(ch):
     batch=list(ch.take())
     require(all(wd>=0 for wd,_,_ in batch),'inotify overflow')
     return batch
+
+def same_file_state(a,b):
+    fields=('st_dev','st_ino','st_size','st_mode','st_ctime_ns','st_mtime_ns','st_uid','st_nlink')
+    return all(getattr(a,k)==getattr(b,k) for k in fields)
