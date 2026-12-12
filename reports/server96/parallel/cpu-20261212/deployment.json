@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-12T19:16:18+08:00",
+  "sample_seconds": 3.02,
+  "cgroup_usage_cores": 6.103,
+  "cpu_max": "2500000 100000",
+  "throttled_periods": 0,
+  "sessions": {
+    "na96-cpu-reports": {
+      "pid": 187692,
+      "cpu_affinity": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "nice": 18,
+      "children": 6,
+      "revision": "b3a359f68bb89819547f385a62732c075cfc887c"
+    },
+    "na96-cpu-cache": {
+      "pid": 186986,
+      "cpu_affinity": [
+        85
+      ],
+      "nice": 18,
+      "children": 0,
+      "revision": "1c430d2dd0df722e88c757d107c76d11d93a8b37"
+    }
+  },
+  "processes_verified": true,
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "tracked_sources_clean": true,
+  "all_six_advanced": true,
+  "epoch_snapshot_at": "2026-12-12T19:16:15+08:00",
+  "training": {
+    "W1": {
+      "epoch": 11001,
+      "last_test": 11000,
+      "run_id": "W1-weight_all-znegww3m",
+      "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+      "pid": 41479,
+      "tests": 110
+    },
+    "F1": {
+      "epoch": 7020,
+      "last_test": 7000,
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "config_sha256": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+      "pid": 68857,
+      "tests": 70
+    },
+    "F2": {
+      "epoch": 8362,
+      "last_test": 8300,
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "config_sha256": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad",
+      "pid": 69057,
+      "tests": 83
+    },
+    "U1": {
+      "epoch": 1099,
+      "last_test": 1000,
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "config_sha256": "2f5848ed0e61da7b36767e6c9c44300c0110f5ff21b8420974e6a8e624b0c93c",
+      "pid": 166501,
+      "tests": 10
+    },
+    "U2": {
+      "epoch": 7040,
+      "last_test": 7000,
+      "run_id": "U2-pick_place-471shviy",
+      "config_sha256": "d9630f97b8d8fbcad180475da756adbfcba4356b37569c13f80fe0f91c0a5215",
+      "pid": 70067,
+      "tests": 70
+    },
+    "P1": {
+      "epoch": 613,
+      "last_test": 600,
+      "run_id": "P1-franka_lift_hold-2c1knoh5",
+      "config_sha256": "81a55c3a23ccaa53edf7109cd60414c56f645e24777a6475aebda9189c3fd2be",
+      "pid": 159394,
+      "tests": 12
+    }
+  },
+  "combined_substeps_per_h": 23140186,
+  "feedback_armed": true,
+  "cpu_backend_only": true
+}

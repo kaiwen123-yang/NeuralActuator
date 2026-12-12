@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T19:09:44+08:00",
+  "pid": 186986,
+  "git": "1c430d2dd0df722e88c757d107c76d11d93a8b37",
+  "mode": "watching",
+  "gpu_work": false,
+  "only": {
+    "P2": "P1",
+    "P3": "P2",
+    "W3": "W2",
+    "X2": "X1"
+  },
+  "prepared": {},
+  "read_after_copy": {}
+}

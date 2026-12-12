@@ -1,0 +1,2 @@
+code	variant	group	reference	reference_variant	source_windows	reference_windows	matched_windows	cells	gaps	checkpoint_sha256	tasks_sha256
+S1	release	force_sensor	dev2_R1	release	54	54	54	648	0	edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776	21fa812590924a69b94dc39921f6259531949353a5ef480b93eb79cbaafe3cb4

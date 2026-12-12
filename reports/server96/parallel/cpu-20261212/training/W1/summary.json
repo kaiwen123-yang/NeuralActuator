@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-12T19:15:52+08:00",
+  "git": "b3a359f68bb89819547f385a62732c075cfc887c",
+  "name": "training/W1",
+  "input": [
+    "W1-weight_all-znegww3m",
+    110,
+    11000,
+    "4c8335f9c25329a1746b69f499436a4cb4c8c76e21bc581a2aed03725963e1f1"
+  ],
+  "result": {
+    "code": "W1",
+    "run_id": "W1-weight_all-znegww3m",
+    "kind": "training_test_diagnostics",
+    "tests": 110,
+    "last_epoch": 11000,
+    "stages_observed": 3,
+    "training_window": 320,
+    "tasks_logged": 9,
+    "expected_tasks": 9,
+    "latest_pairs": 63,
+    "task_stage_rows": 1134,
+    "aggregate_stage_rows": 144,
+    "missing_latest_values": 0,
+    "nonfinite_values": 0,
+    "unparsed_task_tags": 0,
+    "missing_intervals": 0,
+    "snapshot_sha256": "4c8335f9c25329a1746b69f499436a4cb4c8c76e21bc581a2aed03725963e1f1",
+    "figure": {
+      "code": "W1",
+      "run_id": "W1-weight_all-znegww3m",
+      "epoch": 11000,
+      "test_windows": [
+        100,
+        300,
+        600
+      ],
+      "tests": 110,
+      "tasks": 9,
+      "snapshot_sha256": "4c8335f9c25329a1746b69f499436a4cb4c8c76e21bc581a2aed03725963e1f1",
+      "curve_points": 1320,
+      "png_sha256": "cd6b5942d203ce7f5c49618e1e0aa37953e3733e496d8452adae0c63c085fb16"
+    }
+  },
+  "tables": {
+    "joints.png": "cd6b5942d203ce7f5c49618e1e0aa37953e3733e496d8452adae0c63c085fb16",
+    "latest_tasks.tsv": "94ca93822fa27c27eab0644db1a021df021a3ea43e75a5e34ac7b666200135e7",
+    "stage_trends.tsv": "275d048ff49caa609284e31fb0ed9ff96f55efd6c4388eb8534b0267ec9a50ae",
+    "task_trends.tsv": "2210b0c8a4be720c1dc87c88a75d9e8042fbb8ca32ff1b7d893730924982a6d0"
+  },
+  "worker_pid": 187702
+}

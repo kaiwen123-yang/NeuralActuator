@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-12T19:14:12+08:00",
+  "git": "b3a359f68bb89819547f385a62732c075cfc887c",
+  "name": "release/S1",
+  "input": [
+    "05c2e32033d9e0cc16375edd134475a295c78de348f62f1bb7c94b322a6cd924",
+    "0479bd575f15f3c1ee4c966cd04041d6c7a729c0feec9d29b3c4d1bac2dcc67e"
+  ],
+  "result": {
+    "code": "S1",
+    "variant": "release",
+    "windows": 54,
+    "cells": 648,
+    "gaps": 0,
+    "matched_windows": {
+      "dev2_R1": 54
+    },
+    "checkpoint_sha256": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+    "tasks_sha256": "0479bd575f15f3c1ee4c966cd04041d6c7a729c0feec9d29b3c4d1bac2dcc67e",
+    "result_sha256": "05c2e32033d9e0cc16375edd134475a295c78de348f62f1bb7c94b322a6cd924",
+    "existing_deltas_verified": 378
+  },
+  "tables": {
+    "comparison.tsv": "cfaec68887908a61315c93d1236ec51d731cc8ee033951ce8890ac34b0bde94f",
+    "coverage.tsv": "a6d18b68cc0c0148e1250d2d8ac4be3f309df54c897d8f392d372edd91e7b20d",
+    "missing.tsv": "1fbab17bb384ad0fc947a76156b5720399b74879c72a95eaffd08f8fc959c153"
+  },
+  "worker_pid": 187701
+}

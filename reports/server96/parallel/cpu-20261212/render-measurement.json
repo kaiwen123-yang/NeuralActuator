@@ -1,0 +1,388 @@
+{
+  "at": "2026-12-12T19:13:53+08:00",
+  "git": "b3a359f68bb89819547f385a62732c075cfc887c",
+  "stage": "six live histories plus two verified release tables",
+  "cpus": [
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "nice": 18,
+  "workers": 6,
+  "serial_s": [
+    1.6326176188886166,
+    1.6892933249473572,
+    1.6089555993676186
+  ],
+  "parallel_s": [
+    0.391520369797945,
+    0.34000954777002335,
+    0.41546886041760445
+  ],
+  "median_ratio": 4.169942983378296,
+  "cgroup_cores": 8.506124424442396,
+  "cgroup_throttled_periods": 0,
+  "identical_hashes": true,
+  "measurement": "six charts, stages and two release comparisons on matched inputs, excludes training and original evaluation",
+  "tests": 353,
+  "files": 30,
+  "batches": [
+    {
+      "name": "training/W1",
+      "input": [
+        "W1-weight_all-znegww3m",
+        109,
+        10900,
+        "5038767c35a2f1a483810605eb141ec9a628331186e4ec0a4e8bb735e3da29d7"
+      ],
+      "result": {
+        "code": "W1",
+        "run_id": "W1-weight_all-znegww3m",
+        "kind": "training_test_diagnostics",
+        "tests": 109,
+        "last_epoch": 10900,
+        "stages_observed": 3,
+        "training_window": 320,
+        "tasks_logged": 9,
+        "expected_tasks": 9,
+        "latest_pairs": 63,
+        "task_stage_rows": 1134,
+        "aggregate_stage_rows": 144,
+        "missing_latest_values": 0,
+        "nonfinite_values": 0,
+        "unparsed_task_tags": 0,
+        "missing_intervals": 0,
+        "snapshot_sha256": "5038767c35a2f1a483810605eb141ec9a628331186e4ec0a4e8bb735e3da29d7",
+        "figure": {
+          "code": "W1",
+          "run_id": "W1-weight_all-znegww3m",
+          "epoch": 10900,
+          "test_windows": [
+            100,
+            300,
+            600
+          ],
+          "tests": 109,
+          "tasks": 9,
+          "snapshot_sha256": "5038767c35a2f1a483810605eb141ec9a628331186e4ec0a4e8bb735e3da29d7",
+          "curve_points": 1308,
+          "png_sha256": "617eac4024f472c9c2c3608956772ccfda01a153f325d75a18e9ed8f12ab4d53"
+        }
+      },
+      "tables": {
+        "joints.png": "617eac4024f472c9c2c3608956772ccfda01a153f325d75a18e9ed8f12ab4d53",
+        "latest_tasks.tsv": "5ba4385be3e96cfa1cd93373b9fe7aea9c9a1420a55c86fa49c3c1234f95da26",
+        "stage_trends.tsv": "74cb7654275524b79fae005272f9a3b2df836b056ab41a800070fa1e3794f35d",
+        "task_trends.tsv": "15d3bce6e8cee50d21f5329982334c02ed4a412947daadf892a2161c7d337394"
+      },
+      "worker_pid": 187651
+    },
+    {
+      "name": "release/W1",
+      "input": [
+        "0430386d365937c3ffc2e9d586b06542cff929cdf49bf7262342d4ffb0e75cbd",
+        "8df850c4d9bd948fee5e241d28d766e81c68b72be306843810a367f6aa3691bf"
+      ],
+      "result": {
+        "code": "W1",
+        "variant": "release",
+        "windows": 45,
+        "cells": 540,
+        "gaps": 0,
+        "matched_windows": {
+          "dev2_R1": 45
+        },
+        "checkpoint_sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+        "tasks_sha256": "8df850c4d9bd948fee5e241d28d766e81c68b72be306843810a367f6aa3691bf",
+        "result_sha256": "0430386d365937c3ffc2e9d586b06542cff929cdf49bf7262342d4ffb0e75cbd",
+        "existing_deltas_verified": 315
+      },
+      "tables": {
+        "comparison.tsv": "348660b0cd3a3dadefa007470dc1f0bf64e70ee155df24dd5fcf9e31a9558a18",
+        "coverage.tsv": "3b66cfd78c7c6baec1c106a9bb403c5d76b962ce0320d474f18837735a004628",
+        "missing.tsv": "1fbab17bb384ad0fc947a76156b5720399b74879c72a95eaffd08f8fc959c153"
+      },
+      "worker_pid": 187652
+    },
+    {
+      "name": "release/S1",
+      "input": [
+        "05c2e32033d9e0cc16375edd134475a295c78de348f62f1bb7c94b322a6cd924",
+        "0479bd575f15f3c1ee4c966cd04041d6c7a729c0feec9d29b3c4d1bac2dcc67e"
+      ],
+      "result": {
+        "code": "S1",
+        "variant": "release",
+        "windows": 54,
+        "cells": 648,
+        "gaps": 0,
+        "matched_windows": {
+          "dev2_R1": 54
+        },
+        "checkpoint_sha256": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+        "tasks_sha256": "0479bd575f15f3c1ee4c966cd04041d6c7a729c0feec9d29b3c4d1bac2dcc67e",
+        "result_sha256": "05c2e32033d9e0cc16375edd134475a295c78de348f62f1bb7c94b322a6cd924",
+        "existing_deltas_verified": 378
+      },
+      "tables": {
+        "comparison.tsv": "cfaec68887908a61315c93d1236ec51d731cc8ee033951ce8890ac34b0bde94f",
+        "coverage.tsv": "a6d18b68cc0c0148e1250d2d8ac4be3f309df54c897d8f392d372edd91e7b20d",
+        "missing.tsv": "1fbab17bb384ad0fc947a76156b5720399b74879c72a95eaffd08f8fc959c153"
+      },
+      "worker_pid": 187648
+    },
+    {
+      "name": "training/F1",
+      "input": [
+        "F1-no_load_no_gripper-sfnjxv2c",
+        70,
+        7000,
+        "fec4be3a764ef29a512ee9ef16712df348f7eb95b48eb3090cdca62703e6847f"
+      ],
+      "result": {
+        "code": "F1",
+        "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+        "kind": "training_test_diagnostics",
+        "tests": 70,
+        "last_epoch": 7000,
+        "stages_observed": 3,
+        "training_window": 256,
+        "tasks_logged": 8,
+        "expected_tasks": 8,
+        "latest_pairs": 56,
+        "task_stage_rows": 1008,
+        "aggregate_stage_rows": 144,
+        "missing_latest_values": 0,
+        "nonfinite_values": 0,
+        "unparsed_task_tags": 0,
+        "missing_intervals": 0,
+        "snapshot_sha256": "fec4be3a764ef29a512ee9ef16712df348f7eb95b48eb3090cdca62703e6847f",
+        "figure": {
+          "code": "F1",
+          "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+          "epoch": 7000,
+          "test_windows": [
+            100,
+            300,
+            600
+          ],
+          "tests": 70,
+          "tasks": 8,
+          "snapshot_sha256": "fec4be3a764ef29a512ee9ef16712df348f7eb95b48eb3090cdca62703e6847f",
+          "curve_points": 840,
+          "png_sha256": "03abcc1da98a98ec10e827504bcf3bfe6f2fad9945ad70565221966ceb95b96e"
+        }
+      },
+      "tables": {
+        "joints.png": "03abcc1da98a98ec10e827504bcf3bfe6f2fad9945ad70565221966ceb95b96e",
+        "latest_tasks.tsv": "02da1c80d5ae068104581280a4d5a1d69ee49f14b0d949efa0cdee04359e2629",
+        "stage_trends.tsv": "1a6d667305762617a532d2a6a8d510b3ec8f1964e632852e36b4b82fa7ddb105",
+        "task_trends.tsv": "63dfd156be85910321bb54b971fa6b51f859e933a0ef31a974d44757d9b8411e"
+      },
+      "worker_pid": 187649
+    },
+    {
+      "name": "training/F2",
+      "input": [
+        "F2-no_load_with_gripper-ejbilzih",
+        83,
+        8300,
+        "4049ad7c6ade2bed07bcb85793b0e4c4b834cd7dd78c58c3b2295f180212147e"
+      ],
+      "result": {
+        "code": "F2",
+        "run_id": "F2-no_load_with_gripper-ejbilzih",
+        "kind": "training_test_diagnostics",
+        "tests": 83,
+        "last_epoch": 8300,
+        "stages_observed": 3,
+        "training_window": 256,
+        "tasks_logged": 2,
+        "expected_tasks": 2,
+        "latest_pairs": 14,
+        "task_stage_rows": 252,
+        "aggregate_stage_rows": 144,
+        "missing_latest_values": 0,
+        "nonfinite_values": 0,
+        "unparsed_task_tags": 0,
+        "missing_intervals": 0,
+        "snapshot_sha256": "4049ad7c6ade2bed07bcb85793b0e4c4b834cd7dd78c58c3b2295f180212147e",
+        "figure": {
+          "code": "F2",
+          "run_id": "F2-no_load_with_gripper-ejbilzih",
+          "epoch": 8300,
+          "test_windows": [
+            100,
+            300,
+            600
+          ],
+          "tests": 83,
+          "tasks": 2,
+          "snapshot_sha256": "4049ad7c6ade2bed07bcb85793b0e4c4b834cd7dd78c58c3b2295f180212147e",
+          "curve_points": 996,
+          "png_sha256": "9603694ddf925935071958b57b74e68878818c3354d3fe0a74e69d8a67df9bf7"
+        }
+      },
+      "tables": {
+        "joints.png": "9603694ddf925935071958b57b74e68878818c3354d3fe0a74e69d8a67df9bf7",
+        "latest_tasks.tsv": "d1535f9c37b9d94b1be309a3908e8c271516980e1d13f1ea23daee3a659d320f",
+        "stage_trends.tsv": "a1b645202e303989556ad0764b1421fd70b53f73927b1ec1222c2858328750cc",
+        "task_trends.tsv": "6dea49926057b09d79fd7f672ee077eeb75aeca2ec54055ffccbd5baa7ee9aee"
+      },
+      "worker_pid": 187653
+    },
+    {
+      "name": "training/P1",
+      "input": [
+        "P1-franka_lift_hold-2c1knoh5",
+        11,
+        550,
+        "82ef7ad1c9b2d1e50ab87f2520245dc59bc02ce66ae55724c07be5d3e58f6acc"
+      ],
+      "result": {
+        "code": "P1",
+        "run_id": "P1-franka_lift_hold-2c1knoh5",
+        "kind": "training_test_diagnostics",
+        "tests": 11,
+        "last_epoch": 550,
+        "stages_observed": 1,
+        "training_window": 128,
+        "tasks_logged": 5,
+        "expected_tasks": 5,
+        "latest_pairs": 25,
+        "task_stage_rows": 225,
+        "aggregate_stage_rows": 56,
+        "missing_latest_values": 0,
+        "nonfinite_values": 0,
+        "unparsed_task_tags": 0,
+        "missing_intervals": 0,
+        "snapshot_sha256": "82ef7ad1c9b2d1e50ab87f2520245dc59bc02ce66ae55724c07be5d3e58f6acc",
+        "figure": {
+          "code": "P1",
+          "run_id": "P1-franka_lift_hold-2c1knoh5",
+          "epoch": 550,
+          "test_windows": [
+            100,
+            300,
+            400
+          ],
+          "tests": 11,
+          "tasks": 5,
+          "snapshot_sha256": "82ef7ad1c9b2d1e50ab87f2520245dc59bc02ce66ae55724c07be5d3e58f6acc",
+          "curve_points": 231,
+          "png_sha256": "e9acf567d1a212d47aea0521127e56ee8504a6d0c871cff19a98ebe8ed2fded7"
+        }
+      },
+      "tables": {
+        "joints.png": "e9acf567d1a212d47aea0521127e56ee8504a6d0c871cff19a98ebe8ed2fded7",
+        "latest_tasks.tsv": "9f3efddf75d0bad3ad4c3cd09e2edbd36c1fa3b8323eb7dd5d398c5d4ebf51ea",
+        "stage_trends.tsv": "2afb0e67228ad0de1687c829fb9386b6673377df577b92b298590e15496e6b8f",
+        "task_trends.tsv": "5a93f4ef56c256d1237bb49ec2d23832d3fbac18401a4527ffbd1ded1c53dab3"
+      },
+      "worker_pid": 187650
+    },
+    {
+      "name": "training/U1",
+      "input": [
+        "U1-lift_hold-d7vjx6qa",
+        10,
+        1000,
+        "b4406f5b2b45b16620518e825f9a0aec1b5a2f327cf7f6d6dedc0f6bd2af4f40"
+      ],
+      "result": {
+        "code": "U1",
+        "run_id": "U1-lift_hold-d7vjx6qa",
+        "kind": "training_test_diagnostics",
+        "tests": 10,
+        "last_epoch": 1000,
+        "stages_observed": 1,
+        "training_window": 128,
+        "tasks_logged": 4,
+        "expected_tasks": 4,
+        "latest_pairs": 28,
+        "task_stage_rows": 168,
+        "aggregate_stage_rows": 48,
+        "missing_latest_values": 0,
+        "nonfinite_values": 0,
+        "unparsed_task_tags": 0,
+        "missing_intervals": 0,
+        "snapshot_sha256": "b4406f5b2b45b16620518e825f9a0aec1b5a2f327cf7f6d6dedc0f6bd2af4f40",
+        "figure": {
+          "code": "U1",
+          "run_id": "U1-lift_hold-d7vjx6qa",
+          "epoch": 1000,
+          "test_windows": [
+            100,
+            300,
+            600
+          ],
+          "tests": 10,
+          "tasks": 4,
+          "snapshot_sha256": "b4406f5b2b45b16620518e825f9a0aec1b5a2f327cf7f6d6dedc0f6bd2af4f40",
+          "curve_points": 120,
+          "png_sha256": "411dec6a57e320a3211affd78a0685d5ddb788cb931173879c5b3653c08e62f1"
+        }
+      },
+      "tables": {
+        "joints.png": "411dec6a57e320a3211affd78a0685d5ddb788cb931173879c5b3653c08e62f1",
+        "latest_tasks.tsv": "e0f230e6fdc4e12d434c2c5c98de222e6d6d2ed080bde5efd687b4474b31990f",
+        "stage_trends.tsv": "b8f9dace590b76cb4fcd0ab797e2c262133e896dcf867fadad1f133e0e5bb958",
+        "task_trends.tsv": "db3336f1513cd0e917e43145ee9424c6358638cb153fa5c634ae96a1b3c2b7b2"
+      },
+      "worker_pid": 187652
+    },
+    {
+      "name": "training/U2",
+      "input": [
+        "U2-pick_place-471shviy",
+        70,
+        7000,
+        "9a96195805ababf28f030c216773984a4341e5af183d5e8f83fde9a6f03e24de"
+      ],
+      "result": {
+        "code": "U2",
+        "run_id": "U2-pick_place-471shviy",
+        "kind": "training_test_diagnostics",
+        "tests": 70,
+        "last_epoch": 7000,
+        "stages_observed": 3,
+        "training_window": 320,
+        "tasks_logged": 5,
+        "expected_tasks": 5,
+        "latest_pairs": 35,
+        "task_stage_rows": 630,
+        "aggregate_stage_rows": 144,
+        "missing_latest_values": 0,
+        "nonfinite_values": 0,
+        "unparsed_task_tags": 0,
+        "missing_intervals": 0,
+        "snapshot_sha256": "9a96195805ababf28f030c216773984a4341e5af183d5e8f83fde9a6f03e24de",
+        "figure": {
+          "code": "U2",
+          "run_id": "U2-pick_place-471shviy",
+          "epoch": 7000,
+          "test_windows": [
+            100,
+            300,
+            600
+          ],
+          "tests": 70,
+          "tasks": 5,
+          "snapshot_sha256": "9a96195805ababf28f030c216773984a4341e5af183d5e8f83fde9a6f03e24de",
+          "curve_points": 840,
+          "png_sha256": "76072def2f54c448b37a829831d9b32cdb4dd2072a858771eba498ece2182883"
+        }
+      },
+      "tables": {
+        "joints.png": "76072def2f54c448b37a829831d9b32cdb4dd2072a858771eba498ece2182883",
+        "latest_tasks.tsv": "b00d4590dd8feeead7c02a30c1b6bbe06592fc21f270aa8bf15d0d6a5968319f",
+        "stage_trends.tsv": "dacf766332ab3a0aa669f2b00f639e2165c6de69d697a37d9155c003d11df548",
+        "task_trends.tsv": "b6346b3c3868c0ed88a6ea9ef3c070fc41f95e2fee2e2ef5e0233eabc32007d3"
+      },
+      "worker_pid": 187648
+    }
+  ]
+}

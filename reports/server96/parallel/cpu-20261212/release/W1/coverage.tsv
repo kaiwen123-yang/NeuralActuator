@@ -1,0 +1,2 @@
+code	variant	group	reference	reference_variant	source_windows	reference_windows	matched_windows	cells	gaps	checkpoint_sha256	tasks_sha256
+W1	release	weight_all	dev2_R1	release	45	45	45	540	0	e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b	21fa812590924a69b94dc39921f6259531949353a5ef480b93eb79cbaafe3cb4

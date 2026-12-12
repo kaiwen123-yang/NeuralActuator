@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-12T19:09:06+08:00",
+  "git": "1c430d2dd0df722e88c757d107c76d11d93a8b37",
+  "scope": "CPU private scratch only",
+  "pairs": {
+    "P2": "P1",
+    "P3": "P2",
+    "W3": "W2",
+    "X2": "X1"
+  },
+  "p1_snapshot": [
+    {
+      "key": "jit_eval_single_task-627101e4994cf1d5981cefe53094bc949bf22a514933a6104f9b9076a0cf5411-cache",
+      "bytes": 663561,
+      "sha256": "c6455619efac8032b947b55bb49c3cc9ee5bae2562e4b55426379c60374ffbea"
+    },
+    {
+      "key": "jit_eval_single_task-6a75851cc36559e1c1c84cc6e7b61411f0b1be24f116f808cbd6e96413f08fc7-cache",
+      "bytes": 663557,
+      "sha256": "6c517a17ab40ab8ddf68107dec9713a6880c240e032216a4aaf46ee622f69d95"
+    },
+    {
+      "key": "jit_validate_step-772b8e1cf2da1cb5c66a6a8ff89df7779b5ba20eb4f5c31b2759abcf182cc8da-cache",
+      "bytes": 3090325,
+      "sha256": "fa22b6c6d8c668278a4d3ef43f8a0412d24d232009634b8038cb99bd9fb47e81"
+    }
+  ],
+  "no_replace": true,
+  "distinct_inodes": true,
+  "device_drift_rejected": true,
+  "symlink_rejected": true,
+  "no_ticket_rejected": true,
+  "training_cache_excluded": true
+}

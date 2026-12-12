@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-12T19:14:12+08:00",
+  "git": "b3a359f68bb89819547f385a62732c075cfc887c",
+  "name": "training/F2",
+  "input": [
+    "F2-no_load_with_gripper-ejbilzih",
+    83,
+    8300,
+    "4049ad7c6ade2bed07bcb85793b0e4c4b834cd7dd78c58c3b2295f180212147e"
+  ],
+  "result": {
+    "code": "F2",
+    "run_id": "F2-no_load_with_gripper-ejbilzih",
+    "kind": "training_test_diagnostics",
+    "tests": 83,
+    "last_epoch": 8300,
+    "stages_observed": 3,
+    "training_window": 256,
+    "tasks_logged": 2,
+    "expected_tasks": 2,
+    "latest_pairs": 14,
+    "task_stage_rows": 252,
+    "aggregate_stage_rows": 144,
+    "missing_latest_values": 0,
+    "nonfinite_values": 0,
+    "unparsed_task_tags": 0,
+    "missing_intervals": 0,
+    "snapshot_sha256": "4049ad7c6ade2bed07bcb85793b0e4c4b834cd7dd78c58c3b2295f180212147e",
+    "figure": {
+      "code": "F2",
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 8300,
+      "test_windows": [
+        100,
+        300,
+        600
+      ],
+      "tests": 83,
+      "tasks": 2,
+      "snapshot_sha256": "4049ad7c6ade2bed07bcb85793b0e4c4b834cd7dd78c58c3b2295f180212147e",
+      "curve_points": 996,
+      "png_sha256": "9603694ddf925935071958b57b74e68878818c3354d3fe0a74e69d8a67df9bf7"
+    }
+  },
+  "tables": {
+    "joints.png": "9603694ddf925935071958b57b74e68878818c3354d3fe0a74e69d8a67df9bf7",
+    "latest_tasks.tsv": "d1535f9c37b9d94b1be309a3908e8c271516980e1d13f1ea23daee3a659d320f",
+    "stage_trends.tsv": "a1b645202e303989556ad0764b1421fd70b53f73927b1ec1222c2858328750cc",
+    "task_trends.tsv": "6dea49926057b09d79fd7f672ee077eeb75aeca2ec54055ffccbd5baa7ee9aee"
+  },
+  "worker_pid": 187704
+}
