@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-12T17:10:20+08:00",
+  "passed": true,
+  "sha256": "3788d61c31ef6064f1666771bf7605b19e9518ac9bdec995e41a219850eea1db",
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "returned_roster": "708f5fb8ef498d87076a5e1d15a9b51034a3cfe44ab0a56d2d49adad43aff6ba",
+  "probe_commit": "21a016376303c64a902779511151596dda3ae98a",
+  "fraction": 0.094
+}

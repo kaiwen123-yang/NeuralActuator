@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-12T16:56:55+08:00",
+  "run_id": "U1-lift_hold-3ly_p9dq",
+  "periodic_epoch": 6600,
+  "training_manifest_sha256": "9c258bcd9c7db673413b4097e9d3e0bb5f0fda1608a5815ae9eb567ee270bbfb",
+  "checkpoints": [
+    {
+      "role": "last",
+      "file": "lift_hold_params_last.pkl",
+      "sha256": "8a608c3746b4814e4377ddcbeecdb021521993931e5d1e40aa2546828d858f61",
+      "raw_and_ema_finite": true,
+      "mirror_match": true
+    },
+    {
+      "role": "best_train",
+      "file": "lift_hold_params_best_train.pkl",
+      "sha256": "a42dccea4ccafe446130e14c60f629357723ad10efe400833b5b76343d15eed6",
+      "raw_and_ema_finite": true,
+      "mirror_match": true
+    },
+    {
+      "role": "best_val",
+      "file": "lift_hold_params_best_val.pkl",
+      "sha256": "39adb71eb3b63f9a57e0a221a3a9304830a68c03e704ab0185da24deab6c91fe",
+      "raw_and_ema_finite": true,
+      "mirror_match": true
+    },
+    {
+      "role": "best_test",
+      "file": "lift_hold_params_best_test.pkl",
+      "sha256": "3b01e0c2aa233b78fa231a595d8aa3b35382d2de717c6397470828c84fac311c",
+      "raw_and_ema_finite": true,
+      "mirror_match": true
+    }
+  ]
+}

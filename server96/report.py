@@ -10,7 +10,7 @@ def render():
     config=read(OUT/'r0/jobs.json')
     manifest={k:read(OUT/'r2'/k/'manifest.json') if (OUT/'r2'/k/'manifest.json').exists() else {} for k in JOBS}
     progress={k:read(OUT/'r2'/k/'progress.json') if (OUT/'r2'/k/'progress.json').exists() else {} for k in JOBS}
-    for k in ('S1','P1'):
+    for k in ('S1','P1','U1'):
         if manifest[k].get('restart_of') and progress[k].get('at','')<manifest[k]['created_at']:
             progress[k]={}
     passed=[k for k,v in manifest.items() if v.get('status')=='complete' and v.get('training_verified') and
@@ -46,7 +46,7 @@ def render():
        '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。12 月 12 日 16:01 的[现场核验与吞吐测算](parallel/status-20261212-pm/README.md)记录了 P1 失败后的五路速度和有条件的满预算工期。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
-       *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U1、U2 与 P1 首次尝试使用 3.17.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
+       *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
        '原始版本 3926da3。核验 643 个文件、485 条 CSV 路径、474 个内容对象、11 份公开权重和 16 份原始配置。保留原始重复和划分。Franka 训练与测试重合一组、验证与训练重合 30 份，无法用该分数证明数据独立。详见 [R0](r0/verified.json) 和 [原始划分](r0/splits.tsv)。','',
        '## 同进程滚动预检','',
        '每个配置使用各自独立进程，保留状态切换窗口。表内为 NVML 整卡和进程采样峰值、进程树 RSS 峰值及峰值 CPU 百分比。单核记为 100%。时间单位为秒，显存和主存单位为 GiB。两次同步均要求参数实际改变。原优化器跳过非有限梯度的次数另列，不能把跳过计为有效更新。','',
@@ -93,6 +93,8 @@ def render():
         z=progress[k]
         lines.append(f"### {k}　{JOBS[k][1]}")
         lines.append('')
+        if k=='U1' and m.get('restart_of'):
+            lines.append('已在原第 6600 轮周期保存后按授权结束旧运行。独立重训使用 3.10.0、原始种子 0 和完整课程。[新运行与预检证据](parallel/u1-retry-20261212/README.md)。')
         if k=='P1' and recovered_p1:
             lines.append('P1 新运行使用独立 CUDA、MuJoCo 与 MJX 3.10.0，按原种子 2 从头训练。原第 4471 轮 NaN 退出属于历史尝试。[重训与 GPU 预检](parallel/p1-retry-20261212/README.md)。')
         if k=='P1' and failed_p1:
@@ -127,7 +129,7 @@ def render():
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备、PiPER H 电脑端和 NX 均未在本轮操作。','',
      '## 现场查看','',
-     '在发布电脑执行下列命令。tmux 主队列为 na96-original，补位程序为 na96-backfill，实时状态以服务器进程与文件为准。','',
+     '在发布电脑执行下列命令。tmux 主队列为 na96-original，P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，实时状态以服务器进程与文件为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':

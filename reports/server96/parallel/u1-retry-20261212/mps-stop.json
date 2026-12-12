@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-12T16:56:58+08:00",
+  "run_id": "U1-lift_hold-3ly_p9dq",
+  "reason": "user requested stop after checkpoint verification",
+  "target": 69726,
+  "server": 68876,
+  "mps_response": "0",
+  "host_signal": null,
+  "surviving_mps_clients": [
+    68857,
+    69057,
+    70067
+  ],
+  "unchanged_trainers": {
+    "W1": 41479,
+    "F1": 68857,
+    "F2": 69057,
+    "P1": 159394,
+    "U2": 70067
+  }
+}

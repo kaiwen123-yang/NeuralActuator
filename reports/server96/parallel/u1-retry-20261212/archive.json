@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-12T17:10:23+08:00",
+  "ticket": "U1-reseed-2e96da14a0a1",
+  "run_id": "U1-lift_hold-3ly_p9dq",
+  "exit_code": 134,
+  "operator_stop": true,
+  "old_manifest_sha256": "27671e9c42c1ec89389ec232e4f73806e255ac5f1e44e4eac21c5cc1f353e345",
+  "reason": "authorized controlled U1 stop and one original-seed retry on 3.10.0",
+  "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907",
+  "execution_commit": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f"
+}

@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-12T17:13:07+08:00",
+  "run_id": "U1-lift_hold-d7vjx6qa",
+  "trainer_pid": 166501,
+  "raw_training_events": 19,
+  "last_epoch": 18,
+  "train_loss": 142.3640594482422,
+  "first_event_after_s": 43.47732377052307,
+  "validation_epochs": [
+    0,
+    10
+  ],
+  "validation_loss": 152.76034545898438,
+  "seed": 0,
+  "config_sha256": "2f5848ed0e61da7b36767e6c9c44300c0110f5ff21b8420974e6a8e624b0c93c",
+  "dataset_sha256": "237da8713a3fb2b8e87a35191ec554dfe68cea2b1697e57abe406989f76e78b6",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "git": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
+  "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907",
+  "probe_commit": "21a016376303c64a902779511151596dda3ae98a",
+  "cache_kernels": [
+    {
+      "sha256": "d63c19d25d533ce64bdafd997cc835a61e231b70fb7ac10f563686d9986b0c22",
+      "created_prior_to_launch": true
+    },
+    {
+      "sha256": "8792c3991bd91ff666d4bc32cc5570705cfd8279dd8c628ce0b6a917c28f1a04",
+      "created_prior_to_launch": true
+    },
+    {
+      "sha256": "829a2524ce6ae5deb6c0456491634cdcc2a78d3332fe5edd8938bdc4c91aa895",
+      "created_prior_to_launch": true
+    }
+  ],
+  "measured_library": "libmujoco.so.3.10.0",
+  "prior_files_verified": 4,
+  "prior_periodic_epoch": 6600,
+  "prior_last_logged_epoch": 6610,
+  "fatal": 0,
+  "warnings": 0,
+  "training_exit_observed": false,
+  "unchanged_peer_pids": {
+    "F1": 68857,
+    "F2": 69057,
+    "P1": 159394,
+    "U2": 70067,
+    "W1": 41479
+  },
+  "peer_progress_counts": {
+    "F1": 6627,
+    "F2": 7888,
+    "P1": 137,
+    "U2": 6664,
+    "W1": 10587
+  },
+  "admission": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 13219.94,
+    "available_mib": 12083,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 44121.5,
+    "disk_free_gib": 325.2
+  },
+  "decay_cross_check": [
+    {
+      "role": "best_train",
+      "epoch": 1,
+      "estimated_updates": 2,
+      "residual": 3.3306690738754696e-16,
+      "sha256": "6f5bf9ac962e8f22cda39804255047a4c89f43a0581de755e91f71c021e58abf"
+    },
+    {
+      "role": "best_val",
+      "epoch": 10,
+      "estimated_updates": 11,
+      "residual": 2.220446049250313e-16,
+      "sha256": "3273834ef2cbd3dc5985453ab720aafda1def989b142584cf7df05c190cad967"
+    }
+  ]
+}

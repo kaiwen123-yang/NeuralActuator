@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-12T17:10:30+08:00",
+  "controller_pid": 165546,
+  "run_id": "U1-lift_hold-d7vjx6qa",
+  "ticket": "U1-reseed-2e96da14a0a1",
+  "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907",
+  "git": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
+  "old_run": "U1-lift_hold-3ly_p9dq",
+  "peer_trainers": {
+    "F1": 68857,
+    "F2": 69057,
+    "P1": 159394,
+    "U2": 70067,
+    "W1": 41479
+  },
+  "original_p1_supervisor": 157522,
+  "slots": 6,
+  "waiting_for": "file events and child exit"
+}
