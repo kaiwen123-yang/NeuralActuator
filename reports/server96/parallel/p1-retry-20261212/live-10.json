@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-12T16:49:21+08:00",
+  "run_id": "P1-franka_lift_hold-2c1knoh5",
+  "parent_pid": 159393,
+  "trainer_pid": 159394,
+  "original_processes_unchanged": {
+    "W1": 41479,
+    "F1": 68857,
+    "F2": 69057,
+    "U1": 69726,
+    "U2": 70067
+  },
+  "existing_mps": [
+    68876,
+    68857,
+    69057,
+    69726,
+    70067
+  ],
+  "gpu_mib": {
+    "W1": 29526.0,
+    "F1": 14330.0,
+    "F2": 13822.0,
+    "U1": 9934.0,
+    "U2": 9936.0,
+    "P1": 6514.0
+  },
+  "admission": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 9934,
+      "U2": 9936
+    },
+    "free_mib": 13114.69,
+    "available_mib": 12375,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 42897.3,
+    "disk_free_gib": 326.0
+  },
+  "library": "libmujoco.so.3.10.0",
+  "seed": 2,
+  "config_sha256": "81a55c3a23ccaa53edf7109cd60414c56f645e24777a6475aebda9189c3fd2be",
+  "dataset_sha256": "f3a471369bf28ab751f1d9590c1dad6feb5bae261ac43ddc4e70f57051560d09",
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "ledger_events": 11,
+  "last_epoch": 10,
+  "console_count": 11,
+  "train_loss": 64.4634780883789,
+  "validation_epochs": [
+    0,
+    10
+  ],
+  "last_val": 65.59811401367188,
+  "fatal": 0,
+  "warnings": 0,
+  "observed_exit": false,
+  "snapshots_of_failed_run_verified": 4,
+  "upstream_clean": true,
+  "disposable_probe": false
+}

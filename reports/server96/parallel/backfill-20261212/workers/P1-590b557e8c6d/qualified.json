@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "at": "2026-12-12T16:42:59+08:00",
+  "windows": [
+    128
+  ],
+  "fraction": 0.06,
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "diag_sha256": "b35dcb374349030c2fadd29740228cf38725226a36a68e90ee0854ebd9f0673d"
+}

@@ -1,6 +1,6 @@
 # D54 按空位和实测显存补入 S1
 
-**12:18:58 更新**　[后续九项已固定为 MuJoCo / MJX 3.10.0](../mjx310-20261212/README.md)。当前调度器 PID 为 145780。下文 11:03 至 11:04 的首次交接记录及算例保留作对照。
+**12:18:58 更新**　[后续九项已固定为 MuJoCo / MJX 3.10.0](../mjx310-20261212/README.md)。午间调度器 PID 为 145780。16:34:19 由 PID 157522 [接管 P1 重训和后续补位](../p1-retry-20261212/README.md)。下文 11:03 至 11:04 的首次交接记录及算例保留作对照。
 
 北京时间 2026 年 12 月 12 日 11:03:32，[联合调度器](../../../../ops96/fill_dispatch.py)开始运行。tmux 会话为 `na96-backfill`，进程为 104048。[切换记录](handoff.json)列出原训练与等待程序的进程编号。[当时的 S1 状态](../s1-20261212/restart.json)为 `waiting_for_capacity`，尚未启动新一轮正式训练。
 
@@ -45,4 +45,4 @@
 ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && tmux ls && cat reports/parallel/backfill-20261212/status.json && cat reports/parallel/s1-20261212/restart.json && cat reports/status.tsv"
 ```
 
-当前调度程序日志位于 `logs/backfill-mjx310.log`，初版日志保留于 `logs/backfill-02.log`。有候选实际派发后查看 `reports/parallel/backfill-20261212/dispatch.jsonl` 和对应 `logs/fill-*.log`。每次正式尝试及评估仍以独立的 `state/jobs/<编号>.json`、进程和退出回执为准。
+当前调度程序日志为 `logs/backfill-p1-retry.log`，午间日志位于 `logs/backfill-mjx310.log`，初版日志保留于 `logs/backfill-02.log`。有候选实际派发后查看 `reports/parallel/backfill-20261212/dispatch.jsonl` 和对应 `logs/fill-*.log`。每次正式尝试及评估仍以独立的 `state/jobs/<编号>.json`、进程和退出回执为准。

@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-12T14:42:18+08:00",
-  "git": "14de37df72b3461e315c2d8922f81abf015c9af6",
-  "supervisor_pid": 145780,
+  "at": "2026-12-12T16:43:05+08:00",
+  "git": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
+  "supervisor_pid": 157522,
   "stage": "watching",
   "trigger": "inotify and pidfd",
   "admission": {
@@ -9,25 +9,29 @@
       "W1": 29526,
       "F1": 14330,
       "F2": 13862,
+      "P1": 6900,
       "U1": 9934,
       "U2": 9936
     },
-    "free_mib": 19634.0,
-    "available_mib": 19275,
-    "slots": 1,
+    "free_mib": 13220.69,
+    "available_mib": 12375,
+    "slots": 0,
     "reserve_mib": 12000,
     "total_mib": 97887.0,
     "action": null,
     "owners": [
       "F1",
       "F2",
+      "P1",
       "U1",
       "U2",
       "W1"
     ],
-    "anon_mib": 28011.3,
-    "disk_free_gib": 326.8
+    "anon_mib": 29280.6,
+    "disk_free_gib": 326.0
   },
-  "workers": [],
+  "workers": [
+    "P1"
+  ],
   "finished_or_held": []
 }

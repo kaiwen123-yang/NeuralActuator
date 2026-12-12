@@ -1,0 +1,71 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 515.071,
+  "at": "2026-12-12T16:42:57+08:00",
+  "samples": 2515,
+  "peaks": {
+    "all": {
+      "card_mib": 84786.31,
+      "process_mib": 6528.0,
+      "gpu_pct": 100,
+      "rss_mib": 15449.45,
+      "cpu_pct": 325.37,
+      "cgroup_mib": 107770.3,
+      "compute_processes": 7,
+      "w1_mib": 77600.0,
+      "other_mib": 0,
+      "watts": 148.13,
+      "mem_busy": 16,
+      "min_free_mib": 13100.69
+    },
+    "run": {
+      "card_mib": 84676.31,
+      "process_mib": 6418.0,
+      "gpu_pct": 100,
+      "rss_mib": 2045.0,
+      "cpu_pct": 265.39,
+      "cgroup_mib": 82022.32,
+      "compute_processes": 7,
+      "w1_mib": 77600.0,
+      "other_mib": 0,
+      "watts": 134.46,
+      "mem_busy": 11,
+      "min_free_mib": 13210.69
+    },
+    "128": {
+      "card_mib": 84786.31,
+      "process_mib": 6528.0,
+      "gpu_pct": 100,
+      "rss_mib": 15449.45,
+      "cpu_pct": 325.37,
+      "cgroup_mib": 107770.3,
+      "compute_processes": 7,
+      "w1_mib": 77600.0,
+      "other_mib": 0,
+      "watts": 148.13,
+      "mem_busy": 16,
+      "min_free_mib": 13100.69
+    }
+  },
+  "after": {
+    "at": "2026-12-12T16:42:57+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 6,
+    "total_mib": 97887.0,
+    "free_mib": 19634.0,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 28307.9140625,
+    "cgroup_memory_events": "low 0\nhigh 3160558\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 326.30572509765625
+  },
+  "solver_library": "libmujoco.so.3.10.0",
+  "observed_mujoco_libraries": [
+    "libmujoco.so.3.10.0"
+  ]
+}

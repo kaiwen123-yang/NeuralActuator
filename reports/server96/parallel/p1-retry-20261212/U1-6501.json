@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-12T16:39:59+08:00",
+  "role": "paired CPU diagnostic only",
+  "run_id": "U1-lift_hold-3ly_p9dq",
+  "config_sha256": "2f5848ed0e61da7b36767e6c9c44300c0110f5ff21b8420974e6a8e624b0c93c",
+  "checkpoint_sha256": "7481856b7815499b00715fa2ef3096051725af79676a05fc55b351f5caeb874a",
+  "checkpoint_epoch": 6500,
+  "paired": [
+    {
+      "code": "U1",
+      "phase": "next",
+      "epoch": 6501,
+      "steps": 320,
+      "batch": 16,
+      "device": "cpu",
+      "x64": true,
+      "version": "3.17.0",
+      "cpu_loss": 45.56296321034128,
+      "logged_gpu_loss": 45.56296157836914,
+      "aux_finite": true,
+      "gradient_size": 1441838,
+      "gradient_nan": 1380744,
+      "gradient_inf": 0,
+      "bad_leaves": 75,
+      "wall_seconds": 51.13146108388901,
+      "rss_kib": 11246564,
+      "sampler_sha256": "8c56d1eabee881bc27597a16f525786b61788a52d7c3ebbac27b55663c80b267"
+    },
+    {
+      "code": "U1",
+      "phase": "next",
+      "epoch": 6501,
+      "steps": 320,
+      "batch": 16,
+      "device": "cpu",
+      "x64": true,
+      "version": "3.10.0",
+      "cpu_loss": 45.562963210332484,
+      "logged_gpu_loss": 45.56296157836914,
+      "aux_finite": true,
+      "gradient_size": 1441838,
+      "gradient_nan": 0,
+      "gradient_inf": 0,
+      "bad_leaves": 0,
+      "wall_seconds": 106.2333187200129,
+      "rss_kib": 13101452,
+      "sampler_sha256": "8c56d1eabee881bc27597a16f525786b61788a52d7c3ebbac27b55663c80b267"
+    }
+  ]
+}
