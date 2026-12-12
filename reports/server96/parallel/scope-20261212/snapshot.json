@@ -1,0 +1,255 @@
+{
+  "at": "2026-12-12T21:20:35+08:00",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "settings_verified": true,
+  "splits": {
+    "train": {
+      "W1": 72,
+      "W2": 72,
+      "W3": 72,
+      "W4": 64,
+      "S1": 96,
+      "F1": 64,
+      "F2": 16,
+      "P1": 30,
+      "P2": 30,
+      "P3": 30,
+      "O1": 48,
+      "U1": 32,
+      "U2": 40,
+      "X1": 80,
+      "X2": 80
+    },
+    "validation": {
+      "W1": 9,
+      "W2": 9,
+      "W3": 9,
+      "W4": 8,
+      "S1": 12,
+      "F1": 8,
+      "F2": 2,
+      "P1": 30,
+      "P2": 30,
+      "P3": 30,
+      "O1": 6,
+      "U1": 4,
+      "U2": 5,
+      "X1": 10,
+      "X2": 10
+    },
+    "test": {
+      "W1": 9,
+      "W2": 9,
+      "W3": 9,
+      "W4": 8,
+      "S1": 12,
+      "F1": 8,
+      "F2": 2,
+      "P1": 5,
+      "P2": 5,
+      "P3": 5,
+      "O1": 6,
+      "U1": 4,
+      "U2": 5,
+      "X1": 10,
+      "X2": 10
+    }
+  },
+  "u1_u2_disjoint_union_is_w1": true,
+  "f1_w4_same_splits": true,
+  "o1_strict_subset_of_x1": true,
+  "u1_switch": {
+    "run": "U1-lift_hold-d7vjx6qa",
+    "at_1999": "2026-12-12T20:59:03.762+08:00",
+    "at_2000": "2026-12-12T20:59:35.463+08:00",
+    "transition_s": 31.701245546340942,
+    "old_regular_n": 89,
+    "old_regular_median_s": 5.919809579849243,
+    "new_regular_n": 89,
+    "new_regular_median_s": 11.646270275115967,
+    "last_event": 2100,
+    "verified_train_cache_files": 3,
+    "probe_xla_compile_s": 136.59461454674602,
+    "probe_lower_s": 15.343490354716778,
+    "probe_update_s": 11.592775847762823,
+    "test_2000": 1.8963158130645752,
+    "validation_2000": 2.727670192718506,
+    "finite_logged_losses_0_to_last": true,
+    "explicit_cache_hit_log_verified": false
+  },
+  "jobs": {
+    "W1": {
+      "job": "weight_all",
+      "parent": null,
+      "status": "training",
+      "epoch": 11437,
+      "training_horizon": 320,
+      "remaining_max_training_substeps": 1813749760
+    },
+    "W2": {
+      "job": "weight_all_ft1",
+      "parent": "W1",
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 577536000
+    },
+    "W3": {
+      "job": "weight_all_ft2",
+      "parent": "W2",
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 307200000
+    },
+    "W4": {
+      "job": "no_load_no_gripper_ft",
+      "parent": "W1",
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 347136000
+    },
+    "S1": {
+      "job": "force_sensor",
+      "parent": null,
+      "status": "failed_prior_waiting_capacity",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 4022272000
+    },
+    "F1": {
+      "job": "no_load_no_gripper",
+      "parent": null,
+      "status": "training",
+      "epoch": 7420,
+      "training_horizon": 256,
+      "remaining_max_training_substeps": 1516814336
+    },
+    "F2": {
+      "job": "no_load_with_gripper",
+      "parent": null,
+      "status": "training",
+      "epoch": 8843,
+      "training_horizon": 256,
+      "remaining_max_training_substeps": 1493499904
+    },
+    "P1": {
+      "job": "franka_lift_hold",
+      "parent": null,
+      "status": "training",
+      "epoch": 1100,
+      "training_horizon": 128,
+      "remaining_max_training_substeps": 129417216
+    },
+    "P2": {
+      "job": "franka_lift_hold_ft1",
+      "parent": "P1",
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 22937600
+    },
+    "P3": {
+      "job": "franka_lift_hold_ft2",
+      "parent": "P2",
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 81920000
+    },
+    "O1": {
+      "job": "so101_weight",
+      "parent": null,
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 2437120000
+    },
+    "U1": {
+      "job": "lift_hold",
+      "parent": null,
+      "status": "training",
+      "epoch": 2100,
+      "training_horizon": 256,
+      "remaining_max_training_substeps": 1993097216
+    },
+    "U2": {
+      "job": "pick_place",
+      "parent": null,
+      "status": "training",
+      "epoch": 7421,
+      "training_horizon": 320,
+      "remaining_max_training_substeps": 1895997440
+    },
+    "X1": {
+      "job": "so101_extended",
+      "parent": null,
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 2437120000
+    },
+    "X2": {
+      "job": "so101_extended_ft",
+      "parent": "X1",
+      "status": "pending",
+      "epoch": null,
+      "training_horizon": null,
+      "remaining_max_training_substeps": 261120000
+    }
+  },
+  "resources": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 13211.94,
+    "available_mib": 12083,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 32717.2,
+    "disk_free_gib": 325.9
+  },
+  "throughput_listener": "building_baseline",
+  "remaining_training_substeps": 19336937472,
+  "estimated_p1_cap_only": "2026-12-14T06:45+08:00",
+  "auxiliary_substeps": {
+    "U": 3889094656,
+    "X": 2698240000
+  },
+  "latest_100_cycle_rates": {
+    "F1": 193.46731,
+    "F2": 233.5354,
+    "P1": 236.9747,
+    "U1": 286.52311,
+    "U2": 184.80486,
+    "W1": 208.5442
+  },
+  "latest_100_cycle_substeps_per_hour": 23628789.26848,
+  "scope": "D54 only; training events are not proof of optimizer acceptance",
+  "dev2_reference": {
+    "git": "3ec58822c7d2f5161346459161f74eba4600d9d4",
+    "observed": "2026-12-12T10:26:47+08:00",
+    "F1_F2_config_hashes_match": true,
+    "free_started": "F1",
+    "queued": "F2",
+    "motor_last_checkpoint": 46400,
+    "motor_user_stopped": true,
+    "current_status_not_queried": true
+  }
+}
