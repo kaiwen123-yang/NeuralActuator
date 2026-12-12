@@ -1,0 +1,13 @@
+{
+  "runs": 6,
+  "rollouts": 24,
+  "windows": 192,
+  "verified_frames": 30372,
+  "unique_test_frames": 5062,
+  "per_run_positive": 2113,
+  "per_run_negative": 2949,
+  "paper": "arXiv:2607.11734v2 S4.T11",
+  "counts_and_auc_verified": true,
+  "full_and_prefix_mae_verified": true,
+  "prior_json_matches": 3
+}
