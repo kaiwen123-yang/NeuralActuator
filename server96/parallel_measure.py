@@ -2,7 +2,7 @@
 from common import *
 from measure import nv,card,procs,check_free
 import time,psutil,shutil,resource
-def observe_new(cmd,cwd,root,env,baseline,mode):
+def observe_new(cmd,cwd,root,env,baseline,mode,admission=None):
     assert not (root/'console.log').exists()
     initial=check_free()
     if mode=='diagnostic':assert set(procs())==set(baseline)|set(map(int,env.get('NA96_PEERS','').split()))
@@ -30,6 +30,11 @@ def observe_new(cmd,cwd,root,env,baseline,mode):
                 mypids={ch.pid for ch in children}
                 apps=procs()
                 mb=lambda group:sum(v or 0 for k,v in apps.items() if k in group)/2**20
+                # The supervisor holds its registration lock until the first
+                # measured allocation. Existing tasks stay externally observed.
+                if admission is not None and mb(mypids)>initial['total_mib']*float(env['XLA_CLIENT_MEM_FRACTION'])*.98:
+                    admission(set(mypids)&set(apps))
+                    admission=None
                 phase=(root/'phase').read_text().strip() if (root/'phase').exists() else 'run'
                 t=time.monotonic()
                 cardmem=nv.nvmlDeviceGetMemoryInfo(card)

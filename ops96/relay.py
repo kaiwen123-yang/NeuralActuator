@@ -1,11 +1,12 @@
 """D54 event-driven handover to verified dependencies. Never manipulates live trainer processes."""
 from pathlib import Path
-import sys,os,json,fcntl,traceback,contextlib,shutil,subprocess as sp
+import sys,os,fcntl,shutil,subprocess as sp
 KIT_ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(KIT_ROOT/'server96'))
 from common import *
 from relay_policy import PRED,CHAINS,PROFILES,ready,require,check_shapes,check_parent,admit,check_load_text
 from signals96 import Changes,MOVED,CLOSE
+from audit import audit
 from measure import check_free,procs
 from parallel_measure import observe_new
 from wide_safety import servers,clients,control
@@ -122,6 +123,7 @@ def cache_for(child,prev):
     return cache
 class Slot:
     def __init__(self,code,items):
+        self.handle=None
         self.code=code;self.items=items;self.kind=code[0];self.profile=PROFILES[self.kind]
         self.prev=get(PRED[code]);self.ck=check_parent(ROOT,PUBLIC,items,code,self.prev)
         self.commit=git(KIT,'rev-parse','HEAD')
@@ -149,7 +151,12 @@ class Slot:
             for key in list(env):
                 if key.startswith('CUDA_MPS_'):del env[key]
         else:resolved(read(COHORT))
-        return observe_new(cmd,cwd,dest,env,[41479],m['status'])
+        def allocated(pids):
+            if not pids:return
+            if self.handle and not self.handle.closed:
+                self.handle.close()
+                receipt(self.code+'-allocated',action='observed preallocation',run_id=m['run_id'])
+        return observe_new(cmd,cwd,dest,env,[41479],m['status'],admission=allocated if m['status']=='training' else None)
     def check_loaded(self,run,m):
         check_load_text((run/'console.log').read_text(errors='replace'),self.code,self.items[self.code]['settings'])
 def run_child(child):
@@ -162,12 +169,8 @@ def run_child(child):
         cache=cache_for(child,slot.prev)
         os.environ['JAX_COMPILATION_CACHE_DIR']=str(cache)
         receipt(child+'-ready',action='parent and resource checks passed',parent_run_id=slot.prev['run_id'],checkpoint_sha256=sha(slot.ck),commit=slot.commit)
-        # This mutex guards registration only. Both families can run independently.
-        original=slot.observe
-        def release_on_spawn(cmd,cwd,dest):
-            if not f.closed:f.close()
-            return original(cmd,cwd,dest)
-        slot.observe=release_on_spawn
+        # Release only after observing this specific process's memory pool.
+        slot.handle=f
         return schedule(only=child,successor=slot)
 
 def evaluate_waiting_w1(items):
@@ -200,8 +203,6 @@ def check_replay():
         v=read(PUB/'W1-predecessor'/tag/'result.json')
         require(v['variant']==tag and v['n_tasks']==9 and v['evaluation_exit_code']==0 and v['checkpoint_sha256']==x['sha256'],'unverified W1 replay')
 def monitor(kind):
-    import select
-    from audit import audit
     LOCAL.mkdir(parents=True,exist_ok=True);PUB.mkdir(parents=True,exist_ok=True)
     with (STATE/('relay-'+kind+'.lock')).open('a') as token:
         fcntl.flock(token,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -235,7 +236,10 @@ def monitor(kind):
                     else:break
                 # Subscribe only to status-file changes. No clock trigger.
                 list(changes.take())
-            if code=='W2':evaluate_waiting_w1(items)
+            if code=='W2':
+                with (STATE/'successor-registration.lock').open('a') as lock:
+                    fcntl.flock(lock,fcntl.LOCK_EX)
+                    evaluate_waiting_w1(items)
             require(not get(code),'job claimed before creation')
             with (ROOT/'logs'/('relay-'+code+'.log')).open('xb') as f:
                 p=sp.Popen(['taskset','-c',PROFILES[kind]['cpus'],sys.executable,'-B',str(Path(__file__).resolve()),'worker',code],
@@ -262,7 +266,9 @@ if __name__=='__main__':
     mode,code=sys.argv[1:3]
     if mode=='check':
         items,shapes=validate_kit()
-        print('kit',git(KIT,'rev-parse','HEAD'),'checked',list(shapes),'owners',ids())
+        active=conditions(CHAINS[code][1],probe=True)
+        print('kit',git(KIT,'rev-parse','HEAD'),'checked',list(shapes),'owners',active)
+        require(len(active)==6,'expected current six before enabling the relay')
     elif mode=='worker':
         require(code in PRED,'unknown job')
         if code=='W2':check_replay()

@@ -70,6 +70,37 @@ class Lifecycle(unittest.TestCase):
             with self.assertRaises(ValueError):relay.monitor('W')
             p.assert_not_called()
             self.assertFalse((relay.STATE/'jobs/W2.json').exists())
+    def test_admission_lock_released_only_after_allocation(self):
+        with tempfile.TemporaryDirectory() as d:
+            code='P2';slot=relay.Slot.__new__(relay.Slot)
+            slot.kind='P';slot.code=code;slot.profile=relay.PROFILES['P']
+            slot.items={code:dict(settings={'resume_from':'parent.pkl'})}
+            slot.prev={'checkpoint_sha256':'ok'}
+            slot.handle=(Path(d)/'lock').open('a')
+            self.addCleanup(slot.handle.close)
+            cmd=['bash','scripts/train_franka_lift_hold_ft1.sh','0']
+            def observe(*args,admission=None):
+                self.assertFalse(slot.handle.closed)
+                admission(set());self.assertFalse(slot.handle.closed)
+                admission({42});self.assertTrue(slot.handle.closed)
+                return 11
+            with mock.patch.object(relay,'get',return_value=dict(status='training',training_path='a',job='franka_lift_hold_ft1',run_id='mock')),mock.patch.object(relay,'read',return_value={}),mock.patch.object(relay,'resolved'),mock.patch.object(relay,'observe_new',side_effect=observe):
+                self.assertEqual(slot.observe(cmd,relay.ROOT/'a',Path(d)),11)
+    def test_fallback_after_group_exit(self):
+        self.put('P1','complete')
+        (relay.STATE/'queue.exit').write_text('2')
+        with mock.patch.object(relay.sp,'Popen') as p:
+            relay.monitor('P');p.assert_not_called()
+            self.assertFalse((relay.STATE/'jobs/P2.json').exists())
+    def test_no_shutdown_with_clients(self):
+        (relay.STATE/'expanded-formal-01.exit').write_text('1')
+        s=relay.STATE/'nvidia-cuda-mps-control.pid';s.write_text('100')
+        with mock.patch.object(relay,'read',return_value=dict(coordinator=0,pipe=str(relay.STATE))),mock.patch.object(relay.psutil,'pid_exists',return_value=False),mock.patch.object(relay,'resolved'),mock.patch.object(relay,'servers',return_value={1}),mock.patch.object(relay,'clients',return_value={2}),mock.patch.object(relay,'control') as c:
+            relay.retire_if_orphaned();c.assert_not_called()
+    def test_invalid_parent_identity(self):
+        self.put('P1','complete')
+        with mock.patch.dict(os.environ,RELAY_EXPECTED_RUN='different'),self.assertRaises(ValueError):
+            relay.monitor('P')
     def test_no_service_action_on_running_owner(self):
         with mock.patch.object(relay,'read',return_value={'coordinator':os.getpid()}),mock.patch.object(relay,'control') as c:
             relay.retire_if_orphaned();c.assert_not_called()
