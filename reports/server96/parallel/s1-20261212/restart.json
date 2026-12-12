@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-12T11:03:32+08:00",
+  "at": "2026-12-12T12:18:58+08:00",
   "stage": "waiting_for_capacity",
-  "supervisor_pid": 104048,
+  "supervisor_pid": 145780,
   "attempt_limit": 1,
   "old_run_id": "S1-force_sensor-bn1cm4f2",
-  "commit": "ad3a49189433775c2b58033bccf2f1e80135ba27",
+  "commit": "14de37df72b3461e315c2d8922f81abf015c9af6",
   "trigger": "inotify and pidfd",
   "active": [
     "F1",
@@ -14,8 +14,8 @@
     "U2",
     "W1"
   ],
-  "free_mib": 13129.44,
-  "after_peak_reservations_mib": 12627,
+  "free_mib": 13121.44,
+  "after_peak_reservations_mib": 12623,
   "reserve_mib": 12000,
   "minimum_pool": 0.195,
   "slot_limit": 6,

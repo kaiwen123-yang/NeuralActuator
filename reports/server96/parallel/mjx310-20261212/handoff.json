@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-12T12:18:58+08:00",
+  "git": "14de37df72b3461e315c2d8922f81abf015c9af6",
+  "previous": 104048,
+  "controller": 145780,
+  "unchanged": {
+    "W1": 41479,
+    "F1": 68857,
+    "F2": 69057,
+    "P1": 69328,
+    "U1": 69726,
+    "U2": 70067
+  },
+  "mps": [
+    68876,
+    68857,
+    69057,
+    69328,
+    69726,
+    70067
+  ],
+  "incumbent_version": "3.17.0",
+  "future_version": "3.10.0",
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "incumbent_environment_sha256": "be5be912af967238da302ca8cdd0c7f8688cbb07f7b526d697ee28a6bba22097",
+  "pending_reservations": {
+    "W2": "4e06462a90f5e305d98799c0597046345a791c9d7d087d9b765fbbcbea9d3708",
+    "W3": "b9e12576cab1df125718fb45e95944671eb646c2a0910ec4f597c1c2db51c691",
+    "W4": "7b87af1271e0740d9353d0a8d859495bef4b44e63f3012abea965f5e8c5bae84",
+    "P2": "e9dfddce54cade9140f1cd269aff0bb2eed1e5d6b1a3e0efd9cb28943fa9a744",
+    "P3": "e3e975fab458708d7129a0cfb9823ace8245eb25ae94eead29b32571d9e99e98",
+    "O1": "2ed65172744c9fd17dc17d52cc3fcfc89d9e7c1da11a623857f7bb086d06d85d",
+    "X1": "80af4832a06360f6720a9be47168b29e86155e833e5057053ed11e61e63a59d8",
+    "X2": "eb0f76b46bb43de9a230093027ecc56b999181331d5c01762375d2d3edaab008"
+  },
+  "s1_previous_run": "S1-force_sensor-bn1cm4f2",
+  "owner": "d54-future-mjx310",
+  "slot_limit": 6
+}

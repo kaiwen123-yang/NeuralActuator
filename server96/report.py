@@ -19,6 +19,8 @@ def render():
     active=[k for k,v in manifest.items() if v.get('status') in ('preparing','training','evaluating')]
     ds=sorted((read(p) for p in (OUT/'diagnostic').glob('*/summary.json')),key=lambda d:d['at'])
     dates=[read(OUT/'r0/gpu.json')['at']]+[d['at'] for d in ds]
+    pinned=OUT/'parallel/mjx310-20261212/handoff.json'
+    if pinned.is_file():dates.append(read(pinned)['at'])
     for k,m in manifest.items():
         dates.extend(v for v in [m.get('created_at'),m.get('training_started'),m.get('finished'),m.get('training_finished'),progress[k].get('at')] if v)
     status={'training':'训练中','preparing':'准备中','blocked_parent':'缺少父模型','blocked_diagnostic':'诊断未过',
@@ -30,7 +32,8 @@ def render():
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
        '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。按 12 月 12 日 11:04 采集的六路训练速度，若全部跑满预算，目标所需吞吐约为当时实测的 2.76 倍。S1 已改为按显存和空位接续，仍受依赖和原始早停影响。[补位条件和吞吐核算](parallel/backfill-20261212/README.md) · [当日记录](../../daily/2026-12-12-server96-backfill.md)。','',
        '## 环境和输入','',
-       'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12，MuJoCo / MJX 3.17.0。GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
+       'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
+       *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、P1、U1、U2 沿用 3.17.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
        '原始版本 3926da3。核验 643 个文件、485 条 CSV 路径、474 个内容对象、11 份公开权重和 16 份原始配置。保留原始重复和划分。Franka 训练与测试重合一组、验证与训练重合 30 份，无法用该分数证明数据独立。详见 [R0](r0/verified.json) 和 [原始划分](r0/splits.tsv)。','',
        '## 同进程滚动预检','',
        '每个配置使用各自独立进程，保留状态切换窗口。表内为 NVML 整卡和进程采样峰值、进程树 RSS 峰值及峰值 CPU 百分比。单核记为 100%。时间单位为秒，显存和主存单位为 GiB。两次同步均要求参数实际改变。原优化器跳过非有限梯度的次数另列，不能把跳过计为有效更新。','',
