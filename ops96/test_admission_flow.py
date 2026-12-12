@@ -101,6 +101,14 @@ def run_tests():
                         write(d/'events'/(key2+'.exit'),dict(key=key2,worker_exit=75))
                         ctl.progress.step(fake,observe)
                         ok('no_repeat_for_same_roster',len(list((d/'events').glob('*.recheck')))==1)
+                    key3='O1-222222222222'
+                    write(d/'tickets'/(key3+'.json'),dict(tick,key=key3,action='O1',skip=['P1','S1']))
+                    write(d/'events'/(key3+'.exit'),dict(key=key3,worker_exit=75))
+                    ctl.progress.supervisor=12345
+                    with patch.object(flow,'Path',side_effect=lambda *args:Path(*args) if args[0]!='/proc' else d/'wchan'),patch.object(rt,'procs',return_value={}):
+                        (d/'wchan').write_text('do_select')
+                        ctl.progress.step({},lambda *_:dict(snap,action='O1',fraction=.12,committed_mib={}))
+                        ok('empty_card_recheck',read(d/'events'/(key3+'.recheck'))['observation']['idle_gpu'])
                     ok('no_allocation_or_launch_record',not list((d/'events').glob('*.allocated')) and read(tpath)==tick)
                 finally:os.close(ctl.ch.fd)
     return dict(at=now(),source=REV,git=g.HERE_GIT,cpu_only=True,legacy=legacy,checks=outcomes)

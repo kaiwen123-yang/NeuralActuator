@@ -53,8 +53,11 @@ def run():
         previous=verify_previous()
         assert all(previous['tracks'][k]['run']==v['run'] for k,v in snap.items())
         assert not select.select([old_fd,fd],[],[],0)[0]
-        assert not (LOG/'previous.json').exists()
-        write(LOG/'previous.json',previous)
+        # Keep failed pre-switch checks retryable without replacing receipts.
+        if (LOG/'previous.json').exists():
+            archived=read(LOG/'previous.json')
+            assert archived['pid']==OLD and archived['git']==OLD_REV
+        else:write(LOG/'previous.json',previous)
         before=sorted(rt.procs())
         verify_previous()
         # Only the identified CPU leaf. No process group, trainer, dispatcher

@@ -111,8 +111,13 @@ class FreshProgress:
         if not proof and not active:
             # No training event will follow the last departure. Only publish a
             # real idle observation once the dispatcher is back in select.
-            if 'select' not in Path('/proc',str(self.supervisor),'wchan').read_text():return
-            if rt.procs():return
+            # One bounded handoff, only when a rejected ticket was the last
+            # work. With no trainers left there will be no next epoch event.
+            stop=time.monotonic()+1
+            while 'select' not in Path('/proc',str(self.supervisor),'wchan').read_text():
+                if time.monotonic()>=stop or g.outstanding(self.area):return
+                time.sleep(.01)
+            if rt.procs() or g.outstanding(self.area):return
             proof=dict(idle_gpu=True,observed=now())
         if not proof:return
         try:snap=observe(t['skip'],t['floor'])
