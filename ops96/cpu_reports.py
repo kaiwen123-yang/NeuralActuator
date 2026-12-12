@@ -2,7 +2,7 @@
 from cpu_shared import *
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing,tempfile,traceback,time,statistics,shutil
-import cpu_stages,cpu_final_compare
+import cpu_stages,cpu_final_compare,cpu_curves
 
 ACTIVE={'training','evaluating','complete'}
 INITIAL={'W1','F1','F2','P1','U1','U2'}
@@ -13,7 +13,7 @@ def summary_path(name):
     return OUT/name/'summary.json'
 
 def file_map(d):
-    return {p.name:sha(p) for p in sorted(d.glob('*.tsv'))}
+    return {p.name:sha(p) for p in sorted([*d.glob('*.tsv'),*d.glob('*.png')])}
 
 def ready_stage(c):
     f=STATE/'jobs'/(c+'.json');p=PUBLIC/'r2'/c
@@ -36,7 +36,7 @@ def tasks(force=False):
         if ready:
             m,info,path=ready
             name='training/'+c
-            fingerprint=[m['run_id'],info['test_count'],info['last_test_epoch']]
+            fingerprint=[m['run_id'],info['test_count'],info['last_test_epoch'],sha(path)]
             if force or stale(name,fingerprint):pending.append((name,c,'trace',path,m,fingerprint))
         if c in ('W1','S1'):
             src=PUBLIC/'r1'/JOBS[c][0]
@@ -64,7 +64,7 @@ def tasks(force=False):
 
 def stale(name,identity):
     file=summary_path(name)
-    return not file.exists() or read(file)['input']!=identity
+    return not file.exists() or read(file)['input']!=identity or read(file)['git']!=REVISION
 
 def freeze(job,where):
     name,c,mode,path,m,key=job
@@ -84,8 +84,11 @@ def make(job,out):
     d.mkdir(parents=True,exist_ok=False)
     if mode=='trace':
         result=cpu_stages.build(c,m,source,d)
-        require([result['run_id'],result['tests'],result['last_epoch']]==key,'mismatched progress')
-        require(result['latest_pairs']>0 and not result['unparsed_task_tags'],'unrecognized task notation')
+        require([result['run_id'],result['tests'],result['last_epoch'],result['snapshot_sha256']]==key,'mismatched progress')
+        if result['latest_pairs']>0 and not result['unparsed_task_tags']:
+            meta,image=cpu_curves.draw((c,result,source.read_bytes(),tsv(d/'latest_tasks.tsv')))
+            (d/'joints.png').write_bytes(image)
+            result['figure']=meta
     else:
         result=cpu_final_compare.build(c,mode,source,d)
         require([result['result_sha256'],result['tasks_sha256']]==key[:2],'result changed')
@@ -136,16 +139,18 @@ def benchmark(tool):
             (parallel if par else serial).append(cost)
         last=usage();wall=time.perf_counter()-start
         require(len({x['worker_pid'] for x in result})>1,'not parallel')
-        for x in result:publish(d/str(i),x,tool)
+        for x in result:
+            if x['name'].startswith('training/'):
+                assert 'joints.png' in x['tables'] and x['result']['figure']['curve_points']>0
         rates=dict(at=now(),git=tool,stage='six live histories plus two verified release tables',
               cpus=sorted(os.sched_getaffinity(0)),nice=os.nice(0),workers=N,serial_s=serial,parallel_s=parallel,
               median_ratio=statistics.median(serial)/statistics.median(parallel),
               cgroup_cores=(last['usage_usec']-base['usage_usec'])/1e6/wall,
               cgroup_throttled_periods=last['nr_throttled']-base['nr_throttled'],
-              identical_hashes=True,measurement='summary computation and TSV output with the same inputs, excludes original training and evaluation',
+              identical_hashes=True,measurement='six charts, stages and two release comparisons on matched inputs, excludes training and original evaluation',
               tests=sum(x['result'].get('tests',0) for x in result),
-              tables=sum(len(x['tables']) for x in result),batches=result)
-        write(OUT/'measurement.json',rates)
+              files=sum(len(x['tables']) for x in result),batches=result)
+        write(OUT/'render-measurement.json',rates)
         print({k:v for k,v in rates.items() if k!='batches'},flush=True)
 
 def listen(tool):
@@ -197,11 +202,11 @@ def listen(tool):
                        or name in JOBS or name.removesuffix('.json') in JOBS for wd,mask,name in batch):break
 
 if __name__=='__main__':
-    tool=setup()
-    with exclusive('analysis'):
+    tool=REVISION=setup()
+    with exclusive('rendercheck' if sys.argv[1:]==['check'] else 'analysis'):
         if sys.argv[1:]==['check']:benchmark(tool)
         elif sys.argv[1:]==['listen']:
-            require(read(OUT/'measurement.json')['git']==tool,'run on the measured kit')
+            require(read(OUT/'render-measurement.json')['git']==tool,'run on the measured kit')
             print(now(),'CPU analysis starting',os.getpid(),flush=True)
             listen(tool)
         else:raise SystemExit(2)
