@@ -69,8 +69,13 @@ def record(m):
         print(json.dumps(dict(at=now(),code=m['code'],status=m['status'],run_id=m['run_id']),ensure_ascii=False),file=f)
     print(now(),m['code'],m['status'])
 
-def schedule(only=None, successor=None):
-    if successor is not None:
+def schedule(only=None, successor=None, *, s1_retry=None):
+    if s1_retry is not None:
+        if only!='S1' or successor is not None or 'S1' in PARENTS or s1_retry.code!='S1':
+            raise ValueError('Invalid S1 recovery scope')
+        s1_retry.check()
+        successor=s1_retry
+    elif successor is not None:
         if only not in ('P2','P3','W2','W3') or successor.code!=only or only not in PARENTS:
             raise ValueError('Unsupported dependent job')
         if (STATE/'jobs'/(only+'.json')).exists():raise FileExistsError(only)
@@ -92,7 +97,7 @@ def schedule(only=None, successor=None):
         priority=list(JOBS),external=['R2-M']))
     for code,(job,title,table) in JOBS.items():
         if only and code!=only:continue
-        if (STATE/'jobs'/(code+'.json')).is_file():continue
+        if (STATE/'jobs'/(code+'.json')).is_file() and s1_retry is None:continue
         item=items[code]
         assert job==item['job']
         parent=item['parent']
@@ -124,7 +129,9 @@ def schedule(only=None, successor=None):
                          cpu_affinity=sorted(os.sched_getaffinity(0)),cohort=os.environ['NA96_COHORT'])
             else:wait_idle()
             run=attempt(ROOT/'runs',code+'-'+job)
-            m.update(run_id=run.name);record(m)
+            m.update(run_id=run.name)
+            if s1_retry is not None:s1_retry.archive_previous()
+            record(m)
             src=run/'code/NeuralActuator'
             import fcntl
             with (STATE/'worktree-create.lock').open('a') as handle:
@@ -145,7 +152,9 @@ def schedule(only=None, successor=None):
             assert sha(src/'configs'/(job+'.yaml'))==item['config_sha256']
             assert sha(src/m['argv'][1])==item['script_sha256']
             shutil.copyfile(src/'configs'/(job+'.yaml'),run/'original.yaml')
-            shutil.copyfile(STATE/'freeze.txt',run/'dependencies.txt')
+            env_file=STATE/'freeze.txt' if s1_retry is None else s1_retry.freeze
+            shutil.copyfile(env_file,run/'dependencies.txt')
+            if s1_retry is not None:assert sha(run/'dependencies.txt')==m['environment_sha256']
             m.update(status='training',training_started=now(),training_path=f"runs/{run.name}/code/NeuralActuator",
                      output_path=f"runs/{run.name}/code/NeuralActuator/outputs")
             record(m)
@@ -184,6 +193,7 @@ def schedule(only=None, successor=None):
             # No job or receipt exists before this stage. Never turn an admission
             # or pre-run verification issue into a failed author training result.
             if successor is not None and not m.get('run_id'):raise
+            if s1_retry is not None and read(STATE/'jobs/S1.json')['run_id']!=m['run_id']:raise
             detail=traceback.format_exc()
             print(detail)
             dest=ROOT/'runs'/m['run_id'] if m['run_id'] else STATE

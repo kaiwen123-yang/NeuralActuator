@@ -2,7 +2,12 @@
 from common import *
 import time, resource, numpy as np, yaml, jax
 job=sys.argv[1]
-jax.config.update('jax_compilation_cache_dir',str(ROOT/'cache'/'diagnostics'/job))
+cache=ROOT/'cache'/'diagnostics'/job
+if os.environ.get('NA96_S1_DIAG')=='1':
+    assert job=='force_sensor'
+    cache=Path(os.environ['JAX_COMPILATION_CACHE_DIR']).resolve()
+    assert cache.is_relative_to(ROOT/'s1-investigation')
+jax.config.update('jax_compilation_cache_dir',str(cache))
 assert job in ('weight_all','force_sensor','no_load_no_gripper','no_load_with_gripper','lift_hold','pick_place')
 dest=Path.cwd()
 sys.path.insert(0,str(dest))
@@ -13,6 +18,9 @@ assert cfg['curriculum_epochs']==[2000,5000] and windows in ([128,256,320],[128,
 assert not cfg.get('resume_from')
 exercise_eval=os.environ.get('NA96_VALIDATION_PROBE')=='1'
 assert cfg['batch_size']==(32 if job=='force_sensor' else 16)
+if os.environ.get('NA96_S1_DIAG')=='1':
+    import mujoco,importlib.metadata
+    assert mujoco.__version__==importlib.metadata.version('mujoco-mjx')=='3.10.0'
 device=jax.devices()[0]
 assert jax.default_backend()=='gpu' and device.platform=='gpu'
 results=[]
@@ -87,6 +95,8 @@ class JaxProxy:
             log(event='synchronized',**info)
             assert int(new.step)==int(state.step)+1 and np.isfinite(delta)
             assert grad_finite or delta==0, 'unexpected change on a rejected step'
+            if os.environ.get('NA96_S1_DIAG')=='1':
+                assert info['accepted'] and info['x64'] and not info['total_notfinite'],'S1 recovery GPU verification failed'
             results.append(info)
             write(dest/'updates.json',results)
             return result

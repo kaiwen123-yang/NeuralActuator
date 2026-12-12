@@ -10,6 +10,8 @@ def render():
     config=read(OUT/'r0/jobs.json')
     manifest={k:read(OUT/'r2'/k/'manifest.json') if (OUT/'r2'/k/'manifest.json').exists() else {} for k in JOBS}
     progress={k:read(OUT/'r2'/k/'progress.json') if (OUT/'r2'/k/'progress.json').exists() else {} for k in JOBS}
+    if manifest['S1'].get('restart_of') and progress['S1'].get('at','')<manifest['S1']['created_at']:
+        progress['S1']={}
     passed=[k for k,v in manifest.items() if v.get('status')=='complete' and v.get('training_verified') and
         v.get('training_exit_code')==v.get('evaluation_exit_code')==0 and v.get('checkpoint_sha256')
         and all((OUT/'r2'/k/p/'result.json').exists() for p in ('raw','ema'))]
@@ -51,7 +53,7 @@ def render():
         a=read(expansion/'isolated-replay/decision.json')
         tabdata=a['totals']
         lines+=['','## 12 月 12 日并行组','',
-                '现场选择 '+str(a['selected_width'])+' 路。W1 延续原进程；F1、F2 保留退出 134 的旧运行，在独立目录按种子 0 重新首训。S1 于原始第 2495 轮连续 50 次 NaN 后退出 1，未重训。新正式训练不接入诊断 MPS 服务。','',
+                '现场选择 '+str(a['selected_width'])+' 路。W1 延续原进程；F1、F2 保留退出 134 的旧运行，在独立目录按种子 0 重新首训。S1 首次运行于第 2495 轮连续 50 次 NaN 后退出 1。独立重训状态见 S1 条目。新正式训练不接入诊断 MPS 服务。','',
                 '|对照并发数|固定工作包合计秒|W1 实际事件|','|---:|---:|---:|']
         for row in tabdata:lines.append(f"|{row['jobs']}|{row['total_matched_s']:.2f}|{row['W1_actual_events']}|")
         lines+=['','各档位执行相同数量的候选更新，并同时要求在训 W1 达到相同的最低进度。W1 实际推进量仍有差别。[对照明细](parallel/expansion-20261212/isolated-replay/widths.tsv) · [W1 进度补偿估算](parallel/expansion-20261212/isolated-replay/resident-credit.tsv) · [完整时间线](parallel/expansion-20261212/)。']
@@ -71,6 +73,11 @@ def render():
         z=progress[k]
         lines.append(f"### {k}　{JOBS[k][1]}")
         lines.append('')
+        if k=='S1' and (OUT/'parallel/s1-20261212/restart.json').is_file():
+            retry=read(OUT/'parallel/s1-20261212/restart.json')
+            lines.append('首训已保留。[S1 梯度对照与独立环境](parallel/s1-20261212/README.md)使用官方 MuJoCo / MJX 3.10.0。最近一次[重训调度记录](parallel/s1-20261212/restart.json)为 `'+retry['stage']+'`。等待、预检与正式训练分别记录。')
+            if retry['stage']=='waiting_for_release':
+                lines.append('当时尚未重启正式训练。等待本轮六项及其评估释放整卡，再执行 GPU 复核。')
         if m.get('restart_of'):
             lines.append(f"当前训练从随机初始化独立开始，编号 {m['run_id']}。原运行 {m['restart_of']} 保存在[历史记录](parallel/expansion-20261212/old-attempts/{k}/{m['restart_of']}/)，二者分别计数。")
         if z:
@@ -80,7 +87,7 @@ def render():
                 require_row=next(t for t in reversed(tests) if int(t['epoch'])==z['last_test_epoch'])
                 test_max=float(require_row['Test/Max_deg'])
                 lines.append(f"已完成 {z['test_count']} 次训练中测试。最近一次为第 {z['last_test_epoch']} 轮，最差关节均值 {test_max:.4f}°。历史最低为第 {z['best_logged_test_epoch']} 轮的 {z['best_logged_max_deg']:.4f}°。[测试记录](r2/{k}/tests.tsv)。")
-            if m.get('nan_abort') and k=='S1':
+            if m.get('nan_abort') and k=='S1' and not m.get('restart_of'):
                 lines.append('最后一条有限训练损失在第 2445 轮。第 2446 至 2495 轮出现连续 50 次 NaN，作者程序退出 1。中间权重未当作完成结果。')
             if (OUT/'r2'/k/'training.png').is_file():lines+=['',f'![训练与验证曲线](r2/{k}/training.png)']
         if k in passed:
