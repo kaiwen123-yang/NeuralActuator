@@ -15,7 +15,7 @@ class Route(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
         self.tmp=Path(tmp.name)
         self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
-        for name in ('state/jobs','reports/r0','runs','area'):(self.tmp/name).mkdir(parents=True)
+        for name in ('state/jobs','reports/r0','runs','area/events'):(self.tmp/name).mkdir(parents=True)
         self.state=self.tmp/'state';self.public=self.tmp/'reports'
         self.cfg=read(KIT/'reports/server96/r0/jobs.json')
         write(self.public/'r0/jobs.json',self.cfg)
