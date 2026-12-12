@@ -18,6 +18,7 @@ from common import JOBS, PARENTS, PUBLIC, ROOT, SRC, STATE, now, read, sha, sour
 
 # Batch, seed, curriculum boundaries and actual window lengths at the fixed commit.
 SPECS = {
+    'U1': (16, 0, [2000, 5000], [128, 256, 320]),
     'W2': (16, 0, [2000, 5000], [128, 256, 320]),
     'W3': (16, 0, [2000, 5000], [320, 320, 320]),
     'P1': (16, 2, [], [128]),
@@ -30,10 +31,22 @@ SPECS = {
 }
 
 
+def seed_for(code, cfg):
+    # The fixed U1 script passes --seed 0. An added YAML seed would override it.
+    if code == 'U1':
+        assert 'seed' not in cfg
+        return SPECS[code][1]
+    return cfg['seed']
+
+
 def schedule(code, cfg):
     boundaries = cfg.get('curriculum_epochs', [])
     lengths = cfg.get('curriculum_steps', []) + [cfg['rollout_steps']]
-    assert (cfg['batch_size'], cfg['seed'], boundaries, lengths) == SPECS[code]
+    assert (cfg['batch_size'], seed_for(code, cfg), boundaries, lengths) == SPECS[code]
+    if code == 'U1':
+        assert not cfg.get('resume_from') and cfg['epochs'] == 100000
+        assert cfg['val_interval'] == 10 and cfg['eval_interval'] == 100
+        assert cfg['skip_nonfinite_updates'] and cfg['normalize_features'] and not cfg.get('eval_ema_params')
     if code == 'P1':
         assert not cfg.get('resume_from') and cfg['epochs'] == 9000
         assert cfg['val_interval'] == 10 and cfg['eval_interval'] == 50 and cfg['eval_ema_params']
@@ -76,7 +89,7 @@ def inputs(code, dest):
     source_ok()
     item = read(PUBLIC/'r0/jobs.json')[code]
     job = JOBS[code][0]
-    suffix = {'W': '', 'P': '_franka', 'O': '_so101', 'X': '_so101'}[code[0]]
+    suffix = {'W': '', 'U': '', 'P': '_franka', 'O': '_so101', 'X': '_so101'}[code[0]]
     module = 'train_actuator_diffsim' + suffix
     config = Path('configs', job+'.yaml')
     script = Path('scripts', 'train_'+job+'.sh')
@@ -86,11 +99,16 @@ def inputs(code, dest):
     cfg = yaml.safe_load(config.read_text())
     assert sha(cfg['mjcf_path']) == item['dynamics_sha256']
     stages = schedule(code, cfg)
-    assert cfg['ema_decay'] > 0 and cfg['seed'] == item['seed']
-    assert '--seed' not in script.read_text()
-    if code == 'P1':
-        assert 'outputs/franka_lift_hold_params.pkl' in script.read_text()
-        assert not list((dest/'outputs').glob('*.pkl')), 'P1 diagnostic must start without checkpoints'
+    seed = seed_for(code, cfg)
+    assert cfg['ema_decay'] > 0 and seed == item['seed']
+    command = script.read_text()
+    if code == 'U1':
+        assert command.count('--seed') == 1 and '--seed 0' in command
+    else:
+        assert '--seed' not in command
+    if code in ('P1', 'U1'):
+        assert 'outputs/'+job+'_params.pkl' in command
+        assert not list((dest/'outputs').glob('*.pkl')), code+' diagnostic must start without checkpoints'
     assert bool(cfg.get('skip_nonfinite_updates')) == (code[0] != 'P')
     parent_hash = None
     if item['parent']:
@@ -105,7 +123,7 @@ def inputs(code, dest):
         parent_hash = m['checkpoint_sha256']
     else:
         assert not cfg.get('resume_from')
-    return module, config, cfg, stages, dict(job=job, code=code, seed=cfg['seed'],
+    return module, config, cfg, stages, dict(job=job, code=code, seed=seed,
         config_sha256=item['config_sha256'], parent_checkpoint_sha256=parent_hash)
 
 
@@ -142,8 +160,8 @@ def probe(code):
         def __init__(self, it, *args, **kwargs):
             assert len(it) == cfg['epochs'] and kwargs['desc'] == 'Training'
             txt = next((dest/'diagnostic-logs').glob('run_*/log.txt')).read_text(errors='replace')
-            assert 'Random seed: '+str(cfg['seed']) in txt
-            if code == 'P1':
+            assert 'Random seed: '+str(identity['seed']) in txt
+            if code in ('P1', 'U1'):
                 assert 'Loading pretrained params from' not in txt and 'Successfully loaded checkpoint' not in txt
             if cfg.get('resume_from'):
                 from relay_policy import check_load_text
@@ -255,9 +273,10 @@ def probe(code):
     log('gpu', gpu=device.device_kind, **identity)
     trainer.tqdm, trainer.jax, trainer.SummaryWriter = Windows, JaxProxy(), writer
     (dest/'diagnostic-outputs').mkdir()
-    # Use the seed selected by the frozen YAML, as in the upstream scripts.
-    sys.argv = [trainer.__file__, '--train_config', str(config), '--log_dir', 'diagnostic-logs',
-                '--model_out', 'diagnostic-outputs/params.pkl']
+    sys.argv = [trainer.__file__, '--train_config', str(config)]
+    if code == 'U1':
+        sys.argv.extend(['--seed', str(identity['seed'])])
+    sys.argv.extend(['--log_dir', 'diagnostic-logs', '--model_out', 'diagnostic-outputs/params.pkl'])
     try:
         trainer.main()
     except Finished:
