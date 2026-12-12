@@ -1,0 +1,39 @@
+{
+  "serialized_bytes": {
+    "MotorPosCmd": 12,
+    "MotorPosTraj": 24,
+    "FingerMeasure": 6,
+    "MotorMonitor": 144,
+    "MotorMonitorNoLength": 176
+  },
+  "messages": {
+    "FingerMeasure.msg": "a5ab83a62c1185ee07d603e4e791548e3ba67968a686fe3a5cf34fffdeb6dc6b",
+    "MotorMonitor.msg": "bf31ffd8d6cca553f055da745b03b5025630c82cedea317c6db72aa54233821b",
+    "MotorMonitorNoLength.msg": "6fd38816afbeee583edaa9b7f87979152fa4b68964bd9b7cb9585f2cc18ca08a",
+    "MotorPosCmd.msg": "c28132c3c6665c0d07378a13867d17a840b20d3fbc04903c30e92871b4ff33ef",
+    "MotorPosTraj.msg": "513a52e7557df22efaf69e6885c328c393c3e7f9d87117ddd5d2778e99fdc4e4"
+  },
+  "fixtures_OMX_rows": 7248,
+  "source_records": "9 OMX weight test CSVs, including final row; synthetic ROS timestamp from relative time",
+  "wire_type": "ROS1_NOETIC offline only",
+  "ros_master": false,
+  "bus_opened": false,
+  "sent_commands": 0,
+  "python": "3.10.12",
+  "packages": {
+    "dynamixel-sdk": "4.1.0",
+    "rosbags": "0.10.11",
+    "numpy": "2.2.6",
+    "pyserial": "3.5"
+  },
+  "wheel_sha256": {
+    "dynamixel_sdk-4.1.0-py3-none-any.whl": "4cb91491edcb5c0b9d7eda34935c26ae6a37c1fe766cc6c4b58bc6583fb941f2",
+    "lz4-4.4.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "2a2b7504d2dffed3fd19d4085fe1cc30cf221263fd01030819bdd8d2bb101cf1",
+    "numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915",
+    "pyserial-3.5-py2.py3-none-any.whl": "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0",
+    "rosbags-0.10.11-py3-none-any.whl": "6390c6d3c34471c37458d8cad16003c43371719610cb6a23513b8a1fe8b2c3d1",
+    "ruamel_yaml-0.19.1-py3-none-any.whl": "27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93",
+    "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "4b6d83057e713ff235a12e73916b6d356e3084fd3d14ced499d84240f3eecee0"
+  }
+}

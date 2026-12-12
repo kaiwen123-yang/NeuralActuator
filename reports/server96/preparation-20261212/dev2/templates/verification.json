@@ -1,0 +1,27 @@
+{
+  "OMX": {
+    "groups": {
+      "lift_hold/position": 40,
+      "lift_hold/position_frozen_force": 40,
+      "pick_place/position": 40,
+      "pick_place/position_frozen_force": 40
+    },
+    "performed": 0,
+    "results": 0
+  },
+  "PIPER_H_PC": {
+    "groups": {
+      "lift_hold/position": 40,
+      "lift_hold/position_frozen_force": 40,
+      "pick_place/position": 40,
+      "pick_place/position_frozen_force": 40
+    },
+    "performed": 0,
+    "results": 0
+  },
+  "collection": {
+    "published_groups": 35,
+    "additional_checklist_rows": 7,
+    "executed": 0
+  }
+}

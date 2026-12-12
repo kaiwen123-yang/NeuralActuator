@@ -1,0 +1,189 @@
+{
+  "session": null,
+  "boot": null,
+  "episode": null,
+  "segment": null,
+  "t_ns": null,
+  "valid": false,
+  "cmd_source": null,
+  "tx_id": null,
+  "grip_tx_id": null,
+  "tx_ns": [
+    null,
+    null
+  ],
+  "grip_tx_ns": [
+    null,
+    null
+  ],
+  "wire_verified": false,
+  "rx_first_ns": null,
+  "rx_last_ns": null,
+  "fault_free_verified": false,
+  "source_ns": {
+    "q_rad": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "width_m": [
+      null
+    ],
+    "goal_rad": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "goal_width_m": [
+      null
+    ],
+    "velocity_rad_s": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "current_A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "voltage_V": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "motor_C": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "driver_C": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "drive_status": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "arm_status": [
+      null
+    ],
+    "fault_word": [
+      null
+    ],
+    "gripper_status": [
+      null
+    ]
+  },
+  "q_rad": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "width_m": [
+    null
+  ],
+  "goal_rad": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "goal_width_m": [
+    null
+  ],
+  "velocity_rad_s": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "current_A": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "voltage_V": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "motor_C": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "driver_C": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "drive_status": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "arm_status": [
+    null
+  ],
+  "fault_word": [
+    null
+  ],
+  "gripper_status": [
+    null
+  ],
+  "force_N": null,
+  "force_source": null,
+  "force_t_ns": null,
+  "reference_id": null,
+  "reference_valid": false,
+  "support_verified": false
+}

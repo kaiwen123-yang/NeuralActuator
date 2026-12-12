@@ -1,0 +1,60 @@
+{
+  "sdk": "d90e234ba8e408cfa964b38aa9120b3131fc9f85",
+  "ros2": "286633e0d2edb038ee3a1047d9feb7f614a1c076",
+  "urdf": "680fa925cd00db7e2628563d2edc5540963045de",
+  "hashes": {
+    "arm": "e4a25bf410c2ec9529abeeb11df7e2e95fccf6e52d3224bf318c6c5763a409a8",
+    "gripper": "b8b6a18a99d0991c78164a6c587a59c22012354828107e1af1bdc42d684429ec",
+    "manual": "907b17869c38695dcc97d7c83aa3d5d75e58a32ab160fbcb18389c5219eece49",
+    "manual_text": "6660854e3ad4b5ad1059915d17f76e9fa836c2290140cb3ec53c6495a7289baa",
+    "protocol": "5022630d8f16f4bf5a67e96f76e23263806cb011076d15c1600270c8f51065da",
+    "firmware_ref": "66a410a58d3289100adfa594cce7b8e50bb004052404812c8277c642d9e94f77",
+    "parser": "b1262c12c15aeb8d2e43cfb4685fc57403a22472bfe846a422fba29628521df0",
+    "gripper_parser": "34ff0be7ae0e315b4163331d32a608be8979db0576cdb0db86d6a3b6f84885a1",
+    "ros_node": "8721f8fcfc2e23cd2df8f2fd42894d054f9504ab81b87fad5510786a34286566"
+  },
+  "archive_date": "2026-11-22",
+  "historical_model": "piper_h",
+  "historical_profile": "v189",
+  "historical_software": "S-V1.9-1",
+  "camera": {
+    "parent": "flange_link",
+    "frame": "wrist_camera_color_optical_frame",
+    "views": 9,
+    "size": [
+      640,
+      480
+    ],
+    "valid_rigid_matrix": true
+  },
+  "total_kg": 4.71655408133,
+  "base_and_arm_kg": 4.176554081329999,
+  "T_base_flange_urdf_zero": [
+    [
+      0.08715575,
+      -8e-08,
+      0.9961947,
+      0.06638832
+    ],
+    [
+      3e-08,
+      1.0,
+      7e-08,
+      0.0
+    ],
+    [
+      -0.9961947,
+      2e-08,
+      0.08715575,
+      0.21416397
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tcp_verified": false,
+  "as_mounted_inertia_verified": false
+}

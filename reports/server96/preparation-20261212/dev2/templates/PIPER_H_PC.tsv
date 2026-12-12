@@ -1,0 +1,161 @@
+trial_id	platform	task	policy	slot	planned_g	bc_history	na_context	action_dim	measured_g	object_id	center_of_mass	contact_height_mm	device_config	tool_config	session	boot_id	clock_map	run_order	prep_pose	command_log	feedback_log	expert_manifest	bc_train_loads_g	pretrain_loads_g	actuator_sha256	normalizer_sha256	frozen_before_sha256	frozen_after_sha256	policy_sha256	policy_seed	config_sha256	actual_action_spec	action_ts_index	prediction_log	force_reference	reference_calibration	force_frame	success_rule_id	hold_time_s	drop_zone_id	start_ns	end_ns	release_ns	success	failure_type	protection_code	protection_ts_ns	intervention	video_id	video_sync	raw_manifest_sha256	inclusion_decision	exclusion_reason	review_id	notes	state
+PIPER_H_PC-LA-01	PIPER_H_PC	lift_hold	position	1		8		7																																																unassigned
+PIPER_H_PC-LA-02	PIPER_H_PC	lift_hold	position	2		8		7																																																unassigned
+PIPER_H_PC-LA-03	PIPER_H_PC	lift_hold	position	3		8		7																																																unassigned
+PIPER_H_PC-LA-04	PIPER_H_PC	lift_hold	position	4		8		7																																																unassigned
+PIPER_H_PC-LA-05	PIPER_H_PC	lift_hold	position	5		8		7																																																unassigned
+PIPER_H_PC-LA-06	PIPER_H_PC	lift_hold	position	6		8		7																																																unassigned
+PIPER_H_PC-LA-07	PIPER_H_PC	lift_hold	position	7		8		7																																																unassigned
+PIPER_H_PC-LA-08	PIPER_H_PC	lift_hold	position	8		8		7																																																unassigned
+PIPER_H_PC-LA-09	PIPER_H_PC	lift_hold	position	9		8		7																																																unassigned
+PIPER_H_PC-LA-10	PIPER_H_PC	lift_hold	position	10		8		7																																																unassigned
+PIPER_H_PC-LA-11	PIPER_H_PC	lift_hold	position	11		8		7																																																unassigned
+PIPER_H_PC-LA-12	PIPER_H_PC	lift_hold	position	12		8		7																																																unassigned
+PIPER_H_PC-LA-13	PIPER_H_PC	lift_hold	position	13		8		7																																																unassigned
+PIPER_H_PC-LA-14	PIPER_H_PC	lift_hold	position	14		8		7																																																unassigned
+PIPER_H_PC-LA-15	PIPER_H_PC	lift_hold	position	15		8		7																																																unassigned
+PIPER_H_PC-LA-16	PIPER_H_PC	lift_hold	position	16		8		7																																																unassigned
+PIPER_H_PC-LA-17	PIPER_H_PC	lift_hold	position	17		8		7																																																unassigned
+PIPER_H_PC-LA-18	PIPER_H_PC	lift_hold	position	18		8		7																																																unassigned
+PIPER_H_PC-LA-19	PIPER_H_PC	lift_hold	position	19		8		7																																																unassigned
+PIPER_H_PC-LA-20	PIPER_H_PC	lift_hold	position	20		8		7																																																unassigned
+PIPER_H_PC-LA-21	PIPER_H_PC	lift_hold	position	21		8		7																																																unassigned
+PIPER_H_PC-LA-22	PIPER_H_PC	lift_hold	position	22		8		7																																																unassigned
+PIPER_H_PC-LA-23	PIPER_H_PC	lift_hold	position	23		8		7																																																unassigned
+PIPER_H_PC-LA-24	PIPER_H_PC	lift_hold	position	24		8		7																																																unassigned
+PIPER_H_PC-LA-25	PIPER_H_PC	lift_hold	position	25		8		7																																																unassigned
+PIPER_H_PC-LA-26	PIPER_H_PC	lift_hold	position	26		8		7																																																unassigned
+PIPER_H_PC-LA-27	PIPER_H_PC	lift_hold	position	27		8		7																																																unassigned
+PIPER_H_PC-LA-28	PIPER_H_PC	lift_hold	position	28		8		7																																																unassigned
+PIPER_H_PC-LA-29	PIPER_H_PC	lift_hold	position	29		8		7																																																unassigned
+PIPER_H_PC-LA-30	PIPER_H_PC	lift_hold	position	30		8		7																																																unassigned
+PIPER_H_PC-LA-31	PIPER_H_PC	lift_hold	position	31		8		7																																																unassigned
+PIPER_H_PC-LA-32	PIPER_H_PC	lift_hold	position	32		8		7																																																unassigned
+PIPER_H_PC-LA-33	PIPER_H_PC	lift_hold	position	33		8		7																																																unassigned
+PIPER_H_PC-LA-34	PIPER_H_PC	lift_hold	position	34		8		7																																																unassigned
+PIPER_H_PC-LA-35	PIPER_H_PC	lift_hold	position	35		8		7																																																unassigned
+PIPER_H_PC-LA-36	PIPER_H_PC	lift_hold	position	36		8		7																																																unassigned
+PIPER_H_PC-LA-37	PIPER_H_PC	lift_hold	position	37		8		7																																																unassigned
+PIPER_H_PC-LA-38	PIPER_H_PC	lift_hold	position	38		8		7																																																unassigned
+PIPER_H_PC-LA-39	PIPER_H_PC	lift_hold	position	39		8		7																																																unassigned
+PIPER_H_PC-LA-40	PIPER_H_PC	lift_hold	position	40		8		7																																																unassigned
+PIPER_H_PC-LB-01	PIPER_H_PC	lift_hold	position_frozen_force	1		8	9	7																																																unassigned
+PIPER_H_PC-LB-02	PIPER_H_PC	lift_hold	position_frozen_force	2		8	9	7																																																unassigned
+PIPER_H_PC-LB-03	PIPER_H_PC	lift_hold	position_frozen_force	3		8	9	7																																																unassigned
+PIPER_H_PC-LB-04	PIPER_H_PC	lift_hold	position_frozen_force	4		8	9	7																																																unassigned
+PIPER_H_PC-LB-05	PIPER_H_PC	lift_hold	position_frozen_force	5		8	9	7																																																unassigned
+PIPER_H_PC-LB-06	PIPER_H_PC	lift_hold	position_frozen_force	6		8	9	7																																																unassigned
+PIPER_H_PC-LB-07	PIPER_H_PC	lift_hold	position_frozen_force	7		8	9	7																																																unassigned
+PIPER_H_PC-LB-08	PIPER_H_PC	lift_hold	position_frozen_force	8		8	9	7																																																unassigned
+PIPER_H_PC-LB-09	PIPER_H_PC	lift_hold	position_frozen_force	9		8	9	7																																																unassigned
+PIPER_H_PC-LB-10	PIPER_H_PC	lift_hold	position_frozen_force	10		8	9	7																																																unassigned
+PIPER_H_PC-LB-11	PIPER_H_PC	lift_hold	position_frozen_force	11		8	9	7																																																unassigned
+PIPER_H_PC-LB-12	PIPER_H_PC	lift_hold	position_frozen_force	12		8	9	7																																																unassigned
+PIPER_H_PC-LB-13	PIPER_H_PC	lift_hold	position_frozen_force	13		8	9	7																																																unassigned
+PIPER_H_PC-LB-14	PIPER_H_PC	lift_hold	position_frozen_force	14		8	9	7																																																unassigned
+PIPER_H_PC-LB-15	PIPER_H_PC	lift_hold	position_frozen_force	15		8	9	7																																																unassigned
+PIPER_H_PC-LB-16	PIPER_H_PC	lift_hold	position_frozen_force	16		8	9	7																																																unassigned
+PIPER_H_PC-LB-17	PIPER_H_PC	lift_hold	position_frozen_force	17		8	9	7																																																unassigned
+PIPER_H_PC-LB-18	PIPER_H_PC	lift_hold	position_frozen_force	18		8	9	7																																																unassigned
+PIPER_H_PC-LB-19	PIPER_H_PC	lift_hold	position_frozen_force	19		8	9	7																																																unassigned
+PIPER_H_PC-LB-20	PIPER_H_PC	lift_hold	position_frozen_force	20		8	9	7																																																unassigned
+PIPER_H_PC-LB-21	PIPER_H_PC	lift_hold	position_frozen_force	21		8	9	7																																																unassigned
+PIPER_H_PC-LB-22	PIPER_H_PC	lift_hold	position_frozen_force	22		8	9	7																																																unassigned
+PIPER_H_PC-LB-23	PIPER_H_PC	lift_hold	position_frozen_force	23		8	9	7																																																unassigned
+PIPER_H_PC-LB-24	PIPER_H_PC	lift_hold	position_frozen_force	24		8	9	7																																																unassigned
+PIPER_H_PC-LB-25	PIPER_H_PC	lift_hold	position_frozen_force	25		8	9	7																																																unassigned
+PIPER_H_PC-LB-26	PIPER_H_PC	lift_hold	position_frozen_force	26		8	9	7																																																unassigned
+PIPER_H_PC-LB-27	PIPER_H_PC	lift_hold	position_frozen_force	27		8	9	7																																																unassigned
+PIPER_H_PC-LB-28	PIPER_H_PC	lift_hold	position_frozen_force	28		8	9	7																																																unassigned
+PIPER_H_PC-LB-29	PIPER_H_PC	lift_hold	position_frozen_force	29		8	9	7																																																unassigned
+PIPER_H_PC-LB-30	PIPER_H_PC	lift_hold	position_frozen_force	30		8	9	7																																																unassigned
+PIPER_H_PC-LB-31	PIPER_H_PC	lift_hold	position_frozen_force	31		8	9	7																																																unassigned
+PIPER_H_PC-LB-32	PIPER_H_PC	lift_hold	position_frozen_force	32		8	9	7																																																unassigned
+PIPER_H_PC-LB-33	PIPER_H_PC	lift_hold	position_frozen_force	33		8	9	7																																																unassigned
+PIPER_H_PC-LB-34	PIPER_H_PC	lift_hold	position_frozen_force	34		8	9	7																																																unassigned
+PIPER_H_PC-LB-35	PIPER_H_PC	lift_hold	position_frozen_force	35		8	9	7																																																unassigned
+PIPER_H_PC-LB-36	PIPER_H_PC	lift_hold	position_frozen_force	36		8	9	7																																																unassigned
+PIPER_H_PC-LB-37	PIPER_H_PC	lift_hold	position_frozen_force	37		8	9	7																																																unassigned
+PIPER_H_PC-LB-38	PIPER_H_PC	lift_hold	position_frozen_force	38		8	9	7																																																unassigned
+PIPER_H_PC-LB-39	PIPER_H_PC	lift_hold	position_frozen_force	39		8	9	7																																																unassigned
+PIPER_H_PC-LB-40	PIPER_H_PC	lift_hold	position_frozen_force	40		8	9	7																																																unassigned
+PIPER_H_PC-PA-01	PIPER_H_PC	pick_place	position	1		8		7																																																unassigned
+PIPER_H_PC-PA-02	PIPER_H_PC	pick_place	position	2		8		7																																																unassigned
+PIPER_H_PC-PA-03	PIPER_H_PC	pick_place	position	3		8		7																																																unassigned
+PIPER_H_PC-PA-04	PIPER_H_PC	pick_place	position	4		8		7																																																unassigned
+PIPER_H_PC-PA-05	PIPER_H_PC	pick_place	position	5		8		7																																																unassigned
+PIPER_H_PC-PA-06	PIPER_H_PC	pick_place	position	6		8		7																																																unassigned
+PIPER_H_PC-PA-07	PIPER_H_PC	pick_place	position	7		8		7																																																unassigned
+PIPER_H_PC-PA-08	PIPER_H_PC	pick_place	position	8		8		7																																																unassigned
+PIPER_H_PC-PA-09	PIPER_H_PC	pick_place	position	9		8		7																																																unassigned
+PIPER_H_PC-PA-10	PIPER_H_PC	pick_place	position	10		8		7																																																unassigned
+PIPER_H_PC-PA-11	PIPER_H_PC	pick_place	position	11		8		7																																																unassigned
+PIPER_H_PC-PA-12	PIPER_H_PC	pick_place	position	12		8		7																																																unassigned
+PIPER_H_PC-PA-13	PIPER_H_PC	pick_place	position	13		8		7																																																unassigned
+PIPER_H_PC-PA-14	PIPER_H_PC	pick_place	position	14		8		7																																																unassigned
+PIPER_H_PC-PA-15	PIPER_H_PC	pick_place	position	15		8		7																																																unassigned
+PIPER_H_PC-PA-16	PIPER_H_PC	pick_place	position	16		8		7																																																unassigned
+PIPER_H_PC-PA-17	PIPER_H_PC	pick_place	position	17		8		7																																																unassigned
+PIPER_H_PC-PA-18	PIPER_H_PC	pick_place	position	18		8		7																																																unassigned
+PIPER_H_PC-PA-19	PIPER_H_PC	pick_place	position	19		8		7																																																unassigned
+PIPER_H_PC-PA-20	PIPER_H_PC	pick_place	position	20		8		7																																																unassigned
+PIPER_H_PC-PA-21	PIPER_H_PC	pick_place	position	21		8		7																																																unassigned
+PIPER_H_PC-PA-22	PIPER_H_PC	pick_place	position	22		8		7																																																unassigned
+PIPER_H_PC-PA-23	PIPER_H_PC	pick_place	position	23		8		7																																																unassigned
+PIPER_H_PC-PA-24	PIPER_H_PC	pick_place	position	24		8		7																																																unassigned
+PIPER_H_PC-PA-25	PIPER_H_PC	pick_place	position	25		8		7																																																unassigned
+PIPER_H_PC-PA-26	PIPER_H_PC	pick_place	position	26		8		7																																																unassigned
+PIPER_H_PC-PA-27	PIPER_H_PC	pick_place	position	27		8		7																																																unassigned
+PIPER_H_PC-PA-28	PIPER_H_PC	pick_place	position	28		8		7																																																unassigned
+PIPER_H_PC-PA-29	PIPER_H_PC	pick_place	position	29		8		7																																																unassigned
+PIPER_H_PC-PA-30	PIPER_H_PC	pick_place	position	30		8		7																																																unassigned
+PIPER_H_PC-PA-31	PIPER_H_PC	pick_place	position	31		8		7																																																unassigned
+PIPER_H_PC-PA-32	PIPER_H_PC	pick_place	position	32		8		7																																																unassigned
+PIPER_H_PC-PA-33	PIPER_H_PC	pick_place	position	33		8		7																																																unassigned
+PIPER_H_PC-PA-34	PIPER_H_PC	pick_place	position	34		8		7																																																unassigned
+PIPER_H_PC-PA-35	PIPER_H_PC	pick_place	position	35		8		7																																																unassigned
+PIPER_H_PC-PA-36	PIPER_H_PC	pick_place	position	36		8		7																																																unassigned
+PIPER_H_PC-PA-37	PIPER_H_PC	pick_place	position	37		8		7																																																unassigned
+PIPER_H_PC-PA-38	PIPER_H_PC	pick_place	position	38		8		7																																																unassigned
+PIPER_H_PC-PA-39	PIPER_H_PC	pick_place	position	39		8		7																																																unassigned
+PIPER_H_PC-PA-40	PIPER_H_PC	pick_place	position	40		8		7																																																unassigned
+PIPER_H_PC-PB-01	PIPER_H_PC	pick_place	position_frozen_force	1		8	9	7																																																unassigned
+PIPER_H_PC-PB-02	PIPER_H_PC	pick_place	position_frozen_force	2		8	9	7																																																unassigned
+PIPER_H_PC-PB-03	PIPER_H_PC	pick_place	position_frozen_force	3		8	9	7																																																unassigned
+PIPER_H_PC-PB-04	PIPER_H_PC	pick_place	position_frozen_force	4		8	9	7																																																unassigned
+PIPER_H_PC-PB-05	PIPER_H_PC	pick_place	position_frozen_force	5		8	9	7																																																unassigned
+PIPER_H_PC-PB-06	PIPER_H_PC	pick_place	position_frozen_force	6		8	9	7																																																unassigned
+PIPER_H_PC-PB-07	PIPER_H_PC	pick_place	position_frozen_force	7		8	9	7																																																unassigned
+PIPER_H_PC-PB-08	PIPER_H_PC	pick_place	position_frozen_force	8		8	9	7																																																unassigned
+PIPER_H_PC-PB-09	PIPER_H_PC	pick_place	position_frozen_force	9		8	9	7																																																unassigned
+PIPER_H_PC-PB-10	PIPER_H_PC	pick_place	position_frozen_force	10		8	9	7																																																unassigned
+PIPER_H_PC-PB-11	PIPER_H_PC	pick_place	position_frozen_force	11		8	9	7																																																unassigned
+PIPER_H_PC-PB-12	PIPER_H_PC	pick_place	position_frozen_force	12		8	9	7																																																unassigned
+PIPER_H_PC-PB-13	PIPER_H_PC	pick_place	position_frozen_force	13		8	9	7																																																unassigned
+PIPER_H_PC-PB-14	PIPER_H_PC	pick_place	position_frozen_force	14		8	9	7																																																unassigned
+PIPER_H_PC-PB-15	PIPER_H_PC	pick_place	position_frozen_force	15		8	9	7																																																unassigned
+PIPER_H_PC-PB-16	PIPER_H_PC	pick_place	position_frozen_force	16		8	9	7																																																unassigned
+PIPER_H_PC-PB-17	PIPER_H_PC	pick_place	position_frozen_force	17		8	9	7																																																unassigned
+PIPER_H_PC-PB-18	PIPER_H_PC	pick_place	position_frozen_force	18		8	9	7																																																unassigned
+PIPER_H_PC-PB-19	PIPER_H_PC	pick_place	position_frozen_force	19		8	9	7																																																unassigned
+PIPER_H_PC-PB-20	PIPER_H_PC	pick_place	position_frozen_force	20		8	9	7																																																unassigned
+PIPER_H_PC-PB-21	PIPER_H_PC	pick_place	position_frozen_force	21		8	9	7																																																unassigned
+PIPER_H_PC-PB-22	PIPER_H_PC	pick_place	position_frozen_force	22		8	9	7																																																unassigned
+PIPER_H_PC-PB-23	PIPER_H_PC	pick_place	position_frozen_force	23		8	9	7																																																unassigned
+PIPER_H_PC-PB-24	PIPER_H_PC	pick_place	position_frozen_force	24		8	9	7																																																unassigned
+PIPER_H_PC-PB-25	PIPER_H_PC	pick_place	position_frozen_force	25		8	9	7																																																unassigned
+PIPER_H_PC-PB-26	PIPER_H_PC	pick_place	position_frozen_force	26		8	9	7																																																unassigned
+PIPER_H_PC-PB-27	PIPER_H_PC	pick_place	position_frozen_force	27		8	9	7																																																unassigned
+PIPER_H_PC-PB-28	PIPER_H_PC	pick_place	position_frozen_force	28		8	9	7																																																unassigned
+PIPER_H_PC-PB-29	PIPER_H_PC	pick_place	position_frozen_force	29		8	9	7																																																unassigned
+PIPER_H_PC-PB-30	PIPER_H_PC	pick_place	position_frozen_force	30		8	9	7																																																unassigned
+PIPER_H_PC-PB-31	PIPER_H_PC	pick_place	position_frozen_force	31		8	9	7																																																unassigned
+PIPER_H_PC-PB-32	PIPER_H_PC	pick_place	position_frozen_force	32		8	9	7																																																unassigned
+PIPER_H_PC-PB-33	PIPER_H_PC	pick_place	position_frozen_force	33		8	9	7																																																unassigned
+PIPER_H_PC-PB-34	PIPER_H_PC	pick_place	position_frozen_force	34		8	9	7																																																unassigned
+PIPER_H_PC-PB-35	PIPER_H_PC	pick_place	position_frozen_force	35		8	9	7																																																unassigned
+PIPER_H_PC-PB-36	PIPER_H_PC	pick_place	position_frozen_force	36		8	9	7																																																unassigned
+PIPER_H_PC-PB-37	PIPER_H_PC	pick_place	position_frozen_force	37		8	9	7																																																unassigned
+PIPER_H_PC-PB-38	PIPER_H_PC	pick_place	position_frozen_force	38		8	9	7																																																unassigned
+PIPER_H_PC-PB-39	PIPER_H_PC	pick_place	position_frozen_force	39		8	9	7																																																unassigned
+PIPER_H_PC-PB-40	PIPER_H_PC	pick_place	position_frozen_force	40		8	9	7																																																unassigned

@@ -1,0 +1,7 @@
+kind	fx_mN	fy_mN	fz_mN	Fx_recorded_N	Fy_recorded_N	Fz_recorded_N
+synthetic	-1000	0	0	-0.0	1.0	-0.0
+synthetic	1000	0	0	-0.0	-1.0	-0.0
+synthetic	0	-1000	0	1.0	-0.0	-0.0
+synthetic	0	1000	0	-1.0	-0.0	-0.0
+synthetic	0	0	-1000	-0.0	-0.0	1.0
+synthetic	0	0	1000	-0.0	-0.0	-1.0

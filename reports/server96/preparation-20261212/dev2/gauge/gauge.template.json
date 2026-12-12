@@ -1,0 +1,15 @@
+{
+  "task": null,
+  "unit": null,
+  "sign": null,
+  "axis": null,
+  "source": null,
+  "tare_N": null,
+  "max_age_ns": null,
+  "mount_sha256": null,
+  "instrument_sha256": null,
+  "trajectory_sha256": null,
+  "clock_map_sha256": null,
+  "calibration_sha256": null,
+  "raw_sha256": null
+}

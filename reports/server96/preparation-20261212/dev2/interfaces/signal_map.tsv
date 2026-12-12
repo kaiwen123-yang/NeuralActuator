@@ -1,0 +1,13 @@
+omx_index	source_signal	piper_candidate	canonical_unit	nominal_ids	streams	archived_median_hz	open_check	site_confirmed
+00-04	goal_pos[5]	goal_rad[6]	rad	0x155,0x156,0x157	0	NA	verify six actually submitted targets; no H jaw angle equivalent	False
+05-08	pos[4]	q_rad[6]	rad	0x2a5,0x2a6,0x2a7	69	200.081	joint order, sign and mechanical zero	False
+09	aperture	width_m[1]	m	0x2a8	23	200.076	total width versus single-finger coordinate, offset and mode	False
+10-14	current[5]	current_A[6]	A	0x251,0x252,0x253,0x254,0x255,0x256	138	100.013	signedness and scale; no jaw motor current substitution	False
+15-19	velocity[5]	velocity_rad_s[6]	rad/s	0x251,0x252,0x253,0x254,0x255,0x256	138	100.013	motor vs output shaft, drive ratio and sign	False
+20-24	volts[5]	voltage_V[6]	V	0x261,0x262,0x263,0x264,0x265,0x266	138	20.0	verify voltage scale and sample age	False
+25-29	temp[5]	motor_C[6]	degC	0x261,0x262,0x263,0x264,0x265,0x266	138	20.0	driver and coil temperature stay separate	False
+30	goal_aperture	goal_width_m[1]	m	0x159	0	NA	actual command timing and width mode	False
+31-34	goal_pos[:4]-pos[:4]	goal_rad-q_rad	rad	NA	0	NA	aligned six-joint data only	False
+35	goal_aperture-aperture	goal_width_m-width_m	m	NA	0	NA	require calibrated widths	False
+extra	status	arm_status, drive_status, gripper_status, fault_word	codes	0x2a1	23	200.06	keep unresolved flags out of training data	False
+reference	external force	force_N[3]	N	NA	0	NA	separate mass, gauge and six-axis provenance; no gripper effort substitution	False

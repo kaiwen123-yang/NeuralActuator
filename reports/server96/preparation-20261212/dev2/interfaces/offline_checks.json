@@ -1,0 +1,96 @@
+{
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "dev2": "3ec58822c7d2f5161346459161f74eba4600d9d4",
+  "original_ros_messages": 5,
+  "imports_visible_in_project_python": {
+    "rospy": false,
+    "soft_hand_control": false,
+    "dynamixel_sdk": false,
+    "serial": false,
+    "numpy": true,
+    "matplotlib": false
+  },
+  "original_omx_csv_by_family": {
+    "force_unlabeled": 100,
+    "force_sensor": 120,
+    "weight": 90,
+    "motor_condition": 40
+  },
+  "actual_hardware_inventory": "pending",
+  "serial_opened": false,
+  "robot_programs_started": false,
+  "tests_passed": 22,
+  "raw_files": 23,
+  "raw_rows": 2978353,
+  "piper": {
+    "frames": 33360,
+    "arm_n": 452742,
+    "grip_n": 452742,
+    "grid_gap": 0,
+    "grid_repeat": 0,
+    "grid_back": 0,
+    "arm_gaps": 60,
+    "grip_gaps": 59,
+    "byte_vs_saved": 0,
+    "state_errors": 0,
+    "proxy_errors": 0,
+    "stamp_errors": 0,
+    "future_after_query": 0,
+    "commands": 0,
+    "tx": 0,
+    "flagged_rows": 5746,
+    "limit_flags": 2734,
+    "state_only_windows": 26381,
+    "eligible_NA_windows": 0
+  },
+  "other_capture_pairs": {
+    "arm": {
+      "commands": 53742,
+      "verified_tx": 53742,
+      "fail": 0,
+      "target_mismatch": 0,
+      "next_complete_rx": 53742
+    },
+    "grip": {
+      "commands": 158,
+      "verified_tx": 158,
+      "fail": 0,
+      "target_mismatch": 0,
+      "next_complete_rx": 158
+    }
+  },
+  "piper_model_sha256": "e4a25bf410c2ec9529abeeb11df7e2e95fccf6e52d3224bf318c6c5763a409a8",
+  "piper_gripper_sha256": "b8b6a18a99d0991c78164a6c587a59c22012354828107e1af1bdc42d684429ec",
+  "arm_joint_count": 6,
+  "gripper_mimic": [
+    "0.5",
+    "-0.5"
+  ],
+  "actual_piper_dimensions_confirmed": false,
+  "repeated": {
+    "audit.json": {
+      "sha256": "5bd460e4686aee1973417edea36888ca4cc398d655bfa734acae6855e7f863b4",
+      "identical_to_prior": true
+    },
+    "sources.json": {
+      "sha256": "3ded12be92bf1b51f439013c0078961baef73fe9425e149583ad032698f811f8",
+      "identical_to_prior": true
+    },
+    "joints.tsv": {
+      "sha256": "f9b56d3dcbd0b9317a9843144655d42e8d83f2cad6f3ce1049ba5d3ee32f6dbb",
+      "identical_to_prior": true
+    },
+    "inertia.tsv": {
+      "sha256": "58053ba6ec949568fff83e66cd3f9117b23a7c9b210a4f20d0fd94a204929662",
+      "identical_to_prior": true
+    }
+  },
+  "dev2_F1": {
+    "queue_exit": 1,
+    "observed_updates_before_halt": 2000,
+    "allocation_bytes": 5255222936,
+    "training_log_sha256": "f877c1962dffb6d75571592a25921d2497967c161ff6222ab836299e1635eb1a",
+    "old_run_preserved": true,
+    "restarted": false
+  }
+}

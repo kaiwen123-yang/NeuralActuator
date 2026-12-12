@@ -1,0 +1,81 @@
+{
+  "backend": "gpu",
+  "bundle": "0fc80a0fb7e3c3e76dee716532f67a00ee519a957e2d818329d63a0790333d89",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "flax": "0.10.7",
+  "groups": {
+    "force_sensor": {
+      "checkpoint_sha256": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+      "first_call_s": 4.800197538999896,
+      "frames": 7798,
+      "gate_decision_differences": 0,
+      "interval_ms": 17.0,
+      "max_abs_delta": {
+        "cond": 0.0,
+        "force_pred": 0.0,
+        "gate": 0.0,
+        "tau": 0.0
+      },
+      "mean_abs_delta": {
+        "cond": 0.0,
+        "force_pred": 0.0,
+        "gate": 0.0,
+        "tau": 0.0
+      },
+      "over_recording_interval": 0,
+      "synchronized": {
+        "max_ms": 3.9963629999999997,
+        "mean_ms": 0.9419253281610669,
+        "median_ms": 0.8654040000000001,
+        "n": 7798,
+        "p95_ms": 1.4052912999999991,
+        "p99_ms": 2.0657854399999995
+      },
+      "tasks": 12
+    },
+    "weight_all": {
+      "checkpoint_sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+      "first_call_s": 1.3164198749999514,
+      "frames": 7239,
+      "gate_decision_differences": 0,
+      "interval_ms": 17.0,
+      "max_abs_delta": {
+        "cond": 0.0,
+        "force_pred": 0.0,
+        "gate": 0.0,
+        "tau": 0.0
+      },
+      "mean_abs_delta": {
+        "cond": 0.0,
+        "force_pred": 0.0,
+        "gate": 0.0,
+        "tau": 0.0
+      },
+      "over_recording_interval": 0,
+      "synchronized": {
+        "max_ms": 5.805477,
+        "mean_ms": 0.9326759831468435,
+        "median_ms": 0.848776,
+        "n": 7239,
+        "p95_ms": 1.4529163999999979,
+        "p99_ms": 2.05565638
+      },
+      "tasks": 9
+    }
+  },
+  "inputs": "float32 features, zero initial history per recording",
+  "jax": "0.6.2",
+  "machine": "x86_64",
+  "matmul_precision": "None",
+  "mode": "OMX measured forward only",
+  "motor_commands_sent": 0,
+  "numpy": "2.2.6",
+  "python": "3.10.22",
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "robot_attached_by_runner": false,
+  "tasks_sha256": "13f72c83d45c50deb3d798aad73c22b0a953801b6106eaf337f1f4147397a06c",
+  "timing": "One 36D host frame through device input, history, network and all four outputs back to host. Excludes feature construction and initial compile.",
+  "total_frames": 15037,
+  "x64": false,
+  "xla_flags": ""
+}

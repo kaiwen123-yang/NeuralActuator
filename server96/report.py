@@ -54,6 +54,8 @@ def render():
        *(['[CPU 并行图表与核验](parallel/cpu-20261212/README.md)按测试记录更新逐任务关节图。阶段走势仅反映训练中的测试，正式结果仍采用原始选模和后续滚动评估。',''] if cpu.is_file() else []),
        *(['[CPU 核数与训练耗时对照](parallel/cpu-scale-20261212/README.md)单独记录 U1 同一批输入在 4 核与 12 核下的编译、更新与采样耗时。诊断更新不计入原训练进度。',''] if (OUT/'parallel/cpu-scale-20261212/step.json').is_file() else []),
        *(['[后续补位与 S1 显存保护](parallel/dispatch-20261212/README.md)已随 CPU 监听器升级启用。首次正式补位前，回放数据只用来核验调度判断。',''] if (OUT/'parallel/dispatch-20261212/confirmed.json').is_file() else []),
+       *(['[核心训练优先与动态补位](parallel/core-20261212/README.md)已经启用。U1、U2 保留当前运行，新扩展任务在核心训练和评估期间等待。',''] if (OUT/'parallel/core-20261212/confirmed.json').is_file() else []),
+       *(['[电脑、Orin NX 与第二平台的离线准备](preparation-20261212/README.md)独立于 R2 正式成绩。板端已用 GPU 对公开 OMX 录制输入做逐帧推理。未开展 PiPER H 实机控制。',''] if (OUT/'preparation-20261212/README.md').is_file() else []),
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
@@ -139,7 +141,7 @@ def render():
         lines.append('')
     lines+=['## 论文对照与下一阶段','',
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
-     '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备、PiPER H 电脑端和 NX 均未在本轮操作。','',
+     '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备和 PiPER H 未执行实机动作。NX 仅做公开数据的离线直接前向。','',
      '## 现场查看','',
      '在发布电脑执行下列命令。tmux 主队列为 na96-original，P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，na96-throughput 只控制后续普通补位的等待时间。实时状态以服务器进程与文件为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']

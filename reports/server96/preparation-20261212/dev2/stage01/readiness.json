@@ -1,0 +1,69 @@
+{
+  "author": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "dev2": "3ec58822c7d2f5161346459161f74eba4600d9d4",
+  "desktop": "c8d1754ba97da1d61a755badc60522d15a7858b1",
+  "omx_paths": 350,
+  "omx_tasks": 35,
+  "omx_frames": 318692,
+  "xml_generalized_positions": 6,
+  "xml_controls": 5,
+  "static_bias_finite": true,
+  "sensor_synthetic": 6,
+  "bc_files": 90,
+  "bc_rows": 74841,
+  "expert_100g_files": 0,
+  "demo_identity_verified": false,
+  "bc_test_only_pairs": 7176,
+  "training_allowed": false,
+  "desktop_input_equivalence": {
+    "force_sensor": 7798,
+    "weight_all": 7239
+  },
+  "actual_hardware_trials": 0,
+  "template_counts": {
+    "OMX": {
+      "groups": {
+        "lift_hold/position": 40,
+        "lift_hold/position_frozen_force": 40,
+        "pick_place/position": 40,
+        "pick_place/position_frozen_force": 40
+      },
+      "performed": 0,
+      "results": 0
+    },
+    "PIPER_H_PC": {
+      "groups": {
+        "lift_hold/position": 40,
+        "lift_hold/position_frozen_force": 40,
+        "pick_place/position": 40,
+        "pick_place/position_frozen_force": 40
+      },
+      "performed": 0,
+      "results": 0
+    },
+    "collection": {
+      "published_groups": 35,
+      "additional_checklist_rows": 7,
+      "executed": 0
+    }
+  },
+  "piper_history_frames": 33360,
+  "can_records": 2978353,
+  "piper_eligible_windows": 0,
+  "piper_fields": {
+    "q_rad": 6,
+    "width_m": 1,
+    "goal_rad": 6,
+    "goal_width_m": 1,
+    "velocity_rad_s": 6,
+    "current_A": 6,
+    "voltage_V": 6,
+    "motor_C": 6,
+    "driver_C": 6,
+    "drive_status": 6,
+    "arm_status": 1,
+    "fault_word": 1,
+    "gripper_status": 1
+  },
+  "io_performed": false
+}

@@ -1,0 +1,43 @@
+source_task	source	original_paths	train	validation	test	matched_pair	required_reference	omx_capture	piper_equivalence	piper_g	piper_capture
+force_sensor/force_x_minus	NAD	10	8	1	1	force_sensor/force_x_minus	calibrated_six_axis	unrun	unconfirmed		unrun
+force_sensor/force_x_minus_ref	NAD	10	8	1	1	force_sensor/force_x_minus	matched_reference	unrun	unconfirmed		unrun
+force_sensor/force_x_plus	NAD	10	8	1	1	force_sensor/force_x_plus	calibrated_six_axis	unrun	unconfirmed		unrun
+force_sensor/force_x_plus_ref	NAD	10	8	1	1	force_sensor/force_x_plus	matched_reference	unrun	unconfirmed		unrun
+force_sensor/force_y_minus	NAD	10	8	1	1	force_sensor/force_y_minus	calibrated_six_axis	unrun	unconfirmed		unrun
+force_sensor/force_y_minus_ref	NAD	10	8	1	1	force_sensor/force_y_minus	matched_reference	unrun	unconfirmed		unrun
+force_sensor/force_y_plus	NAD	10	8	1	1	force_sensor/force_y_plus	calibrated_six_axis	unrun	unconfirmed		unrun
+force_sensor/force_y_plus_ref	NAD	10	8	1	1	force_sensor/force_y_plus	matched_reference	unrun	unconfirmed		unrun
+force_sensor/force_z_minus	NAD	10	8	1	1	force_sensor/force_z_minus	calibrated_six_axis	unrun	unconfirmed		unrun
+force_sensor/force_z_minus_ref	NAD	10	8	1	1	force_sensor/force_z_minus	matched_reference	unrun	unconfirmed		unrun
+force_sensor/force_z_plus	NAD	10	8	1	1	force_sensor/force_z_plus	calibrated_six_axis	unrun	unconfirmed		unrun
+force_sensor/force_z_plus_ref	NAD	10	8	1	1	force_sensor/force_z_plus	matched_reference	unrun	unconfirmed		unrun
+force_unlabeled/backward_forward	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/circular_ccw	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/circular_cw	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/go_up_and_stay_still	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/joint_sweep_motor11	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/joint_sweep_motor12	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/joint_sweep_motor13	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/joint_sweep_motor14	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/joint_sweep_motor15	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+force_unlabeled/pick_place_empty	NAD	10	8	1	1		none	unrun	unconfirmed		unrun
+motor_condition/pick_place_empty	NAD	10	8	1	1		original_condition_and_load_record	unrun	unconfirmed		unrun
+motor_condition/pick_place_empty_degrade	NAD	10	8	1	1		original_condition_and_load_record	unrun	unconfirmed		unrun
+motor_condition/pick_place_object_200g	NAD	10	8	1	1		original_condition_and_load_record	unrun	unconfirmed		unrun
+motor_condition/pick_place_object_200g_degrade	NAD	10	8	1	1		original_condition_and_load_record	unrun	unconfirmed		unrun
+weight/go_up_and_stay_still_no_force	NAD	10	8	1	1		unloaded	unrun	unconfirmed		unrun
+weight/go_up_and_stay_still_with_object_200g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+weight/go_up_and_stay_still_with_object_300g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+weight/go_up_and_stay_still_with_object_400g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+weight/pick_place_no_force	NAD	10	8	1	1		unloaded	unrun	unconfirmed		unrun
+weight/pick_place_object_200g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+weight/pick_place_object_300g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+weight/pick_place_object_400g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+weight/pick_place_object_500g	NAD	10	8	1	1		weighed_object_and_support_interval	unrun	unconfirmed		unrun
+lift_hold_100g	paper_only						weighed_object_and_support_interval	unrun	unconfirmed		unrun
+pick_place_100g	paper_only						weighed_object_and_support_interval	unrun	unconfirmed		unrun
+gauge_front_1_to_3	paper_only						gauge_axis	unrun	unconfirmed		unrun
+gauge_top_1_to_3	paper_only						gauge_axis	unrun	unconfirmed		unrun
+adaptation_12	paper_only						identity_of_7810_frames	unrun	unconfirmed		unrun
+expert_bc	paper_only						expert_tx_and_telemetry	unrun	unconfirmed		unrun
+visual_6_frames	paper_only						camera_mask_and_extrinsic	unrun	unconfirmed		unrun

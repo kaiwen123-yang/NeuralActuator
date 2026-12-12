@@ -1,0 +1,9 @@
+item	expected	checked	physical
+OMX_leader_follower	2 x OpenManipulator-X, 5 x XM430-W350 per arm	teleop/omx/README.md	unknown
+OMX_interfaces	U2D2 pair in collection README; board identity pending	teleop/omx/README.md and paper Appendix A	unknown
+OMX_dynamics	4 hinges, 2 slides, 5 inputs	loaded scene.xml and finite static forward	unknown
+OMX_teleop	ROS 1 messages and full goal/feedback timing	file-only import audit	unknown
+six_axis	independent calibration, axis transform, zero and shared clock	recorded CSV plus synthetic parse and axis checks	unknown
+single_axis	calibrated signed force and height, complete timestamped records	six Table VI slots and negative tests	unknown
+expert	original demos, timestamps and target order; frozen front end and policies	90 NAD files, no 100 g evidence	unknown
+PIPER_H	six joints and separately calibrated gripper	archived model and streams only	unknown

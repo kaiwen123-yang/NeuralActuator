@@ -1,78 +1,78 @@
 {
-  "at": "2026-12-12T21:20:51+08:00",
-  "git": "c9aa1fb7c2b609d144eb66e5ccc51abe15e3373c",
+  "at": "2026-12-12T22:17:31+08:00",
+  "git": "21d9c1869a6402b354eee9ece6eddf1a25e16d7b",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
-  "pid": 192454,
+  "pid": 271786,
   "mode": "watch",
-  "reason": "building_baseline",
+  "reason": "steady",
   "candidate": null,
   "ticket": null,
   "armed": true,
   "tracks": {
     "F1": {
       "run": "F1-no_load_no_gripper-sfnjxv2c",
-      "epoch": 7421,
-      "ts": 1797081647.8647854,
+      "epoch": 7600,
+      "ts": 1797084730.0904317,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        193.51518,
-        192.65508
+        192.10419,
+        192.17263
       ]
     },
     "F2": {
       "run": "F2-no_load_with_gripper-ejbilzih",
-      "epoch": 8845,
-      "ts": 1797081650.578689,
+      "epoch": 9064,
+      "ts": 1797085045.4244294,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        233.58173,
-        233.02152
+        231.73031,
+        232.0698
       ]
     },
     "P1": {
       "run": "P1-franka_lift_hold-2c1knoh5",
-      "epoch": 1100,
-      "ts": 1797081430.8367953,
+      "epoch": 1331,
+      "ts": 1797085050.8903596,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        236.9747,
-        235.79701
+        235.53568,
+        235.02464
       ]
     },
     "U1": {
       "run": "U1-lift_hold-d7vjx6qa",
-      "epoch": 2100,
-      "ts": 1797081631.9070854,
+      "epoch": 2369,
+      "ts": 1797085040.918679,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        286.52311,
-        null
+        285.75295,
+        285.69589
       ]
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 7422,
-      "ts": 1797081642.2640154,
+      "epoch": 7599,
+      "ts": 1797085051.376922,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        184.84969,
-        184.0816
+        183.49981,
+        184.24902
       ]
     },
     "W1": {
       "run": "W1-weight_all-znegww3m",
-      "epoch": 11438,
-      "ts": 1797081647.206198,
+      "epoch": 11633,
+      "ts": 1797085048.953779,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        208.37624,
-        207.88311
+        207.05146,
+        207.30664
       ]
     }
   },

@@ -1,0 +1,88 @@
+{
+  "at": "2026-12-12T22:14:33+08:00",
+  "observation_at": "2026-12-12T22:14:16+08:00",
+  "pid": 271786,
+  "git": "21d9c1869a6402b354eee9ece6eddf1a25e16d7b",
+  "epoch": {
+    "F1": 7600,
+    "F2": 9051,
+    "P1": 1313,
+    "U1": 2353,
+    "U2": 7588,
+    "W1": 11620
+  },
+  "advance_since_activation": {
+    "W1": 18,
+    "F1": 10,
+    "F2": 18,
+    "P1": 13,
+    "U1": 22,
+    "U2": 15
+  },
+  "existing_trainer_identities_and_yamls_verified": true,
+  "registration_locked": true,
+  "dispatcher": 165546,
+  "no_new_dispatch": true,
+  "active_admission": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 13211.94,
+    "available_mib": 12083,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 45985.1,
+    "disk_free_gib": 327.3
+  },
+  "training_substeps_per_hour": 23482481,
+  "same_u1_cache": true,
+  "cache_entries_matched_by_time": [
+    {
+      "probe_horizon": 128,
+      "compiled_event_at": "2026-12-12T17:02:17+08:00",
+      "key": "jit_train_step-7032ceafc8a95b76729a00c4ec616f31b6a2fc6a93276aa3062369e4f19d5f26-cache",
+      "bytes": 4197777
+    },
+    {
+      "probe_horizon": 256,
+      "compiled_event_at": "2026-12-12T17:05:03+08:00",
+      "key": "jit_train_step-14f43fd142f4501540ae26fbfa80cc629c7ca013524dda715672f3f3fe4bb98f-cache",
+      "bytes": 4264707
+    },
+    {
+      "probe_horizon": 320,
+      "compiled_event_at": "2026-12-12T17:07:54+08:00",
+      "key": "jit_train_step-dbda7d3941d005a7161b738264d038e63af6b7077ccfd4e9a3dda183cbb42881-cache",
+      "bytes": 4361116
+    }
+  ],
+  "cache_hit_established": false,
+  "policy": "core-first",
+  "extensions_held_while_core_active": [
+    "X1",
+    "X2"
+  ],
+  "previously_active_subsets_continue": [
+    "U1",
+    "U2"
+  ],
+  "cpu_reports": "listening",
+  "cpu_cache": "watching",
+  "six_core_checks": 13,
+  "u1_first_256_step": 2000
+}

@@ -1,0 +1,10 @@
+task	frames	actual_steps	pairs	source_split	input_1	input_2	action_dim	first_row	last_row	frozen_file	expert_causality_verified	permit_training
+pick_place_no_force	894	893	886	test	8x5	8x8	5	7	892	omx_weight_all_ema.pkl	False	False
+pick_place_200g	697	696	689	test	8x5	8x8	5	7	695	omx_weight_all_ema.pkl	False	False
+pick_place_300g	756	755	748	test	8x5	8x8	5	7	754	omx_weight_all_ema.pkl	False	False
+pick_place_400g	789	788	781	test	8x5	8x8	5	7	787	omx_weight_all_ema.pkl	False	False
+pick_place_500g	719	718	711	test	8x5	8x8	5	7	717	omx_weight_all_ema.pkl	False	False
+go_up_stay_no_force	731	730	723	test	8x5	8x8	5	7	729	omx_weight_all_ema.pkl	False	False
+go_up_stay_200g	1021	1020	1013	test	8x5	8x8	5	7	1019	omx_weight_all_ema.pkl	False	False
+go_up_stay_300g	845	844	837	test	8x5	8x8	5	7	843	omx_weight_all_ema.pkl	False	False
+go_up_stay_400g	796	795	788	test	8x5	8x8	5	7	794	omx_weight_all_ema.pkl	False	False

@@ -1,0 +1,74 @@
+{
+  "bundle_sha256": "0fc80a0fb7e3c3e76dee716532f67a00ee519a957e2d818329d63a0790333d89",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "source_hashes": {
+    "evaluate_actuator.py": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+    "infer_actuator.py": "629d1f58103ecf047b7a9bf1cc462b43af40190f270629f58c3d006514217b8d",
+    "models/transformer.py": "524a53b9d73ca27c7808ae052c472fbe9295bfdebb725c1e153e616216029490"
+  },
+  "direct_body_sha256": "78ea03735e4ff06bef2071a350c6729d6795753d53b646afe30a738c27c97e6d",
+  "reference_sha256": "69def89feece18fc2ae0ba1fb981a156f3dcf6a75cce10f2968bf81211e381a1",
+  "keys": [
+    "tau",
+    "force_pred",
+    "gate",
+    "cond"
+  ],
+  "groups": {
+    "force_sensor": {
+      "checkpoint": "omx_force_sensor.pkl",
+      "sha256": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+      "parameter_field": "params",
+      "yaml_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+      "model": {
+        "d_ff": 384,
+        "dropout_rate": 0.1,
+        "hidden_dim": 192,
+        "latent_dim": 96,
+        "n_joints": 5,
+        "num_heads": 4,
+        "num_layers": 4,
+        "pool_type": "mean",
+        "use_gated_attention": true,
+        "zero_init_head": false
+      },
+      "config": {
+        "data_dt": 0.017,
+        "gripper_torque_clip": 1.5,
+        "torque_constant": 1.3,
+        "use_residual_torque": false
+      }
+    },
+    "weight_all": {
+      "checkpoint": "omx_weight_all_ema.pkl",
+      "sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+      "parameter_field": "params",
+      "yaml_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+      "model": {
+        "d_ff": 384,
+        "dropout_rate": 0.1,
+        "hidden_dim": 192,
+        "latent_dim": 96,
+        "n_joints": 5,
+        "num_heads": 4,
+        "num_layers": 4,
+        "pool_type": "mean",
+        "use_gated_attention": true,
+        "zero_init_head": false
+      },
+      "config": {
+        "data_dt": 0.017,
+        "gripper_torque_clip": 1.5,
+        "torque_constant": 1.3,
+        "use_residual_torque": false
+      }
+    }
+  },
+  "measured_NX": {
+    "initial_attempt": "orin01: CUDA RepeatBufferKernel during GEMM autotuning, aborted",
+    "compatibility": "orin02 and orin03 use --xla_gpu_autotune_level=0 for the offline inference process only",
+    "offline_only": true,
+    "live_PiPER_H": false,
+    "rollouts": false
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "backend": "cpu",
+  "bundle": "0fc80a0fb7e3c3e76dee716532f67a00ee519a957e2d818329d63a0790333d89",
+  "device": "cpu",
+  "flax": "0.10.7",
+  "groups": {
+    "force_sensor": {
+      "checkpoint_sha256": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+      "first_call_s": 0.38982730999998694,
+      "frames": 7798,
+      "gate_decision_differences": 0,
+      "interval_ms": 17.0,
+      "max_abs_delta": {
+        "cond": 0.00036394596099853516,
+        "force_pred": 0.004149258136749268,
+        "gate": 0.004290401935577393,
+        "tau": 0.0032320022583007812
+      },
+      "mean_abs_delta": {
+        "cond": 4.262240323142291e-05,
+        "force_pred": 0.00014485556551200985,
+        "gate": 1.0425451177088612e-05,
+        "tau": 0.0001902308588919307
+      },
+      "over_recording_interval": 0,
+      "synchronized": {
+        "max_ms": 2.6824019999999997,
+        "mean_ms": 0.7378559631956912,
+        "median_ms": 0.702819,
+        "n": 7798,
+        "p95_ms": 0.9617534499999998,
+        "p99_ms": 1.1689145699999997
+      },
+      "tasks": 12
+    },
+    "weight_all": {
+      "checkpoint_sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+      "first_call_s": 0.2868232639999633,
+      "frames": 7239,
+      "gate_decision_differences": 0,
+      "interval_ms": 17.0,
+      "max_abs_delta": {
+        "cond": 0.0009341537952423096,
+        "force_pred": 0.056236982345581055,
+        "gate": 0.017780959606170654,
+        "tau": 0.011871695518493652
+      },
+      "mean_abs_delta": {
+        "cond": 3.214610686765255e-05,
+        "force_pred": 6.350115848321895e-05,
+        "gate": 1.8556615245096558e-05,
+        "tau": 0.00025372646654651915
+      },
+      "over_recording_interval": 0,
+      "synchronized": {
+        "max_ms": 1.9827759999999999,
+        "mean_ms": 0.7867021415941428,
+        "median_ms": 0.744455,
+        "n": 7239,
+        "p95_ms": 1.0718751999999998,
+        "p99_ms": 1.3193168799999995
+      },
+      "tasks": 9
+    }
+  },
+  "inputs": "float32 features, zero initial history per recording",
+  "jax": "0.6.2",
+  "machine": "x86_64",
+  "mode": "OMX measured forward only",
+  "motor_commands_sent": 0,
+  "numpy": "2.2.6",
+  "python": "3.10.22",
+  "revision": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "robot_attached_by_runner": false,
+  "tasks_sha256": "84eec91fc42eb0868c7e0e4a418fd772fa7f8e1d49b5014c599dd01372492fa6",
+  "timing": "One 36D host frame through device input, history, network and all four outputs back to host. Excludes feature construction and initial compile.",
+  "total_frames": 15037,
+  "x64": false
+}
