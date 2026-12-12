@@ -1,0 +1,248 @@
+{
+  "at": "2026-12-12T18:56:05+08:00",
+  "commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "feedback": {
+    "at": "2026-12-12T18:55:37+08:00",
+    "git": "47a6238fe113b1cebfe1950ffbbeaf82431f8d5f",
+    "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
+    "pid": 179212,
+    "mode": "watch",
+    "reason": "steady",
+    "candidate": null,
+    "ticket": null,
+    "armed": true,
+    "tracks": {
+      "F1": {
+        "run": "F1-no_load_no_gripper-sfnjxv2c",
+        "epoch": 6961,
+        "ts": 1797072929.5500245,
+        "horizon": 256,
+        "work": 16384,
+        "hourly": [
+          192.23093,
+          192.35474
+        ]
+      },
+      "F2": {
+        "run": "F2-no_load_with_gripper-ejbilzih",
+        "epoch": 8282,
+        "ts": 1797072923.3827174,
+        "horizon": 256,
+        "work": 16384,
+        "hourly": [
+          231.98901,
+          231.91681
+        ]
+      },
+      "P1": {
+        "run": "P1-franka_lift_hold-2c1knoh5",
+        "epoch": 540,
+        "ts": 1797072937.0412705,
+        "horizon": 128,
+        "work": 16384,
+        "hourly": [
+          235.56747,
+          235.69047
+        ]
+      },
+      "U1": {
+        "run": "U1-lift_hold-d7vjx6qa",
+        "epoch": 910,
+        "ts": 1797072932.3879223,
+        "horizon": 128,
+        "work": 8192,
+        "hourly": [
+          524.92674,
+          524.68934
+        ]
+      },
+      "U2": {
+        "run": "U2-pick_place-471shviy",
+        "epoch": 6978,
+        "ts": 1797072930.5499036,
+        "horizon": 320,
+        "work": 20480,
+        "hourly": [
+          183.5715,
+          184.0448
+        ]
+      },
+      "W1": {
+        "run": "W1-weight_all-znegww3m",
+        "epoch": 10934,
+        "ts": 1797072928.5659416,
+        "horizon": 320,
+        "work": 20480,
+        "hourly": [
+          207.50929,
+          207.53614
+        ]
+      }
+    },
+    "peer_pids_at_deployment": {
+      "W1": 41479,
+      "F1": 68857,
+      "F2": 69057,
+      "P1": 159394,
+      "U1": 166501,
+      "U2": 70067
+    },
+    "comparisons": [],
+    "baseline": {},
+    "gpu_work": false
+  },
+  "resources": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 13215.94,
+    "available_mib": 12083,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 29961.3,
+    "disk_free_gib": 323.4
+  },
+  "analysis": {
+    "segments": {
+      "F1": {
+        "first_marker": 6761,
+        "last_marker": 6961,
+        "intervals": {
+          "ordinary": 180,
+          "validation": 18,
+          "test": 2
+        },
+        "window": 256,
+        "wall_seconds": 3744.29,
+        "mean_seconds": 18.721,
+        "ordinary_seconds": 14.9,
+        "validation_seconds": 18.837,
+        "test_seconds": 361.643,
+        "excess_percent": 20.41,
+        "approximate_test_excess_percent": 18.31,
+        "events_per_hour": 192.29,
+        "training_substeps_per_hour": 3150525.49
+      },
+      "F2": {
+        "first_marker": 8082,
+        "last_marker": 8282,
+        "intervals": {
+          "ordinary": 180,
+          "validation": 18,
+          "test": 2
+        },
+        "window": 256,
+        "wall_seconds": 3104.078,
+        "mean_seconds": 15.52,
+        "ordinary_seconds": 14.606,
+        "validation_seconds": 18.489,
+        "test_seconds": 71.064,
+        "excess_percent": 5.89,
+        "approximate_test_excess_percent": 3.39,
+        "events_per_hour": 231.95,
+        "training_substeps_per_hour": 3800316.44
+      },
+      "P1": {
+        "first_marker": 340,
+        "last_marker": 540,
+        "intervals": {
+          "ordinary": 180,
+          "validation": 16,
+          "test": 4
+        },
+        "window": 128,
+        "wall_seconds": 3055.652,
+        "mean_seconds": 15.278,
+        "ordinary_seconds": 10.596,
+        "validation_seconds": 13.643,
+        "test_seconds": 232.533,
+        "excess_percent": 30.65,
+        "approximate_test_excess_percent": 28.65,
+        "events_per_hour": 235.63,
+        "training_substeps_per_hour": 3860544.8
+      },
+      "U1": {
+        "first_marker": 710,
+        "last_marker": 910,
+        "intervals": {
+          "ordinary": 180,
+          "validation": 18,
+          "test": 2
+        },
+        "window": 128,
+        "wall_seconds": 1371.93,
+        "mean_seconds": 6.86,
+        "ordinary_seconds": 5.874,
+        "validation_seconds": 9.785,
+        "test_seconds": 69.256,
+        "excess_percent": 14.37,
+        "approximate_test_excess_percent": 8.67,
+        "events_per_hour": 524.81,
+        "training_substeps_per_hour": 4299227.24
+      },
+      "U2": {
+        "first_marker": 6778,
+        "last_marker": 6978,
+        "intervals": {
+          "ordinary": 180,
+          "validation": 18,
+          "test": 2
+        },
+        "window": 320,
+        "wall_seconds": 3917.134,
+        "mean_seconds": 19.586,
+        "ordinary_seconds": 18.364,
+        "validation_seconds": 22.869,
+        "test_seconds": 99.987,
+        "excess_percent": 6.24,
+        "approximate_test_excess_percent": 3.94,
+        "events_per_hour": 183.81,
+        "training_substeps_per_hour": 3764384.64
+      },
+      "W1": {
+        "first_marker": 10734,
+        "last_marker": 10934,
+        "intervals": {
+          "ordinary": 180,
+          "validation": 18,
+          "test": 2
+        },
+        "window": 320,
+        "wall_seconds": 3469.5,
+        "mean_seconds": 17.347,
+        "ordinary_seconds": 14.675,
+        "validation_seconds": 18.502,
+        "test_seconds": 247.455,
+        "excess_percent": 15.4,
+        "approximate_test_excess_percent": 13.2,
+        "events_per_hour": 207.52,
+        "training_substeps_per_hour": 4250065.22
+      }
+    },
+    "cycle_work_per_h": 23125064,
+    "s1_minimum_mib": 32112,
+    "hypothetical_margin_mib": {
+      "current": -20029,
+      "P1": -13129,
+      "P1+F1": 1201,
+      "P1+F2": 733,
+      "W1": 9497,
+      "F1+F2": 8163
+    }
+  }
+}
