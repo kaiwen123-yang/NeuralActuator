@@ -72,7 +72,7 @@ def supplement(raw,group,rows,out):
     tab(out/'gate_windows.tsv',gates)
     if segment:tab(out/'segments.tsv',segment)
 
-def evaluate(job,src,ck,ck_sha,variant,raw,out):
+def evaluate(job,src,ck,ck_sha,variant,raw,out,observer=None):
     official=variant=='release'
     group=job.split('_ft')[0]
     assert job in {x[0] for x in JOBS.values()} and variant in ('release','raw','ema')
@@ -92,7 +92,7 @@ def evaluate(job,src,ck,ck_sha,variant,raw,out):
     args=[sys.executable,script,'--model_path',str(ck),'--config',str(cfg),
           '--output',str(raw/(group+'_eval.json')),'--dump_rollout',str(raw/(group+'_rollouts'))]
     from measure import observe
-    ev=observe(args,src,raw)
+    ev=(observer if observer is not None else observe)(args,src,raw)
     if ev['exit_code']!=0:raise RuntimeError(f"{job} {variant} evaluator exit {ev['exit_code']}")
     if variant=='ema':assert 'Using EMA parameters' in (raw/'console.log').read_text()
     assert sha(ck)==ck_sha

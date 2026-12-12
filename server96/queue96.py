@@ -69,8 +69,13 @@ def record(m):
         print(json.dumps(dict(at=now(),code=m['code'],status=m['status'],run_id=m['run_id']),ensure_ascii=False),file=f)
     print(now(),m['code'],m['status'])
 
-def schedule(only=None):
-    if only is not None:
+def schedule(only=None, successor=None):
+    if successor is not None:
+        if only not in ('P2','P3','W2','W3') or successor.code!=only or only not in PARENTS:
+            raise ValueError('Unsupported dependent job')
+        if (STATE/'jobs'/(only+'.json')).exists():raise FileExistsError(only)
+        successor.check()
+    elif only is not None:
         from cohort import verify_lane
         verify_lane(only)
         assert only not in PARENTS and not (STATE/'jobs'/(only+'.json')).exists()
@@ -110,7 +115,10 @@ def schedule(only=None):
         try:
             checks=STATE/('recheck-'+code if only else 'recheck')
             assert audit(checks)==items and sha(checks/'files.tsv')==gate['source']
-            if only:
+            if successor is not None:
+                successor.check()
+                m.update(successor.metadata())
+            elif only:
                 verify_lane(code)
                 m.update(execution='MPS',allocation_fraction=float(os.environ['XLA_CLIENT_MEM_FRACTION']),
                          cpu_affinity=sorted(os.sched_getaffinity(0)),cohort=os.environ['NA96_COHORT'])
@@ -141,9 +149,10 @@ def schedule(only=None):
             m.update(status='training',training_started=now(),training_path=f"runs/{run.name}/code/NeuralActuator",
                      output_path=f"runs/{run.name}/code/NeuralActuator/outputs")
             record(m)
-            res=observe(m['argv'],src,run)
+            res=(successor.observe if successor is not None else observe)(m['argv'],src,run)
             m.update(training_exit_code=res['exit_code'],training_s=res['elapsed_s'],peaks=res['peaks'],training_finished=res['at'])
             if res['exit_code']!=0:raise RuntimeError('upstream training exit '+str(res['exit_code']))
+            if successor is not None:successor.check_loaded(run,m)
             checkpoint=validate(run,out,m,item)
             m.update(status='evaluating')
             record(m)
@@ -153,7 +162,8 @@ def schedule(only=None):
                 raw=run/'evaluation'/variant
                 dest=out/variant
                 try:
-                    checks=evaluate(job,src,checkpoint,m['checkpoint_sha256'],variant,raw,dest)
+                    addon={'observer':successor.observe} if successor is not None else {}
+                    checks=evaluate(job,src,checkpoint,m['checkpoint_sha256'],variant,raw,dest,**addon)
                     m['evaluation'][variant]=dict(status='verified',exit_code=0,**checks)
                     if variant==primary:m['metrics_file']='reports/server96/r2/'+code+'/'+variant+'/tasks.tsv'
                     if variant==primary:
@@ -171,6 +181,9 @@ def schedule(only=None):
             if failures:m['failed_variants']=failures
             record(m)
         except Exception as e:
+            # No job or receipt exists before this stage. Never turn an admission
+            # or pre-run verification issue into a failed author training result.
+            if successor is not None and not m.get('run_id'):raise
             detail=traceback.format_exc()
             print(detail)
             dest=ROOT/'runs'/m['run_id'] if m['run_id'] else STATE
