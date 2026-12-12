@@ -69,8 +69,14 @@ def record(m):
         print(json.dumps(dict(at=now(),code=m['code'],status=m['status'],run_id=m['run_id']),ensure_ascii=False),file=f)
     print(now(),m['code'],m['status'])
 
-def schedule(only=None, successor=None, *, s1_retry=None):
-    if s1_retry is not None:
+def schedule(only=None, successor=None, *, s1_retry=None, backfill=None):
+    if backfill is not None:
+        if only not in ('W4','O1','X1','X2') or successor is not None or s1_retry is not None or backfill.code!=only:
+            raise ValueError('Invalid backfill scope')
+        if (STATE/'jobs'/(only+'.json')).exists():raise FileExistsError(only)
+        backfill.check()
+        successor=backfill
+    elif s1_retry is not None:
         if only!='S1' or successor is not None or 'S1' in PARENTS or s1_retry.code!='S1':
             raise ValueError('Invalid S1 recovery scope')
         s1_retry.check()

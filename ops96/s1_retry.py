@@ -105,8 +105,12 @@ class Retry:
         return dict(execution='CUDA',restart_of=OLD,initialization='fresh_original_seed',
             allocation_fraction=.60,environment_sha256=sha(self.freeze),mujoco='3.10.0',mjx='3.10.0',
             cpu_affinity=sorted(os.sched_getaffinity(0)),gpu_update_receipt=sha(PUB/'gpu-updates.json'))
-    def archive_previous(self):
+    def available(self):
         exclusive()
+    def execute(self,cmd,cwd,dest,mode):
+        return execute(cmd,cwd,dest,mode)
+    def archive_previous(self):
+        self.available()
         out=PUBLIC/'r2/S1'
         saved=STATE/'attempt-history/S1'/OLD
         target=PUBLIC/'parallel/expansion-20261212/old-attempts/S1'/OLD
@@ -129,7 +133,7 @@ class Retry:
         else:
             assert m['status']=='evaluating' and m['training_verified'] and m['training_exit_code']==0 and cmd[1]=='evaluate_actuator.py'
         state(m['status'],run_id=m['run_id'],job=m['job'],dest=dest.name)
-        return execute(cmd,cwd,dest,m['status'])
+        return self.execute(cmd,cwd,dest,m['status'])
     def check_loaded(self,run,m):
         text=(run/'console.log').read_text(errors='replace')
         assert 'Loading config from configs/force_sensor.yaml' in text and 'Loading pretrained params' not in text

@@ -31,16 +31,16 @@ def check_shapes(items,child):
     return dict(parent=parent,reference=reference,windows=windows,changed_settings=sorted(changed),
                 config_sha256=entry['config_sha256'],dataset_sha256=entry['dataset_sha256'],seed=entry['seed'],
                 budget=cfg['epochs'],batch=cfg['batch_size'],resume_from=cfg['resume_from'])
-def ready(m,child):
+def ready(m,child,parents=PRED):
     if not m:return False
     status=m.get('status')
-    return (m.get('code')==PRED[child] and m.get('training_verified') is True
+    return (m.get('code')==parents[child] and m.get('training_verified') is True
             and type(m.get('training_exit_code')) is int and m['training_exit_code']==0
             and m.get('selection_rule')=='best_test' and bool(m.get('checkpoint_sha256'))
-            and (status=='complete' or (child=='W2' and status=='evaluating')))
-def check_parent(root,public,items,child,m):
-    require(ready(m,child),'not a qualified parent')
-    k=PRED[child];item=items[k];job=item['job'];name=m['run_id']
+            and (status=='complete' or (child in ('W2','W4') and status=='evaluating')))
+def check_parent(root,public,items,child,m,parents=PRED):
+    require(ready(m,child,parents),'not a qualified parent')
+    k=parents[child];item=items[k];job=item['job'];name=m['run_id']
     require(name.startswith(k+'-'+job+'-') and Path(name).name==name,'bad run id')
     run=root/'runs'/name;ckname=job+'_params_best_test.pkl'
     rel='code/NeuralActuator/outputs/'+ckname

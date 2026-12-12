@@ -104,6 +104,12 @@ class JaxProxy:
 
 if __name__=='__main__':
     log(event='gpu',gpu=device.device_kind,job=job,config_sha256=sha(Path('configs',job+'.yaml')))
+    writers=[]
+    if os.environ.get('NA96_S1_DIAG')=='1':
+        writer_cls=trainer.SummaryWriter
+        def tracked_writer(*args,**kwargs):
+            x=writer_cls(*args,**kwargs);writers.append(x);return x
+        trainer.SummaryWriter=tracked_writer
     trainer.tqdm=Windows
     trainer.jax=JaxProxy()
     sys.argv=['train_actuator_diffsim.py','--train_config','configs/'+job+'.yaml','--seed','0',
@@ -115,3 +121,5 @@ if __name__=='__main__':
         log(event='passed',updates=len(results))
         write(dest/'passed.json',dict(at=now(),job=job,process=os.getpid(),updates=results))
     else:raise RuntimeError('Unexpected end of diagnostic')
+    finally:
+        for x in writers:x.close()
