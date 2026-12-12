@@ -1,19 +1,19 @@
 {
-  "at": "2026-12-12T19:15:54+08:00",
-  "epoch": 1095,
-  "events": 1096,
-  "train_loss": 2.4382247924804688,
-  "last_validation_epoch": 1090,
-  "validation_loss": 3.3676583766937256,
-  "test_count": 10,
-  "last_test_epoch": 1000,
+  "at": "2026-12-12T19:28:52+08:00",
+  "epoch": 1200,
+  "events": 1201,
+  "train_loss": 1.6073095798492432,
+  "last_validation_epoch": 1200,
+  "validation_loss": 2.2461013793945312,
+  "test_count": 12,
+  "last_test_epoch": 1200,
   "best_logged_test_epoch": 1000,
   "best_logged_max_deg": 2.2205498218536377,
   "first_logged_epoch_per_window": {
     "128": 0
   },
   "current_window": 128,
-  "latest_event_at": "2026-12-12T19:15:51+08:00",
+  "latest_event_at": "2026-12-12T19:27:46+08:00",
   "missing_train_events": 0,
   "all_logged_train_finite": true
 }

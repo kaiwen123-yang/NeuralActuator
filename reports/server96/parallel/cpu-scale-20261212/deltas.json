@@ -1,0 +1,44 @@
+[
+  {
+    "component": "params",
+    "scalars": 1441838,
+    "unequal": 769,
+    "max_absolute_difference": 1.6321002955573931e-18,
+    "rmse": 7.900434204113743e-21
+  },
+  {
+    "component": "ema",
+    "scalars": 1441838,
+    "unequal": 768,
+    "max_absolute_difference": 1.6321004033978343e-21,
+    "rmse": 7.900434455483093e-24
+  },
+  {
+    "component": "optimizer",
+    "scalars": 2883681,
+    "unequal": 3667,
+    "max_absolute_difference": 7.453889935837843e-20,
+    "rmse": 3.7777138413052236e-22
+  },
+  {
+    "component": "counter",
+    "scalars": 1,
+    "unequal": 0,
+    "max_absolute_difference": 0,
+    "rmse": 0
+  },
+  {
+    "component": "loss",
+    "scalars": 1,
+    "unequal": 0,
+    "max_absolute_difference": 0,
+    "rmse": 0
+  },
+  {
+    "component": "aux",
+    "scalars": 48,
+    "unequal": 0,
+    "max_absolute_difference": 0,
+    "rmse": 0
+  }
+]
