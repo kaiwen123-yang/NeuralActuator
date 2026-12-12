@@ -16,6 +16,10 @@ work.mkdir(parents=True,exist_ok=False)
 job=identity['job'];epoch=identity['epoch']
 item=read(PUBLIC/'r0/jobs.json')[code]
 cfg=item['settings']
+if case in ('evening-new','evening-more'):
+    from restart_capture import expected
+    assert identity['restart_of']==SIX[code] and identity['run_id']==expected[code]
+    SIX=expected
 run=ROOT/'runs'/SIX[code]
 source_ok()
 assert SIX[code]==identity['run_id'] and sha(SRC/'configs'/(job+'.yaml'))==identity['config_sha256']

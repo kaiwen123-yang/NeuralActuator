@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-12T17:56:18+08:00",
+  "phase": "armed",
+  "pid": 173250,
+  "trigger": "inotify",
+  "gpu_work": false,
+  "source_sha256": "b80b09b56238e23cc5a8551fa5702f065a853d0efc6eb7cddcf924d8ee793d7e",
+  "execution_base": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
+  "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907"
+}

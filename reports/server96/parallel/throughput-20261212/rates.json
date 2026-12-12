@@ -1,0 +1,773 @@
+{
+  "at": "2026-12-12T17:57:53+08:00",
+  "rates": [
+    {
+      "start": "2026-12-12T17:27:10+08:00",
+      "end": "2026-12-12T17:57:10+08:00",
+      "seconds": 1800,
+      "tracks": {
+        "W1": {
+          "events": 105,
+          "events_per_hour": 210.0,
+          "tests": 1,
+          "validations": 11
+        },
+        "F1": {
+          "events": 96,
+          "events_per_hour": 192.0,
+          "tests": 1,
+          "validations": 9
+        },
+        "F2": {
+          "events": 117,
+          "events_per_hour": 234.0,
+          "tests": 1,
+          "validations": 12
+        },
+        "P1": {
+          "events": 107,
+          "events_per_hour": 214.0,
+          "tests": 3,
+          "validations": 11
+        },
+        "U1": {
+          "events": 260,
+          "events_per_hour": 520.0,
+          "tests": 3,
+          "validations": 26
+        },
+        "U2": {
+          "events": 97,
+          "events_per_hour": 194.0,
+          "tests": 0,
+          "validations": 10
+        }
+      },
+      "total_hourly": 1564.0
+    },
+    {
+      "start": "2026-12-12T17:11:08+08:00",
+      "end": "2026-12-12T17:57:10+08:00",
+      "seconds": 2761.7469441890717,
+      "tracks": {
+        "W1": {
+          "events": 154,
+          "events_per_hour": 200.74250508957758,
+          "tests": 2,
+          "validations": 16
+        },
+        "F1": {
+          "events": 159,
+          "events_per_hour": 207.26011889118723,
+          "tests": 1,
+          "validations": 16
+        },
+        "F2": {
+          "events": 177,
+          "events_per_hour": 230.723528576982,
+          "tests": 2,
+          "validations": 18
+        },
+        "P1": {
+          "events": 175,
+          "events_per_hour": 228.11648305633815,
+          "tests": 4,
+          "validations": 18
+        },
+        "U1": {
+          "events": 400,
+          "events_per_hour": 521.4091041287729,
+          "tests": 4,
+          "validations": 40
+        },
+        "U2": {
+          "events": 143,
+          "events_per_hour": 186.4037547260363,
+          "tests": 1,
+          "validations": 15
+        }
+      },
+      "total_hourly": 1574.6554944688944
+    }
+  ],
+  "tracks": [
+    {
+      "code": "W1",
+      "run_id": "W1-weight_all-znegww3m",
+      "at": "2026-12-12T17:57:39+08:00",
+      "n": 10735,
+      "epoch": 10734,
+      "cap": 100000,
+      "window": 320,
+      "remaining": 89265,
+      "first_event": "2026-12-11T19:41:12+08:00",
+      "train_nonfinite": 0,
+      "val_nonfinite": 0,
+      "test_nonfinite": 0,
+      "train_loss": 0.15809427201747894,
+      "val_loss": 8.67432975769043,
+      "val_epoch": 10730,
+      "n_tests": 107,
+      "last_test": 10700,
+      "test_max_deg": 1.1078507900238037,
+      "test_grip_mm": 0.21293631196022034,
+      "best_epoch": 10500,
+      "best_max_deg": 1.060681700706482,
+      "loss_warnings": 0,
+      "fatal": 0,
+      "cycle_from": 10601,
+      "cycle_to": 10701,
+      "cycle_rate": 207.7227018597751,
+      "costs": {
+        "ordinary": 14.71,
+        "validation": 18.595,
+        "test": 248.128,
+        "test_intervals": 2,
+        "test_share": 0.1798,
+        "start": "2026-12-12T17:11:08+08:00",
+        "end": "2026-12-12T17:57:10+08:00"
+      },
+      "five_job_costs": {
+        "ordinary": 7.401,
+        "validation": 9.355,
+        "test": 127.643,
+        "test_intervals": 4,
+        "test_share": 0.1421,
+        "start": "2026-12-12T15:00:22+08:00",
+        "end": "2026-12-12T16:00:22+08:00"
+      }
+    },
+    {
+      "code": "F1",
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "at": "2026-12-12T17:57:36+08:00",
+      "n": 6780,
+      "epoch": 6779,
+      "cap": 100000,
+      "window": 256,
+      "remaining": 93220,
+      "first_event": "2026-12-12T02:05:51+08:00",
+      "train_nonfinite": 0,
+      "val_nonfinite": 0,
+      "test_nonfinite": 0,
+      "train_loss": 3.251185417175293,
+      "val_loss": 6.72738790512085,
+      "val_epoch": 6770,
+      "n_tests": 67,
+      "last_test": 6700,
+      "test_max_deg": 4.62863302230835,
+      "test_grip_mm": 1.025073766708374,
+      "best_epoch": 700,
+      "best_max_deg": 1.8251513242721558,
+      "loss_warnings": 0,
+      "fatal": 0,
+      "target_deg": 0.8,
+      "target_grip_mm": 0.15,
+      "test_series": [
+        {
+          "epoch": 100,
+          "max_deg": 78.45105743408203,
+          "grip_mm": 2.909322500228882
+        },
+        {
+          "epoch": 200,
+          "max_deg": 4.859461307525635,
+          "grip_mm": 0.17489226162433624
+        },
+        {
+          "epoch": 300,
+          "max_deg": 2.5635156631469727,
+          "grip_mm": 0.2890119254589081
+        },
+        {
+          "epoch": 400,
+          "max_deg": 2.3285624980926514,
+          "grip_mm": 0.25423216819763184
+        },
+        {
+          "epoch": 500,
+          "max_deg": 2.311497688293457,
+          "grip_mm": 0.37290334701538086
+        },
+        {
+          "epoch": 600,
+          "max_deg": 2.0320560932159424,
+          "grip_mm": 0.37613219022750854
+        },
+        {
+          "epoch": 700,
+          "max_deg": 1.8251513242721558,
+          "grip_mm": 0.30884844064712524
+        },
+        {
+          "epoch": 800,
+          "max_deg": 2.0024969577789307,
+          "grip_mm": 0.2223937213420868
+        },
+        {
+          "epoch": 900,
+          "max_deg": 1.8685877323150635,
+          "grip_mm": 0.3661598861217499
+        },
+        {
+          "epoch": 1000,
+          "max_deg": 2.0767056941986084,
+          "grip_mm": 0.30038920044898987
+        },
+        {
+          "epoch": 1100,
+          "max_deg": 2.1588714122772217,
+          "grip_mm": 0.33162596821784973
+        },
+        {
+          "epoch": 1200,
+          "max_deg": 1.9639285802841187,
+          "grip_mm": 0.2567614018917084
+        },
+        {
+          "epoch": 1300,
+          "max_deg": 2.5256335735321045,
+          "grip_mm": 0.2548387348651886
+        },
+        {
+          "epoch": 1400,
+          "max_deg": 2.5366857051849365,
+          "grip_mm": 0.2347395271062851
+        },
+        {
+          "epoch": 1500,
+          "max_deg": 5.0766777992248535,
+          "grip_mm": 0.33255913853645325
+        },
+        {
+          "epoch": 1600,
+          "max_deg": 2.8068063259124756,
+          "grip_mm": 0.2811228632926941
+        },
+        {
+          "epoch": 1700,
+          "max_deg": 3.7860960960388184,
+          "grip_mm": 0.14195001125335693
+        },
+        {
+          "epoch": 1800,
+          "max_deg": 5.457764625549316,
+          "grip_mm": 0.3642819821834564
+        },
+        {
+          "epoch": 1900,
+          "max_deg": 2.3925113677978516,
+          "grip_mm": 0.16639691591262817
+        },
+        {
+          "epoch": 2000,
+          "max_deg": 2.0454154014587402,
+          "grip_mm": 0.1722576916217804
+        },
+        {
+          "epoch": 2100,
+          "max_deg": 2.954322576522827,
+          "grip_mm": 0.26985272765159607
+        },
+        {
+          "epoch": 2200,
+          "max_deg": 2.3753316402435303,
+          "grip_mm": 0.20779667794704437
+        },
+        {
+          "epoch": 2300,
+          "max_deg": 4.731586933135986,
+          "grip_mm": 0.3211566209793091
+        },
+        {
+          "epoch": 2400,
+          "max_deg": 6.245081901550293,
+          "grip_mm": 0.10771968215703964
+        },
+        {
+          "epoch": 2500,
+          "max_deg": 3.505387544631958,
+          "grip_mm": 0.16853740811347961
+        },
+        {
+          "epoch": 2600,
+          "max_deg": 3.044018507003784,
+          "grip_mm": 0.2165033370256424
+        },
+        {
+          "epoch": 2700,
+          "max_deg": 3.545327663421631,
+          "grip_mm": 0.39843156933784485
+        },
+        {
+          "epoch": 2800,
+          "max_deg": 3.9809935092926025,
+          "grip_mm": 0.32324138283729553
+        },
+        {
+          "epoch": 2900,
+          "max_deg": 2.7508745193481445,
+          "grip_mm": 0.19099688529968262
+        },
+        {
+          "epoch": 3000,
+          "max_deg": 3.3927674293518066,
+          "grip_mm": 0.12020996958017349
+        },
+        {
+          "epoch": 3100,
+          "max_deg": 3.797856330871582,
+          "grip_mm": 0.1615830659866333
+        },
+        {
+          "epoch": 3200,
+          "max_deg": 3.2977726459503174,
+          "grip_mm": 0.23182258009910583
+        },
+        {
+          "epoch": 3300,
+          "max_deg": 3.420410394668579,
+          "grip_mm": 0.15846459567546844
+        },
+        {
+          "epoch": 3400,
+          "max_deg": 2.3309848308563232,
+          "grip_mm": 0.1258280873298645
+        },
+        {
+          "epoch": 3500,
+          "max_deg": 3.0879485607147217,
+          "grip_mm": 0.15032583475112915
+        },
+        {
+          "epoch": 3600,
+          "max_deg": 2.95792555809021,
+          "grip_mm": 0.12467793375253677
+        },
+        {
+          "epoch": 3700,
+          "max_deg": 3.8331997394561768,
+          "grip_mm": 1.105872631072998
+        },
+        {
+          "epoch": 3800,
+          "max_deg": 4.366695880889893,
+          "grip_mm": 0.20070192217826843
+        },
+        {
+          "epoch": 3900,
+          "max_deg": 4.695194721221924,
+          "grip_mm": 0.2896033227443695
+        },
+        {
+          "epoch": 4000,
+          "max_deg": 7.3540754318237305,
+          "grip_mm": 0.433341383934021
+        },
+        {
+          "epoch": 4100,
+          "max_deg": 3.4498534202575684,
+          "grip_mm": 0.1490754336118698
+        },
+        {
+          "epoch": 4200,
+          "max_deg": 3.3626019954681396,
+          "grip_mm": 0.19307103753089905
+        },
+        {
+          "epoch": 4300,
+          "max_deg": 4.101035118103027,
+          "grip_mm": 0.2775932848453522
+        },
+        {
+          "epoch": 4400,
+          "max_deg": 2.971078634262085,
+          "grip_mm": 0.1987822949886322
+        },
+        {
+          "epoch": 4500,
+          "max_deg": 2.865816831588745,
+          "grip_mm": 0.11232003569602966
+        },
+        {
+          "epoch": 4600,
+          "max_deg": 4.071760177612305,
+          "grip_mm": 0.17948143184185028
+        },
+        {
+          "epoch": 4700,
+          "max_deg": 2.674811363220215,
+          "grip_mm": 0.29428496956825256
+        },
+        {
+          "epoch": 4800,
+          "max_deg": 3.1694176197052,
+          "grip_mm": 0.3149091601371765
+        },
+        {
+          "epoch": 4900,
+          "max_deg": 2.7337288856506348,
+          "grip_mm": 0.09873390942811966
+        },
+        {
+          "epoch": 5000,
+          "max_deg": 2.7364087104797363,
+          "grip_mm": 0.13723264634609222
+        },
+        {
+          "epoch": 5100,
+          "max_deg": 11.264700889587402,
+          "grip_mm": 0.36846017837524414
+        },
+        {
+          "epoch": 5200,
+          "max_deg": 85.11248016357422,
+          "grip_mm": 1.7604339122772217
+        },
+        {
+          "epoch": 5300,
+          "max_deg": 18.66159439086914,
+          "grip_mm": 1.4062654972076416
+        },
+        {
+          "epoch": 5400,
+          "max_deg": 7.685024261474609,
+          "grip_mm": 1.1104953289031982
+        },
+        {
+          "epoch": 5500,
+          "max_deg": 6.76828145980835,
+          "grip_mm": 0.5759474039077759
+        },
+        {
+          "epoch": 5600,
+          "max_deg": 7.608558177947998,
+          "grip_mm": 0.48210808634757996
+        },
+        {
+          "epoch": 5700,
+          "max_deg": 7.717130184173584,
+          "grip_mm": 1.5382590293884277
+        },
+        {
+          "epoch": 5800,
+          "max_deg": 7.014072895050049,
+          "grip_mm": 1.3355145454406738
+        },
+        {
+          "epoch": 5900,
+          "max_deg": 6.581372261047363,
+          "grip_mm": 0.9461532235145569
+        },
+        {
+          "epoch": 6000,
+          "max_deg": 30.242538452148438,
+          "grip_mm": 1.5634478330612183
+        },
+        {
+          "epoch": 6100,
+          "max_deg": 10.28724479675293,
+          "grip_mm": 1.5309393405914307
+        },
+        {
+          "epoch": 6200,
+          "max_deg": 10.51130485534668,
+          "grip_mm": 1.2460685968399048
+        },
+        {
+          "epoch": 6300,
+          "max_deg": 9.034036636352539,
+          "grip_mm": 1.2955548763275146
+        },
+        {
+          "epoch": 6400,
+          "max_deg": 5.504997253417969,
+          "grip_mm": 0.7203238606452942
+        },
+        {
+          "epoch": 6500,
+          "max_deg": 13.113375663757324,
+          "grip_mm": 1.145699381828308
+        },
+        {
+          "epoch": 6600,
+          "max_deg": 19.643280029296875,
+          "grip_mm": 1.5536473989486694
+        },
+        {
+          "epoch": 6700,
+          "max_deg": 4.62863302230835,
+          "grip_mm": 1.025073766708374
+        }
+      ],
+      "recent5": {
+        "first": 6300,
+        "last": 6700,
+        "mean_deg": 10.38486452102661,
+        "median_deg": 9.034036636352539,
+        "mean_grip_mm": 1.148059856891632
+      },
+      "previous5": {
+        "first": 5800,
+        "last": 6200,
+        "mean_deg": 12.927306652069092,
+        "median_deg": 10.28724479675293,
+        "mean_grip_mm": 1.3244247078895568
+      },
+      "costs": {
+        "ordinary": 14.949,
+        "validation": 18.839,
+        "test": 365.081,
+        "test_intervals": 1,
+        "test_share": 0.1327,
+        "start": "2026-12-12T17:11:08+08:00",
+        "end": "2026-12-12T17:57:10+08:00"
+      },
+      "five_job_costs": {
+        "ordinary": 8.031,
+        "validation": 10.012,
+        "test": 190.127,
+        "test_intervals": 4,
+        "test_share": 0.2109,
+        "start": "2026-12-12T15:00:22+08:00",
+        "end": "2026-12-12T16:00:22+08:00"
+      }
+    },
+    {
+      "code": "F2",
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "at": "2026-12-12T17:57:35+08:00",
+      "n": 8059,
+      "epoch": 8058,
+      "cap": 100000,
+      "window": 256,
+      "remaining": 91941,
+      "first_event": "2026-12-12T02:05:57+08:00",
+      "train_nonfinite": 0,
+      "val_nonfinite": 0,
+      "test_nonfinite": 0,
+      "train_loss": 0.2733566462993622,
+      "val_loss": 0.8325243592262268,
+      "val_epoch": 8050,
+      "n_tests": 80,
+      "last_test": 8000,
+      "test_max_deg": 2.1170074939727783,
+      "test_grip_mm": 0.28264665603637695,
+      "best_epoch": 7400,
+      "best_max_deg": 0.44277217984199524,
+      "loss_warnings": 0,
+      "fatal": 0,
+      "cycle_from": 7901,
+      "cycle_to": 8001,
+      "cycle_rate": 232.82512409227144,
+      "costs": {
+        "ordinary": 14.761,
+        "validation": 18.535,
+        "test": 70.915,
+        "test_intervals": 2,
+        "test_share": 0.0516,
+        "start": "2026-12-12T17:11:08+08:00",
+        "end": "2026-12-12T17:57:10+08:00"
+      },
+      "five_job_costs": {
+        "ordinary": 7.938,
+        "validation": 10.01,
+        "test": 38.609,
+        "test_intervals": 5,
+        "test_share": 0.0536,
+        "start": "2026-12-12T15:00:22+08:00",
+        "end": "2026-12-12T16:00:22+08:00"
+      }
+    },
+    {
+      "code": "P1",
+      "run_id": "P1-franka_lift_hold-2c1knoh5",
+      "at": "2026-12-12T17:57:48+08:00",
+      "n": 303,
+      "epoch": 302,
+      "cap": 9000,
+      "window": 128,
+      "remaining": 8697,
+      "first_event": "2026-12-12T16:47:42+08:00",
+      "train_nonfinite": 0,
+      "val_nonfinite": 0,
+      "test_nonfinite": 0,
+      "train_loss": 6.303128719329834,
+      "val_loss": 6.049603462219238,
+      "val_epoch": 300,
+      "n_tests": 6,
+      "last_test": 300,
+      "test_max_deg": 18.71690559387207,
+      "test_grip_mm": 0.0,
+      "best_epoch": 300,
+      "best_max_deg": 18.71690559387207,
+      "loss_warnings": 0,
+      "fatal": 0,
+      "cycle_from": 151,
+      "cycle_to": 301,
+      "cycle_rate": 235.523575829151,
+      "costs": {
+        "ordinary": 10.627,
+        "validation": 13.692,
+        "test": 231.448,
+        "test_intervals": 3,
+        "test_share": 0.2721,
+        "start": "2026-12-12T17:11:08+08:00",
+        "end": "2026-12-12T17:57:10+08:00"
+      }
+    },
+    {
+      "code": "U1",
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "at": "2026-12-12T17:57:45+08:00",
+      "n": 405,
+      "epoch": 404,
+      "cap": 100000,
+      "window": 128,
+      "remaining": 99595,
+      "first_event": "2026-12-12T17:11:08+08:00",
+      "train_nonfinite": 0,
+      "val_nonfinite": 0,
+      "test_nonfinite": 0,
+      "train_loss": 7.409675121307373,
+      "val_loss": 5.4891357421875,
+      "val_epoch": 400,
+      "n_tests": 4,
+      "last_test": 400,
+      "test_max_deg": 5.317913055419922,
+      "test_grip_mm": 0.9821763038635254,
+      "best_epoch": 400,
+      "best_max_deg": 5.317913055419922,
+      "loss_warnings": 0,
+      "fatal": 0,
+      "cycle_from": 101,
+      "cycle_to": 401,
+      "cycle_rate": 523.9599684941552,
+      "costs": {
+        "ordinary": 5.913,
+        "validation": 9.857,
+        "test": 69.083,
+        "test_intervals": 4,
+        "test_share": 0.0886,
+        "start": "2026-12-12T17:11:08+08:00",
+        "end": "2026-12-12T17:57:10+08:00"
+      }
+    },
+    {
+      "code": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "at": "2026-12-12T17:57:10+08:00",
+      "n": 6801,
+      "epoch": 6800,
+      "cap": 100000,
+      "window": 320,
+      "remaining": 93199,
+      "first_event": "2026-12-12T02:06:16+08:00",
+      "train_nonfinite": 0,
+      "val_nonfinite": 0,
+      "test_nonfinite": 0,
+      "train_loss": 0.39525941014289856,
+      "val_loss": 12.098126411437988,
+      "val_epoch": 6800,
+      "n_tests": 67,
+      "last_test": 6700,
+      "test_max_deg": 1.5542536973953247,
+      "test_grip_mm": 0.2527875006198883,
+      "best_epoch": 6500,
+      "best_max_deg": 1.2719967365264893,
+      "loss_warnings": 0,
+      "fatal": 0,
+      "costs": {
+        "ordinary": 18.507,
+        "validation": 23.231,
+        "test": 100.272,
+        "test_intervals": 1,
+        "test_share": 0.0365,
+        "start": "2026-12-12T17:11:08+08:00",
+        "end": "2026-12-12T17:57:10+08:00"
+      },
+      "five_job_costs": {
+        "ordinary": 9.911,
+        "validation": 12.407,
+        "test": 52.715,
+        "test_intervals": 3,
+        "test_share": 0.0434,
+        "start": "2026-12-12T15:00:22+08:00",
+        "end": "2026-12-12T16:00:22+08:00"
+      }
+    }
+  ],
+  "maximum": 905400,
+  "current_attempt_events": 33083,
+  "remaining": 872317,
+  "deadline": "2026-12-17T22:00:00+08:00",
+  "hours_to_target": 124.03527777777778,
+  "required_rate": 7032.813693236915,
+  "projections": [
+    {
+      "sample": "last_30min",
+      "rate": 1564.0,
+      "days": 23.23947676896846,
+      "date": "2027-01-04T23:42+08:00"
+    },
+    {
+      "sample": "common_since_U1",
+      "rate": 1574.6554944688944,
+      "days": 23.08221817047402,
+      "date": "2027-01-04T19:56+08:00"
+    },
+    {
+      "sample": "earlier_six_reference",
+      "rate": 2425.36,
+      "days": 14.986039873118491,
+      "date": "2026-12-27T17:37+08:00"
+    }
+  ],
+  "s1_cutoff_mib": 32112,
+  "admission": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 13215.94,
+    "available_mib": 12083,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 45796.9,
+    "disk_free_gib": 324.7
+  },
+  "scope": "Ceiling workload only. Old attempts excluded. Early stopping, future costs, remaining dependency gaps, final verification and publication are unknown.",
+  "sensitivity": [
+    {
+      "start": "2026-12-12T17:27:10+08:00",
+      "end": "2026-12-12T17:57:10+08:00",
+      "train_substeps_per_hour": 23019520.0,
+      "remaining_train_substeps": 19415212032,
+      "days": 35.14266014234875,
+      "constant_substep_rate_date": "2027-01-16T21:23+08:00"
+    },
+    {
+      "start": "2026-12-12T17:11:08+08:00",
+      "end": "2026-12-12T17:57:10+08:00",
+      "train_substeps_per_hour": 23113523.32056021,
+      "remaining_train_substeps": 19415212032,
+      "days": 34.999733999030695,
+      "constant_substep_rate_date": "2027-01-16T17:57+08:00"
+    }
+  ],
+  "weighting_note": "Sum of batch x training horizon x MJX substeps. This does not account for per-robot kernel cost, future contention or non-training work."
+}

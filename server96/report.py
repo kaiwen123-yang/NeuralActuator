@@ -20,6 +20,8 @@ def render():
     active=[k for k,v in manifest.items() if v.get('status') in ('preparing','training','evaluating')]
     ds=sorted((read(p) for p in (OUT/'diagnostic').glob('*/summary.json')),key=lambda d:d['at'])
     dates=[read(OUT/'r0/gpu.json')['at']]+[d['at'] for d in ds]
+    evening=OUT/'parallel/throughput-20261212'
+    if (evening/'rates.json').is_file():dates.append(read(evening/'rates.json')['at'])
     pinned=OUT/'parallel/mjx310-20261212/handoff.json'
     if pinned.is_file():dates.append(read(pinned)['at'])
     pm=OUT/'parallel/status-20261212-pm'
@@ -43,7 +45,7 @@ def render():
        '最近证据时间为 '+max(dates).replace('T',' ').split('+')[0]+'（北京时间）。'+
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
-       '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。12 月 12 日 16:01 的[现场核验与吞吐测算](parallel/status-20261212-pm/README.md)记录了 P1 失败后的五路速度和有条件的满预算工期。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
+       '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。[17:57 六路实测及重训核验](parallel/throughput-20261212/README.md)已纳入新 P1 与 U1 的原始进度，之前两个旧尝试单独保留。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
@@ -76,6 +78,8 @@ def render():
     if (OUT/'parallel/gradient-audit-20261212/summary.json').exists():
         lines+=['','## 在训模型的梯度核验','',
             '12 月 12 日上午的[六项梯度核验](parallel/gradient-audit-20261212/README.md)显示，W1、F2、U1、U2 早期批次在 CPU 上复现与 S1 相同的非有限梯度，正式检查点也显示更新跳过。上午抽查的六个批次梯度均有限。下午 P1 首次训练因 NaN 损失退出，另见[失败证据](parallel/status-20261212-pm/P1-incident.json)。累计跳过量来自检查点反推，原训练进程没有输出逐步梯度计数。']
+    if (evening/'replays.tsv').is_file():
+        lines+=['','12 月 12 日傍晚，新 P1 和 U1 的两次检查点快照共复算四个完整批次，抽查的梯度均有限。见[逐批实测](parallel/throughput-20261212/replays.tsv)与[权重反推](parallel/throughput-20261212/updates.tsv)。']
     lines+=['','预检只证明所测形状在当时的资源下可执行。下表以 TensorBoard 已写入的训练损失事件确认正式训练是否跑完该轮。原始训练日志不含逐轮优化器跳过标志，无法由损失事件单独确定该轮是否改变参数。历史两台电脑均只记录到零基 1999，在 2000 轮申请约 6.52 GiB 失败。D54 的 W1 从随机初始化开始。首次外围诊断将参数未变化误判为失败，随后汇总时间键重复。保留[该次现场](diagnostic/weight_all-oss6r5e1/exit.json)，另开目录核对原始优化器跳过标志。','',
        '## 正式训练和评估','',
        '|编号|实验|原配置|父项|上限|批量|状态|最近零基轮次|首次 256 / 320|训练退出 / 主评估退出|',
