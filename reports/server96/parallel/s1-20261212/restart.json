@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T12:18:58+08:00",
+  "at": "2026-12-12T14:42:18+08:00",
   "stage": "waiting_for_capacity",
   "supervisor_pid": 145780,
   "attempt_limit": 1,
@@ -9,13 +9,12 @@
   "active": [
     "F1",
     "F2",
-    "P1",
     "U1",
     "U2",
     "W1"
   ],
-  "free_mib": 13121.44,
-  "after_peak_reservations_mib": 12623,
+  "free_mib": 19634.0,
+  "after_peak_reservations_mib": 19275,
   "reserve_mib": 12000,
   "minimum_pool": 0.195,
   "slot_limit": 6,

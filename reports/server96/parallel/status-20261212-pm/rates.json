@@ -1,0 +1,193 @@
+{
+  "measured_at": "2026-12-12T16:01:18+08:00",
+  "window_start": "2026-12-12T15:00:22+08:00",
+  "window_end": "2026-12-12T16:00:22+08:00",
+  "all_fifteen_budget": 905400,
+  "events_credited": 36460,
+  "remaining_if_new_P1_and_S1": 868940,
+  "hours_to_deadline": 125.97833333333334,
+  "required_hourly": 6897.5352904599995,
+  "ratio_required": 3.6572297404347824,
+  "linear_scenarios": [
+    {
+      "basis": "observed five",
+      "hourly": 1886.0,
+      "days": 19.197154471544717,
+      "at_if_constant": "2026-12-31T20:45+08:00"
+    },
+    {
+      "basis": "last 400 intervals",
+      "hourly": 1894.0491029513848,
+      "days": 19.115572704485814,
+      "at_if_constant": "2026-12-31T18:47+08:00"
+    },
+    {
+      "basis": "earlier six",
+      "hourly": 2425.36,
+      "days": 14.92802443073743,
+      "at_if_constant": "2026-12-27T14:17+08:00"
+    }
+  ],
+  "tracks": [
+    {
+      "code": "F1",
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "epoch": 6252,
+      "events": 6253,
+      "last_at": "2026-12-12T16:00:58+08:00",
+      "window": 256,
+      "tests": 62,
+      "latest_test": 6200,
+      "latest_max_deg": 10.51130485534668,
+      "latest_grip_mm": 1.2460685968399048,
+      "best_max_deg": 1.8251513242721558,
+      "nan_train_events": 0,
+      "nonfinite_validation_epochs": [],
+      "warnings": 0,
+      "fatal_epochs": [],
+      "switch": [
+        {
+          "epoch": 4999,
+          "at": "2026-12-12T12:23:34+08:00",
+          "window": 192,
+          "loss": 0.4997113347053528,
+          "test": null
+        },
+        {
+          "epoch": 5000,
+          "at": "2026-12-12T12:26:14+08:00",
+          "window": 256,
+          "loss": 0.27663886547088623,
+          "test": 2.7364087104797363
+        },
+        {
+          "epoch": 5001,
+          "at": "2026-12-12T12:29:20+08:00",
+          "window": 256,
+          "loss": 0.27642256021499634,
+          "test": null
+        },
+        {
+          "epoch": 5100,
+          "at": "2026-12-12T12:43:22+08:00",
+          "window": 256,
+          "loss": 1.4725366830825806,
+          "test": 11.264700889587402
+        }
+      ],
+      "hour_events": 354,
+      "rate400": 361.53945435388914,
+      "hour_tests": 4,
+      "remaining": 93747
+    },
+    {
+      "code": "F2",
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 7431,
+      "events": 7432,
+      "last_at": "2026-12-12T16:00:55+08:00",
+      "window": 256,
+      "tests": 74,
+      "latest_test": 7400,
+      "latest_max_deg": 0.44277217984199524,
+      "latest_grip_mm": 0.14855946600437164,
+      "best_max_deg": 0.44277217984199524,
+      "nan_train_events": 0,
+      "nonfinite_validation_epochs": [],
+      "warnings": 0,
+      "fatal_epochs": [],
+      "hour_events": 430,
+      "rate400": 432.6822393513981,
+      "hour_tests": 5,
+      "remaining": 92568
+    },
+    {
+      "code": "U1",
+      "run_id": "U1-lift_hold-3ly_p9dq",
+      "epoch": 6312,
+      "events": 6313,
+      "last_at": "2026-12-12T16:00:58+08:00",
+      "window": 320,
+      "tests": 63,
+      "latest_test": 6300,
+      "latest_max_deg": 5.816525936126709,
+      "latest_grip_mm": 5.623272895812988,
+      "best_max_deg": 1.5007877349853516,
+      "nan_train_events": 0,
+      "nonfinite_validation_epochs": [],
+      "warnings": 0,
+      "fatal_epochs": [],
+      "hour_events": 342,
+      "rate400": 344.3379050325083,
+      "hour_tests": 4,
+      "remaining": 93687
+    },
+    {
+      "code": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "epoch": 6300,
+      "events": 6301,
+      "last_at": "2026-12-12T16:00:22+08:00",
+      "window": 320,
+      "tests": 63,
+      "latest_test": 6300,
+      "latest_max_deg": 1.468227744102478,
+      "latest_grip_mm": 0.22629103064537048,
+      "best_max_deg": 1.3754329681396484,
+      "nan_train_events": 0,
+      "nonfinite_validation_epochs": [],
+      "warnings": 0,
+      "fatal_epochs": [],
+      "hour_events": 348,
+      "rate400": 345.24033857722617,
+      "hour_tests": 4,
+      "remaining": 93699
+    },
+    {
+      "code": "P1",
+      "run_id": "P1-franka_lift_hold-egr_mn9i",
+      "epoch": 4470,
+      "events": 4471,
+      "last_at": "2026-12-12T14:42:02+08:00",
+      "window": 128,
+      "tests": 89,
+      "latest_test": 4450,
+      "latest_max_deg": 2.0838828086853027,
+      "latest_grip_mm": 0.0,
+      "best_max_deg": 1.7394261360168457,
+      "nan_train_events": 0,
+      "nonfinite_validation_epochs": [
+        4470
+      ],
+      "warnings": 0,
+      "fatal_epochs": [
+        4471
+      ],
+      "exit": 1,
+      "ended": "2026-12-12T14:42:18+08:00",
+      "best_epoch": 2850
+    },
+    {
+      "code": "W1",
+      "run_id": "W1-weight_all-znegww3m",
+      "epoch": 10160,
+      "events": 10161,
+      "last_at": "2026-12-12T16:01:09+08:00",
+      "window": 320,
+      "tests": 101,
+      "latest_test": 10100,
+      "latest_max_deg": 1.1663638353347778,
+      "latest_grip_mm": 0.17934590578079224,
+      "best_max_deg": 1.1165173053741455,
+      "nan_train_events": 0,
+      "nonfinite_validation_epochs": [],
+      "warnings": 0,
+      "fatal_epochs": [],
+      "hour_events": 412,
+      "rate400": 410.2491656363632,
+      "hour_tests": 4,
+      "remaining": 89839
+    }
+  ],
+  "scope": "D54 alone. No credit for failed runs. Original early stops unknown. Linear rates exclude new compilation, dependency waiting, final evaluation and publishing time."
+}

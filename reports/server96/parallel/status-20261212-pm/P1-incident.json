@@ -1,0 +1,18 @@
+{
+  "run_id": "P1-franka_lift_hold-egr_mn9i",
+  "original_seed": 2,
+  "first_nonfinite_validation": 4470,
+  "training_loss_at_4470": 0.8372411727905273,
+  "fatal_train_epoch": 4471,
+  "training_exit_code": 1,
+  "end_time": "2026-12-12T14:42:18+08:00",
+  "verified_training": false,
+  "backend": "GPU",
+  "reason": "training loss NaN after non-finite validation",
+  "gradient_cause_confirmed": false,
+  "optimizer_state_available": false,
+  "resource_exhausted": false,
+  "log_sha256": "ecc376824c7a5d9c513da2c4974e9086ad407a2686309fd2d8e741eecde4dc21",
+  "training_manifest_sha256": "13347470be7afab4e7f2116c8798a4ca09b3e8f526e577d27eeee7f5b39baaa2",
+  "original_raw_status_epoch": 4457
+}

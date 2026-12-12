@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T16:04:14+08:00",
+  "commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "measurements": "D54 original live logs and isolated CPU diagnostics",
+  "sha256": {
+    "P1-checkpoints.tsv": "5ed8ae232ec6da4660338af916275ff72524552085a6c23fb514570de5867771",
+    "P1-frozen.tsv": "38e0ed58c6c42cd55aedb47ee79c380620ac1e42cdd4d0c1c39c506af8713be8",
+    "P1-incident.json": "0d036bb9b43c0a5f9db4bdb2e02fc4e1b6ced7f4e5d70607bb87dc7e63e494f9",
+    "cpu_next_batch.tsv": "cd467f4d1a32ce441d538f1b59f5548dbc4d7be30fb0e36748a87a3a9d3b63f9",
+    "rates.json": "d25cf3f511107163a9d594987375d2d4806152999e6f82cd13525cf53eaadd63",
+    "update_intervals.tsv": "b13ac40ea1733a248d0916225eed1fe7b20ff75a083d798ea29d23442d92d1ee",
+    "later.tsv": "e0d4c4dc440ec3a9a2678832ce09006f067cf294d9c8c116b58b554fc0b6370c"
+  },
+  "updated_at": "2026-12-12T16:06:29+08:00"
+}

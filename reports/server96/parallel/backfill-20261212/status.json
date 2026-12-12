@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T12:18:58+08:00",
+  "at": "2026-12-12T14:42:18+08:00",
   "git": "14de37df72b3461e315c2d8922f81abf015c9af6",
   "supervisor_pid": 145780,
   "stage": "watching",
@@ -7,27 +7,25 @@
   "admission": {
     "committed_mib": {
       "W1": 29526,
-      "F1": 14326,
+      "F1": 14330,
       "F2": 13862,
-      "P1": 6656,
       "U1": 9934,
       "U2": 9936
     },
-    "free_mib": 13121.44,
-    "available_mib": 12623,
-    "slots": 0,
+    "free_mib": 19634.0,
+    "available_mib": 19275,
+    "slots": 1,
     "reserve_mib": 12000,
     "total_mib": 97887.0,
     "action": null,
     "owners": [
       "F1",
       "F2",
-      "P1",
       "U1",
       "U2",
       "W1"
     ],
-    "anon_mib": 38239.8,
+    "anon_mib": 28011.3,
     "disk_free_gib": 326.8
   },
   "workers": [],
