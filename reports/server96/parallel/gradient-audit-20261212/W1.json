@@ -1,0 +1,210 @@
+{
+  "decay": {
+    "code": "W1",
+    "at": "2026-12-12T11:11:16+08:00",
+    "run_id": "W1-weight_all-znegww3m",
+    "job": "weight_all",
+    "seed": 0,
+    "upstream_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+    "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+    "environment_sha256": "be5be912af967238da302ca8cdd0c7f8688cbb07f7b526d697ee28a6bba22097",
+    "epoch": 8100,
+    "hashes": {
+      "last": "86ef6bfd99543c37ea1fdcff4e78542920412ae0bd83ac79b7d8047ef672da9f",
+      "best_train": "272852fbe8119fc6a82e42c158e3eab81c76e974b8a781ea4e3682876127b115",
+      "best_test": "16da791e884545fc81c7b7136925e272c997bf6b0dc033e2e296c701b14f96d1",
+      "best_val": "f40321107efb8fc22791ff5a00584368c66e907cd51a9bdd921305c2e47d9b4f"
+    },
+    "loss_nan_warnings": 0,
+    "fatal": 0,
+    "optimizer_guard_logged": true,
+    "diagnostic_only": true,
+    "backend": "cpu",
+    "solver_version": "3.17.0",
+    "init_sha256": "e3b8522c8973dc8a9aa453f77b5d6aa8364204ee3fbb2934c90ec8f73decdafa",
+    "results": [
+      {
+        "role": "last",
+        "all_finite": true,
+        "estimated_updates": 7081,
+        "ratio": 0.9999343165795893,
+        "ema_ratio": 0.9999442273396003,
+        "residual": 2.347011474057581e-13,
+        "adjacent_gap": 9.915824050743538e-09,
+        "residual_over_gap": 2.3669353772786944e-05,
+        "max_abs_error": 5.551115123125783e-16,
+        "reliable": true,
+        "attempts": 8101,
+        "estimated_skips": 1020,
+        "estimated_skip_pct": 12.591038143439082,
+        "ema_lower": 0.999937889901294,
+        "ema_upper": 0.9999442311546833,
+        "ema_match": true
+      },
+      {
+        "role": "best_train",
+        "all_finite": true,
+        "estimated_updates": 7083,
+        "ratio": 0.999934296747968,
+        "ema_ratio": 0.9999442074982535,
+        "residual": 2.3503421431314564e-13,
+        "adjacent_gap": 9.915769205726122e-09,
+        "residual_over_gap": 2.3703074308891634e-05,
+        "max_abs_error": 5.620504062164855e-16,
+        "reliable": true
+      },
+      {
+        "role": "best_val",
+        "all_finite": true,
+        "estimated_updates": 5471,
+        "ratio": 0.9999503135936592,
+        "ema_ratio": 0.9999601828809238,
+        "residual": 2.368105711525459e-13,
+        "adjacent_gap": 9.954289392766213e-09,
+        "residual_over_gap": 2.3789801743621825e-05,
+        "max_abs_error": 4.85722573273506e-16,
+        "reliable": true
+      },
+      {
+        "role": "best_test",
+        "all_finite": true,
+        "estimated_updates": 6781,
+        "ratio": 0.9999372925475224,
+        "ema_ratio": 0.9999472036532308,
+        "residual": 2.3503421431314564e-13,
+        "adjacent_gap": 9.92386817166846e-09,
+        "residual_over_gap": 2.3683729997960087e-05,
+        "max_abs_error": 5.620504062164855e-16,
+        "reliable": true
+      }
+    ]
+  },
+  "interval": {
+    "code": "W1",
+    "run_id": "W1-weight_all-znegww3m",
+    "guard": true,
+    "all_finite_train": true,
+    "loss_nan_warnings": 0,
+    "best_test_epoch": 7800,
+    "last_saved_epoch": 8100,
+    "attempts": 8101,
+    "estimated_accepted": 7081,
+    "estimated_skipped": 1020,
+    "skip_pct": 12.591,
+    "interval_length": 300,
+    "estimated_interval_accepted": 300,
+    "estimated_interval_skipped": 0,
+    "raw_residual": 5.10702591327572e-15,
+    "ema_residual_outside_bounds": 4.440892098500626e-16,
+    "ema_lower": 0.9999442273395999,
+    "ema_upper": 0.9999442273395999,
+    "measured_ema_ratio": 0.9999442273396003
+  },
+  "next_batch": {
+    "code": "W1",
+    "phase": "next",
+    "epoch": 8101,
+    "steps": 320,
+    "batch": 16,
+    "device": "cpu",
+    "x64": true,
+    "version": "3.17.0",
+    "cpu_loss": 0.4489559370096301,
+    "logged_gpu_loss": 0.4489559233188629,
+    "aux_finite": true,
+    "gradient_size": 1441838,
+    "gradient_nan": 0,
+    "gradient_inf": 0,
+    "bad_leaves": 0,
+    "wall_seconds": 125.99340677261353,
+    "rss_kib": 13293324,
+    "sampler_sha256": "bf0dc8dd5e80bdab967d52f7cd4b8c35edd443c42f56f69516f012e78be0d768"
+  },
+  "early_cpu": [
+    {
+      "code": "W1",
+      "phase": "early",
+      "epoch": 0,
+      "steps": 128,
+      "batch": 16,
+      "device": "cpu",
+      "x64": true,
+      "version": "3.17.0",
+      "cpu_loss": 115.46224272878297,
+      "logged_gpu_loss": 115.46224975585938,
+      "aux_finite": true,
+      "gradient_size": 1441838,
+      "gradient_nan": 1381645,
+      "gradient_inf": 0,
+      "bad_leaves": 75,
+      "wall_seconds": 93.18750952929258,
+      "rss_kib": 8111512,
+      "sampler_sha256": "3fcbf68094896ef28231b0db7c1f727f71867de1183e72cf2449fb68c3bc9a81",
+      "accepted_by_original_optax": false
+    }
+  ],
+  "paired_cpu": {
+    "code": "W1",
+    "phase": "follow",
+    "epoch": 0,
+    "steps": 128,
+    "batch": 16,
+    "device": "cpu",
+    "x64": true,
+    "version": "3.10.0",
+    "cpu_loss": 115.46224272878297,
+    "logged_gpu_loss": 115.46224975585938,
+    "aux_finite": true,
+    "gradient_size": 1441838,
+    "gradient_nan": 0,
+    "gradient_inf": 0,
+    "bad_leaves": 0,
+    "wall_seconds": 89.30121678113937,
+    "rss_kib": 8026264,
+    "sampler_sha256": "3fcbf68094896ef28231b0db7c1f727f71867de1183e72cf2449fb68c3bc9a81"
+  },
+  "identity": {
+    "epoch": 0,
+    "sampler_sha256": "3fcbf68094896ef28231b0db7c1f727f71867de1183e72cf2449fb68c3bc9a81",
+    "params_sha256": "2288db28cdd087d9f6d3e446b3d6ee663bfb95a89553b23d54353f3835a5b1a0"
+  },
+  "linesearch_317": {
+    "code": "W1",
+    "epoch": 0,
+    "version": "3.17.0",
+    "solver_sha256": "5342e12f69ff628aae9ba2460ff1bc355218313daed087c2dd608befaf1cebaf",
+    "formula_present": true,
+    "finite_forward": true,
+    "forward_sha256": "35502c4f97b630e1ef1d7bdb42eb9f760774d0ff50084fb4853fe1e26e1350fc",
+    "trajectory_rows": 16,
+    "zero_proxy": [
+      11
+    ],
+    "nonfinite_rows": [
+      11
+    ],
+    "trace_hits": [
+      "_linesearch",
+      "sqrt(rows_0 * rows_2)",
+      "invalid value (nan) encountered in mul"
+    ],
+    "params_sha256": "2288db28cdd087d9f6d3e446b3d6ee663bfb95a89553b23d54353f3835a5b1a0"
+  },
+  "linesearch_310": {
+    "code": "W1",
+    "epoch": 0,
+    "version": "3.10.0",
+    "solver_sha256": "ad9c611bb8fe4116b0bba10f66b3473a958fe770fa82f9080a0f66a206d299ab",
+    "formula_present": false,
+    "finite_forward": true,
+    "forward_sha256": "35502c4f97b630e1ef1d7bdb42eb9f760774d0ff50084fb4853fe1e26e1350fc",
+    "trajectory_rows": 16,
+    "zero_proxy": [
+      11
+    ],
+    "nonfinite_rows": [],
+    "trace_hits": [],
+    "params_sha256": "2288db28cdd087d9f6d3e446b3d6ee663bfb95a89553b23d54353f3835a5b1a0"
+  }
+}

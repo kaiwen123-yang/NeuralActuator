@@ -57,6 +57,9 @@ def render():
                 '|对照并发数|固定工作包合计秒|W1 实际事件|','|---:|---:|---:|']
         for row in tabdata:lines.append(f"|{row['jobs']}|{row['total_matched_s']:.2f}|{row['W1_actual_events']}|")
         lines+=['','各档位执行相同数量的候选更新，并同时要求在训 W1 达到相同的最低进度。W1 实际推进量仍有差别。[对照明细](parallel/expansion-20261212/isolated-replay/widths.tsv) · [W1 进度补偿估算](parallel/expansion-20261212/isolated-replay/resident-credit.tsv) · [完整时间线](parallel/expansion-20261212/)。']
+    if (OUT/'parallel/gradient-audit-20261212/summary.json').exists():
+        lines+=['','## 在训模型的梯度核验','',
+            '12 月 12 日的[六项梯度核验](parallel/gradient-audit-20261212/README.md)显示，W1、F2、U1、U2 早期批次在 CPU 上复现与 S1 相同的非有限梯度，正式检查点也显示更新跳过。六项近期各抽一批复算均有限。累计跳过量来自检查点反推，原训练进程没有输出逐步梯度计数。']
     lines+=['','预检只证明所测形状在当时的资源下可执行。下表以 TensorBoard 已写入的训练损失事件确认正式训练是否跑完该轮。原始训练日志不含逐轮优化器跳过标志，无法由损失事件单独确定该轮是否改变参数。历史两台电脑均只记录到零基 1999，在 2000 轮申请约 6.52 GiB 失败。D54 的 W1 从随机初始化开始。首次外围诊断将参数未变化误判为失败，随后汇总时间键重复。保留[该次现场](diagnostic/weight_all-oss6r5e1/exit.json)，另开目录核对原始优化器跳过标志。','',
        '## 正式训练和评估','',
        '|编号|实验|原配置|父项|上限|批量|状态|最近零基轮次|首次 256 / 320|训练退出 / 主评估退出|',

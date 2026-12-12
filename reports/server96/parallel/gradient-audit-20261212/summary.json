@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-12T11:18:34+08:00",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "platform": "D54",
+  "backend": "cpu",
+  "diagnostic_only": true,
+  "snapshot": "frozen1",
+  "jobs": [
+    "F1",
+    "F2",
+    "U1",
+    "U2",
+    "P1",
+    "W1"
+  ],
+  "old_mjx": "3.17.0",
+  "paired_mjx": "3.10.0",
+  "formal_training_started_here": false,
+  "note": "The original training job does not log per-update gradient status. Decay counts are inferences. Replays are CPU measurements.",
+  "sha256": {
+    "F1.json": "de68a044a59f1976bcda5fd4075ea751539cb6adcd02089afeab49e046448155",
+    "F2.json": "7a31c42e4ed4f241306c66c18075f4918efdce05fc99930c813945645113b0fd",
+    "P1.json": "24634f68d233dacca0cd33fe0d50516abaec475edbbd2d1bd33e1056bfe67119",
+    "U1.json": "ef967fe8790dbf87580d3f344f32991aa2e1cf72191e59895234eb4c026cbc1b",
+    "U2.json": "cf8921c4617363e0a68287eb8b42655e84c36013ee7952cadf48491fac97cb21",
+    "W1.json": "d7808be2aabd3e6061d86ecb0b54e6d003821ccffddc70a344ff90df69ad6a25",
+    "later.tsv": "b67e260082f2e4b9c168461491b8729578e881901006e4887e682dfd28408f81",
+    "paired.tsv": "120613c4bdbc5689b95121c4db9746a0197b9eb6ec53576fe3c28d9d4950262e",
+    "updates.tsv": "a2fa0fd4fdf6fcb3fe91661d2e436b009ec436348c84f7e6f6666e61637402cc"
+  }
+}
