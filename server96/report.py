@@ -53,6 +53,7 @@ def render():
        *(['[独立 CUDA 与 MPS 混跑实测](parallel/mixing-20261212/README.md)覆盖七段负载变化。后续普通补位将比较含验证与测试耗时的每小时训练量。[调度快照](parallel/mixing-20261212/feedback.json)与正式结果分开记录。',''] if mix.is_file() else []),
        *(['[CPU 并行图表与核验](parallel/cpu-20261212/README.md)按测试记录更新逐任务关节图。阶段走势仅反映训练中的测试，正式结果仍采用原始选模和后续滚动评估。',''] if cpu.is_file() else []),
        *(['[CPU 核数与训练耗时对照](parallel/cpu-scale-20261212/README.md)单独记录 U1 同一批输入在 4 核与 12 核下的编译、更新与采样耗时。诊断更新不计入原训练进度。',''] if (OUT/'parallel/cpu-scale-20261212/step.json').is_file() else []),
+       *(['[后续补位与 S1 显存保护](parallel/dispatch-20261212/README.md)已随 CPU 监听器升级启用。首次正式补位前，回放数据只用来核验调度判断。',''] if (OUT/'parallel/dispatch-20261212/confirmed.json').is_file() else []),
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),

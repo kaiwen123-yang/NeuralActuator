@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-12T19:45:28+08:00",
+  "observation_at": "2026-12-12T19:45:26+08:00",
+  "pid": 192454,
+  "git": "c9aa1fb7c2b609d144eb66e5ccc51abe15e3373c",
+  "epoch": {
+    "F1": 7112,
+    "F2": 8476,
+    "P1": 734,
+    "U1": 1350,
+    "U2": 7129,
+    "W1": 11102
+  },
+  "advance_since_activation": {
+    "W1": 2,
+    "F1": 4,
+    "F2": 5,
+    "P1": 6,
+    "U1": 10,
+    "U2": 3
+  },
+  "existing_trainer_identities_and_yamls_verified": true,
+  "registration_locked": true,
+  "dispatcher": 165546,
+  "no_new_dispatch": true,
+  "active_admission": {
+    "committed_mib": {
+      "W1": 29526,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 13215.94,
+    "available_mib": 12083,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0,
+    "action": null,
+    "owners": [
+      "F1",
+      "F2",
+      "P1",
+      "U1",
+      "U2",
+      "W1"
+    ],
+    "anon_mib": 30629.0,
+    "disk_free_gib": 326.0
+  },
+  "training_substeps_per_hour": 23164808,
+  "same_u1_cache": true,
+  "cache_entries_matched_by_time": [
+    {
+      "probe_horizon": 128,
+      "compiled_event_at": "2026-12-12T17:02:17+08:00",
+      "key": "jit_train_step-7032ceafc8a95b76729a00c4ec616f31b6a2fc6a93276aa3062369e4f19d5f26-cache",
+      "bytes": 4197777
+    },
+    {
+      "probe_horizon": 256,
+      "compiled_event_at": "2026-12-12T17:05:03+08:00",
+      "key": "jit_train_step-14f43fd142f4501540ae26fbfa80cc629c7ca013524dda715672f3f3fe4bb98f-cache",
+      "bytes": 4264707
+    },
+    {
+      "probe_horizon": 320,
+      "compiled_event_at": "2026-12-12T17:07:54+08:00",
+      "key": "jit_train_step-dbda7d3941d005a7161b738264d038e63af6b7077ccfd4e9a3dda183cbb42881-cache",
+      "bytes": 4361116
+    }
+  ],
+  "cache_hit_established": false
+}

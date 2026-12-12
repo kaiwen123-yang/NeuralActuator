@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-12T19:43:27+08:00",
+  "early": [
+    {
+      "baseline_per_hour": 40253542,
+      "optimistic_per_hour": 41994863,
+      "ratio": 1.04326,
+      "below_threshold": true
+    },
+    {
+      "baseline_per_hour": 40253542,
+      "optimistic_per_hour": 41409677,
+      "ratio": 1.02872,
+      "below_threshold": true
+    }
+  ],
+  "full": [
+    {
+      "previous_per_h": 40253542,
+      "observed_per_h": 35594562,
+      "ratio": 0.88426,
+      "normalized": 0.86199,
+      "passes": false
+    },
+    {
+      "previous_per_h": 40253542,
+      "observed_per_h": 35526931,
+      "ratio": 0.88258,
+      "normalized": 0.86026,
+      "passes": false
+    }
+  ],
+  "elapsed_seconds": {
+    "F1": {
+      "40": 428.65,
+      "100": 1101.75,
+      "200": 2098.3
+    },
+    "F2": {
+      "40": 355.97,
+      "100": 843.42,
+      "200": 1672.98
+    },
+    "U1": {
+      "40": 445.19,
+      "100": 1049.06,
+      "200": 2091.23
+    },
+    "U2": {
+      "40": 443.76,
+      "100": 1044.46,
+      "200": 2084.51
+    },
+    "W1": {
+      "40": 305.23,
+      "100": 879.15,
+      "200": 1756.61
+    }
+  },
+  "first_possible_40_s": 445.19,
+  "first_possible_100_s": 1101.75,
+  "cost_only": true,
+  "entered": false,
+  "reason": "Old P1 was MPS and had failed. No P2 eligibility or new worker.",
+  "diagnostic_only": true,
+  "git": "e4434e24ef32bdd66d37089740259e32bb3f6621"
+}
