@@ -1,0 +1,127 @@
+{
+  "reason": "manual_early_termination_by_user",
+  "requested_at": "2026-12-12T10:22:52.961+08:00",
+  "signal": "SIGTERM",
+  "pid": 1650579,
+  "last_checkpoint": 46400,
+  "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "files": {
+    "26500-raw": {
+      "step": 26500,
+      "variant": "raw",
+      "use_ema_params": false,
+      "sha256": "d97defbf3c8d50d1693dce64fb0454e67a24cf7b87aba48e9e70d04b2974c4b5",
+      "size": 11567807,
+      "file": "motor_condition_params_best_train.pkl",
+      "unchanged_payload": true,
+      "finite_elements": {
+        "params": 1441838,
+        "feature_mean": 36,
+        "feature_std": 36,
+        "ema_params": 1441838
+      },
+      "src_mtime": "2026-12-11T19:10:52.908476+08:00",
+      "saved_at": "2026-12-12T10:21:13.180+08:00"
+    },
+    "31165-ema": {
+      "step": 31165,
+      "variant": "ema",
+      "use_ema_params": true,
+      "sha256": "70b3a21315b631c29efbddb81f220a21fc38b5dd85aec3714f45f677662cb348",
+      "size": 11567807,
+      "file": "motor_condition_params_best_train.pkl",
+      "unchanged_payload": true,
+      "finite_elements": {
+        "params": 1441838,
+        "feature_mean": 36,
+        "feature_std": 36,
+        "ema_params": 1441838
+      },
+      "src_mtime": "2026-12-12T09:59:31.185639+08:00",
+      "saved_at": "2026-12-12T10:21:13.215+08:00"
+    },
+    "46300-last": {
+      "step": 46300,
+      "variant": "last",
+      "use_ema_params": null,
+      "sha256": "614f27b0fbd0c427a2ced74fdbf00b8804dc23cf9422c697cb95dcf496d5d532",
+      "size": 11567807,
+      "file": "motor_condition_params_last.pkl",
+      "unchanged_payload": true,
+      "finite_elements": {
+        "params": 1441838,
+        "feature_mean": 36,
+        "feature_std": 36,
+        "ema_params": 1441838
+      },
+      "src_mtime": "2026-12-12T10:17:52.664436+08:00",
+      "saved_at": "2026-12-12T10:21:13.280+08:00"
+    },
+    "46400-last": {
+      "step": 46400,
+      "variant": "last",
+      "use_ema_params": null,
+      "sha256": "e640d75edc5de726451b3970bf720733c4f466fad2f9931375856638e91e9081",
+      "size": 11567807,
+      "file": "motor_condition_params_last.pkl",
+      "unchanged_payload": true,
+      "finite_elements": {
+        "params": 1441838,
+        "feature_mean": 36,
+        "feature_std": 36,
+        "ema_params": 1441838
+      },
+      "src_mtime": "2026-12-12T10:22:30.514031+08:00",
+      "saved_at": "2026-12-12T10:22:30.756+08:00"
+    }
+  },
+  "queue_exit": 143,
+  "queue": "motor-queue-B7k07Rw1",
+  "run": "NA-R2-motor-tqxGtdns",
+  "archive": "R2M-manual-20261212-CfO6zrCj",
+  "exit_time": "2026-12-12T10:22:53.127+08:00",
+  "original_early_stop": false,
+  "full_budget": false,
+  "normal_terminal_receipt": false,
+  "progress_count": 46401,
+  "force_failures_N_console_3dp": {
+    "pick_place_object_200g": 0.284,
+    "pick_place_object_200g_degrade": 0.309
+  },
+  "train_events": 46401,
+  "last_zero_step": 46400,
+  "last_batch_loss": 0.05217578634619713,
+  "tests_with_max_deg": 464,
+  "final_tb_scalars": {
+    "Loss/Train_Total": 0.05217578634619713,
+    "Loss/Val_Total": 869.8626708984375,
+    "Test/J1_deg": 0.29779887199401855,
+    "Test/J2_deg": 0.29550230503082275,
+    "Test/J3_deg": 0.3305690288543701,
+    "Test/J4_deg": 0.34314873814582825,
+    "Test/Grip_mm": 0.06320451200008392,
+    "Test/Max_deg": 0.34314873814582825,
+    "Condition/Test_Accuracy_J3": 1.0,
+    "Condition/Test_AUC_J3": 1.0
+  },
+  "hashes": {
+    "console": "8427c96242f67d2c598ce309ba0939cb627c9f89c836c18cd766ba5c3fdda0a8",
+    "event_file": "ea7f54ec19ad9e4b1e8f96a7083ede9f967e4574279ab86bba1df5a6dd72aed8",
+    "queue_events": "482f6b27244035825ddad6c5c08bcae0a7e04c7a4c94d26c5aff06ed8df86011",
+    "gpu": "49763a11eb975825e680328d86dcddddbfe31da94c0364c8b85e62a0078f0c5b",
+    "process": "d0dbe6a405a5286a6f060e194dde0004f7d63bacdb4ca1509a351e8d49deaa42",
+    "training_yaml": "0cdcff7f78b5d2867431378768245de0534813c3da31ce6c42681babc482954b",
+    "stop_record": "da890d1837cce35659188a120b2dddcf290ed4d17bb20bc3c03a55b8be592b27",
+    "training_script": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad"
+  },
+  "live_output_pkl_sha256": {
+    "motor_condition_params_best_test.pkl": "4010182eb878aca6b57c8e202b6f1eb5f32f086550097fca709a83313cdf190c",
+    "motor_condition_params_best_val.pkl": "0747b4dc1bd9318c5447a4e41a94be18526ac9422343106d66d5489954eb8725",
+    "motor_condition_params_last.pkl": "e640d75edc5de726451b3970bf720733c4f466fad2f9931375856638e91e9081",
+    "motor_condition_params_best_train.pkl": "70b3a21315b631c29efbddb81f220a21fc38b5dd85aec3714f45f677662cb348",
+    "logs_motor_condition/run_20261210_223514/best_test_params.pkl": "4010182eb878aca6b57c8e202b6f1eb5f32f086550097fca709a83313cdf190c",
+    "logs_motor_condition/run_20261210_223514/best_val_params.pkl": "0747b4dc1bd9318c5447a4e41a94be18526ac9422343106d66d5489954eb8725",
+    "logs_motor_condition/run_20261210_223514/best_train_params.pkl": "70b3a21315b631c29efbddb81f220a21fc38b5dd85aec3714f45f677662cb348",
+    "logs_motor_condition/run_20261210_223514/last_params.pkl": "e640d75edc5de726451b3970bf720733c4f466fad2f9931375856638e91e9081"
+  }
+}

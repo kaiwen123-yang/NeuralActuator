@@ -2,7 +2,25 @@
 
 当前实验分支为 codex/dev2-native-20261210，原设备及其他电脑的历史成绩分别存放。根目录的 run_wsl.sh 是原 WSL 脚本，原生兼容副本及[差异](linux.patch)位于独立位置，未修改上游训练和评估器。
 
-## 当前任务先只读核验
+## 当前 R2-F 只读核验
+
+2026-12-12 起按用户指令运行 [R2-F](../reports/dev2/motor-stop-free-20261212/)。原 motor 队列 143 已确认是人工提前终止。检查 free 的日志和训练 PID，不能重放启动命令或清除旧目录。
+
+```bash
+cd "$HOME/research/NeuralActuator"
+source native/activate.sh
+R=$(cat "$NA_RUNS_DIR/records/current-r1")
+Q="$R/free-queue-KhCpYDRa"
+cat "$Q/events.tsv" "$Q/follow.log"
+tail -c 900 "$Q/free.log"
+tail -n 3 "$Q/native-process.tsv" "$Q/free-gpu.csv"
+systemctl --user show na-r2-free-original.service -p ActiveState,MainPID,MemoryCurrent,ControlGroup
+tmux capture-pane -pt na-dev2-free
+```
+
+[启动器](launch_free.sh)仅允许一次独立 free 队列，[串行脚本](free/offline/serial.sh)核对空闲 GPU、R1 及原配置后进入既有 Linux 训练入口。原脚本依次运行两个首训，任一失败立即退出。成功后核对本链哈希并按 best_test 评估两份模型的 raw 和 EMA。[日志跟随器](free_follow.py)只处理本队列的写入和退出，不触发其他阶段。tmux 会话 na-dev2-free 只显示事件和控制台，用户服务独立于 SSH 运行，无定时任务。
+
+## 历史 R2-W、R2-M 只读核验
 
 R1 为 NA-R1-7u9ih7fM。原队列 queue-AKzmR8H3 在第 2000 轮首次 256 步更新时返回 1；原训练目录 NA-R2-weight-YQEk7PpK 保留。用户随后批准首次运行独立 R2-M。使用原始 128 步 motor_condition 配置。新队列 motor-queue-B7k07Rw1，新训练目录 NA-R2-motor-tqxGtdns。禁止重启旧队列、重新初始化载荷模型、重复启动 motor 或以快照冒充等价续训。
 
@@ -22,7 +40,7 @@ systemctl --user show na-r2-motor-original.service -p ActiveState,MemoryCurrent,
 
 读取时同时核对程序启动时间、TensorBoard 事件及模型文件时间，避免只读旧日志。原始日志、模型、配置及失败现场保存在实验区。主机与显卡内存分别看 cgroup、RSS、整卡和进程采样。
 
-运行中的训练归属于 na-r2-motor-original.service。tmux 会话 na-dev2-motor 是绑定这次队列进程的只读日志窗口，不负责启动或重启训练。SSH 断开后训练可在当前用户会话下继续，未配置开机恢复或每日任务。
+原 motor 训练当时归属于 na-r2-motor-original.service。tmux 会话 na-dev2-motor 是绑定这次队列进程的只读日志窗口，不负责启动或重启训练。SSH 断开后训练可在当前用户会话下继续，未配置开机恢复或每日任务。
 
 ## 后续依赖
 

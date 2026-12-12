@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-12T10:26:47+08:00",
+  "run": "NA-R2-free-F9ocHNeG",
+  "queue": "free-queue-KhCpYDRa",
+  "stage": "R2-F",
+  "current": "no_load_no_gripper",
+  "waiting": "no_load_with_gripper",
+  "seed": 0,
+  "batch": 16,
+  "rollout": 128,
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "tmux": "na-dev2-free 0 tail 0",
+  "service": {
+    "RuntimeMaxUSec": "infinity",
+    "MainPID": "1854419",
+    "NRestarts": "0",
+    "MemoryHigh": "9663676416",
+    "MemoryMax": "10737418240",
+    "MemorySwapMax": "268435456",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "pid": 1854673,
+  "queue_pid": 1854433,
+  "gpu_processes": 1,
+  "gpu_process_MiB": 4460,
+  "job_samples": 85,
+  "telemetry": {
+    "process_gpu_MiB": {
+      "min": 118,
+      "max": 4460,
+      "latest": 4460
+    },
+    "rss_MiB": {
+      "min": 1093,
+      "max": 7491,
+      "latest": 7491
+    },
+    "available_ram_MiB": {
+      "min": 5356,
+      "max": 11753,
+      "latest": 5423
+    },
+    "swap_free_MiB": {
+      "min": 418,
+      "max": 418,
+      "latest": 418
+    }
+  },
+  "latest_gpu": "2026/12/12 10:26:46.899, 100, 4483, 1322, 56.26, 63",
+  "cgroup_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "cgroup_peak_bytes": 7861407744,
+  "files_hashed": 485,
+  "configs": {
+    "no_load_no_gripper": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+    "no_load_with_gripper": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad"
+  },
+  "training_sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+  "r1_tasks_sha256": "21fa812590924a69b94dc39921f6259531949353a5ef480b93eb79cbaafe3cb4",
+  "observed_train_events": 15,
+  "last_zero_epoch": 14,
+  "last_train_loss": 26.13855743408203,
+  "start_train_loss": 29.556779861450195,
+  "validation": {
+    "0": 54.560691833496094,
+    "10": 62.40920639038086
+  },
+  "checkpoint_hashes_at_observation": {
+    "best_train": "76287667b6e96566a1ece4f8c2c65f3875d1aeea32d15d1c819ba5d50a0a80de",
+    "best_val": "506569b20ccf40285117c20df9716526767e125a2eb6853f407297d546315399"
+  }
+}
