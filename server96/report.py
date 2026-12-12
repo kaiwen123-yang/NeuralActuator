@@ -20,6 +20,8 @@ def render():
     active=[k for k,v in manifest.items() if v.get('status') in ('preparing','training','evaluating')]
     ds=sorted((read(p) for p in (OUT/'diagnostic').glob('*/summary.json')),key=lambda d:d['at'])
     dates=[read(OUT/'r0/gpu.json')['at']]+[d['at'] for d in ds]
+    mix=OUT/'parallel/mixing-20261212/feedback.json'
+    if mix.is_file():dates.append(read(mix)['at'])
     evening=OUT/'parallel/throughput-20261212'
     if (evening/'rates.json').is_file():dates.append(read(evening/'rates.json')['at'])
     pinned=OUT/'parallel/mjx310-20261212/handoff.json'
@@ -46,6 +48,7 @@ def render():
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
        '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。[17:57 六路实测及重训核验](parallel/throughput-20261212/README.md)已纳入新 P1 与 U1 的原始进度，之前两个旧尝试单独保留。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
+       *(['[独立 CUDA 与 MPS 混跑实测](parallel/mixing-20261212/README.md)覆盖七段负载变化。后续普通补位将比较含验证与测试耗时的每小时训练量。[调度快照](parallel/mixing-20261212/feedback.json)与正式结果分开记录。',''] if mix.is_file() else []),
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
@@ -71,7 +74,7 @@ def render():
         a=read(expansion/'isolated-replay/decision.json')
         tabdata=a['totals']
         lines+=['','## 12 月 12 日并行组','',
-                '现场选择 '+str(a['selected_width'])+' 路。W1 延续原进程；F1、F2 保留退出 134 的旧运行，在独立目录按种子 0 重新首训。S1 首次运行于第 2495 轮连续 50 次 NaN 后退出 1。独立重训状态见 S1 条目。新正式训练不接入诊断 MPS 服务。','',
+                '初次扩容选择 '+str(a['selected_width'])+' 路。W1 延续原进程。F1、F2 保留退出 134 的旧运行，在独立目录按种子 0 重新首训。S1 首次运行于第 2495 轮连续 50 次 NaN 后退出 1。独立重训状态见 S1 条目。新正式训练不接入诊断 MPS 服务。','',
                 '|对照并发数|固定工作包合计秒|W1 实际事件|','|---:|---:|---:|']
         for row in tabdata:lines.append(f"|{row['jobs']}|{row['total_matched_s']:.2f}|{row['W1_actual_events']}|")
         lines+=['','各档位执行相同数量的候选更新，并同时要求在训 W1 达到相同的最低进度。W1 实际推进量仍有差别。[对照明细](parallel/expansion-20261212/isolated-replay/widths.tsv) · [W1 进度补偿估算](parallel/expansion-20261212/isolated-replay/resident-credit.tsv) · [完整时间线](parallel/expansion-20261212/)。']
@@ -133,7 +136,7 @@ def render():
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备、PiPER H 电脑端和 NX 均未在本轮操作。','',
      '## 现场查看','',
-     '在发布电脑执行下列命令。tmux 主队列为 na96-original，P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，实时状态以服务器进程与文件为准。','',
+     '在发布电脑执行下列命令。tmux 主队列为 na96-original，P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，na96-throughput 只控制后续普通补位的等待时间。实时状态以服务器进程与文件为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':

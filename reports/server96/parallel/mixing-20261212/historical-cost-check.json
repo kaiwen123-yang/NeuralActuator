@@ -1,0 +1,148 @@
+{
+  "at": "2026-12-12T18:20:20+08:00",
+  "actual_admission": false,
+  "scope": "Historical cost check only. P2 had no valid parent. Never issue a ticket.",
+  "before": {
+    "F1": {
+      "run": "F1-no_load_no_gripper-sfnjxv2c",
+      "epoch": 5767,
+      "ts": 1797057593.3470452,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        347.84512,
+        346.46583
+      ]
+    },
+    "F2": {
+      "run": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 6849,
+      "ts": 1797057593.1843193,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        415.9128,
+        415.26595
+      ]
+    },
+    "U1": {
+      "run": "U1-lift_hold-3ly_p9dq",
+      "epoch": 5849,
+      "ts": 1797057597.3344734,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        332.65813,
+        331.07621
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 5835,
+      "ts": 1797057594.3940816,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        332.32664,
+        330.73479
+      ]
+    },
+    "P1": {
+      "run": "P1-franka_lift_hold-egr_mn9i",
+      "epoch": 4453,
+      "ts": 1797057595.2665372,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        354.09579,
+        352.2387
+      ]
+    },
+    "W1": {
+      "run": "W1-weight_all-znegww3m",
+      "epoch": 9600,
+      "ts": 1797057508.2428524,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        409.43148,
+        409.3234
+      ]
+    }
+  },
+  "after": {
+    "F1": {
+      "run": "F1-no_load_no_gripper-sfnjxv2c",
+      "epoch": 6443,
+      "ts": 1797064376.3776228,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        361.16343,
+        362.27454
+      ]
+    },
+    "F2": {
+      "run": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 7663,
+      "ts": 1797064378.3435047,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        431.89362,
+        434.31295
+      ]
+    },
+    "U1": {
+      "run": "U1-lift_hold-3ly_p9dq",
+      "epoch": 6498,
+      "ts": 1797064372.513149,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        343.22541,
+        344.09737
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 6486,
+      "ts": 1797064371.5833616,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        344.25916,
+        344.97409
+      ]
+    },
+    "W1": {
+      "run": "W1-weight_all-znegww3m",
+      "epoch": 10380,
+      "ts": 1797064375.8368447,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        410.31309,
+        410.35606
+      ]
+    }
+  },
+  "mode": "pass",
+  "reason": "no_consistent_advantage",
+  "ratios": [
+    {
+      "previous_per_h": 40253542,
+      "observed_per_h": 35476343,
+      "ratio": 0.88132,
+      "normalized": 0.85908,
+      "passes": false
+    },
+    {
+      "previous_per_h": 40253542,
+      "observed_per_h": 35567565,
+      "ratio": 0.88359,
+      "normalized": 0.8614,
+      "passes": false
+    }
+  ]
+}

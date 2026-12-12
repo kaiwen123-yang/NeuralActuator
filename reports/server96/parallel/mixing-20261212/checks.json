@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-12T18:18:06+08:00",
+  "git": "47a6238fe113b1cebfe1950ffbbeaf82431f8d5f",
+  "controller": 165546,
+  "isolated": [
+    "full_cycles_including_tests",
+    "reject_pre_transition",
+    "reject_window_change",
+    "reject_missing_test",
+    "5_to_4_rates_identity_priority_and_cap",
+    "6_to_5_rates_identity_priority_and_cap",
+    "inotify_private_ticket",
+    "lock_exclusion",
+    "eligible_hold",
+    "priority_change_release",
+    "handoff",
+    "S1_no_sampling",
+    "kernel_unlock_on_exit"
+  ],
+  "read_only_training_observation": {
+    "W1": {
+      "run": "W1-weight_all-znegww3m",
+      "epoch": 10800,
+      "ts": 1797070450.0494778,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        207.51289,
+        207.84368
+      ]
+    },
+    "F1": {
+      "run": "F1-no_load_no_gripper-sfnjxv2c",
+      "epoch": 6836,
+      "ts": 1797070671.2331667,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        192.42686,
+        193.35901
+      ]
+    },
+    "F2": {
+      "run": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 8136,
+      "ts": 1797070673.0510993,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        232.55289,
+        232.35668
+      ]
+    },
+    "P1": {
+      "run": "P1-franka_lift_hold-2c1knoh5",
+      "epoch": 393,
+      "ts": 1797070679.7490444,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        235.53664,
+        235.49319
+      ]
+    },
+    "U1": {
+      "run": "U1-lift_hold-d7vjx6qa",
+      "epoch": 589,
+      "ts": 1797070682.8075862,
+      "horizon": 128,
+      "work": 8192,
+      "hourly": [
+        524.88745,
+        523.54245
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 6862,
+      "ts": 1797070670.8265574,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        183.96876,
+        null
+      ]
+    }
+  },
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "gpu_work": false
+}
