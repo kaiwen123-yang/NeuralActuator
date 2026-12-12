@@ -1,0 +1,104 @@
+{
+  "at": "2026-12-12T10:30:35+08:00",
+  "version": "3.17.0",
+  "solver_sha256": "5342e12f69ff628aae9ba2460ff1bc355218313daed087c2dd608befaf1cebaf",
+  "sqrt_in_linesearch": true,
+  "result": {
+    "0": {
+      "first_substep": 0,
+      "window": 128,
+      "batch": 32,
+      "sample": 7,
+      "global_index": 42286,
+      "offset": 179,
+      "warm": 3.531435970009206,
+      "smooth": 5.742209627855448,
+      "rows_0": 0.0,
+      "rows_2": 0.05742226630902274,
+      "forward": -7.747647921283853,
+      "forward_finite": true,
+      "direct_forward": -7.747647921283853,
+      "grad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "grad_nonfinite": 6,
+      "bad_sample_count": 2,
+      "zero_count": 2,
+      "bad_is_zero_set": true,
+      "debug": {
+        "exception": "FloatingPointError",
+        "root_sqrt": true,
+        "linesearch": true
+      }
+    },
+    "2445": {
+      "first_substep": 0,
+      "window": 256,
+      "batch": 32,
+      "sample": 8,
+      "global_index": 15976,
+      "offset": 547,
+      "warm": 1.2666936590461897,
+      "smooth": 1.3366975698708659,
+      "rows_0": 0.0,
+      "rows_2": 0.013366997966348158,
+      "forward": 5.783056205892135,
+      "forward_finite": true,
+      "direct_forward": 5.783056205892135,
+      "grad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "grad_nonfinite": 6,
+      "bad_sample_count": 3,
+      "zero_count": 3,
+      "bad_is_zero_set": true,
+      "debug": {
+        "exception": "FloatingPointError",
+        "root_sqrt": true,
+        "linesearch": true
+      }
+    },
+    "2446": {
+      "first_substep": 0,
+      "window": 256,
+      "batch": 32,
+      "sample": 7,
+      "global_index": 18588,
+      "offset": 438,
+      "warm": 3.094942206884041,
+      "smooth": 6.956449678518248,
+      "rows_0": 0.0,
+      "rows_2": 0.06956457495993425,
+      "forward": -5.694330456185668,
+      "forward_finite": true,
+      "direct_forward": -5.694330456185668,
+      "grad": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "grad_nonfinite": 6,
+      "bad_sample_count": 5,
+      "zero_count": 5,
+      "bad_is_zero_set": true,
+      "debug": {
+        "exception": "FloatingPointError",
+        "root_sqrt": true,
+        "linesearch": true
+      }
+    }
+  }
+}

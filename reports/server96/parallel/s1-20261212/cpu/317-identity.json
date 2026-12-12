@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-12T10:22:59+08:00",
+  "backend": "cpu",
+  "x64": true,
+  "config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+  "raw_payload_sha256": "5079296667ace1fa97eed5ee4a41253e4df0b88511f625ae1c9dfcbc46495d3b",
+  "seed": 0,
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "ratios_verified": 2446,
+  "steps": "train 128 then 256, validation 320 every 10 through 2440",
+  "purpose": "CPU frozen 2400 weights. Optimizer history is unknown. No formal training.",
+  "versions_from_epoch0_control": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "mujoco": "3.17.0",
+    "mujoco-mjx": "3.17.0",
+    "optax": "0.2.9",
+    "flax": "0.10.7",
+    "numpy": "2.2.6"
+  }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "backend": "cpu",
+    "window": 128,
+    "step": 1,
+    "batch": 32,
+    "loss": 80.06873066460055,
+    "delta": 1.0132789611816406e-06,
+    "all_finite": true,
+    "grad_finite": true,
+    "rejections": 0,
+    "seconds": 92.32971146702766,
+    "peak_kib": 11631808
+  },
+  {
+    "backend": "cpu",
+    "window": 256,
+    "step": 2,
+    "batch": 32,
+    "loss": 126.00292630241094,
+    "delta": 1.1026859283447266e-06,
+    "all_finite": true,
+    "grad_finite": true,
+    "rejections": 0,
+    "seconds": 106.95999998599291,
+    "peak_kib": 19474776
+  },
+  {
+    "backend": "cpu",
+    "window": 320,
+    "step": 3,
+    "batch": 32,
+    "loss": 114.14600152903434,
+    "delta": 1.1995434761047363e-06,
+    "all_finite": true,
+    "grad_finite": true,
+    "rejections": 0,
+    "seconds": 116.08505167067051,
+    "peak_kib": 23782328
+  }
+]

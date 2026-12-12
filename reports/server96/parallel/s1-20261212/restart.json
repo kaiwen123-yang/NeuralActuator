@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-12T10:44:10+08:00",
+  "stage": "waiting_for_release",
+  "supervisor_pid": 97458,
+  "attempt_limit": 1,
+  "old_run_id": "S1-force_sensor-bn1cm4f2",
+  "commit": "550717315fa778151db99190948a8bcf8c1b7782",
+  "trigger": "inotify",
+  "blocked_by": [
+    "F1",
+    "F2",
+    "U1",
+    "U2",
+    "P1",
+    "W1",
+    "five-worker group still present",
+    "GPU in use",
+    "GPU not free"
+  ],
+  "free_mib": 13129.44,
+  "total_mib": 97887.0,
+  "active": [
+    "F1",
+    "F2",
+    "P1",
+    "U1",
+    "U2",
+    "W1"
+  ]
+}

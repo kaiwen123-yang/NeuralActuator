@@ -1,0 +1,383 @@
+{
+  "nan": 1383650,
+  "inf": 0,
+  "numel": 1441838,
+  "max_abs_finite": 2.6543402671813965,
+  "bad_leaves": {
+    "params/Dense_0/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/Dense_0/kernel": [
+      6912,
+      0,
+      6912
+    ],
+    "params/Dense_1/bias": [
+      96,
+      0,
+      96
+    ],
+    "params/Dense_1/kernel": [
+      18432,
+      0,
+      18432
+    ],
+    "params/Dense_2/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/Dense_2/kernel": [
+      18432,
+      0,
+      18432
+    ],
+    "params/Dense_3/bias": [
+      5,
+      0,
+      5
+    ],
+    "params/Dense_3/kernel": [
+      960,
+      0,
+      960
+    ],
+    "params/LayerNorm_0/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/LayerNorm_0/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/LearnablePositionalEncoding_0/pos_embedding": [
+      1725,
+      0,
+      3072
+    ],
+    "params/TransformerEncoderLayer_0/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_0/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_0/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/Dense_1/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_1/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_2/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_2/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_3/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/GatedMultiHeadAttention_0/Dense_3/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_0/LayerNorm_0/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/LayerNorm_0/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/LayerNorm_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_0/LayerNorm_1/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_1/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_1/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/Dense_1/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_1/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_2/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_2/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_3/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/GatedMultiHeadAttention_0/Dense_3/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_1/LayerNorm_0/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/LayerNorm_0/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/LayerNorm_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_1/LayerNorm_1/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_2/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_2/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/Dense_1/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_1/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_2/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_2/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_3/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/GatedMultiHeadAttention_0/Dense_3/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_2/LayerNorm_0/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/LayerNorm_0/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/LayerNorm_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_2/LayerNorm_1/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_3/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_3/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/Dense_1/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_0/bias": [
+      384,
+      0,
+      384
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_0/kernel": [
+      73728,
+      0,
+      73728
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_1/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_2/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_2/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_3/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/GatedMultiHeadAttention_0/Dense_3/kernel": [
+      36864,
+      0,
+      36864
+    ],
+    "params/TransformerEncoderLayer_3/LayerNorm_0/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/LayerNorm_0/scale": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/LayerNorm_1/bias": [
+      192,
+      0,
+      192
+    ],
+    "params/TransformerEncoderLayer_3/LayerNorm_1/scale": [
+      192,
+      0,
+      192
+    ]
+  }
+}

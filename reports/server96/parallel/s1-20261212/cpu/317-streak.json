@@ -1,0 +1,13 @@
+{
+  "version": "3.17.0",
+  "time": "2026-12-12T10:31:25+08:00",
+  "first": 2245,
+  "last": 2445,
+  "batches_with_bad": 201,
+  "total_nonfinite_samples": 718,
+  "total_samples": 6432,
+  "batches_with_zero": 201,
+  "all_same_bad_set": true,
+  "before_bad_rows": 0,
+  "after_bad_rows": 5
+}

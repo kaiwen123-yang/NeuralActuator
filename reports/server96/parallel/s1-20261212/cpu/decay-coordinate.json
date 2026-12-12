@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-12T10:24:21+08:00",
+  "device": "CPU",
+  "ema_excluded": true,
+  "entries": [
+    {
+      "key": "best_test",
+      "epoch": 2300,
+      "approx_count": 134,
+      "ratio": 0.9999998983811004,
+      "abs_residual": 2.3314683517128287e-15,
+      "neighbor_spacing": 1.416700090572931e-09,
+      "linf_residual": 1.5959455978986625e-16,
+      "accepted_estimate_reliable": true,
+      "feature_mean_same": true,
+      "feature_std_same": true,
+      "Dense7_init_kernel_equal": false,
+      "unused_pos_hash": "69d64b4af0880f58e9c5f00cd5b2e2a68f70cfa63c37f2c4d66d05f7a36a2c32"
+    },
+    {
+      "key": "best_train",
+      "epoch": 1578,
+      "approx_count": 112,
+      "ratio": 0.9999999272615995,
+      "abs_residual": 7.771561172376096e-16,
+      "neighbor_spacing": 1.198900201337949e-09,
+      "linf_residual": 1.457167719820518e-16,
+      "accepted_estimate_reliable": true,
+      "feature_mean_same": true,
+      "feature_std_same": true,
+      "Dense7_init_kernel_equal": false,
+      "unused_pos_hash": "f26a4168076dd2702ae48ab0494a6c14164b6cb785bef6ad498a149bbe3665e1"
+    },
+    {
+      "key": "best_val",
+      "epoch": 2210,
+      "approx_count": 132,
+      "ratio": 0.9999999012046005,
+      "abs_residual": 2.1094237467877974e-15,
+      "neighbor_spacing": 1.3968993739510438e-09,
+      "linf_residual": 1.6653345369377348e-16,
+      "accepted_estimate_reliable": true,
+      "feature_mean_same": true,
+      "feature_std_same": true,
+      "Dense7_init_kernel_equal": false,
+      "unused_pos_hash": "9605a08a5b780f2e8452229631779fffcb3663c8dbed6b29595495b1d6a46286"
+    },
+    {
+      "key": "last",
+      "epoch": 2400,
+      "approx_count": 134,
+      "ratio": 0.9999998983811004,
+      "abs_residual": 2.3314683517128287e-15,
+      "neighbor_spacing": 1.416700090572931e-09,
+      "linf_residual": 1.5959455978986625e-16,
+      "accepted_estimate_reliable": true,
+      "feature_mean_same": true,
+      "feature_std_same": true,
+      "Dense7_init_kernel_equal": false,
+      "unused_pos_hash": "69d64b4af0880f58e9c5f00cd5b2e2a68f70cfa63c37f2c4d66d05f7a36a2c32"
+    },
+    {
+      "key": "author_release",
+      "epoch": null,
+      "approx_count": 19601,
+      "ratio": 0.999855149641661,
+      "abs_residual": 2.289279876777073e-13,
+      "neighbor_spacing": 3.5654107444216265e-09,
+      "linf_residual": 9.298117831235686e-16,
+      "accepted_estimate_reliable": true,
+      "feature_mean_same": true,
+      "feature_std_same": true,
+      "Dense7_init_kernel_equal": false,
+      "unused_pos_hash": "deb0b388438c8dac5925d323fde9e0e09aeb34642f9528bfc33d03181515994c"
+    }
+  ],
+  "init_sha256": "e3b8522c8973dc8a9aa453f77b5d6aa8364204ee3fbb2934c90ec8f73decdafa",
+  "method": "Least-squares scale of 1344 unused float64 position coordinates. Match against cumulative AdamW decay indexed by successful updates. Estimate only."
+}

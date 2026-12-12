@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-12T10:30:34+08:00",
+  "version": "3.10.0",
+  "solver_sha256": "ad9c611bb8fe4116b0bba10f66b3473a958fe770fa82f9080a0f66a206d299ab",
+  "sqrt_in_linesearch": false,
+  "result": {
+    "0": {
+      "first_substep": 0,
+      "window": 128,
+      "batch": 32,
+      "sample": 7,
+      "global_index": 42286,
+      "offset": 179,
+      "warm": 3.531435970009206,
+      "smooth": 5.742209627855448,
+      "rows_0": 0.0,
+      "rows_2": 0.05742226630902274,
+      "forward": -7.747647921283853,
+      "forward_finite": true,
+      "direct_forward": -7.747647921283853,
+      "grad": [
+        0.8878980153575312,
+        0.865454942469833,
+        1.5651939145090732,
+        0.3417590152308163,
+        0.3359210381256218,
+        1.0012669425864384
+      ],
+      "grad_nonfinite": 0,
+      "bad_sample_count": 0,
+      "zero_count": 2,
+      "bad_is_zero_set": false,
+      "debug": null
+    },
+    "2445": {
+      "first_substep": 0,
+      "window": 256,
+      "batch": 32,
+      "sample": 8,
+      "global_index": 15976,
+      "offset": 547,
+      "warm": 1.2666936590461897,
+      "smooth": 1.3366975698708659,
+      "rows_0": 0.0,
+      "rows_2": 0.013366997966348158,
+      "forward": 5.783056205892135,
+      "forward_finite": true,
+      "direct_forward": 5.783056205892135,
+      "grad": [
+        0.45724165465391087,
+        0.4140615408168601,
+        0.22000759948952486,
+        0.6503913599449398,
+        1.6236497984361833,
+        0.9999999999999997
+      ],
+      "grad_nonfinite": 0,
+      "bad_sample_count": 0,
+      "zero_count": 3,
+      "bad_is_zero_set": false,
+      "debug": null
+    },
+    "2446": {
+      "first_substep": 0,
+      "window": 256,
+      "batch": 32,
+      "sample": 7,
+      "global_index": 18588,
+      "offset": 438,
+      "warm": 3.094942206884041,
+      "smooth": 6.956449678518248,
+      "rows_0": 0.0,
+      "rows_2": 0.06956457495993425,
+      "forward": -5.694330456185668,
+      "forward_finite": true,
+      "direct_forward": -5.694330456185668,
+      "grad": [
+        1.4285347425191326,
+        1.0773757670129198,
+        1.0112837788628828,
+        0.4911091365369342,
+        0.3380990514346812,
+        0.9999999999999998
+      ],
+      "grad_nonfinite": 0,
+      "bad_sample_count": 0,
+      "zero_count": 5,
+      "bad_is_zero_set": false,
+      "debug": null
+    }
+  }
+}

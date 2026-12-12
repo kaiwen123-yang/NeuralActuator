@@ -1,0 +1,29 @@
+[
+  {
+    "prior_rejections": 0,
+    "new_count": 0,
+    "last_finite": true,
+    "params_finite": true,
+    "changed": true,
+    "next_finite": true,
+    "next_loss": 68.08303792038082
+  },
+  {
+    "prior_rejections": 199,
+    "new_count": 0,
+    "last_finite": true,
+    "params_finite": true,
+    "changed": true,
+    "next_finite": true,
+    "next_loss": 68.08303792038082
+  },
+  {
+    "prior_rejections": 200,
+    "new_count": 0,
+    "last_finite": true,
+    "params_finite": true,
+    "changed": true,
+    "next_finite": true,
+    "next_loss": 68.08303792038082
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "wheels": {
+    "mujoco-3.10.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+      "sha256": "47a89c371cc171a38eb6c03172aff2f905e54c1261d87b3575a9d77fe3a29a55",
+      "verified_payload_files": 230
+    },
+    "mujoco_mjx-3.10.0-py3-none-any.whl": {
+      "sha256": "ab7e92ababdbdb1b8202d27e428b266eda103466d8c30a234c34aa9c34a6dfa7",
+      "verified_payload_files": 193
+    }
+  },
+  "config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+  "dataset_sha256": "285ca4b3a1d668024245a355e37c6a0d13b643890a50ed53280d82ceabdae9e4",
+  "source_sha256": "2e9c7f4f82d533ac5246242d0c3a2aef7954e35c9a9d96e3d5960af2ad696c3e",
+  "upstream_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "cpu_files": {
+    "310-counter.json": "bc37fadccc108d635e034aa6d6a08aa8091271d7070d879998248b9d56929010",
+    "310-grad2445.json": "d928f097faae2588d03ed4a720f8e51118f244ec09a0b41622675c39f3b1ae3e",
+    "310-gradients.json": "4efcda0e26f33457891176895d817364cd316ba2c695f4f516201225bebdb8b6",
+    "310-identity.json": "4739eb1e8c1ed65d6129e45cd263917efa00dd2097078f8769e4c44a060e986a",
+    "310-line.json": "501ba511f3736c5654211ef7fc08b53f9fe3499c5bdb63b9329ce12a7af5984b",
+    "310-streak.json": "71c10639bb6fd9f19c40641ea38fc7cb5ded16f9712e09f01d40c39b7e4dac33",
+    "310-substeps.tsv": "1535301bce73e075fdb92c7d84f404f0ea18d3d3d540e8dac76534f0fd364746",
+    "317-counter.json": "25165c1c26a246d089ffa9e06c8065b655ea28f57a3b076e784d263b039be77e",
+    "317-grad2445.json": "37eaba63b702d91ad0e897aa465d169af697af9830eba8c859d3f4fb72edde98",
+    "317-gradients.json": "ceb6ba894276ceb412d5a5e38b222c9b23226d47081ed3cb2381bd5f3457db3b",
+    "317-identity.json": "aeccc6631a4c71cfa62dee9682e9deeb61b7fc42e985869c013c96bbd0c82db2",
+    "317-line.json": "a7e70b6b8dbe7e7c539d46f98b7af0e3c559cb490bc2f97d1a31697d2dd66044",
+    "317-streak.json": "73f4c609218aecca7d0d3e552cec643ae525bea924b266d65d4ed2d566a4049b",
+    "317-substeps.tsv": "ad5212f8ca8624959c9efc509941e5f160f7b8d26bd4a91929b742ca39007ff5",
+    "batches.tsv": "f25b734c4357c9d1d8c271e3656ef512afcf3191caf528871412f0b03b0b6f0b",
+    "cpu-windows.json": "a3e822fd23dddc93dd9530e07dbf5af9a4e862d421e272c68bdbfbe0641f1440",
+    "datasets.tsv": "c3950937855adb426cf684bf1ed11bfdde4231943f87b28fea31e2078e543dc3",
+    "decay-coordinate.json": "5efc07af38b443b8734306b94812297b45ba6923d0df21de739c519aa95e171f",
+    "release-tasks.tsv": "99e56770a2157266ad9888d95042507088e7508200e6a2eb3a9cda0ca216f6bd",
+    "release.json": "8adb44c8f142183260f942b158424f4f7ff07c3f65cbcf1fbae24d12b0b3ce0b"
+  },
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9"
+}
