@@ -1,0 +1,26 @@
+{
+  "job": "force_sensor",
+  "group": "force_sensor",
+  "mode": "MJX rollout",
+  "stage": "R1",
+  "variant": "release",
+  "checkpoint_sha256": "edceee654507303227c2247217bf643aa316103e0b8b32b6df45c32c603b3776",
+  "base_eval_config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+  "eval_config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+  "evaluation_exit_code": 0,
+  "n_tasks": 12,
+  "n_steps": 7798,
+  "windows": 54,
+  "paper_cells": 216,
+  "within_display_precision": 23,
+  "unavailable": 0,
+  "dev2_max_abs_delta": {
+    "Fz_N": 8.89897346496582e-05,
+    "J1_deg": 0.001039340547851486,
+    "J2_deg": 0.0010570129953177965,
+    "J3_deg": 0.0016275572395858529,
+    "J4_deg": 0.0007858715581410269,
+    "finger_mm": 0.0001282617449760437,
+    "xyz_N": 5.835294723510742e-05
+  }
+}

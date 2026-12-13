@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-13T21:06:32+08:00",
+  "run_id": "W1-weight_all-znegww3m",
+  "author_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "upstream_exit": 143,
+  "legacy_queue_exit": 2,
+  "formal_training_verified": false,
+  "formal_evaluator_exit": null,
+  "not_oom": true,
+  "not_nan_abort": true,
+  "last_console_write_before_signal": "2026-12-13T08:46:40+08:00",
+  "done_to_term_s": 43967.0,
+  "raw_receipt_sha256": "7b027b404aca226fa266b7dbf475cfbf43ae40cae0cac98af50e568836026bfa",
+  "actual_control_exit_at": "2026-12-13T20:59:28+08:00",
+  "worker_wall_seconds_including_blocked_exit": 177658.881,
+  "sealed_files": 17,
+  "other_five_gpu_identities_verified": true,
+  "first_successor": "S1-8dc03a8e6760",
+  "admission_at": "2026-12-13T20:59:28+08:00",
+  "free_mib_at_admission": 42737.25,
+  "held_after_reservations_mib": 41609,
+  "S1_candidate_fraction": 0.28,
+  "S1_release_verified": true,
+  "dependent_jobs": [
+    "W2",
+    "W3",
+    "W4"
+  ],
+  "parent_admission_enabled": false
+}

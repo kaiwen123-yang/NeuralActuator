@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-13T20:59:28+08:00",
+  "scope": "D54 seven chains only",
+  "outside": "R2-M",
+  "verified": 0,
+  "statuses": {
+    "W1": "failed",
+    "W2": "pending",
+    "W3": "pending",
+    "W4": "pending",
+    "S1": "failed",
+    "F1": "training",
+    "F2": "training",
+    "P1": "training",
+    "P2": "pending",
+    "P3": "pending",
+    "O1": "pending",
+    "U1": "training",
+    "U2": "training",
+    "X1": "pending",
+    "X2": "pending"
+  }
+}

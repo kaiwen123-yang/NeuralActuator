@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-13T20:58:57+08:00",
+  "code": "W1",
+  "run": "W1-weight_all-znegww3m",
+  "commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+  "last_log_change": "2026-12-13T08:46:40+08:00",
+  "sealed_console_sha256": "6fb802ea3d4e5ab4c5a6ecf53d94c11ada2ea6c46ef1ddabfbbe0211a3e7413c",
+  "stop": "author_early_stop_printed",
+  "epoch": 13800,
+  "train_events": 13801,
+  "tests": 138,
+  "tested_best_epoch": 13600,
+  "tested_best_max_deg": 0.9013030529022217,
+  "last_test": {
+    "epoch": "13800",
+    "Test/J1_deg": "0.7131180167198181",
+    "Test/J2_deg": "0.7291316986083984",
+    "Test/J3_deg": "0.8094963431358337",
+    "Test/J4_deg": "0.9785943031311035",
+    "Test/Grip_mm": "0.15809862315654755",
+    "Test/Max_deg": "0.9785943031311035",
+    "window": "320"
+  },
+  "all_logged_losses_finite": true,
+  "duplicate_checkpoint_copies_match": true,
+  "raw_and_ema_checked": true,
+  "checkpoints": [
+    {
+      "name": "weight_all_params.pkl",
+      "sha256": "58f5e6cd607bafccfb94d1fcbe10f1693c876e982feb4df8ee040c0bd06c6de2",
+      "bytes": 11567807,
+      "finite": true,
+      "parameter_count_each": 1441838,
+      "normalization_sha256": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776"
+    },
+    {
+      "name": "weight_all_params_best_test.pkl",
+      "sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+      "bytes": 11567807,
+      "finite": true,
+      "parameter_count_each": 1441838,
+      "normalization_sha256": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776"
+    },
+    {
+      "name": "weight_all_params_best_train.pkl",
+      "sha256": "bedcb318a52f6934e39c2ed30bfb6fe1c6734caf3ddcac7bdb7adeaaa7bd0fb1",
+      "bytes": 11567807,
+      "finite": true,
+      "parameter_count_each": 1441838,
+      "normalization_sha256": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776"
+    },
+    {
+      "name": "weight_all_params_best_val.pkl",
+      "sha256": "0e0112e9e530a22ad1040324532b10cea090606d65e98c8608c3dd9374d9a643",
+      "bytes": 11567807,
+      "finite": true,
+      "parameter_count_each": 1441838,
+      "normalization_sha256": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776"
+    },
+    {
+      "name": "weight_all_params_last.pkl",
+      "sha256": "58f5e6cd607bafccfb94d1fcbe10f1693c876e982feb4df8ee040c0bd06c6de2",
+      "bytes": 11567807,
+      "finite": true,
+      "parameter_count_each": 1441838,
+      "normalization_sha256": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776"
+    }
+  ],
+  "original_process_not_exited_at_verification": true,
+  "formal_completion": false
+}

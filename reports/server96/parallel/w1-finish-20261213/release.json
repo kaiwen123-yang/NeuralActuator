@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-13T20:59:27+08:00",
+  "reason": "user_approved_termination_after_author_early_stop_and_Done",
+  "target_cpu_pid": 41479,
+  "standalone_cuda": true,
+  "signal": "SIGTERM",
+  "group_signal": false,
+  "early_stopped_before_signal": true,
+  "process_exited": true,
+  "other_gpu_clients_at_request": {
+    "P1": 159394,
+    "U1": 166501,
+    "U2": 70067,
+    "F1": 68857,
+    "F2": 69057
+  }
+}

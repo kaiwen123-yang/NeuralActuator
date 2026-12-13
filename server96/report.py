@@ -20,6 +20,10 @@ def render():
     active=[k for k,v in manifest.items() if v.get('status') in ('preparing','training','evaluating')]
     ds=sorted((read(p) for p in (OUT/'diagnostic').glob('*/summary.json')),key=lambda d:d['at'])
     dates=[read(OUT/'r0/gpu.json')['at']]+[d['at'] for d in ds]
+    w1=OUT/'parallel/w1-finish-20261213'
+    post_done=(w1/'sealed.json').is_file() and (w1/'release.json').is_file() and (
+        manifest['W1'].get('training_exit_code')==143 and manifest['W1'].get('run_id')==read(w1/'sealed.json')['run'])
+    if post_done:dates.append(read(w1/'release.json')['at'])
     cpu=OUT/'parallel/cpu-20261212/analysis.json'
     if cpu.is_file():dates.append(read(cpu)['at'])
     mix=OUT/'parallel/mixing-20261212/feedback.json'
@@ -56,6 +60,7 @@ def render():
        *(['[后续补位与 S1 显存保护](parallel/dispatch-20261212/README.md)已随 CPU 监听器升级启用。首次正式补位前，回放数据只用来核验调度判断。',''] if (OUT/'parallel/dispatch-20261212/confirmed.json').is_file() else []),
        *(['[核心训练优先与动态补位](parallel/core-20261212/README.md)已经启用。U1、U2 保留当前运行，新扩展任务在核心训练和评估期间等待。',''] if (OUT/'parallel/core-20261212/confirmed.json').is_file() else []),
        *(['[电脑、Orin NX 与第二平台的离线准备](preparation-20261212/README.md)独立于 R2 正式成绩。板端已用 GPU 对公开 OMX 录制输入做逐帧推理。未开展 PiPER H 实机控制。',''] if (OUT/'preparation-20261212/README.md').is_file() else []),
+       *(['[W1 早停及退出异常核验](parallel/w1-finish-20261213/README.md)保留原始退出码 143，独立回放与正式队列验收分列。W2、W4 仍受父权重准入条件约束，W3 依赖 W2。',''] if post_done else []),
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
@@ -98,6 +103,8 @@ def render():
         m=manifest[k];c=config[k];s=c['settings'];z=progress[k];f=z.get('first_logged_epoch_per_window',{})
         link='['+k+'](r2/'+k+'/manifest.json)' if m else k
         state=status.get(m.get('status'),'待执行')
+        if post_done and k=='W1':state='达到早停，进程退出 143'
+        if post_done and k in ('W2','W3','W4') and (not m or m['status']=='pending'):state='父链待核验'
         if k in ('P2','P3') and not m and manifest['P1'].get('status') in ('failed','evaluation_incomplete'):state='父链阻塞'
         first=' / '.join(str(f.get(str(w),'未见')) if w in s.get('curriculum_steps',[])+[s['rollout_steps']] else '不适用' for w in (256,320))
         lines.append(f"|{link}|{name}|{job}|{c['parent'] or '无'}|{s['epochs']}|{s['batch_size']}|{state}|{fmt(z.get('epoch',m.get('epoch')))}|{first}|{fmt(m.get('training_exit_code'))} / {fmt(m.get('evaluation_exit_code'))}|")
@@ -107,6 +114,8 @@ def render():
         z=progress[k]
         lines.append(f"### {k}　{JOBS[k][1]}")
         lines.append('')
+        if k=='W1' and post_done:
+            lines+=['第 13800 轮满足作者早停条件，模型与计时写完后进程长时间未退出。按授权关闭该独立进程。独立 CPU 复查 9 条轨迹，末次参数通过 9/9 条早停条件。第 13600 轮 best_test 的 raw 和 EMA 已单列复核，原始队列仍保留非零退出记录。','']
         if k=='U1' and m.get('restart_of'):
             lines.append('已在原第 6600 轮周期保存后按授权结束旧运行。独立重训使用 3.10.0、原始种子 0 和完整课程。[新运行与预检证据](parallel/u1-retry-20261212/README.md)。')
         if k=='P1' and recovered_p1:
@@ -116,6 +125,8 @@ def render():
         if k=='S1' and (OUT/'parallel/s1-20261212/restart.json').is_file():
             retry=read(OUT/'parallel/s1-20261212/restart.json')
             lines.append('首训已保留。[S1 梯度对照与独立环境](parallel/s1-20261212/README.md)使用官方 MuJoCo / MJX 3.10.0。最近一次[重训调度记录](parallel/s1-20261212/restart.json)为 `'+retry['stage']+'`。等待、预检与正式训练分别记录。')
+            if retry['stage'] in ('gpu_release_check','gpu_preflight','gpu_passed'):
+                lines.append('已取得资源，正在进行官方模型或长窗口资格检查。此处仍保留首训失败记录，待原队列分配独立新目录。')
             if retry['stage']=='waiting_for_capacity':
                 lines.append('等待可用显存和并发空位。允许在其他训练进行时执行 S1 独立 CUDA 预检。正式启动仍须通过 GPU 官方权重复算和全部窗口。')
             elif retry['stage']=='waiting_for_release':
@@ -143,7 +154,7 @@ def render():
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备和 PiPER H 未执行实机动作。NX 仅做公开数据的离线直接前向。','',
      '## 现场查看','',
-     '在发布电脑执行下列命令。tmux 主队列为 na96-original，P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，na96-throughput 只控制后续普通补位的等待时间。实时状态以服务器进程与文件为准。','',
+     '在发布电脑执行下列命令。P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，na96-throughput 负责入场时机。旧 na96-original 的退出记录只属于旧队列。实际进展以服务器进程和各次回执为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':
