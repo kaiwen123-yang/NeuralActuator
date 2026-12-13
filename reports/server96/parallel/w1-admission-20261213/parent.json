@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-13T21:57:08+08:00",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "run_id": "W1-weight_all-znegww3m",
+  "exit_code": 143,
+  "raw_exit_sha256": "7b027b404aca226fa266b7dbf475cfbf43ae40cae0cac98af50e568836026bfa",
+  "original_state_sha256": "c7c6905ce6c5c2508214dba4144513fbd82c212a75050df811b81dfa03b5406d",
+  "formal_completion": false,
+  "training_verified_original": false,
+  "parent_only": true,
+  "accepted": true,
+  "children": [
+    "W2",
+    "W4"
+  ],
+  "source_inventory_sha256": "2e9c7f4f82d533ac5246242d0c3a2aef7954e35c9a9d96e3d5960af2ad696c3e",
+  "epoch": 13800,
+  "events": 13801,
+  "tests": 138,
+  "selection_epoch": 13600,
+  "selection": "best_test",
+  "checkpoint_file": "code/NeuralActuator/outputs/weight_all_params_best_test.pkl",
+  "checkpoint_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "final_sha256": "58f5e6cd607bafccfb94d1fcbe10f1693c876e982feb4df8ee040c0bd06c6de2",
+  "replays": {
+    "raw": {
+      "check_sha256": "12055a44e7158ef8051289fff4271619974f0c050bc77e9d196f71b829e86248",
+      "tasks_sha256": "6a74117f8ac888a3a7f68399a7a78867ce1dc42f40e54f8226852efb6b6321b8",
+      "max_deg": 0.9012701393041522,
+      "tasks": 9,
+      "steps": 7239
+    },
+    "ema": {
+      "check_sha256": "4bb197af44516036890389fbc396fe1345302ababebb2f6ab3f5a22f6b09a190",
+      "tasks_sha256": "33977654a49b6da2f3420e97dc88da241b1b9f0b8641a0c1ce78ccdd1fb831f6",
+      "max_deg": 0.948603693520831,
+      "tasks": 9,
+      "steps": 7239
+    },
+    "stop": {
+      "check_sha256": "1b1ae4f3cbd68893c305d7527853f5aeac2420dccf5e75d08531f8faadd83fd7",
+      "tasks_sha256": "fcf4730e7b64063969607aa5f8c0fc967fa4699bb25598f0fd7254aec3a17b62",
+      "max_deg": 0.97867591886668,
+      "tasks": 9,
+      "steps": 7239
+    }
+  },
+  "tensorboard_sha256": "76fe20acc410f3b9dccceb69013ed7362ba18584dd8b058025170e95b825110a",
+  "both_variants_finite": true,
+  "authorized_exception": "W1 only: confirmed early stop + post-Done manual SIGTERM; child admission only"
+}

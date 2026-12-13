@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-13T21:19:53+08:00",
-  "git": "21d9c1869a6402b354eee9ece6eddf1a25e16d7b",
+  "at": "2026-12-13T22:16:08+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
-  "pid": 271786,
+  "pid": 340246,
   "mode": "watch",
   "reason": "building_baseline",
   "candidate": null,
@@ -11,76 +11,76 @@
   "tracks": {
     "F1": {
       "run": "F1-no_load_no_gripper-sfnjxv2c",
-      "epoch": 12100,
-      "ts": 1797167930.3212085,
+      "epoch": 12279,
+      "ts": 1797171364.5933194,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        null,
+        191.29216,
         null
       ]
     },
     "F2": {
       "run": "F2-no_load_with_gripper-ejbilzih",
-      "epoch": 14471,
-      "ts": 1797167987.4030683,
+      "epoch": 14689,
+      "ts": 1797171359.4984689,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        null,
-        null
+        231.8258,
+        230.44929
       ]
     },
     "P1": {
       "run": "P1-franka_lift_hold-2c1knoh5",
-      "epoch": 6800,
-      "ts": 1797167812.6264234,
+      "epoch": 7028,
+      "ts": 1797171368.2258847,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        null,
-        null
+        235.5436,
+        235.93733
       ]
     },
     "S1": {
       "run": "S1-force_sensor-18xg3hei",
-      "epoch": 13,
-      "ts": 1797167989.0597663,
+      "epoch": 369,
+      "ts": 1797171365.9338028,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        null,
-        null
+        364.242,
+        365.21548
       ]
     },
     "U1": {
       "run": "U1-lift_hold-d7vjx6qa",
-      "epoch": 8690,
-      "ts": 1797167975.6558397,
+      "epoch": 8906,
+      "ts": 1797171355.6067603,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        null,
-        null
+        233.42071,
+        233.88012
       ]
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 11890,
-      "ts": 1797167989.2557166,
+      "epoch": 12061,
+      "ts": 1797171368.3073997,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        null,
+        183.27874,
         null
       ]
     }
   },
   "peer_pids_at_deployment": {
-    "W1": 41479,
+    "P1": 159394,
+    "S1": 336007,
     "F1": 68857,
     "F2": 69057,
-    "P1": 159394,
     "U1": 166501,
     "U2": 70067
   },

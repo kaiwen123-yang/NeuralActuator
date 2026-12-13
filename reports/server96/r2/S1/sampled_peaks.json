@@ -1,7 +1,7 @@
 {
   "all": {
-    "card_mib": 83083.06,
-    "process_mib": 27928.0,
+    "card_mib": 83085.06,
+    "process_mib": 27930.0,
     "gpu_pct": 100,
     "rss_mib": 8578.88,
     "cpu_pct": 271.58,
@@ -9,13 +9,13 @@
     "compute_processes": 7,
     "w1_mib": 54492.0,
     "other_mib": 0,
-    "watts": 129.29,
-    "mem_busy": 9,
-    "min_free_mib": 14803.94
+    "watts": 131.58,
+    "mem_busy": 12,
+    "min_free_mib": 14801.94
   },
   "run": {
-    "card_mib": 83083.06,
-    "process_mib": 27928.0,
+    "card_mib": 83085.06,
+    "process_mib": 27930.0,
     "gpu_pct": 100,
     "rss_mib": 8578.88,
     "cpu_pct": 271.58,
@@ -23,8 +23,8 @@
     "compute_processes": 7,
     "w1_mib": 54492.0,
     "other_mib": 0,
-    "watts": 129.29,
-    "mem_busy": 9,
-    "min_free_mib": 14803.94
+    "watts": 131.58,
+    "mem_busy": 12,
+    "min_free_mib": 14801.94
   }
 }

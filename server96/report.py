@@ -6,6 +6,9 @@ def fmt(a):
     if a is None:return '—'
     if isinstance(a,float):return f'{a:.5g}'
     return str(a)
+def recorded_hash(p):
+    # A Windows checkout can materialize the same Git JSON with CRLF.
+    return hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 def render():
     config=read(OUT/'r0/jobs.json')
     manifest={k:read(OUT/'r2'/k/'manifest.json') if (OUT/'r2'/k/'manifest.json').exists() else {} for k in JOBS}
@@ -24,6 +27,21 @@ def render():
     post_done=(w1/'sealed.json').is_file() and (w1/'release.json').is_file() and (
         manifest['W1'].get('training_exit_code')==143 and manifest['W1'].get('run_id')==read(w1/'sealed.json')['run'])
     if post_done:dates.append(read(w1/'release.json')['at'])
+    admission=OUT/'parallel/w1-admission-20261213'
+    reviewed=post_done and all((admission/f).is_file() for f in (
+        'parent.json','checks.json','activation.json','admission.json','W2-input.json','W4-input.json'))
+    if reviewed:
+        cert=read(admission/'parent.json')
+        activated=read(admission/'activation.json')
+        reviewed=(recorded_hash(admission/'parent.json')==read(admission/'admission.json')['certificate']
+             =='d58c157d17c72f9ac581ff7583a248e4d368dd8d8ff110e0de1e8535e438feb8'
+             and cert['accepted'] and cert['parent_only'] and cert['formal_completion'] is False
+             and cert['run_id']==manifest['W1']['run_id'] and cert['exit_code']==143
+             and cert['original_state_sha256']==recorded_hash(OUT/'r2/W1/manifest.json')
+             and activated['checks_sha256']==recorded_hash(admission/'checks.json') and activated['armed']
+             and all(read(admission/(c+'-input.json'))['parent_checkpoint_sha256']==cert['checkpoint_sha256']
+                     for c in ('W2','W4')))
+        if reviewed:dates.append(activated['at'])
     cpu=OUT/'parallel/cpu-20261212/analysis.json'
     if cpu.is_file():dates.append(read(cpu)['at'])
     mix=OUT/'parallel/mixing-20261212/feedback.json'
@@ -60,7 +78,8 @@ def render():
        *(['[后续补位与 S1 显存保护](parallel/dispatch-20261212/README.md)已随 CPU 监听器升级启用。首次正式补位前，回放数据只用来核验调度判断。',''] if (OUT/'parallel/dispatch-20261212/confirmed.json').is_file() else []),
        *(['[核心训练优先与动态补位](parallel/core-20261212/README.md)已经启用。U1、U2 保留当前运行，新扩展任务在核心训练和评估期间等待。',''] if (OUT/'parallel/core-20261212/confirmed.json').is_file() else []),
        *(['[电脑、Orin NX 与第二平台的离线准备](preparation-20261212/README.md)独立于 R2 正式成绩。板端已用 GPU 对公开 OMX 录制输入做逐帧推理。未开展 PiPER H 实机控制。',''] if (OUT/'preparation-20261212/README.md').is_file() else []),
-       *(['[W1 早停及退出异常核验](parallel/w1-finish-20261213/README.md)保留原始退出码 143，独立回放与正式队列验收分列。W2、W4 仍受父权重准入条件约束，W3 依赖 W2。',''] if post_done else []),
+       *(['[W1 早停及退出异常核验](parallel/w1-finish-20261213/README.md)保留原始退出码 143，独立回放与正式队列验收分列。W3 依赖 W2。',''] if post_done else []),
+       *(['[W1 父模型专项验收](parallel/w1-admission-20261213/README.md)通过。仅 W2 与 W4 可复用第 13600 轮 best_test。按实际可用资源补位，每项先做原窗口 GPU 预检。W1 未计入正式完成数。',''] if reviewed else []),
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',
        *(['12 月 12 日 12:18:58 起，[后续九项预检、训练与评估](parallel/mjx310-20261212/README.md)固定使用 MuJoCo 和 MJX 3.10.0。W1、F1、F2、U2 及 P1、U1 的首次尝试使用 3.17.0。P1 和 U1 重训采用 3.10.0。实际训练以单项运行清单为准。',''] if pinned.is_file() else []),
@@ -79,7 +98,7 @@ def render():
         g=read(groups[-1])
         a=g['measured_speed_ratio']
         lines+=['','## 并行调度与证据','',
-          '原主队列仍负责 W1 及余下依赖项。本轮以项目独立 MPS 服务并发启动的配置为 '+ '、'.join(g['lanes'])+'，实际运行状态见下表。并发会延长单个任务每轮的时间。','',
+          '早期使用项目独立 MPS 服务并发启动的配置为 '+ '、'.join(g['lanes'])+'，实际运行状态见下表。并发会延长单个任务每轮的时间。','',
           '在现有 W1 旁并发三个隔离负载后，128 步和 320 步压力段的折算吞吐分别为单进程的 '+f"{a['128']:.2f}、{a['320']:.2f} 倍。后者只有新负载切入 320 步，原进程按实际课程运行。两组均为短时对照，未用来反推整条队列完成日。峰值按独立进程叠加估算，另留 1 GiB 后预留 "+f"{g['reserve_after_1gib_overhead']/1024:.2f} GiB。原始串行派发记录保留。[并行证据](parallel/)。"]
     if (expansion/'production/launch.json').is_file():
         e=read(expansion/'production/launch.json')
@@ -104,7 +123,12 @@ def render():
         link='['+k+'](r2/'+k+'/manifest.json)' if m else k
         state=status.get(m.get('status'),'待执行')
         if post_done and k=='W1':state='达到早停，进程退出 143'
-        if post_done and k in ('W2','W3','W4') and (not m or m['status']=='pending'):state='父链待核验'
+        if post_done and k in ('W2','W3','W4') and (not m or m['status']=='pending'):
+            state='父链待核验'
+            if reviewed:
+                if k=='W3':state='等待 W2 通过' if 'W2' not in passed else '等待资源和预检'
+                elif k in read(admission/'admission.json')['spent']:state='预检或启动异常，待核查'
+                else:state='父模型已验收，等待资源和预检'
         if k in ('P2','P3') and not m and manifest['P1'].get('status') in ('failed','evaluation_incomplete'):state='父链阻塞'
         first=' / '.join(str(f.get(str(w),'未见')) if w in s.get('curriculum_steps',[])+[s['rollout_steps']] else '不适用' for w in (256,320))
         lines.append(f"|{link}|{name}|{job}|{c['parent'] or '无'}|{s['epochs']}|{s['batch_size']}|{state}|{fmt(z.get('epoch',m.get('epoch')))}|{first}|{fmt(m.get('training_exit_code'))} / {fmt(m.get('evaluation_exit_code'))}|")
@@ -154,7 +178,7 @@ def render():
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备和 PiPER H 未执行实机动作。NX 仅做公开数据的离线直接前向。','',
      '## 现场查看','',
-     '在发布电脑执行下列命令。P1 由 na96-backfill 管理，U1 和后续补位由 na96-u1-retry 管理，na96-throughput 负责入场时机。旧 na96-original 的退出记录只属于旧队列。实际进展以服务器进程和各次回执为准。','',
+     '在发布电脑执行下列命令。P1 由 na96-backfill 管理，U1 和普通补位由 na96-u1-retry 管理，na96-throughput 负责协调空位和 W2、W4，na96-exit-watch 只处理日志已结束的进程。旧 na96-original 的退出记录只属于旧队列。实际进展以服务器进程和各次回执为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':

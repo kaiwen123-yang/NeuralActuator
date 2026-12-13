@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-13T21:58:42+08:00",
+  "cpu_diagnostic_only": true,
+  "job": "weight_all_ft1",
+  "code": "W2",
+  "seed": 0,
+  "batch": 16,
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "f313ba80d0a1fc1e6256bd711f6d567201b4679d93c5327900ede237342eef07",
+  "parent_exit_code": 143,
+  "parent_checkpoint_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "parent_review_sha256": "d58c157d17c72f9ac581ff7583a248e4d368dd8d8ff110e0de1e8535e438feb8",
+  "resume_from": "outputs/weight_all_params_best_test.pkl",
+  "raw_parameters_equal": 1441838,
+  "leaf_count": 85,
+  "normalization_equal": true,
+  "optimizer_updates": 0,
+  "solver": "3.10.0",
+  "x64": true,
+  "training_launched": false
+}

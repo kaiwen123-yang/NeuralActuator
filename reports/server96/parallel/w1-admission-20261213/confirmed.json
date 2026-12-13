@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-13T22:16:03+08:00",
+  "as_of": "2026-12-13T22:15:52+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "services": {
+    "gate": 340246,
+    "analyst": 340389,
+    "exit_watch": 340188
+  },
+  "locks_held": true,
+  "same_six_pids_advanced": {
+    "P1": {
+      "pid": 159394,
+      "run_id": "P1-franka_lift_hold-2c1knoh5",
+      "execution": "CUDA",
+      "before": 7020,
+      "after": 7026,
+      "horizon": 128,
+      "last_test": 7000,
+      "latest_scalar_snapshot_epoch": 7019,
+      "finite_loss_in_snapshot": true,
+      "missing_events": 0,
+      "sampled_process_mib": 6518.0
+    },
+    "S1": {
+      "pid": 336007,
+      "run_id": "S1-force_sensor-18xg3hei",
+      "execution": "CUDA",
+      "before": 357,
+      "after": 367,
+      "horizon": 128,
+      "last_test": 300,
+      "latest_scalar_snapshot_epoch": 354,
+      "finite_loss_in_snapshot": true,
+      "missing_events": 0,
+      "sampled_process_mib": 27930.0
+    },
+    "F1": {
+      "pid": 68857,
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "execution": "MPS",
+      "before": 12273,
+      "after": 12278,
+      "horizon": 256,
+      "last_test": 12200,
+      "latest_scalar_snapshot_epoch": 12272,
+      "finite_loss_in_snapshot": true,
+      "missing_events": 0,
+      "sampled_process_mib": 14330.0
+    },
+    "F2": {
+      "pid": 69057,
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "execution": "MPS",
+      "before": 14683,
+      "after": 14688,
+      "horizon": 256,
+      "last_test": 14600,
+      "latest_scalar_snapshot_epoch": 14682,
+      "finite_loss_in_snapshot": true,
+      "missing_events": 0,
+      "sampled_process_mib": 13822.0
+    },
+    "U1": {
+      "pid": 166501,
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "execution": "CUDA",
+      "before": 8901,
+      "after": 8905,
+      "horizon": 320,
+      "last_test": 8900,
+      "latest_scalar_snapshot_epoch": 8900,
+      "finite_loss_in_snapshot": true,
+      "missing_events": 0,
+      "sampled_process_mib": 9834.0
+    },
+    "U2": {
+      "pid": 70067,
+      "run_id": "U2-pick_place-471shviy",
+      "execution": "MPS",
+      "before": 12057,
+      "after": 12060,
+      "horizon": 320,
+      "last_test": 12000,
+      "latest_scalar_snapshot_epoch": 12056,
+      "finite_loss_in_snapshot": true,
+      "missing_events": 0,
+      "sampled_process_mib": 9936.0
+    }
+  },
+  "parent_only": true,
+  "exit_code": 143,
+  "manifest_sha256": "c7c6905ce6c5c2508214dba4144513fbd82c212a75050df811b81dfa03b5406d",
+  "raw_exit_sha256": "7b027b404aca226fa266b7dbf475cfbf43ae40cae0cac98af50e568836026bfa",
+  "pending": [
+    "W2",
+    "W4"
+  ],
+  "W3_requires": "W2",
+  "checks": 49,
+  "committed": {
+    "committed_mib": {
+      "S1": 28433,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 14801.94,
+    "available_mib": 13176,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "cost_mib": {
+    "W2": 17408,
+    "W4": 12282
+  },
+  "host_anon_mib": 31850.5234375,
+  "disk_free_gib": 340.81358337402344,
+  "raw_results_preserved": true
+}

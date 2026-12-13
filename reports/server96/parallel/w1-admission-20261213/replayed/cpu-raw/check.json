@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-13T21:50:08+08:00",
+  "run_id": "W1-weight_all-znegww3m",
+  "stage": "independent CPU recheck after author early stop",
+  "original_training_exit": 143,
+  "formal_completion": false,
+  "parent_authorization": false,
+  "versions": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "mujoco": "3.17.0",
+    "mujoco-mjx": "3.17.0",
+    "flax": "0.10.7"
+  },
+  "variant": "raw",
+  "device": "cpu",
+  "diagnostic_only": true,
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "checkpoint_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "selected": "best_test",
+  "base_config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "eval_config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+  "eval_s": 33.29601828381419,
+  "evaluator_exit": 0,
+  "verified": true,
+  "n_tasks": 9,
+  "steps": 7239,
+  "last_verified_at": "2026-12-13T21:50:08+08:00",
+  "all_full_max_deg": 0.9012701393041522,
+  "all_full_finger_mm": 0.17875470594369663,
+  "all_full_xyz_N": 0.07552100343395472,
+  "tasks_sha256": "6a74117f8ac888a3a7f68399a7a78867ce1dc42f40e54f8226852efb6b6321b8"
+}

@@ -1,0 +1,35 @@
+{
+  "samples_sha256": "1f61627d804eaf878efb16af99b778de62b104789283fa8e96927efde9809363",
+  "post_done_grace_excluded_s": 30,
+  "observations": 43587,
+  "done": "2026-12-13T08:46:40+08:00",
+  "signal": "2026-12-13T20:59:27+08:00",
+  "elapsed_s": 43967,
+  "process_vram_mib": {
+    "min": 29492.0,
+    "median": 29492.0,
+    "max": 29492.0,
+    "mean": 29492.0
+  },
+  "process_tree_cpu_pct": {
+    "min": 84.36,
+    "median": 100.24,
+    "max": 117.11,
+    "mean": 100.4528
+  },
+  "process_tree_rss_mib": {
+    "min": 8721.27,
+    "median": 8721.46,
+    "max": 8721.46,
+    "mean": 8721.4419
+  },
+  "whole_board_gpu_pct": {
+    "min": 59.0,
+    "median": 77.0,
+    "max": 84.0,
+    "mean": 78.0112
+  },
+  "native_stack_available": false,
+  "root_cause_confirmed": false,
+  "exit_code": 143
+}

@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-13T22:14:57+08:00",
+  "pid": 340246,
+  "previous_cpu_pid": 271786,
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "supervisor": 165546,
+  "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "owners": {
+    "P1": 159394,
+    "S1": 336007,
+    "F1": 68857,
+    "F2": 69057,
+    "U1": 166501,
+    "U2": 70067
+  },
+  "gpu_processes_unchanged": true,
+  "armed": true,
+  "baseline": {
+    "F1": {
+      "run": "F1-no_load_no_gripper-sfnjxv2c",
+      "epoch": 12273,
+      "ts": 1797171273.566375,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        191.54427,
+        null
+      ]
+    },
+    "F2": {
+      "run": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 14683,
+      "ts": 1797171270.527804,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        231.8713,
+        231.35045
+      ]
+    },
+    "P1": {
+      "run": "P1-franka_lift_hold-2c1knoh5",
+      "epoch": 7020,
+      "ts": 1797171280.1916704,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        235.55489,
+        235.97193
+      ]
+    },
+    "S1": {
+      "run": "S1-force_sensor-18xg3hei",
+      "epoch": 357,
+      "ts": 1797171282.0557892,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        364.25482,
+        365.72766
+      ]
+    },
+    "U1": {
+      "run": "U1-lift_hold-d7vjx6qa",
+      "epoch": 8901,
+      "ts": 1797171283.0685508,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        233.44237,
+        233.92457
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 12057,
+      "ts": 1797171288.5422812,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        183.45724,
+        null
+      ]
+    }
+  },
+  "baseline_ready": false,
+  "checks_sha256": "e97e7d09ecd22e68ef99f0139e42e79205c330dd55b7bff073f272b097aa1a2a"
+}

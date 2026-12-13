@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-13T21:54:41+08:00",
+  "cpu_only": true,
+  "standalone_rehearsals": [
+    {
+      "mode": "unchanged",
+      "backend": "cpu",
+      "trainer_modified": false,
+      "warmup": 10,
+      "inferences": 1000,
+      "exit": 0,
+      "done_to_exit_s": 0.5866,
+      "threads_at_return": 2,
+      "non_daemon_at_return": 1,
+      "atexit_seen": true,
+      "outputs_identical_within_pair": true
+    },
+    {
+      "mode": "explicit_close",
+      "backend": "cpu",
+      "trainer_modified": false,
+      "warmup": 10,
+      "inferences": 1000,
+      "exit": 0,
+      "done_to_exit_s": 0.582,
+      "threads_at_return": 1,
+      "non_daemon_at_return": 1,
+      "atexit_seen": true,
+      "outputs_identical_within_pair": true
+    }
+  ]
+}

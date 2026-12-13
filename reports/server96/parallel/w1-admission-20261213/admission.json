@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-13T22:14:57+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "pid": 340246,
+  "owners": [
+    "F1",
+    "F2",
+    "P1",
+    "S1",
+    "U1",
+    "U2"
+  ],
+  "waiting": [
+    "W2",
+    "W4"
+  ],
+  "eligible": null,
+  "resources": {
+    "committed_mib": {
+      "S1": 28433,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 14801.94,
+    "available_mib": 13176,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "order": [
+    "W2",
+    "W4"
+  ],
+  "certificate": "d58c157d17c72f9ac581ff7583a248e4d368dd8d8ff110e0de1e8535e438feb8",
+  "spent": []
+}
