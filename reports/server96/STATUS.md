@@ -1,6 +1,6 @@
 # NeuralActuator　D54 原始复现阶段报告
 
-最近证据时间为 2026-12-13 21:06:34（北京时间）。正式训练及两种参数评估通过 **0/15** 项。尚未取得通过完整核验的自训模型。快照中正在处理 F1、F2、P1、U1、U2。
+最近证据时间为 2026-12-13 21:19:53（北京时间）。正式训练及两种参数评估通过 **0/15** 项。尚未取得通过完整核验的自训模型。快照中正在处理 S1、F1、F2、P1、U1、U2。
 
 本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。[17:57 六路实测及重训核验](parallel/throughput-20261212/README.md)已纳入新 P1 与 U1 的原始进度，之前两个旧尝试单独保留。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。
 
@@ -67,15 +67,15 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 |W2|载荷第一阶段微调|weight_all_ft1|W1|30000|16|父链待核验|—|未见 / 未见|— / —|
 |W3|载荷第二阶段微调|weight_all_ft2|W2|15000|16|父链待核验|—|不适用 / 未见|— / —|
 |W4|固定夹爪空载微调|no_load_no_gripper_ft|W1|30000|12|父链待核验|—|未见 / 不适用|— / —|
-|[S1](r2/S1/manifest.json)|六向接触外力|force_sensor|无|100000|32|失败|2445|2000 / 未见|1 / —|
-|[F1](r2/F1/manifest.json)|固定夹爪空载首训|no_load_no_gripper|无|100000|16|训练中|12033|5000 / 不适用|— / —|
-|[F2](r2/F2/manifest.json)|活动夹爪空载|no_load_with_gripper|无|100000|16|训练中|14400|5000 / 不适用|— / —|
-|[P1](r2/P1/manifest.json)|Franka 举持首训|franka_lift_hold|无|9000|16|训练中|6741|不适用 / 不适用|— / —|
+|[S1](r2/S1/manifest.json)|六向接触外力|force_sensor|无|100000|32|训练中|9|未见 / 未见|— / —|
+|[F1](r2/F1/manifest.json)|固定夹爪空载首训|no_load_no_gripper|无|100000|16|训练中|12100|5000 / 不适用|— / —|
+|[F2](r2/F2/manifest.json)|活动夹爪空载|no_load_with_gripper|无|100000|16|训练中|14469|5000 / 不适用|— / —|
+|[P1](r2/P1/manifest.json)|Franka 举持首训|franka_lift_hold|无|9000|16|训练中|6800|不适用 / 不适用|— / —|
 |P2|Franka 第一阶段微调|franka_lift_hold_ft1|P1|1400|16|待执行|—|不适用 / 不适用|— / —|
 |P3|Franka 第二阶段微调|franka_lift_hold_ft2|P2|5000|16|待执行|—|不适用 / 不适用|— / —|
 |O1|SO-101 载荷|so101_weight|无|100000|16|待执行|—|未见 / 未见|— / —|
-|[U1](r2/U1/manifest.json)|举持子集|lift_hold|无|100000|16|训练中|8618|2000 / 5000|— / —|
-|[U2](r2/U2/manifest.json)|抓放子集|pick_place|无|100000|16|训练中|11833|2000 / 5000|— / —|
+|[U1](r2/U1/manifest.json)|举持子集|lift_hold|无|100000|16|训练中|8688|2000 / 5000|— / —|
+|[U2](r2/U2/manifest.json)|抓放子集|pick_place|无|100000|16|训练中|11888|2000 / 5000|— / —|
 |X1|SO-101 扩展首训|so101_extended|无|100000|16|待执行|—|未见 / 未见|— / —|
 |X2|SO-101 扩展微调|so101_extended_ft|X1|15000|16|待执行|—|未见 / 未见|— / —|
 
@@ -94,20 +94,16 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 
 ### S1　六向接触外力
 
-首训已保留。[S1 梯度对照与独立环境](parallel/s1-20261212/README.md)使用官方 MuJoCo / MJX 3.10.0。最近一次[重训调度记录](parallel/s1-20261212/restart.json)为 `gpu_preflight`。等待、预检与正式训练分别记录。
-已取得资源，正在进行官方模型或长窗口资格检查。此处仍保留首训失败记录，待原队列分配独立新目录。
-最近记录的训练损失 60.586，第 2440 轮验证损失 58.296。[训练事件](r2/S1/milestones.tsv)。
-已完成 24 次训练中测试。最近一次为第 2400 轮，最差关节均值 16.2606°。历史最低为第 2300 轮的 16.2606°。[测试记录](r2/S1/tests.tsv)。
-最后一条有限训练损失在第 2445 轮。第 2446 至 2495 轮出现连续 50 次 NaN，作者程序退出 1。中间权重未当作完成结果。
+首训已保留。[S1 梯度对照与独立环境](parallel/s1-20261212/README.md)使用官方 MuJoCo / MJX 3.10.0。最近一次[重训调度记录](parallel/s1-20261212/restart.json)为 `training`。等待、预检与正式训练分别记录。
+当前训练从随机初始化独立开始，编号 S1-force_sensor-18xg3hei。原运行 S1-force_sensor-bn1cm4f2 保存在[历史记录](parallel/expansion-20261212/old-attempts/S1/S1-force_sensor-bn1cm4f2/)，二者分别计数。
+最近记录的训练损失 80.943，第 0 轮验证损失 148.82。[训练事件](r2/S1/milestones.tsv)。
 
 ![训练与验证曲线](r2/S1/training.png)
-
-待核验的失败或依赖为 RuntimeError。原始错误与资源采样保存在该次实验目录。
 
 ### F1　固定夹爪空载首训
 
 当前训练从随机初始化独立开始，编号 F1-no_load_no_gripper-sfnjxv2c。原运行 F1-no_load_no_gripper-oy5x3wx8 保存在[历史记录](parallel/expansion-20261212/old-attempts/F1/F1-no_load_no_gripper-oy5x3wx8/)，二者分别计数。
-最近记录的训练损失 1.6592，第 12030 轮验证损失 3.9333。[训练事件](r2/F1/milestones.tsv)。
+最近记录的训练损失 2.5311，第 12100 轮验证损失 4.1723。[训练事件](r2/F1/milestones.tsv)。
 已完成 120 次训练中测试。最近一次为第 12000 轮，最差关节均值 7.5718°。历史最低为第 700 轮的 1.8252°。[测试记录](r2/F1/tests.tsv)。
 
 ![训练与验证曲线](r2/F1/training.png)
@@ -115,7 +111,7 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 ### F2　活动夹爪空载
 
 当前训练从随机初始化独立开始，编号 F2-no_load_with_gripper-ejbilzih。原运行 F2-no_load_with_gripper-zw1rcl6c 保存在[历史记录](parallel/expansion-20261212/old-attempts/F2/F2-no_load_with_gripper-zw1rcl6c/)，二者分别计数。
-最近记录的训练损失 0.23448，第 14400 轮验证损失 0.71403。[训练事件](r2/F2/milestones.tsv)。
+最近记录的训练损失 1.5263，第 14460 轮验证损失 2.2309。[训练事件](r2/F2/milestones.tsv)。
 已完成 144 次训练中测试。最近一次为第 14400 轮，最差关节均值 1.7798°。历史最低为第 12400 轮的 0.3045°。[测试记录](r2/F2/tests.tsv)。
 
 ![训练与验证曲线](r2/F2/training.png)
@@ -124,8 +120,8 @@ RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，�
 
 P1 新运行使用独立 CUDA、MuJoCo 与 MJX 3.10.0，按原种子 2 从头训练。原第 4471 轮 NaN 退出属于历史尝试。[重训与 GPU 预检](parallel/p1-retry-20261212/README.md)。
 当前训练从随机初始化独立开始，编号 P1-franka_lift_hold-2c1knoh5。原运行 P1-franka_lift_hold-egr_mn9i 保存在[历史记录](parallel/expansion-20261212/old-attempts/P1/P1-franka_lift_hold-egr_mn9i/)，二者分别计数。
-最近记录的训练损失 0.83252，第 6740 轮验证损失 0.5981。[训练事件](r2/P1/milestones.tsv)。
-已完成 134 次训练中测试。最近一次为第 6700 轮，最差关节均值 2.4544°。历史最低为第 5400 轮的 1.3742°。[测试记录](r2/P1/tests.tsv)。
+最近记录的训练损失 0.86277，第 6800 轮验证损失 0.59208。[训练事件](r2/P1/milestones.tsv)。
+已完成 135 次训练中测试。最近一次为第 6750 轮，最差关节均值 1.7679°。历史最低为第 5400 轮的 1.3742°。[测试记录](r2/P1/tests.tsv)。
 
 ![训练与验证曲线](r2/P1/training.png)
 
@@ -133,14 +129,14 @@ P1 新运行使用独立 CUDA、MuJoCo 与 MJX 3.10.0，按原种子 2 从头训
 
 已在原第 6600 轮周期保存后按授权结束旧运行。独立重训使用 3.10.0、原始种子 0 和完整课程。[新运行与预检证据](parallel/u1-retry-20261212/README.md)。
 当前训练从随机初始化独立开始，编号 U1-lift_hold-d7vjx6qa。原运行 U1-lift_hold-3ly_p9dq 保存在[历史记录](parallel/expansion-20261212/old-attempts/U1/U1-lift_hold-3ly_p9dq/)，二者分别计数。
-最近记录的训练损失 0.10802，第 8610 轮验证损失 1.683。[训练事件](r2/U1/milestones.tsv)。
+最近记录的训练损失 0.12406，第 8680 轮验证损失 1.3347。[训练事件](r2/U1/milestones.tsv)。
 已完成 86 次训练中测试。最近一次为第 8600 轮，最差关节均值 0.9721°。历史最低为第 8600 轮的 0.9721°。[测试记录](r2/U1/tests.tsv)。
 
 ![训练与验证曲线](r2/U1/training.png)
 
 ### U2　抓放子集
 
-最近记录的训练损失 0.25018，第 11830 轮验证损失 9.1254。[训练事件](r2/U2/milestones.tsv)。
+最近记录的训练损失 0.35788，第 11880 轮验证损失 8.4875。[训练事件](r2/U2/milestones.tsv)。
 已完成 118 次训练中测试。最近一次为第 11800 轮，最差关节均值 0.9577°。历史最低为第 11700 轮的 0.8641°。[测试记录](r2/U2/tests.tsv)。
 
 ![训练与验证曲线](r2/U2/training.png)

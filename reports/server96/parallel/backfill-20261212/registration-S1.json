@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-13T21:15:05+08:00",
+  "code": "S1",
+  "before": "bb500c824a0f7208c536ef43e20faad99b52c29197a628d3bd2a739525facb73",
+  "after": "11469d40ed55b5a759c99aee1141f10bb6a492a285bb2a9a7cd6168fa8f9948b",
+  "role": "cwd verification only",
+  "mps_client": false
+}

@@ -1,14 +1,81 @@
 {
-  "at": "2026-12-13T21:06:34+08:00",
+  "at": "2026-12-13T21:19:53+08:00",
   "git": "21d9c1869a6402b354eee9ece6eddf1a25e16d7b",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "pid": 271786,
-  "mode": "open",
-  "reason": "qualifying_or_external_worker",
-  "candidate": "S1",
-  "ticket": "S1-8dc03a8e6760",
-  "armed": false,
-  "tracks": {},
+  "mode": "watch",
+  "reason": "building_baseline",
+  "candidate": null,
+  "ticket": null,
+  "armed": true,
+  "tracks": {
+    "F1": {
+      "run": "F1-no_load_no_gripper-sfnjxv2c",
+      "epoch": 12100,
+      "ts": 1797167930.3212085,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        null,
+        null
+      ]
+    },
+    "F2": {
+      "run": "F2-no_load_with_gripper-ejbilzih",
+      "epoch": 14471,
+      "ts": 1797167987.4030683,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        null,
+        null
+      ]
+    },
+    "P1": {
+      "run": "P1-franka_lift_hold-2c1knoh5",
+      "epoch": 6800,
+      "ts": 1797167812.6264234,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        null,
+        null
+      ]
+    },
+    "S1": {
+      "run": "S1-force_sensor-18xg3hei",
+      "epoch": 13,
+      "ts": 1797167989.0597663,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        null,
+        null
+      ]
+    },
+    "U1": {
+      "run": "U1-lift_hold-d7vjx6qa",
+      "epoch": 8690,
+      "ts": 1797167975.6558397,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        null,
+        null
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 11890,
+      "ts": 1797167989.2557166,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        null,
+        null
+      ]
+    }
+  },
   "peer_pids_at_deployment": {
     "W1": 41479,
     "F1": 68857,

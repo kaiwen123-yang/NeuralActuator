@@ -1,10 +1,30 @@
 {
-  "at": "2026-12-12T17:56:18+08:00",
-  "phase": "armed",
+  "at": "2026-12-13T21:15:05+08:00",
+  "phase": "copied",
   "pid": 173250,
   "trigger": "inotify",
   "gpu_work": false,
-  "source_sha256": "b80b09b56238e23cc5a8551fa5702f065a853d0efc6eb7cddcf924d8ee793d7e",
-  "execution_base": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
-  "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907"
+  "key": "S1-8dc03a8e6760",
+  "files": [
+    {
+      "name": "jit_train_step-5be3a52592028573843b93c55efbffeb39d972b9de3ded49ac88600c5b6df177-cache",
+      "sha256": "59397593a8b65b7f5c2c56814ee718484dfe3952bc5497ab16d1fd9a8c314275",
+      "bytes": 5648653
+    },
+    {
+      "name": "jit_train_step-a8c55ce19f1c9ee2c6c314c9f8ab31f5691666aafc29b36b515248b918194170-cache",
+      "sha256": "370161028e25a417f126fd3b872faea551468b474bb2debf07818fc55b449158",
+      "bytes": 5685953
+    },
+    {
+      "name": "jit_train_step-c85d8196abb1e506b299129fe0ecb37435d8e03ea6bc6900ffb0660245631e43-cache",
+      "sha256": "458675a804e6634b3eee6f85b5197b121596a5165ae67a2f6041db992c18acdc",
+      "bytes": 5565346
+    },
+    {
+      "name": "jit_validate_step-f48d875f3bdd772a87fcf0967da247398d6228de5b42a1b655148be742fd5cfe-cache",
+      "sha256": "06b9d6895ad0bd32bd3d0c029d7a97ad71670304c8836871e056b610c67ecdc4",
+      "bytes": 3280035
+    }
+  ]
 }

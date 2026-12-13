@@ -1,0 +1,99 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 863.083,
+  "at": "2026-12-13T21:15:03+08:00",
+  "samples": 4187,
+  "peaks": {
+    "all": {
+      "card_mib": 83113.06,
+      "process_mib": 27958.0,
+      "gpu_pct": 100,
+      "rss_mib": 10177.65,
+      "cpu_pct": 1168.8,
+      "cgroup_mib": 57293.51,
+      "compute_processes": 7,
+      "w1_mib": 54492.0,
+      "other_mib": 0,
+      "watts": 128.82,
+      "mem_busy": 17,
+      "min_free_mib": 14773.94
+    },
+    "run": {
+      "card_mib": 82969.06,
+      "process_mib": 27814.0,
+      "gpu_pct": 100,
+      "rss_mib": 2632.64,
+      "cpu_pct": 291.15,
+      "cgroup_mib": 49536.08,
+      "compute_processes": 7,
+      "w1_mib": 54492.0,
+      "other_mib": 0,
+      "watts": 123.08,
+      "mem_busy": 8,
+      "min_free_mib": 14917.94
+    },
+    "128": {
+      "card_mib": 83087.06,
+      "process_mib": 27932.0,
+      "gpu_pct": 100,
+      "rss_mib": 8574.59,
+      "cpu_pct": 378.64,
+      "cgroup_mib": 56547.46,
+      "compute_processes": 7,
+      "w1_mib": 54492.0,
+      "other_mib": 0,
+      "watts": 128.82,
+      "mem_busy": 11,
+      "min_free_mib": 14799.94
+    },
+    "256": {
+      "card_mib": 83103.06,
+      "process_mib": 27948.0,
+      "gpu_pct": 100,
+      "rss_mib": 9428.0,
+      "cpu_pct": 349.55,
+      "cgroup_mib": 56458.3,
+      "compute_processes": 7,
+      "w1_mib": 54492.0,
+      "other_mib": 0,
+      "watts": 127.04,
+      "mem_busy": 12,
+      "min_free_mib": 14783.94
+    },
+    "320": {
+      "card_mib": 83113.06,
+      "process_mib": 27958.0,
+      "gpu_pct": 100,
+      "rss_mib": 10177.65,
+      "cpu_pct": 1168.8,
+      "cgroup_mib": 57293.51,
+      "compute_processes": 7,
+      "w1_mib": 54492.0,
+      "other_mib": 0,
+      "watts": 128.45,
+      "mem_busy": 17,
+      "min_free_mib": 14773.94
+    }
+  },
+  "after": {
+    "at": "2026-12-13T21:15:03+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 6,
+    "total_mib": 97887.0,
+    "free_mib": 42737.25,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 28683.53125,
+    "cgroup_memory_events": "low 0\nhigh 3160558\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 341.5325355529785
+  },
+  "solver_library": "libmujoco.so.3.10.0",
+  "observed_mujoco_libraries": [
+    "libmujoco.so.3.10.0"
+  ]
+}
