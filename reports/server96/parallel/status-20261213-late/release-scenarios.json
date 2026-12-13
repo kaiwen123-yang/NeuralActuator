@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-13T23:28:31+08:00",
+  "unchanged_active_pids": {
+    "P1": 159394,
+    "S1": 336007,
+    "F1": 68857,
+    "F2": 69057,
+    "U1": 166501,
+    "U2": 70067
+  },
+  "conditional_releases": {
+    "P1": {
+      "available_after_reserve_mib": 8076,
+      "eligible_payload": null
+    },
+    "F2": {
+      "available_after_reserve_mib": 15038,
+      "eligible_payload": "W4"
+    },
+    "P1+F2": {
+      "available_after_reserve_mib": 21938,
+      "eligible_payload": "W2"
+    },
+    "S1": {
+      "available_after_reserve_mib": 29609,
+      "eligible_payload": "W2"
+    }
+  },
+  "seconds": {
+    "P1-590b557e8c6d-shape": 515.071,
+    "S1-8dc03a8e6760-shape": 863.083,
+    "S1-8dc03a8e6760-official": 66.474,
+    "force_sensor-jmsavmhm-official": 27.103,
+    "weight_all-q3ugs6eo-official": 28.158
+  },
+  "future_preflights": 8,
+  "remaining_final_parameter_variants": 28,
+  "overhead_proxy_h": [
+    1.3554033333333333,
+    2.434982222222222
+  ],
+  "assumption": "Serial time equivalents from available preflight and reference measurements. Excludes retries, videos, dependencies and publication. Not bounds."
+}

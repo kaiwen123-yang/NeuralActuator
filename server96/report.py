@@ -79,6 +79,7 @@ def render():
        *(['[核心训练优先与动态补位](parallel/core-20261212/README.md)已经启用。U1、U2 保留当前运行，新扩展任务在核心训练和评估期间等待。',''] if (OUT/'parallel/core-20261212/confirmed.json').is_file() else []),
        *(['[电脑、Orin NX 与第二平台的离线准备](preparation-20261212/README.md)独立于 R2 正式成绩。板端已用 GPU 对公开 OMX 录制输入做逐帧推理。未开展 PiPER H 实机控制。',''] if (OUT/'preparation-20261212/README.md').is_file() else []),
        *(['[W1 早停及退出异常核验](parallel/w1-finish-20261213/README.md)保留原始退出码 143，独立回放与正式队列验收分列。W3 依赖 W2。',''] if post_done else []),
+       *(['[12 月 13 日 23 时六路进度、S1 梯度与剩余工期](parallel/status-20261213-late/README.md)使用保存权重和现场速率。估算包含跑满预算与提前停止的情景。',''] if (OUT/'parallel/status-20261213-late/README.md').exists() else []),
        *(['[W1 父模型专项验收](parallel/w1-admission-20261213/README.md)通过。仅 W2 与 W4 可复用第 13600 轮 best_test。按实际可用资源补位，每项先做原窗口 GPU 预检。W1 未计入正式完成数。',''] if reviewed else []),
        '## 环境和输入','',
        'RTX PRO 6000 Blackwell Server Edition，计算能力 12.0，驱动 595.58.03，初检可用 97,252 MiB。容器 CPU 配额为 25 核，内存上限 120 GiB，无交换。独立 Python 3.10.22，JAX / jaxlib 0.6.2 与 CUDA 12。首批运行使用 MuJoCo / MJX 3.17.0。原环境 GPU 同步和 NVIDIA EGL 通过。探针的默认 x64 为关闭，作者三份训练程序在加载 MJX 时均明确启用 x64，未从外围覆盖。','',

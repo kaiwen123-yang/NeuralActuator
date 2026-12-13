@@ -1,78 +1,78 @@
 {
-  "at": "2026-12-13T22:16:08+08:00",
+  "at": "2026-12-13T23:30:16+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "pid": 340246,
   "mode": "watch",
-  "reason": "building_baseline",
+  "reason": "steady",
   "candidate": null,
   "ticket": null,
   "armed": true,
   "tracks": {
     "F1": {
       "run": "F1-no_load_no_gripper-sfnjxv2c",
-      "epoch": 12279,
-      "ts": 1797171364.5933194,
+      "epoch": 12501,
+      "ts": 1797175803.5984793,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        191.29216,
-        null
+        191.82487,
+        191.55764
       ]
     },
     "F2": {
       "run": "F2-no_load_with_gripper-ejbilzih",
-      "epoch": 14689,
-      "ts": 1797171359.4984689,
+      "epoch": 14975,
+      "ts": 1797175806.493297,
       "horizon": 256,
       "work": 16384,
       "hourly": [
-        231.8258,
-        230.44929
+        231.64051,
+        232.03881
       ]
     },
     "P1": {
       "run": "P1-franka_lift_hold-2c1knoh5",
-      "epoch": 7028,
-      "ts": 1797171368.2258847,
+      "epoch": 7315,
+      "ts": 1797175814.931393,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        235.5436,
-        235.93733
+        235.30394,
+        235.5276
       ]
     },
     "S1": {
       "run": "S1-force_sensor-18xg3hei",
-      "epoch": 369,
-      "ts": 1797171365.9338028,
+      "epoch": 800,
+      "ts": 1797175527.6626415,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        364.242,
-        365.21548
+        365.58615,
+        364.88063
       ]
     },
     "U1": {
       "run": "U1-lift_hold-d7vjx6qa",
-      "epoch": 8906,
-      "ts": 1797171355.6067603,
+      "epoch": 9199,
+      "ts": 1797175815.8664129,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        233.42071,
-        233.88012
+        233.50935,
+        233.3715
       ]
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 12061,
-      "ts": 1797171368.3073997,
+      "epoch": 12289,
+      "ts": 1797175805.9672434,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        183.27874,
-        null
+        183.79985,
+        183.32107
       ]
     }
   },

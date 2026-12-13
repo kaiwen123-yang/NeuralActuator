@@ -1,0 +1,411 @@
+{
+  "live": {
+    "S1": {
+      "pid": 336007,
+      "execution": "CUDA",
+      "run_id": "S1-force_sensor-18xg3hei",
+      "solver_lib": "libmujoco.so.3.10.0",
+      "code": "S1",
+      "epoch": 799,
+      "at": "2026-12-13T23:25:21+08:00",
+      "horizon": 128,
+      "batch": 32,
+      "sim_steps": 4,
+      "end": 100000,
+      "nonfinite_train": 0,
+      "nonfinite_val": 0,
+      "nonfinite_test": 0,
+      "nan_loss_warnings": 0,
+      "fatal": 0,
+      "logged_train_events": 800,
+      "val_events": 80,
+      "tests": 7,
+      "last_test": 700,
+      "last_max_deg": 2.5496885776519775,
+      "best_test": 700,
+      "best_max_deg": 2.5496885776519775,
+      "grip_mm": 0.3094521462917328,
+      "force_N": null,
+      "cycle": [
+        301,
+        701
+      ],
+      "cycle_rate": 364.99144841936004,
+      "ordinary_median_s": 6.614280104637146,
+      "test_interval_fraction": 0.2985438666687144,
+      "latest_epoch": 800,
+      "last_200_rate": 365.23304928740083
+    },
+    "P1": {
+      "pid": 159394,
+      "execution": "CUDA",
+      "run_id": "P1-franka_lift_hold-2c1knoh5",
+      "solver_lib": "libmujoco.so.3.10.0",
+      "code": "P1",
+      "epoch": 7300,
+      "at": "2026-12-13T23:23:51+08:00",
+      "horizon": 128,
+      "batch": 16,
+      "sim_steps": 8,
+      "end": 9000,
+      "nonfinite_train": 0,
+      "nonfinite_val": 0,
+      "nonfinite_test": 0,
+      "nan_loss_warnings": 0,
+      "fatal": 0,
+      "logged_train_events": 7301,
+      "val_events": 731,
+      "tests": 145,
+      "last_test": 7250,
+      "last_max_deg": 2.4885244369506836,
+      "best_test": 5400,
+      "best_max_deg": 1.3741610050201416,
+      "grip_mm": 0.0,
+      "force_N": 0.44795969128608704,
+      "cycle": [
+        6801,
+        7251
+      ],
+      "cycle_rate": 235.59618323439253,
+      "ordinary_median_s": 10.615474462509155,
+      "test_interval_fraction": 0.3037554434602797,
+      "latest_epoch": 7300,
+      "last_200_rate": 235.36690631710874
+    },
+    "F2": {
+      "pid": 69057,
+      "execution": "MPS",
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "solver_lib": "libmujoco.so.3.17.0",
+      "code": "F2",
+      "epoch": 14956,
+      "at": "2026-12-13T23:25:29+08:00",
+      "horizon": 256,
+      "batch": 16,
+      "sim_steps": 4,
+      "end": 100000,
+      "nonfinite_train": 0,
+      "nonfinite_val": 0,
+      "nonfinite_test": 0,
+      "nan_loss_warnings": 0,
+      "fatal": 0,
+      "logged_train_events": 14957,
+      "val_events": 1496,
+      "tests": 149,
+      "last_test": 14900,
+      "last_max_deg": 0.7672722339630127,
+      "best_test": 12400,
+      "best_max_deg": 0.30451616644859314,
+      "grip_mm": 0.135111466050148,
+      "force_N": null,
+      "cycle": [
+        14501,
+        14901
+      ],
+      "cycle_rate": 231.56895844858832,
+      "ordinary_median_s": 14.7779141664505,
+      "test_interval_fraction": 0.04613337652256401,
+      "latest_epoch": 14957,
+      "last_200_rate": 231.07848455143642
+    },
+    "F1": {
+      "pid": 68857,
+      "execution": "MPS",
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "solver_lib": "libmujoco.so.3.17.0",
+      "code": "F1",
+      "epoch": 12500,
+      "at": "2026-12-13T23:24:00+08:00",
+      "horizon": 256,
+      "batch": 16,
+      "sim_steps": 4,
+      "end": 100000,
+      "nonfinite_train": 0,
+      "nonfinite_val": 0,
+      "nonfinite_test": 0,
+      "nan_loss_warnings": 0,
+      "fatal": 0,
+      "logged_train_events": 12501,
+      "val_events": 1251,
+      "tests": 124,
+      "last_test": 12400,
+      "last_max_deg": 19.675249099731445,
+      "best_test": 700,
+      "best_max_deg": 1.8251513242721558,
+      "grip_mm": 10.04052734375,
+      "force_N": null,
+      "cycle": [
+        12001,
+        12401
+      ],
+      "cycle_rate": 198.31963207754217,
+      "ordinary_median_s": 14.985695004463196,
+      "test_interval_fraction": 0.19968821443855733,
+      "latest_epoch": 12500,
+      "last_200_rate": 191.6529510161015
+    },
+    "U1": {
+      "pid": 166501,
+      "execution": "CUDA",
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "solver_lib": "libmujoco.so.3.10.0",
+      "code": "U1",
+      "epoch": 9180,
+      "at": "2026-12-13T23:25:33+08:00",
+      "horizon": 320,
+      "batch": 16,
+      "sim_steps": 4,
+      "end": 100000,
+      "nonfinite_train": 0,
+      "nonfinite_val": 0,
+      "nonfinite_test": 0,
+      "nan_loss_warnings": 0,
+      "fatal": 0,
+      "logged_train_events": 9181,
+      "val_events": 919,
+      "tests": 91,
+      "last_test": 9100,
+      "last_max_deg": 1.0652304887771606,
+      "best_test": 8700,
+      "best_max_deg": 0.8486480116844177,
+      "grip_mm": 0.05474303290247917,
+      "force_N": null,
+      "cycle": [
+        8701,
+        9101
+      ],
+      "cycle_rate": 233.58561338057865,
+      "ordinary_median_s": 14.492307662963867,
+      "test_interval_fraction": 0.0507006978759764,
+      "latest_epoch": 9181,
+      "last_200_rate": 233.37591451745965
+    },
+    "U2": {
+      "pid": 70067,
+      "execution": "MPS",
+      "run_id": "U2-pick_place-471shviy",
+      "solver_lib": "libmujoco.so.3.17.0",
+      "code": "U2",
+      "epoch": 12275,
+      "at": "2026-12-13T23:25:52+08:00",
+      "horizon": 320,
+      "batch": 16,
+      "sim_steps": 4,
+      "end": 100000,
+      "nonfinite_train": 0,
+      "nonfinite_val": 0,
+      "nonfinite_test": 0,
+      "nan_loss_warnings": 0,
+      "fatal": 0,
+      "logged_train_events": 12276,
+      "val_events": 1228,
+      "tests": 122,
+      "last_test": 12200,
+      "last_max_deg": 0.9181302189826965,
+      "best_test": 12000,
+      "best_max_deg": 0.8560918569564819,
+      "grip_mm": 0.18719042837619781,
+      "force_N": null,
+      "cycle": [
+        11801,
+        12201
+      ],
+      "cycle_rate": 189.75870213818774,
+      "ordinary_median_s": 18.4897563457489,
+      "test_interval_fraction": 0.052179540455458744,
+      "latest_epoch": 12275,
+      "last_200_rate": 183.56607021722064
+    }
+  },
+  "as_of": "2026-12-13T23:25:52+08:00",
+  "measured": "2026-12-13T23:25:53+08:00",
+  "intervals": [
+    {
+      "from_at": "2026-12-13T22:53:51+08:00",
+      "to_at": "2026-12-13T23:23:51+08:00",
+      "seconds": 1800,
+      "events_hour": 1468.0,
+      "by_job": {
+        "S1": 370.0,
+        "P1": 250.0,
+        "F2": 234.0,
+        "F1": 198.0,
+        "U1": 234.0,
+        "U2": 182.0
+      },
+      "work_hour": 25755648.0
+    },
+    {
+      "from_at": "2026-12-13T22:23:51+08:00",
+      "to_at": "2026-12-13T23:23:51+08:00",
+      "seconds": 3600,
+      "events_hour": 1482.0,
+      "by_job": {
+        "S1": 385.0,
+        "P1": 250.0,
+        "F2": 232.0,
+        "F1": 199.0,
+        "U1": 234.0,
+        "U2": 182.0
+      },
+      "work_hour": 25985024.0
+    },
+    {
+      "from_at": "2026-12-13T21:17:55+08:00",
+      "to_at": "2026-12-13T23:23:51+08:00",
+      "seconds": 7555.403693675995,
+      "events_hour": 1453.7409839785882,
+      "by_job": {
+        "S1": 374.0369296700071,
+        "P1": 238.2400825923612,
+        "F2": 232.04584044495982,
+        "F1": 192.49798673462786,
+        "U1": 233.47528094051398,
+        "U2": 183.44486359611813
+      },
+      "work_hour": 25525797.193527233
+    }
+  ],
+  "caps": {
+    "W2": {
+      "remaining": 30000,
+      "work": 577536000,
+      "from_epoch": 0
+    },
+    "W3": {
+      "remaining": 15000,
+      "work": 307200000,
+      "from_epoch": 0
+    },
+    "W4": {
+      "remaining": 30000,
+      "work": 347136000,
+      "from_epoch": 0
+    },
+    "S1": {
+      "remaining": 99199,
+      "work": 4009148416,
+      "from_epoch": 801
+    },
+    "F1": {
+      "remaining": 87499,
+      "work": 1433583616,
+      "from_epoch": 12501
+    },
+    "F2": {
+      "remaining": 85042,
+      "work": 1393328128,
+      "from_epoch": 14958
+    },
+    "P1": {
+      "remaining": 1699,
+      "work": 27836416,
+      "from_epoch": 7301
+    },
+    "P2": {
+      "remaining": 1400,
+      "work": 22937600,
+      "from_epoch": 0
+    },
+    "P3": {
+      "remaining": 5000,
+      "work": 81920000,
+      "from_epoch": 0
+    },
+    "O1": {
+      "remaining": 100000,
+      "work": 2437120000,
+      "from_epoch": 0
+    },
+    "U1": {
+      "remaining": 90818,
+      "work": 1859952640,
+      "from_epoch": 9182
+    },
+    "U2": {
+      "remaining": 87724,
+      "work": 1796587520,
+      "from_epoch": 12276
+    },
+    "X1": {
+      "remaining": 100000,
+      "work": 2437120000,
+      "from_epoch": 0
+    },
+    "X2": {
+      "remaining": 15000,
+      "work": 261120000,
+      "from_epoch": 0
+    }
+  },
+  "total_remaining": 748381,
+  "total_substeps": 16992526336,
+  "current_events_hour": 1440.2733759067278,
+  "current_work_hour": 25305233.36032908,
+  "previous_reference_hour": 40056422.0,
+  "forecasts": {
+    "P1_remaining": {
+      "hours": 7.21851693844735,
+      "days": 0.3007715391019729,
+      "eta": "2026-12-14T06:38+08:00"
+    },
+    "s1_2000": {
+      "hours": 3.2828354453118243,
+      "days": 0.13678481022132602,
+      "eta": "2026-12-14T02:42+08:00"
+    },
+    "flat_events": {
+      "hours": 519.6103826670092,
+      "days": 21.65043261112538,
+      "eta": "2027-01-04T15:02+08:00"
+    },
+    "substep_weighted": {
+      "hours": 671.5024554027278,
+      "days": 27.97926897511366,
+      "eta": "2027-01-10T22:56+08:00"
+    },
+    "earlier_peak_mix": {
+      "hours": 424.2147822389129,
+      "days": 17.675615926621372,
+      "eta": "2026-12-31T15:38+08:00"
+    },
+    "half_remaining_substeps": {
+      "hours": 335.7512277013639,
+      "days": 13.98963448755683,
+      "eta": "2026-12-27T23:10+08:00"
+    },
+    "target_hours": 94.56888888888889,
+    "required_work_hour": 179684106.85214776,
+    "speedup_required": 7.100669821675616
+  },
+  "reference": "Old six with other stages, mixture and solvers. Not a forecast of achievable speed.",
+  "assumption": "No further W1 training. Training only. Full budgets unless stated. Includes periodic test costs, not future preflights, final releases, dependency gaps, retries or publication. Event counts are not optimizer counters.",
+  "budget": {
+    "committed_mib": {
+      "S1": 28433,
+      "F1": 14330,
+      "F2": 13862,
+      "P1": 6900,
+      "U1": 10226,
+      "U2": 9936
+    },
+    "free_mib": 14801.94,
+    "available_mib": 13176,
+    "slots": 0,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "after_reserve": 1176,
+  "admission_costs": {
+    "W2": 17408,
+    "W4": 12282,
+    "P2": 6900
+  },
+  "after_P1_only": 8076,
+  "controller": 340246,
+  "policy": "steady",
+  "waiting": [
+    "W2",
+    "W4"
+  ]
+}
