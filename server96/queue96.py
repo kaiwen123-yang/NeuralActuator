@@ -137,7 +137,8 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
                 raise ValueError('out-of-scope W1 admission')
             prev=released(code,items)
             m.update(parent_review_sha256=prev['parent_review_sha256'],parent_training_exit_code=143,
-                     parent_basis='independently_verified_after_author_early_stop')
+                     parent_basis='independently_verified_after_author_early_stop',
+                     queue_sha256=sha(Path(__file__)),queue_revision=future_worker.ticket['controller_commit'])
         elif future_worker is not None:
             assert not parent or (prev and prev.get('training_verified') and prev.get('training_exit_code')==0 and prev.get('checkpoint_sha256'))
         if prev and not independent and (not prev.get('training_verified') or prev.get('training_exit_code')!=0 or not prev.get('checkpoint_sha256')):

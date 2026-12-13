@@ -86,6 +86,47 @@ def run():
             finally:os.chdir(here)
         env=lanes.gpu_env(c)
         check(c+' isolated backend',env['JAX_PLATFORMS']=='cuda' and env['CUDA_VISIBLE_DEVICES']=='0' and env['NA96_EXPECTED_MJX']=='3.10.0')
+    # Exercise the worker entry in a fork, with a real inherited lock and private tickets.
+    # Stop at the dispatch boundary. The child only reads metadata, never imports a GPU backend.
+    import fcntl
+    for c in review.CHILDREN:
+        with tempfile.TemporaryDirectory(dir=review.PRIVATE) as tmp:
+            temp=Path(tmp)
+            gate=temp/'gate';key=c+'-011223344556'
+            job=read(STATE/'jobs'/(c+'.json'))
+            with gate.open('a') as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                fd=lock.fileno()
+                ticket=dict(key=key,action=c,fraction=fp.FRACTIONS[c],parent_pid=os.getpid(),git=lanes.BASE,
+                            certificate=sha(review.CERT),controller_commit=g.HERE_GIT,skip=[])
+                write(temp/'tickets'/(key+'.json'),ticket)
+                env=lanes.gpu_env(c)
+                env.update(CUDA_VISIBLE_DEVICES='',JAX_PLATFORMS='cpu',JAX_PLATFORM_NAME='cpu')
+                child="""from w1_entry import *
+import w1_lanes as wl,fill_worker as fw
+from unittest.mock import patch
+temp=Path.cwd()
+wl.AREA=temp
+wl.GATE=temp/'gate'
+key,fd=sys.argv[1:]
+t=read(temp/'tickets'/(key+'.json'))
+c=t['action']
+def check_driver(self):
+    assert self.w1_review and self.code==c and self.lock.fileno()==int(fd)
+    assert fw.parent(c,self.items)==wl.review.CK
+    wl.future.validate_context(c,wl.gpu_env(c))
+    assert self.private.is_relative_to(temp) and self.public.is_relative_to(temp)
+    assert os.environ['CUDA_VISIBLE_DEVICES']=='' and 'jax' not in sys.modules
+    return 0
+with patch.object(wl.rt,'AREA',temp),patch.object(wl.rt,'PUB',temp/'public'),patch.object(wl,'snapshot',return_value=()),patch.object(wl,'pick',return_value=t),patch.object(fw.Driver,'dispatch',check_driver):
+    sys.exit(wl.worker(key,int(fd)))
+"""
+                sp.run([sys.executable,'-B','-c',child,key,str(fd)],pass_fds=(fd,),env=env,cwd=temp,check=True)
+                with gate.open('a') as other:
+                    try:fcntl.flock(other,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                    except BlockingIOError:pass
+                    else:raise AssertionError('registration lock lost')
+            check(c+' private ticket, inherited lock, driver, Python and solver routes',job==read(STATE/'jobs'/(c+'.json')))
     check('pidfd supported',hasattr(signal,'pidfd_send_signal'))
     for c in ('F1','F2','U2'):
         check(c+' MPS excluded',not ew.standalone(tasks[c]) and not ew.standalone(dict(tasks[c],execution='CUDA')))

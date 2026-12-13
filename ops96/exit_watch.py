@@ -146,6 +146,7 @@ def act(entry):
     current,mem=identity(m)
     require(qualified(m,time.monotonic()-start,time.time()-max(v[3] for v in stamps)/1e9,
                      token,current,not select.select([fd],[],[],0)[0]),'final identity or time')
+    require(identity(m)[0]==token and stable(m)==stamps,'changed after validation')
     write(OUT/(key+'.json'),data)
     signal.pidfd_send_signal(fd,signal.SIGTERM)
     note('SIGTERM_sent',code=m['code'],run_id=key,pid=token[0],elapsed_s=round(time.monotonic()-start,2))
@@ -171,7 +172,10 @@ def run():
             if not any(k['run_id']==key for k in watched.values()):
                 wd=ch.add(d,FLAGS|MODIFY)
                 watched[wd]=m
-                inspect(m)
+                try:inspect(m)
+                except Exception:
+                    traceback.print_exc()
+                    note('no_action_at_discovery',run_id=key)
         write(OUT/'watch.json',dict(at=now(),git=g.HERE_GIT,pid=os.getpid(),grace_s=GRACE,
             monitoring={m['code']:m['run_id'] for m in watched.values() if m['run_id'] not in done},
             pending=sorted(pending),log_only=['F1','F2','U2'],trigger='inotify + pidfd',gpu_work=False))

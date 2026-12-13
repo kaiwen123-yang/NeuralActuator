@@ -161,7 +161,10 @@ def released(child,items):
     """Production use additionally requires the exact immutable review and two successful cold loads."""
     checked(CERT,'d58c157d17c72f9ac581ff7583a248e4d368dd8d8ff110e0de1e8535e438feb8')
     m=approve_for(child,items)
+    hashes={'W2':'37cb0e04eb90d9062440cf46471bfa88f8c72db771916c47b31fbe00d2f09c37',
+            'W4':'b0c9e656ba1b1b5cabc99a443ddac50494d8479dfcb63628bb681fb1ac9220a6'}
     for c in CHILDREN:
+        checked(PUB/(c+'-input.json'),hashes[c])
         proof=read(PUB/(c+'-input.json'))
         require(proof['code']==c and proof['parent_exit_code']==143 and proof['parent_review_sha256']==sha(CERT)
             and proof['raw_parameters_equal']==1441838 and proof['normalization_equal'] and proof['resume_from']==REL
