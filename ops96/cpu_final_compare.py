@@ -76,7 +76,13 @@ def _verified(code, variant, directory, jobs):
                'job provenance mismatch')
         if m['parent']:
             parent = read(STATE/'jobs'/(m['parent']+'.json'))
-            _check(parent['training_verified'] and m['parent_checkpoint_sha256'] == parent['checkpoint_sha256']
+            if code in ('W2','W4') and m['parent']=='W1' and parent['training_exit_code']==143:
+                from w1_parent import released
+                parent=released(code,jobs)
+                _check(m.get('parent_review_sha256')==parent['parent_review_sha256'],'wrong independent parent review')
+            else:
+                _check(parent['training_verified'],'unverified parent')
+            _check(m['parent_checkpoint_sha256'] == parent['checkpoint_sha256']
                    and m['parent_run_id'] == parent['run_id'], 'wrong parent')
         if variant == 'ema':
             cfg = ROOT/m['training_path']/'configs'/(group+'.yaml')

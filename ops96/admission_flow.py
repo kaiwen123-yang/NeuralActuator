@@ -205,7 +205,8 @@ class Flow(g.Throughput):
         self.tick()
         while not (STATE/'backfill310.finished').exists():
             timeout=max(0,self.waiting['deadline']-time.monotonic()) if self.waiting else None
-            ready=select.select([owner_fd,self.ch.fd],[],[],timeout)[0]
+            children=[fd for _,fd,_ in getattr(self,'w_children',{}).values()]
+            ready=select.select([owner_fd,self.ch.fd,*children],[],[],timeout)[0]
             if owner_fd in ready:break
             if not ready or (self.waiting and time.monotonic()>=self.waiting['deadline']):
                 pending=g.outstanding(rt.AREA)
@@ -216,7 +217,10 @@ class Flow(g.Throughput):
                     self.waiting=None
                     self.baseline={}
                 if not ready:continue
-            force=False
+            if self.ch.fd not in ready:
+                self.tick()
+                continue
+            force=any(f in ready for f in children)
             for wd,mask,name in self.ch.take():
                 if wd<0:raise RuntimeError('inotify overflow')
                 if wd==self.root and name=='backfill310.finished':return

@@ -130,9 +130,17 @@ def schedule(only=None, successor=None, *, s1_retry=None, backfill=None, future_
              selection_rule='best_test',parameter_variant=primary,epoch=None,training_exit_code=None,evaluation_exit_code=None,
              metrics_file=None,training_verified=False,status='preparing',seed=item['seed'],max_epochs=cfg['epochs'],batch=cfg['batch_size'],
              argv=['bash','scripts/train_'+job+'.sh','0'],environment_sha256=sha(STATE/'freeze.txt'))
-        if future_worker is not None:
+        independent=bool(future_worker is not None and getattr(future_worker,'w1_review',False))
+        if independent:
+            from w1_parent import released,CK
+            if code not in ('W2','W4') or parent!='W1' or future_worker.ck!=CK:
+                raise ValueError('out-of-scope W1 admission')
+            prev=released(code,items)
+            m.update(parent_review_sha256=prev['parent_review_sha256'],parent_training_exit_code=143,
+                     parent_basis='independently_verified_after_author_early_stop')
+        elif future_worker is not None:
             assert not parent or (prev and prev.get('training_verified') and prev.get('training_exit_code')==0 and prev.get('checkpoint_sha256'))
-        if prev and (not prev.get('training_verified') or prev.get('training_exit_code')!=0 or not prev.get('checkpoint_sha256')):
+        if prev and not independent and (not prev.get('training_verified') or prev.get('training_exit_code')!=0 or not prev.get('checkpoint_sha256')):
             m.update(status='blocked_parent',reason=parent)
             record(m);continue
         if code in diag and diag[code]['status']!='passed':

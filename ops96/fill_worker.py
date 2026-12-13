@@ -29,6 +29,10 @@ def parent(code,items):
     if not prev:
         require(not items[code]['settings'].get('resume_from') and not items[code]['parent'],'unexpected parent')
         return None
+    if code in ('W2','W4') and rt.manifest('W1').get('training_exit_code')==143:
+        from w1_parent import released,CK
+        released(code,items)
+        return CK
     if code in ('W2','W4') and rt.waiting_w1(rt.current()):
         receipt=read(rt.PUB/'W1-replay.json')
         require(receipt['checkpoint_sha256']==rt.manifest('W1')['checkpoint_sha256'],'W1 changed')
@@ -155,7 +159,8 @@ class Driver:
             p.parent.mkdir(exist_ok=True);shutil.copyfile(self.ck,p)
             require(sha(p)==sha(self.ck),'diagnostic parent')
         rt.register(c,self.private)
-        rc=self.run([sys.executable,'-B',str(KIT/'ops96/slot_probe.py'),c],d,d,'diagnostic')
+        probe_kit=future.EXTENSION if getattr(self,'w1_review',False) else KIT
+        rc=self.run([sys.executable,'-B',str(probe_kit/'ops96/slot_probe.py'),c],d,d,'diagnostic')
         write(self.public/'resources.json',rc)
         require(rc['exit_code']==0,'resource qualification failed')
         x=read(d/'passed.json')

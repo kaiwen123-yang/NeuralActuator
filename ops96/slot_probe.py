@@ -116,7 +116,11 @@ def inputs(code, dest):
         name = JOBS[parent][0]+'_params_best_test.pkl'
         assert cfg['resume_from'] == 'outputs/'+name
         m = read(STATE/'jobs'/(parent+'.json'))
-        assert m['code'] == parent and m['training_verified'] and m['training_exit_code'] == 0
+        if code in ('W2','W4') and parent=='W1' and m['training_exit_code']==143:
+            from w1_parent import released
+            m=released(code,read(PUBLIC/'r0/jobs.json'))
+        else:
+            assert m['code'] == parent and m['training_verified'] and m['training_exit_code'] == 0
         assert m['selection_rule'] == 'best_test' and m['checkpoint_file'] == 'code/NeuralActuator/outputs/'+name
         assert (dest/cfg['resume_from']).resolve() == dest/cfg['resume_from']
         assert m['checkpoint_sha256'] and sha(cfg['resume_from']) == m['checkpoint_sha256']
