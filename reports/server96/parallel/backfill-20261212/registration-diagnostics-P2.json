@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T06:39:32+08:00",
+  "code": "diagnostics/P2",
+  "before": "11469d40ed55b5a759c99aee1141f10bb6a492a285bb2a9a7cd6168fa8f9948b",
+  "after": "c063199dbd878a872181b5db78bf00304b109eb746c530f75d7a7673f776984e",
+  "role": "cwd verification only",
+  "mps_client": false
+}

@@ -13,15 +13,15 @@
   "dataset_sha256": "f3a471369bf28ab751f1d9590c1dad6feb5bae261ac43ddc4e70f57051560d09",
   "parent": null,
   "parent_checkpoint_sha256": null,
-  "checkpoint_sha256": null,
+  "checkpoint_sha256": "24f1eab763289983cf8da6e4dd04ee8b4cfa4f6402c3219ed8856eec25275dbd",
   "selection_rule": "best_test",
   "parameter_variant": "raw",
-  "epoch": null,
-  "training_exit_code": null,
-  "evaluation_exit_code": null,
-  "metrics_file": null,
-  "training_verified": false,
-  "status": "training",
+  "epoch": 8999,
+  "training_exit_code": 0,
+  "evaluation_exit_code": 0,
+  "metrics_file": "reports/server96/r2/P1/raw/tasks.tsv",
+  "training_verified": true,
+  "status": "complete",
   "seed": 2,
   "max_epochs": 9000,
   "batch": 16,
@@ -49,5 +49,77 @@
   "initialization": "fresh_original_seed",
   "training_started": "2026-12-12T16:43:01+08:00",
   "training_path": "runs/P1-franka_lift_hold-2c1knoh5/code/NeuralActuator",
-  "output_path": "runs/P1-franka_lift_hold-2c1knoh5/code/NeuralActuator/outputs"
+  "output_path": "runs/P1-franka_lift_hold-2c1knoh5/code/NeuralActuator/outputs",
+  "training_s": 136482.05,
+  "peaks": {
+    "all": {
+      "card_mib": 84774.31,
+      "process_mib": 6518.0,
+      "gpu_pct": 100,
+      "rss_mib": 15396.99,
+      "cpu_pct": 210.26,
+      "cgroup_mib": 118740.21,
+      "compute_processes": 7,
+      "w1_mib": 77600.0,
+      "other_mib": 37792.0,
+      "watts": 136.2,
+      "mem_busy": 18,
+      "min_free_mib": 13112.69
+    },
+    "run": {
+      "card_mib": 84774.31,
+      "process_mib": 6518.0,
+      "gpu_pct": 100,
+      "rss_mib": 15396.99,
+      "cpu_pct": 210.26,
+      "cgroup_mib": 118740.21,
+      "compute_processes": 7,
+      "w1_mib": 77600.0,
+      "other_mib": 37792.0,
+      "watts": 136.2,
+      "mem_busy": 18,
+      "min_free_mib": 13112.69
+    }
+  },
+  "training_finished": "2026-12-14T06:37:43+08:00",
+  "checkpoint_file": "code/NeuralActuator/outputs/franka_lift_hold_params_best_test.pkl",
+  "stop_reason": "budget",
+  "training_summary": {
+    "at": "2026-12-14T06:37:49+08:00",
+    "epoch": 8999,
+    "events": 9000,
+    "train_loss": 0.8813143968582153,
+    "last_validation_epoch": 8990,
+    "validation_loss": 0.6216214895248413,
+    "test_count": 179,
+    "last_test_epoch": 8950,
+    "best_logged_test_epoch": 8300,
+    "best_logged_max_deg": 1.3488366603851318,
+    "first_logged_epoch_per_window": {
+      "128": 0
+    },
+    "current_window": 128,
+    "latest_event_at": "2026-12-14T06:37:28+08:00",
+    "missing_train_events": 0,
+    "all_logged_train_finite": true
+  },
+  "evaluation": {
+    "raw": {
+      "status": "verified",
+      "exit_code": 0,
+      "paper_cells": 10,
+      "within_display_precision": 0,
+      "unavailable": 5,
+      "dev2_max_abs_delta": {}
+    },
+    "ema": {
+      "status": "verified",
+      "exit_code": 0,
+      "paper_cells": 10,
+      "within_display_precision": 0,
+      "unavailable": 5,
+      "dev2_max_abs_delta": {}
+    }
+  },
+  "finished": "2026-12-14T06:39:29+08:00"
 }

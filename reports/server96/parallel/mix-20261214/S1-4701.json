@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-14T15:07:06+08:00",
+  "run_id": "S1-force_sensor-18xg3hei",
+  "backend": "cpu",
+  "epoch": 4700,
+  "seed": 0,
+  "diagnostic_only": true,
+  "optimizer_steps_run_by_audit": 0,
+  "solver": "3.10.0",
+  "x64": true,
+  "sha256": "6261d548231dcfc870d46509af8344633a75d59d3ac60fcebf9e61bc8ff39207",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "a09b50080df7d03b6e5a17f5920b720b1a3cb543a24debee0202f9d2119fbc9a",
+  "dataset_sha256": "285ca4b3a1d668024245a355e37c6a0d13b643890a50ed53280d82ceabdae9e4",
+  "count": {
+    "attempts": 4701,
+    "estimated_updates": 4701,
+    "estimated_skips": 0,
+    "residual": 2.318145675417327e-13,
+    "ema_max_abs_error_if_no_skips": 1.5182299861749016e-14,
+    "ema_agrees_with_all_updates": true
+  },
+  "nan_warnings": 0,
+  "finite_raw_and_ema": true,
+  "sampled_epoch": 4701,
+  "training_ratios_matched": 4702,
+  "batch": 32,
+  "horizon": 256,
+  "gpu_logged_loss": 14.997007369995117,
+  "cpu_loss": 14.997006903989622,
+  "aux_finite": true,
+  "derivative": {
+    "nan": 0,
+    "inf": 0,
+    "numel": 1441838,
+    "max_abs_finite": 5.76688814163208,
+    "bad_leaves": {}
+  },
+  "gradient_elapsed_s": 117.59514651820064
+}

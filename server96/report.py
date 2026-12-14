@@ -42,6 +42,14 @@ def render():
              and all(read(admission/(c+'-input.json'))['parent_checkpoint_sha256']==cert['checkpoint_sha256']
                      for c in ('W2','W4')))
         if reviewed:dates.append(activated['at'])
+    mix14=OUT/'parallel/mix-20261214'
+    mode_path=OUT/'parallel/mixing-20261212/feedback.json'
+    gate_watch=read(mode_path) if mode_path.exists() else {}
+    f2_release=mix14/'F2-owner-exit.json'
+    f2_post=(f2_release.is_file() and manifest['F2'].get('training_exit_code')==134 and
+             read(f2_release)['run_id']==manifest['F2'].get('run_id') and
+             read(f2_release)['manifest_sha256']==recorded_hash(OUT/'r2/F2/manifest.json'))
+    if f2_post:dates.append(read(f2_release)['at'])
     cpu=OUT/'parallel/cpu-20261212/analysis.json'
     if cpu.is_file():dates.append(read(cpu)['at'])
     mix=OUT/'parallel/mixing-20261212/feedback.json'
@@ -72,6 +80,7 @@ def render():
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
        '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。[17:57 六路实测及重训核验](parallel/throughput-20261212/README.md)已纳入新 P1 与 U1 的原始进度，之前两个旧尝试单独保留。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
+       *(['[12 月 14 日实测](parallel/mix-20261214/README.md)区分在更新、已结束但仍占卡和诊断编译。F2 早停后经单客户端释放，退出 134，独立复算单列。',''] if f2_post else []),
        *(['[独立 CUDA 与 MPS 混跑实测](parallel/mixing-20261212/README.md)覆盖七段负载变化。后续普通补位将比较含验证与测试耗时的每小时训练量。[调度快照](parallel/mixing-20261212/feedback.json)与正式结果分开记录。',''] if mix.is_file() else []),
        *(['[CPU 并行图表与核验](parallel/cpu-20261212/README.md)按测试记录更新逐任务关节图。阶段走势仅反映训练中的测试，正式结果仍采用原始选模和后续滚动评估。',''] if cpu.is_file() else []),
        *(['[CPU 核数与训练耗时对照](parallel/cpu-scale-20261212/README.md)单独记录 U1 同一批输入在 4 核与 12 核下的编译、更新与采样耗时。诊断更新不计入原训练进度。',''] if (OUT/'parallel/cpu-scale-20261212/step.json').is_file() else []),
@@ -123,6 +132,7 @@ def render():
         m=manifest[k];c=config[k];s=c['settings'];z=progress[k];f=z.get('first_logged_epoch_per_window',{})
         link='['+k+'](r2/'+k+'/manifest.json)' if m else k
         state=status.get(m.get('status'),'待执行')
+        if f2_post and k=='F2':state='达到早停，释放 MPS 客户端后退出 134'
         if post_done and k=='W1':state='达到早停，进程退出 143'
         if post_done and k in ('W2','W3','W4') and (not m or m['status']=='pending'):
             state='父链待核验'
@@ -130,6 +140,8 @@ def render():
                 if k=='W3':state='等待 W2 通过' if 'W2' not in passed else '等待资源和预检'
                 elif k in read(admission/'admission.json')['spent']:state='预检或启动异常，待核查'
                 else:state='父模型已验收，等待资源和预检'
+        if (not m or m['status']=='pending') and gate_watch.get('reason')=='qualifying_payload' and gate_watch.get('candidate')==k:
+            state='已自动补位，GPU 预检中'
         if k in ('P2','P3') and not m and manifest['P1'].get('status') in ('failed','evaluation_incomplete'):state='父链阻塞'
         first=' / '.join(str(f.get(str(w),'未见')) if w in s.get('curriculum_steps',[])+[s['rollout_steps']] else '不适用' for w in (256,320))
         lines.append(f"|{link}|{name}|{job}|{c['parent'] or '无'}|{s['epochs']}|{s['batch_size']}|{state}|{fmt(z.get('epoch',m.get('epoch')))}|{first}|{fmt(m.get('training_exit_code'))} / {fmt(m.get('evaluation_exit_code'))}|")
@@ -139,6 +151,8 @@ def render():
         z=progress[k]
         lines.append(f"### {k}　{JOBS[k][1]}")
         lines.append('')
+        if k=='F2' and f2_post:
+            lines+=['[F2 独立复核](parallel/mix-20261214/README.md)保留本次第 16800 轮早停、保存、测速和 Done 后的真实退出码 134。本次经授权释放与 12 月 12 日第一次扩容故障属于两次独立运行。CPU 复算覆盖两条轨迹，正式验收仍空缺。','']
         if k=='W1' and post_done:
             lines+=['第 13800 轮满足作者早停条件，模型与计时写完后进程长时间未退出。按授权关闭该独立进程。独立 CPU 复查 9 条轨迹，末次参数通过 9/9 条早停条件。第 13600 轮 best_test 的 raw 和 EMA 已单列复核，原始队列仍保留非零退出记录。','']
         if k=='U1' and m.get('restart_of'):

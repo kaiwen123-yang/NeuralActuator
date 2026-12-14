@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-14T12:58:13+08:00",
+  "process": 372811,
+  "job": "franka_lift_hold_ft2",
+  "code": "P3",
+  "seed": 3,
+  "config_sha256": "419d751942c888cbf8663ade5d7536fbd8a2dba929b5020cfdf6487c574c8622",
+  "parent_checkpoint_sha256": "5a48aed83ca388f1f6445332ccd9046798505ee1a00eddf28373cd523ee83c69",
+  "mujoco": "3.10.0",
+  "mjx": "3.10.0",
+  "windows": [
+    128
+  ],
+  "updates": [
+    {
+      "window": 128,
+      "batch": 16,
+      "repeat": 1,
+      "step_before": 0,
+      "backend": "gpu",
+      "x64": true,
+      "lower_s": 24.67003220692277,
+      "xla_compile_s": 232.88530622050166,
+      "xla_temp_bytes": 4022330312,
+      "step_after": 1,
+      "update_s": 11.209073215723038,
+      "loss": 1.3744258330887236,
+      "max_param_delta": 1.1920928955078125e-07,
+      "grad_finite": true,
+      "finite": true,
+      "accepted": true,
+      "notfinite_count": 0,
+      "total_notfinite": 0,
+      "peak_allocator_bytes": 4081412864,
+      "rss_high_kib": 15843440,
+      "nan_in_outputs": false
+    },
+    {
+      "window": 128,
+      "batch": 16,
+      "repeat": 2,
+      "step_before": 1,
+      "backend": "gpu",
+      "x64": true,
+      "step_after": 2,
+      "update_s": 10.524585776031017,
+      "loss": 1.4456978234841513,
+      "max_param_delta": 2.384185791015625e-07,
+      "grad_finite": true,
+      "finite": true,
+      "accepted": true,
+      "notfinite_count": 0,
+      "total_notfinite": 0,
+      "peak_allocator_bytes": 4084888064,
+      "rss_high_kib": 15843440,
+      "nan_in_outputs": false
+    }
+  ],
+  "diagnostic_only": true,
+  "test_epoch": 50,
+  "metrics": {
+    "Loss/Val_Total": 0.9677496552467346,
+    "Test/Max_deg": 1.7408100366592407,
+    "Test/Max_deg_ema": 1.7581175565719604
+  }
+}

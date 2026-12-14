@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-14T06:39:29+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "name": "final/P1/ema",
+  "input": [
+    "58191cb1eb6649ee6426944b483b361762d3a852c545c71bc500df6a52d58764",
+    "c1e47fbf922def38a5b2830e95ba79eb70b865f61c2b54e1988193060f3f6b1f"
+  ],
+  "result": {
+    "code": "P1",
+    "variant": "ema",
+    "windows": 15,
+    "cells": 225,
+    "gaps": 15,
+    "matched_windows": {
+      "dev2_R1": 15,
+      "D54_R1": 0
+    },
+    "checkpoint_sha256": "24f1eab763289983cf8da6e4dd04ee8b4cfa4f6402c3219ed8856eec25275dbd",
+    "tasks_sha256": "c1e47fbf922def38a5b2830e95ba79eb70b865f61c2b54e1988193060f3f6b1f",
+    "result_sha256": "58191cb1eb6649ee6426944b483b361762d3a852c545c71bc500df6a52d58764"
+  },
+  "tables": {
+    "comparison.tsv": "46adad44e854c78c537c6d99b0b8da1ad192359e492b44011ed2b25533dc73c8",
+    "coverage.tsv": "92d362b426b837a27c4bb5fac34fbec1e10a13a0ccd592b87637683b76af4db2",
+    "missing.tsv": "7f690c7188db1467300a732bfdef045aa1452c071337dd04cdbaed62a0c7deb0"
+  },
+  "worker_pid": 340401
+}

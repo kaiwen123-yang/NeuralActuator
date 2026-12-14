@@ -1,52 +1,52 @@
 {
-  "at": "2026-12-13T23:30:17+08:00",
+  "at": "2026-12-14T14:52:10+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "name": "training/S1",
   "input": [
     "S1-force_sensor-18xg3hei",
-    8,
-    800,
-    "2ea9dbc85d147f456ea9341dda15480c28979207362b19e4e4a3e9a5aab8ea68"
+    47,
+    4700,
+    "64ee77c76d222c455acff403390c68c166f1d748d86ca5789b4b5e502ce613c8"
   ],
   "result": {
     "code": "S1",
     "run_id": "S1-force_sensor-18xg3hei",
     "kind": "training_test_diagnostics",
-    "tests": 8,
-    "last_epoch": 800,
-    "stages_observed": 1,
-    "training_window": 128,
+    "tests": 47,
+    "last_epoch": 4700,
+    "stages_observed": 2,
+    "training_window": 256,
     "tasks_logged": 12,
     "expected_tasks": 12,
     "latest_pairs": 78,
-    "task_stage_rows": 468,
-    "aggregate_stage_rows": 43,
+    "task_stage_rows": 936,
+    "aggregate_stage_rows": 86,
     "missing_latest_values": 0,
     "nonfinite_values": 0,
     "unparsed_task_tags": 0,
     "missing_intervals": 0,
-    "snapshot_sha256": "2ea9dbc85d147f456ea9341dda15480c28979207362b19e4e4a3e9a5aab8ea68",
+    "snapshot_sha256": "64ee77c76d222c455acff403390c68c166f1d748d86ca5789b4b5e502ce613c8",
     "figure": {
       "code": "S1",
       "run_id": "S1-force_sensor-18xg3hei",
-      "epoch": 800,
+      "epoch": 4700,
       "test_windows": [
         100,
         300,
         500
       ],
-      "tests": 8,
+      "tests": 47,
       "tasks": 12,
-      "snapshot_sha256": "2ea9dbc85d147f456ea9341dda15480c28979207362b19e4e4a3e9a5aab8ea68",
-      "curve_points": 96,
-      "png_sha256": "ce22dc585cb26cf0d8f401e6005ae6b1278fb5ec58f1e4a3b71b92bf8aa1976c"
+      "snapshot_sha256": "64ee77c76d222c455acff403390c68c166f1d748d86ca5789b4b5e502ce613c8",
+      "curve_points": 564,
+      "png_sha256": "dc44f796d3eeff6024c0cb8afe9de86ce90140024b687aa34cf3d214a9bafe55"
     }
   },
   "tables": {
-    "joints.png": "ce22dc585cb26cf0d8f401e6005ae6b1278fb5ec58f1e4a3b71b92bf8aa1976c",
-    "latest_tasks.tsv": "c39f6f77c659dda9ecad6a4a6178e3bd9354a305ccd3147741f29adbd21d91ce",
-    "stage_trends.tsv": "ec1ed87dca3f987b78493deff3d31d5c51a332fcdcdadab028b31558819aa2d1",
-    "task_trends.tsv": "a1e133b3bcf2d3dce8cb17b6876777aabb4a1a1890aba85e6d90abf4e18e868d"
+    "joints.png": "dc44f796d3eeff6024c0cb8afe9de86ce90140024b687aa34cf3d214a9bafe55",
+    "latest_tasks.tsv": "f722b9e8ed7a1f336d2451240e7bd5a55c7dc74937260480e68acbd1fd3f3835",
+    "stage_trends.tsv": "f8d16b54caa94c50fc171f50a0130c45878baa8b4d7d1eb02adf387c50734565",
+    "task_trends.tsv": "d0d27948444f82a915e8bce0015badbb0093525d5370cf0edf82042a2c4d2b04"
   },
-  "worker_pid": 340403
+  "worker_pid": 340404
 }

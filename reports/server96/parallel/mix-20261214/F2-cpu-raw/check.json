@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-14T15:04:40+08:00",
+  "elapsed_s": 12.60325150564313,
+  "run_id": "F2-no_load_with_gripper-ejbilzih",
+  "training_exit_code": 134,
+  "evaluator_exit": 0,
+  "diagnostic_only": true,
+  "formal_completion": false,
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "device": "cpu",
+  "versions": {
+    "mujoco": "3.17.0",
+    "mujoco-mjx": "3.17.0",
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2"
+  },
+  "checkpoint_sha256": "4fba574feaba2e7ae09eb1f6dd0131d11df83f639518f1fd5ce95cb505a3621d",
+  "role": "best_test",
+  "variant": "raw",
+  "config_sha256": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad",
+  "eval_config_sha256": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad",
+  "dataset_sha256": "58db2e8366a8260af627ebe7304a4b32acd096e18c9cc644468ec820775e5c3c",
+  "verified": true,
+  "tasks": 2,
+  "steps": 2353,
+  "max_deg": 0.30411602130787263,
+  "grip_mm": 0.11356101842179292,
+  "tasks_sha256": "bf326ee86a2d8108e7e89c325015869047feedad3e79610ca18aa3e617a62679"
+}

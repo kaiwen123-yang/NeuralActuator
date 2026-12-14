@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-14T14:58:49+08:00",
+  "run_id": "F2-no_load_with_gripper-ejbilzih",
+  "actor": 69057,
+  "mps_server": 68876,
+  "peer_pids": {
+    "F1": 68857,
+    "U2": 70067,
+    "U1": 166501,
+    "S1": 336007,
+    "P3": 373606
+  },
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "done_at": "2026-12-14T07:20:25+08:00",
+  "early_stop": {
+    "epoch": 16800,
+    "cause": "author_early_stop",
+    "events": 16801,
+    "tests": 168,
+    "final_sha256": "15e3181122699f1be1437231c690ede2fd607624a245922569492f9c36ad0ef5",
+    "log_copy_sha256": "15e3181122699f1be1437231c690ede2fd607624a245922569492f9c36ad0ef5",
+    "console_sha256": "4835b10f23b984df026560bdf1eea0f8352c785fcf1880aff767ac2644763266",
+    "log_sha256": "de3766129265cf3a29df2854c88699b2447b913a4e19e6ab3e4e0e33fd0a85c7",
+    "best_test_sha256": "4fba574feaba2e7ae09eb1f6dd0131d11df83f639518f1fd5ce95cb505a3621d",
+    "formal_completion": false
+  },
+  "mirrors": {
+    "no_load_with_gripper_params_best_train.pkl": "425472ebd3576b3a3e71d119515447e72bcb3427b4cfb1739d9d240113514168",
+    "no_load_with_gripper_params_best_val.pkl": "477e5e9aab7ced52434f7f86781f5cd2f9bb35e0f3610290e4a127108abe30e5",
+    "no_load_with_gripper_params_last.pkl": "15e3181122699f1be1437231c690ede2fd607624a245922569492f9c36ad0ef5",
+    "no_load_with_gripper_params_best_test.pkl": "4fba574feaba2e7ae09eb1f6dd0131d11df83f639518f1fd5ce95cb505a3621d",
+    "no_load_with_gripper_params.pkl": "15e3181122699f1be1437231c690ede2fd607624a245922569492f9c36ad0ef5",
+    "best_train_params.pkl": "425472ebd3576b3a3e71d119515447e72bcb3427b4cfb1739d9d240113514168",
+    "best_val_params.pkl": "477e5e9aab7ced52434f7f86781f5cd2f9bb35e0f3610290e4a127108abe30e5",
+    "last_params.pkl": "15e3181122699f1be1437231c690ede2fd607624a245922569492f9c36ad0ef5",
+    "best_test_params.pkl": "4fba574feaba2e7ae09eb1f6dd0131d11df83f639518f1fd5ce95cb505a3621d",
+    "event_stream": "aacf4dbd03b0fc6ff46c9fa7d36aa1e44871cb6470ff2ca7f2f332f61baa049e",
+    "live.json": "75f2d02551054d247d615c4f421694ce25bf49409d49af5226ebb26f613cbbaa",
+    "original.yaml": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad",
+    "launch.json": "7937292c3c670b59017d0dc47039fc7c08b34f20ae397719f2a7f812cea2dd61",
+    "dependencies.txt": "be5be912af967238da302ca8cdd0c7f8688cbb07f7b526d697ee28a6bba22097",
+    "F2.json": "38b696daf94f89247231dc15ef8bc63246fdff4eb89eb464acc224aeea78c967"
+  },
+  "raw_and_ema_finite": true,
+  "first": {
+    "at": "2026-12-14T14:58:41+08:00",
+    "pid": 69057,
+    "threads": 37,
+    "thread_waits": {
+      "0": 1,
+      "futex_wait_queue_me": 33,
+      "do_poll.constprop.0": 3
+    },
+    "cpu_s": 219829.47999999998,
+    "rss_mib": 4977.348,
+    "gpu_mib": 13808.0,
+    "io": {
+      "read_count": 10150037,
+      "write_count": 15299056,
+      "read_bytes": 2084864,
+      "write_bytes": 9723162624,
+      "read_chars": 357314706,
+      "write_chars": 9688973500
+    }
+  },
+  "last": {
+    "at": "2026-12-14T14:58:49+08:00",
+    "pid": 69057,
+    "threads": 37,
+    "thread_waits": {
+      "0": 1,
+      "futex_wait_queue_me": 33,
+      "do_poll.constprop.0": 3
+    },
+    "cpu_s": 219837.31,
+    "rss_mib": 4977.348,
+    "gpu_mib": 13808.0,
+    "io": {
+      "read_count": 10150037,
+      "write_count": 15299056,
+      "read_bytes": 2084864,
+      "write_bytes": 9723162624,
+      "read_chars": 357314706,
+      "write_chars": 9688973500
+    }
+  },
+  "original_exit_available": false,
+  "formal_completion": false,
+  "signal_sent": false
+}

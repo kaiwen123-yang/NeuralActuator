@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T17:07:17+08:00",
+  "at": "2026-12-14T06:39:29+08:00",
   "git": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
   "supervisor_pid": 157522,
   "stage": "watching",
@@ -7,10 +7,10 @@
   "admission": {
     "action": null,
     "guard": "ValueError",
-    "legacy_active": "training"
+    "legacy_active": "failed"
   },
-  "workers": [
+  "workers": [],
+  "finished_or_held": [
     "P1"
-  ],
-  "finished_or_held": []
+  ]
 }

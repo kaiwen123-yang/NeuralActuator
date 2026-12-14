@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-14T15:06:50+08:00",
+  "tz": "Asia/Shanghai",
+  "event_basis": "Loss/Train_Total wall clock, [start,end), includes validation and test time, not accepted-update counts",
+  "scope": "Historical overlaps, no preflight throughput credited. Same P2 pair limited to 23 min; long windows include different Franka stages.",
+  "six_P1_vs_five_P2": {
+    "events_hour": 0.177074,
+    "substeps_hour": 0.129988,
+    "core4_hour": -0.038016,
+    "cycle_work_hour": 0.135978
+  },
+  "six_P2_vs_five_P2_near": {
+    "events_hour": 0.216753,
+    "substeps_hour": 0.161153,
+    "core4_hour": -0.03781,
+    "cycle_work_hour": null
+  },
+  "six_P1_vs_five_P3": {
+    "events_hour": 0.166797,
+    "substeps_hour": 0.122493,
+    "core4_hour": -0.041161,
+    "cycle_work_hour": 0.135512
+  },
+  "common": [
+    "F1",
+    "U2",
+    "U1",
+    "S1"
+  ],
+  "logs": {
+    "F1": {
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-12T02:05:51+08:00",
+      "last_at": "2026-12-14T15:06:11+08:00",
+      "last_epoch": 15630
+    },
+    "U2": {
+      "run_id": "U2-pick_place-471shviy",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-12T02:06:16+08:00",
+      "last_at": "2026-12-14T15:06:18+08:00",
+      "last_epoch": 15281
+    },
+    "U1": {
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-12T17:11:08+08:00",
+      "last_at": "2026-12-14T15:06:19+08:00",
+      "last_epoch": 12850
+    },
+    "S1": {
+      "run_id": "S1-force_sensor-18xg3hei",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-13T21:17:55+08:00",
+      "last_at": "2026-12-14T15:06:26+08:00",
+      "last_epoch": 4764
+    },
+    "F2": {
+      "run_id": "F2-no_load_with_gripper-ejbilzih",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-12T02:05:57+08:00",
+      "last_at": "2026-12-14T07:19:19+08:00",
+      "last_epoch": 16800
+    },
+    "P1": {
+      "run_id": "P1-franka_lift_hold-2c1knoh5",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-12T16:47:42+08:00",
+      "last_at": "2026-12-14T06:37:28+08:00",
+      "last_epoch": 8999
+    },
+    "P2": {
+      "run_id": "P2-franka_lift_hold_ft1-r045oc1g",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-14T06:54:06+08:00",
+      "last_at": "2026-12-14T12:46:47+08:00",
+      "last_epoch": 1399
+    },
+    "P3": {
+      "run_id": "P3-franka_lift_hold_ft2-gb2hm5is",
+      "nonfinite": {
+        "Loss/Train_Total": 0,
+        "Loss/Val_Total": 0,
+        "Test/Max_deg": 0
+      },
+      "first_at": "2026-12-14T13:03:03+08:00",
+      "last_at": "2026-12-14T15:06:49+08:00",
+      "last_epoch": 500
+    }
+  }
+}

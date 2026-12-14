@@ -1,0 +1,16 @@
+code	variant	group	reference	reference_variant	task	window	metric	reason
+P2	raw	franka_lift_hold	D54_R1	release	200g	100	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	200g	300	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	200g	full	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	300g	100	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	300g	300	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	300g	full	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	400g	100	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	400g	300	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	400g	full	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	500g	100	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	500g	300	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	500g	full	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	600g	100	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	600g	300	NA	missing_release_group
+P2	raw	franka_lift_hold	D54_R1	release	600g	full	NA	missing_release_group

@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-14T15:10:38+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "name": "training/P3",
+  "input": [
+    "P3-franka_lift_hold_ft2-gb2hm5is",
+    10,
+    500,
+    "ead0f9e14bf09acfd6776e51c85b3805dbeca5f34a3e019ba3067cc21e8ddfdb"
+  ],
+  "result": {
+    "code": "P3",
+    "run_id": "P3-franka_lift_hold_ft2-gb2hm5is",
+    "kind": "training_test_diagnostics",
+    "tests": 10,
+    "last_epoch": 500,
+    "stages_observed": 1,
+    "training_window": 128,
+    "tasks_logged": 5,
+    "expected_tasks": 5,
+    "latest_pairs": 25,
+    "task_stage_rows": 225,
+    "aggregate_stage_rows": 56,
+    "missing_latest_values": 0,
+    "nonfinite_values": 0,
+    "unparsed_task_tags": 0,
+    "missing_intervals": 0,
+    "snapshot_sha256": "ead0f9e14bf09acfd6776e51c85b3805dbeca5f34a3e019ba3067cc21e8ddfdb",
+    "figure": {
+      "code": "P3",
+      "run_id": "P3-franka_lift_hold_ft2-gb2hm5is",
+      "epoch": 500,
+      "test_windows": [
+        100,
+        300,
+        400
+      ],
+      "tests": 10,
+      "tasks": 5,
+      "snapshot_sha256": "ead0f9e14bf09acfd6776e51c85b3805dbeca5f34a3e019ba3067cc21e8ddfdb",
+      "curve_points": 210,
+      "png_sha256": "909505fb35501b5bde7e8cdf437cdd5c80fac3db556a596be6290c886c771701"
+    }
+  },
+  "tables": {
+    "joints.png": "909505fb35501b5bde7e8cdf437cdd5c80fac3db556a596be6290c886c771701",
+    "latest_tasks.tsv": "1f18e4dd6f8cb1880088ec9d018dc47c830f15e17246b334df66bd2c89b04363",
+    "stage_trends.tsv": "dc827d54623f43ba28b4405d07df61515a9d43e43b00b51137823022075cb666",
+    "task_trends.tsv": "f502f0a5baf91970c4dd613ae549d557e9150ed9b6a979939a48bc9046a618a9"
+  },
+  "worker_pid": 340406
+}

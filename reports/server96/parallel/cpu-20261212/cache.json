@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T19:09:44+08:00",
+  "at": "2026-12-14T12:48:40+08:00",
   "pid": 186986,
   "git": "1c430d2dd0df722e88c757d107c76d11d93a8b37",
   "mode": "watching",
@@ -10,6 +10,93 @@
     "W3": "W2",
     "X2": "X1"
   },
-  "prepared": {},
-  "read_after_copy": {}
+  "prepared": {
+    "P2-6d175b43c8c5": {
+      "at": "2026-12-14T06:39:32+08:00",
+      "child": "P2",
+      "parent": "P1",
+      "parent_sha256": "24f1eab763289983cf8da6e4dd04ee8b4cfa4f6402c3219ed8856eec25275dbd",
+      "state": "prepared",
+      "files": [
+        {
+          "key": "jit_eval_single_task-417a25a7e96fce9e3e7480682f813048192729699bfd79ff95cb9da775af58cb-cache",
+          "bytes": 765920,
+          "sha256": "67ab0a1753e843c2efed5ddd4d7dab0ca2255851985f6370918f9f85c87b7839"
+        },
+        {
+          "key": "jit_eval_single_task-627101e4994cf1d5981cefe53094bc949bf22a514933a6104f9b9076a0cf5411-cache",
+          "bytes": 663561,
+          "sha256": "c6455619efac8032b947b55bb49c3cc9ee5bae2562e4b55426379c60374ffbea"
+        },
+        {
+          "key": "jit_eval_single_task-6a75851cc36559e1c1c84cc6e7b61411f0b1be24f116f808cbd6e96413f08fc7-cache",
+          "bytes": 663557,
+          "sha256": "6c517a17ab40ab8ddf68107dec9713a6880c240e032216a4aaf46ee622f69d95"
+        },
+        {
+          "key": "jit_validate_step-772b8e1cf2da1cb5c66a6a8ff89df7779b5ba20eb4f5c31b2759abcf182cc8da-cache",
+          "bytes": 3090325,
+          "sha256": "fa22b6c6d8c668278a4d3ef43f8a0412d24d232009634b8038cb99bd9fb47e81"
+        }
+      ]
+    },
+    "P3-ffe07386d3e6": {
+      "at": "2026-12-14T12:48:40+08:00",
+      "child": "P3",
+      "parent": "P2",
+      "parent_sha256": "5a48aed83ca388f1f6445332ccd9046798505ee1a00eddf28373cd523ee83c69",
+      "state": "prepared",
+      "files": [
+        {
+          "key": "jit_eval_single_task-417a25a7e96fce9e3e7480682f813048192729699bfd79ff95cb9da775af58cb-cache",
+          "bytes": 765920,
+          "sha256": "67ab0a1753e843c2efed5ddd4d7dab0ca2255851985f6370918f9f85c87b7839"
+        },
+        {
+          "key": "jit_eval_single_task-627101e4994cf1d5981cefe53094bc949bf22a514933a6104f9b9076a0cf5411-cache",
+          "bytes": 663561,
+          "sha256": "c6455619efac8032b947b55bb49c3cc9ee5bae2562e4b55426379c60374ffbea"
+        },
+        {
+          "key": "jit_eval_single_task-6a75851cc36559e1c1c84cc6e7b61411f0b1be24f116f808cbd6e96413f08fc7-cache",
+          "bytes": 663557,
+          "sha256": "6c517a17ab40ab8ddf68107dec9713a6880c240e032216a4aaf46ee622f69d95"
+        },
+        {
+          "key": "jit_eval_single_task-7977ce87a9c79d265b015bfacb8e088a9f865a19b7b454f8ee641ad648e20cd4-cache",
+          "bytes": 660962,
+          "sha256": "c5509b09f7da88cd262e18a0c817ca141197df17208197f594bf55bb9b14593c"
+        },
+        {
+          "key": "jit_eval_single_task-7db33d34395e73567d5ef01fe31e6d887dd95db74a3d8b3a0744e77987ea1e24-cache",
+          "bytes": 660980,
+          "sha256": "d86553393972b01342ca1011af6f1d51e5fa304b4e8b9afa88b7ed8e15b2f6f5"
+        },
+        {
+          "key": "jit_eval_single_task-f63e82ffa90d0b7110849f689c2f403eab72b0208ad2b3727de7ac5f359d3ceb-cache",
+          "bytes": 739741,
+          "sha256": "58563236810b37142b60a22facfdd11cdc4cdd34b91208b454a74a3b3ab11c40"
+        },
+        {
+          "key": "jit_validate_step-772b8e1cf2da1cb5c66a6a8ff89df7779b5ba20eb4f5c31b2759abcf182cc8da-cache",
+          "bytes": 3090325,
+          "sha256": "fa22b6c6d8c668278a4d3ef43f8a0412d24d232009634b8038cb99bd9fb47e81"
+        },
+        {
+          "key": "jit_validate_step-9dd3f2e039dc435e6ecc2803e0180e7f46c482f6e7449f3e00defe30bbc70f82-cache",
+          "bytes": 3090336,
+          "sha256": "b5b2c948659643df39bfc0d4dbc3861b40341122b334f5b01ce524e8bd41dda3"
+        }
+      ]
+    }
+  },
+  "read_after_copy": {
+    "P2-6d175b43c8c5": [
+      "jit_eval_single_task-417a25a7e96fce9e3e7480682f813048192729699bfd79ff95cb9da775af58cb-cache",
+      "jit_eval_single_task-627101e4994cf1d5981cefe53094bc949bf22a514933a6104f9b9076a0cf5411-cache",
+      "jit_eval_single_task-6a75851cc36559e1c1c84cc6e7b61411f0b1be24f116f808cbd6e96413f08fc7-cache",
+      "jit_validate_step-772b8e1cf2da1cb5c66a6a8ff89df7779b5ba20eb4f5c31b2759abcf182cc8da-cache"
+    ],
+    "P3-ffe07386d3e6": []
+  }
 }

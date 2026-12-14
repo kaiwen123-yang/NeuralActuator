@@ -1,0 +1,4 @@
+code	variant	group	reference	reference_variant	source_windows	reference_windows	matched_windows	cells	gaps	checkpoint_sha256	tasks_sha256	result_sha256
+P2	raw	franka_lift_hold	dev2_R1	release	15	15	15	225	0	0894168cac986744b76d7d4e19d1995401cff4579aff63f49c54f7de447d64dd	21fa812590924a69b94dc39921f6259531949353a5ef480b93eb79cbaafe3cb4	NA
+P2	raw	franka_lift_hold	D54_R1	release	15	0	0	0	15	NA	NA	NA
+P2	raw	franka_lift_hold	D54_parent_P1	raw	15	15	15	225	0	24f1eab763289983cf8da6e4dd04ee8b4cfa4f6402c3219ed8856eec25275dbd	5f056c4b6b279fbded338685a8cd044d73c4848ae9dd22a14a80052c452bea6d	0e557ec1856da186588822bffdc856f1f13724a6f9cb0d86ce1fc6b95ca05816

@@ -1,0 +1,14 @@
+# Under these two public report trees 'raw' names a parameter variant.
+# Keep ignoring original data, checkpoints, private traces and unlisted types.
+!/r2/*/raw/
+/r2/*/raw/*
+!/r2/*/raw/*.tsv
+!/r2/*/raw/result.json
+!/r2/*/raw/curves/
+/r2/*/raw/curves/*
+!/r2/*/raw/curves/*.png
+!/r2/*/raw/curves/*.mp4
+!/parallel/cpu-20261212/final/*/raw/
+/parallel/cpu-20261212/final/*/raw/*
+!/parallel/cpu-20261212/final/*/raw/*.tsv
+!/parallel/cpu-20261212/final/*/raw/summary.json

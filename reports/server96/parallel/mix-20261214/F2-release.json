@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-14T15:02:49+08:00",
+  "target": 69057,
+  "run_id": "F2-no_load_with_gripper-ejbilzih",
+  "server": 68876,
+  "mps_ack": "0",
+  "server_log_success": true,
+  "signal": null,
+  "remaining_mps_clients": [
+    68857,
+    70067
+  ],
+  "live_peer_pids": {
+    "F1": 68857,
+    "U2": 70067,
+    "U1": 166501,
+    "S1": 336007,
+    "P3": 373606
+  },
+  "sole_authorized_run": true,
+  "seal_sha256": "750457ed028da52907f77f7cae2ad82d5e9e5d25868c783aea6da90b95f56374",
+  "pre_signal_details": {
+    "at": "2026-12-14T15:02:46+08:00",
+    "pid": 69057,
+    "threads": 37,
+    "thread_waits": {
+      "0": 1,
+      "futex_wait_queue_me": 33,
+      "do_poll.constprop.0": 3
+    },
+    "cpu_s": 220075.43,
+    "rss_mib": 4977.348,
+    "gpu_mib": 13808.0,
+    "io": {
+      "read_count": 10150037,
+      "write_count": 15299056,
+      "read_bytes": 2084864,
+      "write_bytes": 9723162624,
+      "read_chars": 357314706,
+      "write_chars": 9688973500
+    }
+  },
+  "before_epochs": {
+    "F1": 15614,
+    "F2": 16800,
+    "P3": 476,
+    "S1": 4746,
+    "U1": 12835,
+    "U2": 15268
+  }
+}

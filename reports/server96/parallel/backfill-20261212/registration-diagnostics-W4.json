@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T15:02:52+08:00",
+  "code": "diagnostics/W4",
+  "before": "d54453fb17af24ae362fc9df9db4cd786cb5c6d859f2cc2494e11c9d888d5487",
+  "after": "d3feba4cdc434f03f94e72affc543956c4f5fbbd0dd3cd52db89bc648f109c81",
+  "role": "cwd verification only",
+  "mps_client": false
+}

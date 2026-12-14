@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-14T15:02:25+08:00",
+  "diagnostic_only": true,
+  "matched": true,
+  "max_abs_delta": {
+    "states": 3.469446951953614e-18,
+    "grads": 1.0581813203458523e-16,
+    "loss": 0.0
+  },
+  "unchanged_formal_gpu_pids": [
+    68857,
+    68876,
+    69057,
+    70067,
+    166501,
+    336007,
+    373606
+  ],
+  "private_mps_server": 378660,
+  "formal_mps_server": 68876,
+  "full_training_qualified": false
+}

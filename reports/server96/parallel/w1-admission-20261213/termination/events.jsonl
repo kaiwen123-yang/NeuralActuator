@@ -1,0 +1,8 @@
+{"at": "2026-12-14T06:37:35+08:00", "event": "terminal_observed", "run_id": "P1-franka_lift_hold-2c1knoh5", "initial": {"at": "2026-12-14T06:37:35+08:00", "pid": 159394, "threads": 25, "thread_waits": {"0": 1, "futex_wait_queue_me": 21, "do_poll.constprop.0": 3}, "cpu_s": 135447.6, "rss_mib": 9658.891, "gpu_mib": 6518.0, "io": {"read_count": 5407725, "write_count": 10081271, "read_bytes": 23904256, "write_bytes": 9539190784, "read_chars": 2267360272, "write_chars": 9505246226}}}
+{"at": "2026-12-14T06:37:43+08:00", "event": "natural_exit_observed", "run_id": "P1-franka_lift_hold-2c1knoh5"}
+{"at": "2026-12-14T06:37:49+08:00", "event": "owner_exit", "run_id": "P1-franka_lift_hold-2c1knoh5", "exit_code": 0}
+{"at": "2026-12-14T07:20:25+08:00", "event": "observation_only", "run_id": "F2-no_load_with_gripper-ejbilzih", "execution": "MPS"}
+{"at": "2026-12-14T12:46:53+08:00", "event": "terminal_observed", "run_id": "P2-franka_lift_hold_ft1-r045oc1g", "initial": {"at": "2026-12-14T12:46:53+08:00", "pid": 360000, "threads": 25, "thread_waits": {"0": 1, "futex_wait_queue_me": 21, "do_poll.constprop.0": 3}, "cpu_s": 21284.5, "rss_mib": 5112.23, "gpu_mib": 6518.0, "io": {"read_count": 832796, "write_count": 1537922, "read_bytes": 12288, "write_bytes": 644308992, "read_chars": 493420971, "write_chars": 638358331}}}
+{"at": "2026-12-14T12:46:56+08:00", "event": "natural_exit_observed", "run_id": "P2-franka_lift_hold_ft1-r045oc1g"}
+{"at": "2026-12-14T12:46:58+08:00", "event": "owner_exit", "run_id": "P2-franka_lift_hold_ft1-r045oc1g", "exit_code": 0}
+{"at": "2026-12-14T15:02:49+08:00", "event": "owner_exit", "run_id": "F2-no_load_with_gripper-ejbilzih", "exit_code": 134}

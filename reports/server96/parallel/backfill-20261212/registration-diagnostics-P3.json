@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T12:48:40+08:00",
+  "code": "diagnostics/P3",
+  "before": "f313c3e6ce8a25c2e5e74aa6c420a67c40d35aadb60be8f36a4cb916e3b6d91e",
+  "after": "6b6eab6e17686facafe5fbea84d6c0fa4ad16efb6a0ec7a6c778854a300aeec5",
+  "role": "cwd verification only",
+  "mps_client": false
+}

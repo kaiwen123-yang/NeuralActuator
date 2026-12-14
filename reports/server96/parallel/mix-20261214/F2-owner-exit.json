@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-14T15:07:54+08:00",
+  "run_id": "F2-no_load_with_gripper-ejbilzih",
+  "training_exit_code": 134,
+  "evaluation_exit_code": null,
+  "formal_completion": false,
+  "training_verified": false,
+  "sha256_exit": "c3c0cada316daa7f91ffa1929fc624e387ff9515dd2b5b123e92c37f5516eae8",
+  "manifest_sha256": "0459257a09dfaf1ee31bff902fcef10791d3070805abe31baa307cd8a617f731",
+  "attribution": "CUDA_ERROR_MPS_CLIENT_TERMINATED at PJRT buffer deletion AFTER management request",
+  "prior_hang_cause_confirmed": false,
+  "unchanged_peers_progress": {
+    "F1": {
+      "pid": 68857,
+      "before": 15614,
+      "at_least_after": 15637,
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c"
+    },
+    "U2": {
+      "pid": 70067,
+      "before": 15268,
+      "at_least_after": 15286,
+      "run_id": "U2-pick_place-471shviy"
+    },
+    "U1": {
+      "pid": 166501,
+      "before": 12835,
+      "at_least_after": 12856,
+      "run_id": "U1-lift_hold-d7vjx6qa"
+    },
+    "S1": {
+      "pid": 336007,
+      "before": 4746,
+      "at_least_after": 4770,
+      "run_id": "S1-force_sensor-18xg3hei"
+    },
+    "P3": {
+      "pid": 373606,
+      "before": 476,
+      "at_least_after": 499,
+      "run_id": "P3-franka_lift_hold_ft2-gb2hm5is"
+    }
+  },
+  "formal_clients": [
+    68857,
+    70067
+  ]
+}

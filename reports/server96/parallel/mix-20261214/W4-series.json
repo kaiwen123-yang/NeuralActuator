@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-14T15:17:45+08:00",
+  "state": "waiting_for_verified_W4",
+  "pid": 381965,
+  "ticket": "W4-b9452a213882",
+  "origin": {},
+  "run_ids": {},
+  "gpu_work": false,
+  "changes_scheduler": false,
+  "trigger": "inotify",
+  "script_sha256": "cd8925fdb74b3b06df5c90d9d72326a49a780f7759068ba4f1917454736c6e24"
+}

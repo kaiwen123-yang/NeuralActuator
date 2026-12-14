@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-14T06:49:13+08:00",
+  "code": "P2",
+  "before": "c063199dbd878a872181b5db78bf00304b109eb746c530f75d7a7673f776984e",
+  "after": "f313c3e6ce8a25c2e5e74aa6c420a67c40d35aadb60be8f36a4cb916e3b6d91e",
+  "role": "cwd verification only",
+  "mps_client": false
+}
