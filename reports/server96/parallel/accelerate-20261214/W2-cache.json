@@ -1,0 +1,152 @@
+{
+  "build": {
+    "resources": {
+      "code": "W2",
+      "stage": "build",
+      "at": "2026-12-14T16:03:19+08:00",
+      "pid": 388373,
+      "exit_code": 0,
+      "seconds": 494.24,
+      "peak_mib": 664.0,
+      "free_min_mib": 16049.875,
+      "rss_mib": 9102.5,
+      "peers_changed": false,
+      "gpu_updates": 0,
+      "tool": "e75499547638989ebe3db8fdda0a066d15c69acddabae250460a4cb34c17c256"
+    },
+    "code": "W2",
+    "at": "2026-12-14T16:03:16+08:00",
+    "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "job": "weight_all_ft1",
+    "solver": "3.10.0",
+    "note": "AOT only; no forward rollout, optimizer, or training credit",
+    "config_sha256": "f313ba80d0a1fc1e6256bd711f6d567201b4679d93c5327900ede237342eef07",
+    "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+    "trainer_sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+    "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+    "training_updates": 0,
+    "verified_reloads": false,
+    "records": [
+      {
+        "window": 128,
+        "batch": 16,
+        "cache_file": "jit_train_step-9259b9e12d63eb30b138a0deadd368b67786c1a45a8759bcecc1ce6764e905d9-cache",
+        "hit": false,
+        "original_compile_s": null,
+        "lower_s": 16.005,
+        "compile_or_load_s": 133.618,
+        "temp_bytes": 3508383280,
+        "sha256": "b1f1747b1fb3f95d8ac332f67b6eb9e2ed249b2e844c01b601939c322b899516",
+        "bytes": 6239597
+      },
+      {
+        "window": 256,
+        "batch": 16,
+        "cache_file": "jit_train_step-01717e58b627df844315ee610c7011e8d860993a8eb122e3e8c53a6f28cbb6cf-cache",
+        "hit": false,
+        "original_compile_s": null,
+        "lower_s": 15.54,
+        "compile_or_load_s": 145.083,
+        "temp_bytes": 6993336368,
+        "sha256": "ac855b4a832b02aae943227e9502155d680234f0ea5c2a62a1da3c40b60da6fb",
+        "bytes": 6314191
+      },
+      {
+        "window": 320,
+        "batch": 16,
+        "cache_file": "jit_train_step-6b882d90474c49ee0f301705f9f38606d14d6e2bfcb494a1df20c5cc5d764f55-cache",
+        "hit": false,
+        "original_compile_s": null,
+        "lower_s": 14.767,
+        "compile_or_load_s": 143.662,
+        "temp_bytes": 8739294512,
+        "sha256": "ad5b93fa5bef61cc0d24905f79c67a02b4925ae6f66416ff588544878e6afc06",
+        "bytes": 6412919
+      }
+    ]
+  },
+  "reload": {
+    "resources": {
+      "code": "W2",
+      "stage": "recheck",
+      "at": "2026-12-14T16:04:44+08:00",
+      "pid": 389816,
+      "exit_code": 0,
+      "seconds": 82.64,
+      "peak_mib": 662.0,
+      "free_min_mib": 16051.875,
+      "rss_mib": 3710.2,
+      "peers_changed": false,
+      "gpu_updates": 0,
+      "tool": "e75499547638989ebe3db8fdda0a066d15c69acddabae250460a4cb34c17c256"
+    },
+    "code": "W2",
+    "at": "2026-12-14T16:04:42+08:00",
+    "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "job": "weight_all_ft1",
+    "solver": "3.10.0",
+    "note": "AOT only; no forward rollout, optimizer, or training credit",
+    "config_sha256": "f313ba80d0a1fc1e6256bd711f6d567201b4679d93c5327900ede237342eef07",
+    "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+    "trainer_sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+    "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+    "training_updates": 0,
+    "verified_reloads": true,
+    "records": [
+      {
+        "window": 128,
+        "batch": 16,
+        "cache_file": "jit_train_step-b8997a162aa55b1a633a124931c9f750027a6c39ebedc551e90213abc014f1e4-cache",
+        "hit": true,
+        "original_compile_s": 128,
+        "lower_s": 15.745,
+        "compile_or_load_s": 4.367,
+        "temp_bytes": 3508383280,
+        "sha256": "b1f1747b1fb3f95d8ac332f67b6eb9e2ed249b2e844c01b601939c322b899516",
+        "bytes": 6239597
+      },
+      {
+        "window": 256,
+        "batch": 16,
+        "cache_file": "jit_train_step-57a63a42ee7cd77c39e05ab36b9c74fca8b83a6abcd3e28b1b08bc91f352261d-cache",
+        "hit": true,
+        "original_compile_s": 139,
+        "lower_s": 14.701,
+        "compile_or_load_s": 4.348,
+        "temp_bytes": 6993336368,
+        "sha256": "ac855b4a832b02aae943227e9502155d680234f0ea5c2a62a1da3c40b60da6fb",
+        "bytes": 6314191
+      },
+      {
+        "window": 320,
+        "batch": 16,
+        "cache_file": "jit_train_step-25ff949f5def21e98459a129821c9c6d3d691056bf23326942d690c933f1e942-cache",
+        "hit": true,
+        "original_compile_s": 138,
+        "lower_s": 13.842,
+        "compile_or_load_s": 4.44,
+        "temp_bytes": 8739294512,
+        "sha256": "ad5b93fa5bef61cc0d24905f79c67a02b4925ae6f66416ff588544878e6afc06",
+        "bytes": 6412919
+      }
+    ]
+  },
+  "architecture": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "total_mib": 97887.0,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "cpu_max": "2500000 100000"
+  },
+  "cpu_bridge_sha256": "0d5c46384b739b9b92760ccda27b09b461a7320bd8adb99b151f884056e82f57",
+  "driver_sha256": "8683d3ed99d7a882f579b4b474851744dc51a54cb2d2ce5ba46e56500521cba1",
+  "freeze_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "compile_sum_s": 422.363,
+  "reload_sum_s": 13.155,
+  "delta_s": 409.208,
+  "qualification_credit": false,
+  "diagnostic_only": true
+}

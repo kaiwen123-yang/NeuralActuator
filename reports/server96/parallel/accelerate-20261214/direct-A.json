@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-14T15:52:07+08:00",
+  "tag": "direct-A",
+  "workers": [
+    {
+      "pid": 387714,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": null,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 3.469446951953614e-18,
+        "grads": 9.107298248878237e-17,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    },
+    {
+      "pid": 387715,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": null,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 0.0,
+        "grads": 9.292616030589454e-23,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    }
+  ],
+  "measured": [
+    {
+      "wall_s": 1.3763008415699005,
+      "completed_calls": 64,
+      "calls_per_s": 46.50146106646083,
+      "start_skew_s": 2.1029263734817505e-05,
+      "overlap_s": 1.374921027570963
+    },
+    {
+      "wall_s": 1.411931648850441,
+      "completed_calls": 64,
+      "calls_per_s": 45.32797324297333,
+      "start_skew_s": 8.434057235717773e-06,
+      "overlap_s": 1.4106036610901356
+    },
+    {
+      "wall_s": 1.4156344272196293,
+      "completed_calls": 64,
+      "calls_per_s": 45.20941195651686,
+      "start_skew_s": 8.206814527511597e-06,
+      "overlap_s": 1.414259161800146
+    },
+    {
+      "wall_s": 1.4123085141181946,
+      "completed_calls": 64,
+      "calls_per_s": 45.315877770488264,
+      "start_skew_s": 1.8302351236343384e-05,
+      "overlap_s": 1.411015935242176
+    },
+    {
+      "wall_s": 1.4115337766706944,
+      "completed_calls": 64,
+      "calls_per_s": 45.3407499400781,
+      "start_skew_s": 0.00010122358798980713,
+      "overlap_s": 1.410153605043888
+    }
+  ],
+  "median_calls_s": 45.32797324297333,
+  "additional_peak_mib": 1712.0,
+  "min_free_mib": 15000.5625,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "formal_group_unchanged": true,
+  "diagnostic_only": true
+}

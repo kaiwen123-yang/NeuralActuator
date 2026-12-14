@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-14T16:04:48+08:00",
+  "code": "W2",
+  "sha256": "cb4e877a3c5cafeff1e4f90b28d655bf005edc7d70f34c91599d9f9f58175a2d",
+  "namespace_reload_verified": true,
+  "atomic_collision_checked": true,
+  "corrupt_copy_rejected": true,
+  "programs": 3
+}

@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-14T15:52:59+08:00",
+  "tag": "mps-B",
+  "workers": [
+    {
+      "pid": 387965,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": 388002,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 6.938893903907228e-18,
+        "grads": 9.020562075079397e-17,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    },
+    {
+      "pid": 387966,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": 388002,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 3.469446951953614e-18,
+        "grads": 1.0581813203458523e-16,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    }
+  ],
+  "measured": [
+    {
+      "wall_s": 1.6233959347009659,
+      "completed_calls": 64,
+      "calls_per_s": 39.423531026513864,
+      "start_skew_s": 8.400529623031616e-06,
+      "overlap_s": 1.6233861409127712
+    },
+    {
+      "wall_s": 1.6230991818010807,
+      "completed_calls": 64,
+      "calls_per_s": 39.43073887141146,
+      "start_skew_s": 5.003064870834351e-06,
+      "overlap_s": 1.623084656894207
+    },
+    {
+      "wall_s": 1.6281560324132442,
+      "completed_calls": 64,
+      "calls_per_s": 39.30827188911344,
+      "start_skew_s": 2.0973384380340576e-06,
+      "overlap_s": 1.6281221807003021
+    },
+    {
+      "wall_s": 1.6230434477329254,
+      "completed_calls": 64,
+      "calls_per_s": 39.43209289276605,
+      "start_skew_s": 4.939734935760498e-06,
+      "overlap_s": 1.6230251789093018
+    },
+    {
+      "wall_s": 1.5570685602724552,
+      "completed_calls": 64,
+      "calls_per_s": 41.10287859694586,
+      "start_skew_s": 1.5087425708770752e-06,
+      "overlap_s": 1.5570453777909279
+    }
+  ],
+  "median_calls_s": 39.43073887141146,
+  "additional_peak_mib": 1760.0,
+  "min_free_mib": 14957.25,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "formal_group_unchanged": true,
+  "diagnostic_only": true
+}

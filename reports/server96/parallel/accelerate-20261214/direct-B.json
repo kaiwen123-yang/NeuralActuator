@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-14T15:53:23+08:00",
+  "tag": "direct-B",
+  "workers": [
+    {
+      "pid": 388099,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": null,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 0.0,
+        "grads": 4.803275444277588e-27,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    },
+    {
+      "pid": 388100,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": null,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 0.0,
+        "grads": 3.5830062315138356e-27,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    }
+  ],
+  "measured": [
+    {
+      "wall_s": 1.2018362805247307,
+      "completed_calls": 64,
+      "calls_per_s": 53.251845560908784,
+      "start_skew_s": 9.462237358093262e-06,
+      "overlap_s": 1.2005204483866692
+    },
+    {
+      "wall_s": 1.2060227170586586,
+      "completed_calls": 64,
+      "calls_per_s": 53.06699375952731,
+      "start_skew_s": 1.0538846254348755e-05,
+      "overlap_s": 1.2046692594885826
+    },
+    {
+      "wall_s": 1.2915175631642342,
+      "completed_calls": 64,
+      "calls_per_s": 49.55410737365367,
+      "start_skew_s": 1.0460615158081055e-05,
+      "overlap_s": 1.290193073451519
+    },
+    {
+      "wall_s": 1.4097766242921352,
+      "completed_calls": 64,
+      "calls_per_s": 45.397262869311035,
+      "start_skew_s": 1.9259750843048096e-05,
+      "overlap_s": 1.4084921516478062
+    },
+    {
+      "wall_s": 1.4123426713049412,
+      "completed_calls": 64,
+      "calls_per_s": 45.314781816276124,
+      "start_skew_s": 1.1608004570007324e-05,
+      "overlap_s": 1.411087080836296
+    }
+  ],
+  "median_calls_s": 49.55410737365367,
+  "additional_peak_mib": 1712.0,
+  "min_free_mib": 14998.5625,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "formal_group_unchanged": true,
+  "diagnostic_only": true
+}

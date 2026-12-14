@@ -6,9 +6,9 @@
     "rss_mib": 4100.96,
     "cpu_pct": 117.3,
     "cgroup_mib": 118746.07,
-    "compute_processes": 9,
+    "compute_processes": 10,
     "w1_mib": 74184.0,
-    "other_mib": 46372.0,
+    "other_mib": 48102.0,
     "watts": 132.97,
     "mem_busy": 19,
     "min_free_mib": 13205.94
@@ -20,9 +20,9 @@
     "rss_mib": 4100.96,
     "cpu_pct": 117.3,
     "cgroup_mib": 118746.07,
-    "compute_processes": 9,
+    "compute_processes": 10,
     "w1_mib": 74184.0,
-    "other_mib": 46372.0,
+    "other_mib": 48102.0,
     "watts": 132.97,
     "mem_busy": 19,
     "min_free_mib": 13205.94

@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T15:53:23+08:00",
+  "rates": {
+    "direct-A": 45.32797324297333,
+    "mps-A": 39.40319698277653,
+    "mps-B": 39.43073887141146,
+    "direct-B": 49.55410737365367
+  },
+  "direct": 47.441040308313504,
+  "mps": 39.41696792709399,
+  "ratio": 0.8308622169945674,
+  "blocks_per_mode": 10,
+  "calls_per_block": 64,
+  "fixture": "Three S1 inputs, batch 32, 4 real MJX substeps, input derivative, x64",
+  "formal_training": false,
+  "complete_optimizer_qualification": false
+}

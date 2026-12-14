@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-14T16:09:56+08:00",
+  "sample": "2026-12-14T16:09:31+08:00",
+  "independent": 4,
+  "mps": 2,
+  "tasks": {
+    "W4": {
+      "pid": 383014,
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "mode": "CUDA",
+      "epoch": 200,
+      "from_epoch": 100,
+      "horizon": 128,
+      "test_epochs": [
+        100
+      ],
+      "seconds": 1593.249,
+      "ordinary_median_s": 7.595192909240723,
+      "events_h": 225.95336,
+      "substeps_h": 1388257.44384,
+      "test_interval_s": 806.1480579376221
+    },
+    "P3": {
+      "pid": 373606,
+      "run_id": "P3-franka_lift_hold_ft2-gb2hm5is",
+      "mode": "CUDA",
+      "epoch": 700,
+      "from_epoch": 600,
+      "horizon": 128,
+      "test_epochs": [
+        600,
+        650
+      ],
+      "seconds": 1910.858,
+      "ordinary_median_s": 13.280200719833374,
+      "events_h": 188.397,
+      "substeps_h": 3086696.448,
+      "test_interval_s": 576.5104982852936
+    },
+    "S1": {
+      "pid": 336007,
+      "run_id": "S1-force_sensor-18xg3hei",
+      "mode": "CUDA",
+      "epoch": 4952,
+      "from_epoch": 4852,
+      "horizon": 256,
+      "test_epochs": [
+        4900
+      ],
+      "seconds": 2034.557,
+      "ordinary_median_s": 16.244590044021606,
+      "events_h": 176.94271,
+      "substeps_h": 5798058.72128,
+      "test_interval_s": 381.1061370372772
+    },
+    "U1": {
+      "pid": 166501,
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "mode": "CUDA",
+      "epoch": 13048,
+      "from_epoch": 12948,
+      "horizon": 320,
+      "test_epochs": [
+        13000
+      ],
+      "seconds": 1956.816,
+      "ordinary_median_s": 18.34528362751007,
+      "events_h": 183.97234,
+      "substeps_h": 3767753.5232,
+      "test_interval_s": 99.00316119194031
+    },
+    "F1": {
+      "pid": 68857,
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "mode": "MPS",
+      "epoch": 15801,
+      "from_epoch": 15701,
+      "horizon": 256,
+      "test_epochs": [
+        15800
+      ],
+      "seconds": 2211.777,
+      "ordinary_median_s": 17.56640636920929,
+      "events_h": 162.76508,
+      "substeps_h": 2666743.07072,
+      "test_interval_s": 433.4505066871643
+    },
+    "U2": {
+      "pid": 70067,
+      "run_id": "U2-pick_place-471shviy",
+      "mode": "MPS",
+      "epoch": 15449,
+      "from_epoch": 15349,
+      "horizon": 320,
+      "test_epochs": [
+        15400
+      ],
+      "seconds": 2302.576,
+      "ordinary_median_s": 21.682833552360535,
+      "events_h": 156.34666,
+      "substeps_h": 3201979.5968000004,
+      "test_interval_s": 117.50198531150818
+    }
+  },
+  "original_five_cycle_work_h": 23307734.0,
+  "current_six_cycle_work_h": 19909488.80384,
+  "current_five_peers_cycle_work_h": 18521231.36,
+  "ratio": 0.8542009619570912,
+  "previous_window": "13:05-14:55 CST, P3 and four unchanged peers, F2 attached but idle",
+  "caveat": "Single 100-event cycle per job, including own tests. Benchmark, compilation and test boundaries overlap. Event throughput, not accepted gradients.",
+  "formal_dispatch_changed": false
+}

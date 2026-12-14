@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-14T15:52:33+08:00",
+  "tag": "mps-A",
+  "workers": [
+    {
+      "pid": 387813,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": 387823,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 0.0,
+        "grads": 4.803275444277588e-27,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    },
+    {
+      "pid": 387814,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "mps": 387823,
+      "solver": "3.10.0",
+      "x64": true,
+      "max_abs_delta": {
+        "states": 1.3444106938820255e-17,
+        "grads": 3.3306690738754696e-16,
+        "loss": 0.0
+      },
+      "input_sha256": "9313aacffc28d96bf9d875fade66f38e7c6656f46b726658ec5470a3c1ffeb62"
+    }
+  ],
+  "measured": [
+    {
+      "wall_s": 1.6218630783259869,
+      "completed_calls": 64,
+      "calls_per_s": 39.46079102192639,
+      "start_skew_s": 2.6766210794448853e-05,
+      "overlap_s": 1.6218222454190254
+    },
+    {
+      "wall_s": 1.6251867413520813,
+      "completed_calls": 64,
+      "calls_per_s": 39.380089913085875,
+      "start_skew_s": 7.737427949905396e-06,
+      "overlap_s": 1.6251787692308426
+    },
+    {
+      "wall_s": 1.624233689159155,
+      "completed_calls": 64,
+      "calls_per_s": 39.40319698277653,
+      "start_skew_s": 8.628889918327332e-05,
+      "overlap_s": 1.62405127286911
+    },
+    {
+      "wall_s": 1.5832109674811363,
+      "completed_calls": 64,
+      "calls_per_s": 40.424176761371854,
+      "start_skew_s": 5.148351192474365e-06,
+      "overlap_s": 1.5831877961754799
+    },
+    {
+      "wall_s": 1.6243925727903843,
+      "completed_calls": 64,
+      "calls_per_s": 39.39934291256989,
+      "start_skew_s": 6.504356861114502e-06,
+      "overlap_s": 1.6243420168757439
+    }
+  ],
+  "median_calls_s": 39.40319698277653,
+  "additional_peak_mib": 1760.0,
+  "min_free_mib": 14957.25,
+  "exit_codes": [
+    0,
+    0
+  ],
+  "formal_group_unchanged": true,
+  "diagnostic_only": true
+}

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T15:27:32+08:00",
+  "at": "2026-12-14T16:14:22+08:00",
   "state": "accumulating",
   "pid": 381965,
   "ticket": "W4-b9452a213882",
@@ -23,23 +23,23 @@
   "changes_scheduler": false,
   "trigger": "inotify",
   "script_sha256": "cd8925fdb74b3b06df5c90d9d72326a49a780f7759068ba4f1917454736c6e24",
-  "feedback_at": "2026-12-14T15:27:32+08:00",
+  "feedback_at": "2026-12-14T16:14:22+08:00",
   "result": {
     "observed": {
-      "F1": 15700,
-      "P3": 557,
-      "S1": 4824,
-      "U1": 12919,
-      "U2": 15339,
-      "W4": 6
+      "F1": 15817,
+      "P3": 703,
+      "S1": 4970,
+      "U1": 13064,
+      "U2": 15462,
+      "W4": 200
     },
     "fresh_events": {
-      "F1": 0,
-      "P3": 5,
-      "S1": 4,
-      "U1": 4,
-      "U2": 3,
-      "W4": 6
+      "F1": 117,
+      "P3": 151,
+      "S1": 150,
+      "U1": 149,
+      "U2": 126,
+      "W4": 200
     },
     "full_double_blocks": [],
     "horizons": {
@@ -51,7 +51,21 @@
       "W4": 128
     },
     "same_peer_horizons": true,
-    "comparison": "one new worker, pre-existing F2 was attached but idle before release"
+    "comparison": "one new worker, pre-existing F2 was attached but idle before release",
+    "complete_cycle_blocks": 1,
+    "events_per_hour": {
+      "F1": 162.91823,
+      "P3": 188.06511,
+      "S1": 176.79833,
+      "U1": 183.86467,
+      "U2": 156.33472,
+      "W4": 225.95336
+    },
+    "total_substeps_per_hour": 19899379.67104,
+    "peer_substeps_per_hour": 18511122.227199998,
+    "before_cycle_substeps_per_hour": 23307734.0,
+    "ratio_to_prior": 0.8537672375632912,
+    "peer_ratio": 0.7942051435459148
   },
   "active_direct": 4,
   "active_mps": 2

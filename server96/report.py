@@ -80,6 +80,7 @@ def render():
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
        '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。[17:57 六路实测及重训核验](parallel/throughput-20261212/README.md)已纳入新 P1 与 U1 的原始进度，之前两个旧尝试单独保留。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
+       *(['[12 月 14 日加速记录](parallel/accelerate-20261214/README.md)包含 S1 切窗预编译、候补作业加载核验和双客户端实际对照。独立构建不计训练轮次。',''] if (OUT/'parallel/accelerate-20261214/README.md').exists() else []),
        *(['[12 月 14 日实测](parallel/mix-20261214/README.md)区分在更新、已结束但仍占卡和诊断编译。F2 早停后经单客户端释放，退出 134，独立复算单列。',''] if f2_post else []),
        *(['[独立 CUDA 与 MPS 混跑实测](parallel/mixing-20261212/README.md)覆盖七段负载变化。后续普通补位将比较含验证与测试耗时的每小时训练量。[调度快照](parallel/mixing-20261212/feedback.json)与正式结果分开记录。',''] if mix.is_file() else []),
        *(['[CPU 并行图表与核验](parallel/cpu-20261212/README.md)按测试记录更新逐任务关节图。阶段走势仅反映训练中的测试，正式结果仍采用原始选模和后续滚动评估。',''] if cpu.is_file() else []),

@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-14T16:01:42+08:00",
+  "cpu_only": true,
+  "tests": [
+    "W2_path",
+    "W2_JAX_PLATFORMS",
+    "W2_CUDA_MPS_PIPE_DIRECTORY",
+    "W2_NA96_EXPECTED_MJX",
+    "W2_JAX_COMPILATION_CACHE_DIR",
+    "W2_XLA_CLIENT_MEM_FRACTION",
+    "W2_driver",
+    "W2_controller",
+    "W2_parent",
+    "W2_corrupt_input",
+    "W2_allocated",
+    "O1_path",
+    "O1_JAX_PLATFORMS",
+    "O1_CUDA_MPS_PIPE_DIRECTORY",
+    "O1_NA96_EXPECTED_MJX",
+    "O1_JAX_COMPILATION_CACHE_DIR",
+    "O1_XLA_CLIENT_MEM_FRACTION",
+    "O1_driver",
+    "O1_controller",
+    "O1_allocated",
+    "X1_path",
+    "X1_JAX_PLATFORMS",
+    "X1_CUDA_MPS_PIPE_DIRECTORY",
+    "X1_NA96_EXPECTED_MJX",
+    "X1_JAX_COMPILATION_CACHE_DIR",
+    "X1_XLA_CLIENT_MEM_FRACTION",
+    "X1_driver",
+    "X1_controller",
+    "X1_allocated"
+  ],
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "unmodified_pending_receipts": {
+    "W2": "4e06462a90f5e305d98799c0597046345a791c9d7d087d9b765fbbcbea9d3708",
+    "O1": "2ed65172744c9fd17dc17d52cc3fcfc89d9e7c1da11a623857f7bb086d06d85d",
+    "X1": "80af4832a06360f6720a9be47168b29e86155e833e5057053ed11e61e63a59d8"
+  },
+  "no_training_started": true,
+  "delivery_script_sha256": "f3208772e42f136fe375a00cea2e83278f813245571595ef87a55ac5673a1919"
+}
