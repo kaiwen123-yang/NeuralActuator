@@ -1,12 +1,58 @@
 {
-  "at": "2026-12-14T15:17:45+08:00",
-  "state": "waiting_for_verified_W4",
+  "at": "2026-12-14T15:27:32+08:00",
+  "state": "accumulating",
   "pid": 381965,
   "ticket": "W4-b9452a213882",
-  "origin": {},
-  "run_ids": {},
+  "origin": {
+    "F1": 15700,
+    "P3": 552,
+    "S1": 4820,
+    "U1": 12915,
+    "U2": 15336,
+    "W4": 0
+  },
+  "run_ids": {
+    "F1": "F1-no_load_no_gripper-sfnjxv2c",
+    "U2": "U2-pick_place-471shviy",
+    "U1": "U1-lift_hold-d7vjx6qa",
+    "S1": "S1-force_sensor-18xg3hei",
+    "P3": "P3-franka_lift_hold_ft2-gb2hm5is",
+    "W4": "W4-no_load_no_gripper_ft-9s244mkv"
+  },
   "gpu_work": false,
   "changes_scheduler": false,
   "trigger": "inotify",
-  "script_sha256": "cd8925fdb74b3b06df5c90d9d72326a49a780f7759068ba4f1917454736c6e24"
+  "script_sha256": "cd8925fdb74b3b06df5c90d9d72326a49a780f7759068ba4f1917454736c6e24",
+  "feedback_at": "2026-12-14T15:27:32+08:00",
+  "result": {
+    "observed": {
+      "F1": 15700,
+      "P3": 557,
+      "S1": 4824,
+      "U1": 12919,
+      "U2": 15339,
+      "W4": 6
+    },
+    "fresh_events": {
+      "F1": 0,
+      "P3": 5,
+      "S1": 4,
+      "U1": 4,
+      "U2": 3,
+      "W4": 6
+    },
+    "full_double_blocks": [],
+    "horizons": {
+      "F1": 256,
+      "P3": 128,
+      "S1": 256,
+      "U1": 320,
+      "U2": 320,
+      "W4": 128
+    },
+    "same_peer_horizons": true,
+    "comparison": "one new worker, pre-existing F2 was attached but idle before release"
+  },
+  "active_direct": 4,
+  "active_mps": 2
 }

@@ -1,0 +1,6 @@
+code	run_id	warm_reference_s	compile_n	compile_s	test_n	test_s	ratio
+F1	F1-no_load_no_gripper-sfnjxv2c	13.94333	23	13.97746	13	17.50608	1.25245
+U2	U2-pick_place-471shviy	17.24674	19	17.30908	10	21.67691	1.25234
+U1	U1-lift_hold-d7vjx6qa	14.61649	21	14.65734	12	18.24871	1.24502
+S1	S1-force_sensor-18xg3hei	12.96607	25	12.97257	4	16.21104	1.24964
+P3	P3-franka_lift_hold_ft2-gb2hm5is	10.60436	15	10.61162	17	13.23605	1.24732

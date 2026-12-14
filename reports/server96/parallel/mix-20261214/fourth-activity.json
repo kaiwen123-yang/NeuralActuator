@@ -1,0 +1,48 @@
+{
+  "compile": {
+    "records": 1914,
+    "memory_median_mib": 11894.0,
+    "segments": [
+      [
+        "2026-12-14T15:03:23+08:00",
+        "2026-12-14T15:05:32+08:00"
+      ],
+      [
+        "2026-12-14T15:06:07+08:00",
+        "2026-12-14T15:08:19+08:00"
+      ],
+      [
+        "2026-12-14T15:09:00+08:00",
+        "2026-12-14T15:11:15+08:00"
+      ]
+    ]
+  },
+  "test": {
+    "records": 1308,
+    "memory_median_mib": 11914.0,
+    "segments": [
+      [
+        "2026-12-14T15:14:00+08:00",
+        "2026-12-14T15:18:30+08:00"
+      ]
+    ]
+  },
+  "diagnostic_only": true,
+  "at": "2026-12-14T15:19:31+08:00",
+  "exposed_PEERS": {
+    "F1": 68857,
+    "U2": 70067,
+    "U1": 166501,
+    "S1": 336007,
+    "P3": 373606
+  },
+  "formal_mps_clients": [
+    68857,
+    70067
+  ],
+  "direct_training": 3,
+  "direct_diagnostic": 1,
+  "peer_windows_unchanged": true,
+  "training_work_credited_to_probe": 0,
+  "caveat": "Short conditional observation. No causal speedup estimate. Omit medians with fewer than four complete ordinary intervals."
+}
