@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-14T16:30:57+08:00",
-  "state": "accumulating",
+  "at": "2026-12-14T17:44:01+08:00",
+  "state": "complete",
   "pid": 381965,
   "ticket": "W4-b9452a213882",
   "origin": {
@@ -23,26 +23,30 @@
   "changes_scheduler": false,
   "trigger": "inotify",
   "script_sha256": "cd8925fdb74b3b06df5c90d9d72326a49a780f7759068ba4f1917454736c6e24",
-  "feedback_at": "2026-12-14T16:30:57+08:00",
+  "feedback_at": "2026-12-14T17:44:01+08:00",
   "result": {
     "observed": {
-      "F1": 15873,
-      "P3": 756,
-      "S1": 5005,
-      "U1": 13113,
-      "U2": 15503,
-      "W4": 292
+      "F1": 16071,
+      "P3": 997,
+      "S1": 5200,
+      "U1": 13339,
+      "U2": 15697,
+      "W4": 563
     },
     "fresh_events": {
-      "F1": 173,
-      "P3": 204,
-      "S1": 185,
-      "U1": 198,
-      "U2": 167,
-      "W4": 292
+      "F1": 371,
+      "P3": 445,
+      "S1": 380,
+      "U1": 424,
+      "U2": 361,
+      "W4": 563
     },
     "full_double_blocks": [
+      "F1",
       "P3",
+      "S1",
+      "U1",
+      "U2",
       "W4"
     ],
     "horizons": {
@@ -54,7 +58,21 @@
       "W4": 128
     },
     "same_peer_horizons": false,
-    "comparison": "one new worker, pre-existing F2 was attached but idle before release"
+    "comparison": "one new worker, pre-existing F2 was attached but idle before release",
+    "complete_cycle_blocks": 2,
+    "events_per_hour": {
+      "F1": 162.7805629854567,
+      "P3": 188.43040733525734,
+      "S1": 148.2570607021602,
+      "U1": 184.38837175990832,
+      "U2": 156.46641603731095,
+      "W4": 233.94059674180386
+    },
+    "total_substeps_per_hour": 20244886.824563753,
+    "peer_substeps_per_hour": 18807555.79818211,
+    "before_cycle_substeps_per_hour": 23307734.0,
+    "ratio_to_prior": null,
+    "peer_ratio": null
   },
   "active_direct": 4,
   "active_mps": 2

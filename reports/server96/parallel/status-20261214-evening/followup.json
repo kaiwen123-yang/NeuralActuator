@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-14T21:51:25+08:00",
+  "latest_cohort_snapshot": "2026-12-14T21:51:24+08:00",
+  "active": {
+    "F1": {
+      "epoch": 16736,
+      "horizon": 256,
+      "pid": 68857,
+      "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+      "test_epoch": 16700,
+      "test_max_deg_rounded": 157.61,
+      "explicit_failed_tasks": null,
+      "processing_next_test": false,
+      "console_last_age_s": 9.92
+    },
+    "P3": {
+      "epoch": 1766,
+      "horizon": 128,
+      "pid": 373606,
+      "run_id": "P3-franka_lift_hold_ft2-gb2hm5is",
+      "test_epoch": 1750,
+      "test_max_deg_rounded": 5.27,
+      "explicit_failed_tasks": null,
+      "processing_next_test": false,
+      "console_last_age_s": 0.36
+    },
+    "S1": {
+      "epoch": 5800,
+      "horizon": 320,
+      "pid": 336007,
+      "run_id": "S1-force_sensor-18xg3hei",
+      "test_epoch": 5700,
+      "test_max_deg_rounded": 1.4,
+      "explicit_failed_tasks": 6,
+      "processing_next_test": true,
+      "console_last_age_s": 4.05
+    },
+    "U1": {
+      "epoch": 14100,
+      "horizon": 320,
+      "pid": 166501,
+      "run_id": "U1-lift_hold-d7vjx6qa",
+      "test_epoch": 14000,
+      "test_max_deg_rounded": 152.4,
+      "explicit_failed_tasks": null,
+      "processing_next_test": true,
+      "console_last_age_s": 2.85
+    },
+    "U2": {
+      "epoch": 16340,
+      "horizon": 320,
+      "pid": 70067,
+      "run_id": "U2-pick_place-471shviy",
+      "test_epoch": 16300,
+      "test_max_deg_rounded": 0.69,
+      "explicit_failed_tasks": 1,
+      "processing_next_test": false,
+      "console_last_age_s": 10.57
+    },
+    "W4": {
+      "epoch": 1500,
+      "horizon": 128,
+      "pid": 383014,
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "test_epoch": 1400,
+      "test_max_deg_rounded": 1.09,
+      "explicit_failed_tasks": 3,
+      "processing_next_test": true,
+      "console_last_age_s": 25.33
+    }
+  },
+  "U1_new_checkpoint": {
+    "code": "U1",
+    "run_id": "U1-lift_hold-d7vjx6qa",
+    "epoch": 14100,
+    "attempts": 14101,
+    "estimated_updates": 14070,
+    "estimated_skips": 31,
+    "same_run_reference_epoch": -1,
+    "estimated_skips_since_reference": 31,
+    "raw_ratio_residual": 1.1945999744966684e-13,
+    "raw_max_abs_residual": 6.245004513516506e-16,
+    "ema_consistent": true,
+    "ema_ratio": 0.9998753961114338,
+    "ema_lower": 0.9998753014227015,
+    "ema_upper": 0.9998755964622654,
+    "latest_sha256": "2552c5876e6e15823aa1bcf4c29b5717313b6e493c4a4ab1624b73723c2f157e",
+    "finite_raw_and_ema": true,
+    "loss_nan_warnings": 0
+  },
+  "diagnostic_only": true
+}
