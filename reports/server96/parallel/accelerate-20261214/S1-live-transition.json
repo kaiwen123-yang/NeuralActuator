@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-14T16:29:25+08:00",
+  "run_id": "S1-force_sensor-18xg3hei",
+  "initial_seed": 0,
+  "batch": 32,
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "s1_receipt_sha256": "3bf7c6878728ac23de476820e34c020247fdd960a7d9074d4adb235c484ee218",
+  "read_during_transition": true,
+  "access_at": "2026-12-14T16:22:39+08:00",
+  "seconds_delta_observed": 118.7403,
+  "timings": [
+    {
+      "epoch": 2000,
+      "window": 256,
+      "previous_at": "2026-12-14T02:42:31+08:00",
+      "train_event_at": "2026-12-14T02:45:11+08:00",
+      "wall_s": 160.5575,
+      "previous_ordinary_median": 6.5989,
+      "logged_loss": 11.887236595153809,
+      "val_total": 13.410530090332031,
+      "max_deg": 1.811272144317627
+    },
+    {
+      "epoch": 5000,
+      "window": 320,
+      "previous_at": "2026-12-14T16:22:22+08:00",
+      "train_event_at": "2026-12-14T16:23:04+08:00",
+      "wall_s": 41.8172,
+      "previous_ordinary_median": 16.2769,
+      "logged_loss": 12.25737190246582,
+      "val_total": 17.529605865478516,
+      "max_deg": 1.5762217044830322
+    }
+  ],
+  "first_320_process_peak_mib": 27944.0,
+  "min_free_mib": 15997.88,
+  "sample_count": 42,
+  "first_320_test_complete": true,
+  "continued_epoch_5001": true,
+  "loss_5001": 12.575526237487793,
+  "original_status": "training",
+  "note": "Observed loss-to-loss intervals before periodic validation/test. Different horizons and loads. No claim of exact counterfactual saving."
+}

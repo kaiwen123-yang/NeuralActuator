@@ -139,9 +139,14 @@
   },
   "wall_compile_delta_s": 133.665,
   "training_updates_by_builder": 0,
-  "formal_read_event": false,
-  "formal_320_observed": false,
+  "formal_read_event": true,
+  "formal_320_observed": true,
   "inserted": "2026-12-14T15:49:47+08:00",
   "prior_epoch": 4900,
-  "no_overwrite": true
+  "no_overwrite": true,
+  "first_access": "2026-12-14T16:22:39+08:00",
+  "read_scope": "cache IN_ACCESS; process identity cross-checked by subsequent live train events",
+  "observed": "2026-12-14T16:23:04+08:00",
+  "epoch": 5000,
+  "observation_ended": "320-step continuation verified"
 }

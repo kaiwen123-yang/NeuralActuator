@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-14T16:23:32+08:00",
+  "diagnostic_only": true,
+  "checkpoint_estimate": {
+    "code": "S1",
+    "run_id": "S1-force_sensor-18xg3hei",
+    "epoch": 5000,
+    "attempts": 5001,
+    "estimated_updates": 5001,
+    "estimated_skips": 0,
+    "same_run_reference_epoch": 4700,
+    "estimated_skips_since_reference": 0,
+    "raw_ratio_residual": 1.2279066652354231e-13,
+    "raw_max_abs_residual": 5.689893001203927e-16,
+    "ema_consistent": true,
+    "ema_ratio": 0.9999651191023193,
+    "ema_lower": 0.9999651191024407,
+    "ema_upper": 0.9999651191024407,
+    "latest_sha256": "6aa1df83ba6d6b11dc761183fcd8fe1b7555d985f67ef3f93ef261436a6ba23c",
+    "finite_raw_and_ema": true,
+    "loss_nan_warnings": 0
+  },
+  "author_logged_s": {
+    "2000": 159.45,
+    "5000": 41.242
+  }
+}

@@ -1,7 +1,7 @@
 {
   "all": {
     "card_mib": 83994.31,
-    "process_mib": 27940.0,
+    "process_mib": 27944.0,
     "gpu_pct": 100,
     "rss_mib": 9674.34,
     "cpu_pct": 271.58,
@@ -15,7 +15,7 @@
   },
   "run": {
     "card_mib": 83994.31,
-    "process_mib": 27940.0,
+    "process_mib": 27944.0,
     "gpu_pct": 100,
     "rss_mib": 9674.34,
     "cpu_pct": 271.58,

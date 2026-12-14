@@ -1,35 +1,14 @@
 {
-  "at": "2026-12-14T15:54:21+08:00",
+  "at": "2026-12-14T16:29:06+08:00",
   "git": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
   "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "supervisor_pid": 165546,
   "stage": "watching",
   "trigger": "inotify and pidfd",
   "admission": {
-    "committed_mib": {
-      "S1": 28433,
-      "F1": 14330,
-      "U1": 10226,
-      "U2": 9936,
-      "W4": 12282,
-      "P3": 6900
-    },
-    "free_mib": 16723.19,
-    "available_mib": 14756,
-    "slots": 0,
-    "reserve_mib": 12000,
-    "total_mib": 97887.0,
     "action": null,
-    "owners": [
-      "F1",
-      "P3",
-      "S1",
-      "U1",
-      "U2",
-      "W4"
-    ],
-    "anon_mib": 25887.5,
-    "disk_free_gib": 338.8
+    "guard": "ValueError",
+    "legacy_active": "failed"
   },
   "workers": [
     "P3",

@@ -1,11 +1,13 @@
 {
-  "at": "2026-12-14T16:04:49+08:00",
+  "at": "2026-12-14T16:30:42+08:00",
   "pid": 389626,
   "script_sha256": "f3208772e42f136fe375a00cea2e83278f813245571595ef87a55ac5673a1919",
   "gpu_work": false,
   "mode": "watching",
   "available": [
-    "W2"
+    "O1",
+    "W2",
+    "X1"
   ],
   "trigger": "inotify",
   "attempts": {},
