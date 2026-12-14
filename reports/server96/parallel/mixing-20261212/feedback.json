@@ -1,78 +1,67 @@
 {
-  "at": "2026-12-14T21:53:05+08:00",
+  "at": "2026-12-14T22:31:30+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "pid": 340246,
   "mode": "watch",
-  "reason": "steady",
+  "reason": "building_baseline",
   "candidate": null,
   "ticket": null,
   "armed": true,
   "tracks": {
-    "F1": {
-      "run": "F1-no_load_no_gripper-sfnjxv2c",
-      "epoch": 16742,
-      "ts": 1797256383.9092405,
-      "horizon": 256,
-      "work": 16384,
-      "hourly": [
-        162.83487,
-        162.67551
-      ]
-    },
     "P3": {
       "run": "P3-franka_lift_hold_ft2-gb2hm5is",
-      "epoch": 1773,
-      "ts": 1797256381.0401838,
+      "epoch": 1900,
+      "ts": 1797258582.2207475,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        188.27387,
-        188.64585
+        null,
+        null
       ]
     },
     "S1": {
       "run": "S1-force_sensor-18xg3hei",
-      "epoch": 5800,
-      "ts": 1797256007.861556,
+      "epoch": 5900,
+      "ts": 1797258368.41333,
       "horizon": 320,
       "work": 40960,
       "hourly": [
-        148.37387,
-        148.17511
-      ]
-    },
-    "U1": {
-      "run": "U1-lift_hold-d7vjx6qa",
-      "epoch": 14103,
-      "ts": 1797256374.0774908,
-      "horizon": 320,
-      "work": 20480,
-      "hourly": [
-        184.38701,
-        184.35745
+        null,
+        null
       ]
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 16345,
-      "ts": 1797256381.7083008,
+      "epoch": 16451,
+      "ts": 1797258689.6173956,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        156.55128,
-        156.20382
+        null,
+        null
+      ]
+    },
+    "W2": {
+      "run": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 100,
+      "ts": 1797258539.3844905,
+      "horizon": 128,
+      "work": 8192,
+      "hourly": [
+        null,
+        null
       ]
     },
     "W4": {
       "run": "W4-no_load_no_gripper_ft-9s244mkv",
-      "epoch": 1510,
-      "ts": 1797256381.6788251,
+      "epoch": 1700,
+      "ts": 1797258567.7467196,
       "horizon": 128,
       "work": 6144,
       "hourly": [
-        234.39824,
-        234.08991
+        null,
+        null
       ]
     }
   },

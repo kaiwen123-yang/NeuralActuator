@@ -8,9 +8,18 @@ class Capture(Exception):pass
 def abort(*a,**kw):
     assert kw['desc']=='Training'
     raise Capture(inspect.currentframe().f_back.f_locals.copy())
-def main(code):
+def main(code,cross=False):
     checkcpu();d,v=frozen(code);job=v['job']
-    assert tr.mujoco.__version__==v['solver'] and jax.default_backend()=='cpu'
+    import importlib.metadata as md
+    version=tr.mujoco.__version__
+    assert version==md.version("mujoco-mjx") and jax.default_backend()=='cpu'
+    path=PUB14/(code+'-clip.json')
+    if cross:
+        ref=read(path)
+        assert v['solver']==ref['solver'] and {v['solver'],version}=={'3.10.0','3.17.0'}
+        path=PUB14/(code+'-solver-swap.json')
+        assert not path.exists()
+    else:assert version==v['solver']
     loc=Path(tempfile.mkdtemp(dir=BASE14,prefix='batch-'+code+'-'))
     src=ROOT/'runs'/v['run_id']/'code/NeuralActuator'
     assert sha(d/'original.yaml')==sha(SRC/'configs'/(job+'.yaml'))
@@ -78,8 +87,13 @@ def main(code):
             max_float32_gradient=max(float(np.abs(a).max()) for a in leaves if a.dtype==np.float32),
             clipped_nonfinite=sum(int((~np.isfinite(x)).sum()) for x in clip_leaves))
         stats.append(desc);print(desc,flush=True)
-        write(PUB14/(code+'-clip.json'),dict(at=now(),code=code,diagnostic_only=True,training_updates=0,epoch=target,
-            logged_gpu_loss=ds[target]['Loss/Train_Total'],original_grad_clip=cfg['grad_clip'],solver=v['solver'],x64=True,
+        info=dict(at=now(),code=code,diagnostic_only=True,training_updates=0,epoch=target,
+            logged_gpu_loss=ds[target]['Loss/Train_Total'],original_grad_clip=cfg['grad_clip'],solver=version,x64=True,
             batch=16,horizon=h,random_state_sha256=hashlib.sha256(np.asarray(sub).tobytes()+ix.tobytes()+starts.tobytes()).hexdigest(),
-            variants=stats,source=REV))
-if __name__=='__main__':main(sys.argv[1])
+            variants=stats,source=REV)
+        if cross:
+            assert all(info[k]==ref[k] for k in ['code','epoch','batch','source','random_state_sha256','horizon','original_grad_clip'])
+            for row,base in zip(stats,ref['variants']):
+                assert all(row[k]==base[k] for k in ['role','checkpoint_sha256','optax','gradient_numel'])
+        if not cross or len(stats)==2:write(path,info)
+if __name__=='__main__':main(sys.argv[1],sys.argv[2:]==['--cross'])

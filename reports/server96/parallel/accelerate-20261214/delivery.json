@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T16:30:42+08:00",
+  "at": "2026-12-14T22:06:14+08:00",
   "pid": 389626,
   "script_sha256": "f3208772e42f136fe375a00cea2e83278f813245571595ef87a55ac5673a1919",
   "gpu_work": false,
@@ -10,6 +10,24 @@
     "X1"
   ],
   "trigger": "inotify",
-  "attempts": {},
-  "read_after_copy": {}
+  "attempts": {
+    "W2-e28e5e46e573": {
+      "state": "supplied",
+      "code": "W2",
+      "at": "2026-12-14T22:04:15+08:00",
+      "entries": [
+        "jit_train_step-facbe2a50a0592c067bc57218c0c5dc0d93c942315a38e74cf7f2f0179cd0538-cache",
+        "jit_train_step-f9be30ecf7d96981ec79adde27b174a9ab098028268d8a0d7dcc47ff00d3ad6a-cache",
+        "jit_train_step-bf465bff183e5a9fe838be4741671113775ee5b5efe333cd4029b34058589518-cache"
+      ],
+      "training_credit": false
+    }
+  },
+  "read_after_copy": {
+    "W2-e28e5e46e573": [
+      "jit_train_step-bf465bff183e5a9fe838be4741671113775ee5b5efe333cd4029b34058589518-cache",
+      "jit_train_step-f9be30ecf7d96981ec79adde27b174a9ab098028268d8a0d7dcc47ff00d3ad6a-cache",
+      "jit_train_step-facbe2a50a0592c067bc57218c0c5dc0d93c942315a38e74cf7f2f0179cd0538-cache"
+    ]
+  }
 }

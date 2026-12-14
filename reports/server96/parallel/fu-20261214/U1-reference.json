@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-14T22:13:39+08:00",
+  "code": "U1",
+  "diagnostic_only": true,
+  "training_updates": 0,
+  "epoch": 14101,
+  "logged_gpu_loss": 201.37796020507812,
+  "original_grad_clip": 1.0,
+  "solver": "3.10.0",
+  "x64": true,
+  "batch": 16,
+  "horizon": 320,
+  "random_state_sha256": "3d3fa14432934f1596af2a95884952e18a1e84a5d697dfef27f0518473ba409b",
+  "variants": [
+    {
+      "role": "last",
+      "checkpoint_sha256": "2552c5876e6e15823aa1bcf4c29b5717313b6e493c4a4ab1624b73723c2f157e",
+      "loss": 202.92132755700177,
+      "gradient_numel": 1441838,
+      "nonfinite": 0,
+      "raw_global_norm": 1.5483707432824455e+28,
+      "last_torque_layer_column_norms": [
+        2.4221222541080917e+26,
+        1.3286077334181394e+26,
+        7.634012088214703e+25,
+        1.4026768147611922e+25,
+        1.4230887429577063e+28
+      ],
+      "torque_means": [
+        -0.9404778177672337,
+        -1.7345285966570452,
+        8.739174516173684,
+        -0.8410234066892668,
+        0.21726117996606867
+      ],
+      "torque_stds": [
+        1.2646058708078751,
+        2.3181941014654734,
+        2.340290814607124,
+        7.153628742296295,
+        0.825709434420405
+      ],
+      "arm_loss": 1.0092846656230692,
+      "grip_loss": 14.688589260217395,
+      "force_loss": 2.3683445673177257,
+      "elapsed_s": 49.463191878050566,
+      "optax": "0.2.9",
+      "float32_leaves": 84,
+      "raw_nonzero": 1421481,
+      "native_squared_norm_finite": false,
+      "native_squared_norm": null,
+      "native_squared_norm_infinite": true,
+      "clipped_norm": 0.0,
+      "clipped_nonzero": 0,
+      "max_float32_gradient": 7.390941545182281e+27,
+      "clipped_nonfinite": 0,
+      "reference_norm": 0.9999999934981195,
+      "reference_nonzero": 1421481,
+      "reference_scale": 6.458401544581403e-29,
+      "reference_only": true,
+      "fp32_square_limit": 1.8446742974197924e+19
+    }
+  ],
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03"
+}

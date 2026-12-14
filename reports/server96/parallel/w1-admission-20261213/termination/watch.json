@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T15:25:44+08:00",
+  "at": "2026-12-14T22:15:13+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "pid": 340188,
   "grace_s": 600,
@@ -9,7 +9,8 @@
     "U1": "U1-lift_hold-d7vjx6qa",
     "U2": "U2-pick_place-471shviy",
     "P3": "P3-franka_lift_hold_ft2-gb2hm5is",
-    "W4": "W4-no_load_no_gripper_ft-9s244mkv"
+    "W4": "W4-no_load_no_gripper_ft-9s244mkv",
+    "W2": "W2-weight_all_ft1-iulkxoo9"
   },
   "pending": [],
   "log_only": [

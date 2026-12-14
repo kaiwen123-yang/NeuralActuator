@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-14T22:00:11+08:00",
+  "code": "U1",
+  "run_id": "U1-lift_hold-d7vjx6qa",
+  "role": "public",
+  "variant": "raw",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "exit": 0,
+  "solver": "3.10.0",
+  "eval_config_sha256": "2f5848ed0e61da7b36767e6c9c44300c0110f5ff21b8420974e6a8e624b0c93c",
+  "checkpoint_sha256": "e77c3c0cd9df65038be0037719037a33e1715c37c5950a24bddb572f6db2c62b",
+  "cpu": true,
+  "diagnostic_only": true,
+  "complete": true,
+  "task_count": 4,
+  "steps": 3389,
+  "max_deg": 0.6841418960587885,
+  "grip_mm": 0.11496652916174115,
+  "elapsed_s": 24.9801830612123,
+  "tasks_sha256": "85defeef1b32b93424ffc430e0a9fb829fa7b5e134645fc6ba907542b5ff282a",
+  "xyz_N": 0.06336242997168995
+}

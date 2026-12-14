@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T22:04:12+08:00",
+  "mps_ack": "0",
+  "F1_host_signal": null,
+  "U1_host_signal": "SIGTERM",
+  "ordinary_resumed": true,
+  "surviving_mps": [
+    70067
+  ],
+  "remaining": {
+    "W4": 383014,
+    "P3": 373606,
+    "S1": 336007,
+    "U2": 70067
+  },
+  "formal_completion": false,
+  "F1": {
+    "run": "F1-no_load_no_gripper-sfnjxv2c",
+    "training_exit_code": 139,
+    "sha256_exit": "ade5cb26265ccc08a3903f57059145dbf37b892501c8c1cc0b7e1ec71836e73c",
+    "manifest_sha256": "0298c6d00eec45e6a38aedce692660866a141e8b56223c5fba52e29aee625dfb",
+    "stop_basis": "operator interrupted after confirmed regression",
+    "not_author_early_stop": true
+  },
+  "U1": {
+    "run": "U1-lift_hold-d7vjx6qa",
+    "training_exit_code": 143,
+    "sha256_exit": "37a1ff9fb1619a50aeed3d82e550c5a5c62a75cddcf97ffa158ca7b9c4bde1ca",
+    "manifest_sha256": "75482873c63c54c123a27bb5762c2de36f9f06f77f49e27220e86854caa52794",
+    "stop_basis": "operator interrupted after confirmed regression",
+    "not_author_early_stop": true
+  },
+  "W2_ticket": [
+    "W2-e28e5e46e573"
+  ]
+}

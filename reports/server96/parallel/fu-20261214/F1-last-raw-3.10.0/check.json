@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-14T21:59:37+08:00",
+  "code": "F1",
+  "run_id": "F1-no_load_no_gripper-sfnjxv2c",
+  "role": "last",
+  "variant": "raw",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "exit": 0,
+  "solver": "3.10.0",
+  "eval_config_sha256": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+  "checkpoint_sha256": "6684189c6cd883a4bb2645f186d7f3afcbf3dd6681027beeb436e6dad3d7ee80",
+  "cpu": true,
+  "diagnostic_only": true,
+  "complete": true,
+  "task_count": 8,
+  "steps": 9928,
+  "max_deg": 157.67482779285325,
+  "grip_mm": 8.240155664724512,
+  "elapsed_s": 53.151252306997776,
+  "tasks_sha256": "d390493a52b1a6bedc5d1894928ab7f3ca11c76c6fe8a51e24d5bdfa1ed0a850",
+  "xyz_N": null
+}

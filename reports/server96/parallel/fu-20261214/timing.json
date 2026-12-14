@@ -1,0 +1,36 @@
+{
+  "before": {
+    "all_substeps": 3784704,
+    "same_four_substeps": 2588672,
+    "execution": [
+      "MPS",
+      "CUDA",
+      "CUDA",
+      "CUDA",
+      "MPS",
+      "CUDA"
+    ],
+    "events": 219
+  },
+  "payload": {
+    "all_substeps": 3440640,
+    "same_four_substeps": 2801664,
+    "execution": [
+      "CUDA",
+      "CUDA",
+      "MPS",
+      "CUDA",
+      "CUDA"
+    ],
+    "events": 246
+  },
+  "at": "2026-12-14T22:27:46+08:00",
+  "seconds_per_block": 600,
+  "unchanged": [
+    "P3",
+    "S1",
+    "U2",
+    "W4"
+  ],
+  "caveat": "Short wall-clock sample. Different job mix and evaluation boundaries. Logged events do not prove accepted gradients."
+}

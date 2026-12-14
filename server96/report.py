@@ -13,6 +13,13 @@ def render():
     config=read(OUT/'r0/jobs.json')
     manifest={k:read(OUT/'r2'/k/'manifest.json') if (OUT/'r2'/k/'manifest.json').exists() else {} for k in JOBS}
     progress={k:read(OUT/'r2'/k/'progress.json') if (OUT/'r2'/k/'progress.json').exists() else {} for k in JOBS}
+    fu=OUT/'parallel/fu-20261214'
+    events=read(fu/'closed.json')['jobs'] if (fu/'closed.json').exists() else {}
+    closed={k:v for k,v in events.items() if k in ('F1','U1') and v['status']=='operator_interrupted'
+        and v['formal_completion'] is False and manifest[k].get('status')=='failed'
+        and v['run_id']==manifest[k].get('run_id') and v['exit_code']==manifest[k].get('training_exit_code')
+        and recorded_hash(OUT/'r2'/k/'manifest.json')==v['original_manifest_sha256']
+        and recorded_hash(fu/(k+'-timeline.tsv'))==v['test_table_sha256']}
     for k in ('S1','P1','U1'):
         if manifest[k].get('restart_of') and progress[k].get('at','')<manifest[k]['created_at']:
             progress[k]={}
@@ -80,13 +87,14 @@ def render():
        f'正式训练及两种参数评估通过 **{len(passed)}/15** 项。'+('训练输出已核验的配置包括 '+'、'.join(verified)+'。' if verified else '尚未取得通过完整核验的自训模型。')+
        ('快照中正在处理 '+'、'.join(active)+'。' if active else '快照中没有正在执行的正式训练。'),'',
        '本轮只使用 D54，目标为北京时间 2026 年 12 月 17 日 22:00。[17:57 六路实测及重训核验](parallel/throughput-20261212/README.md)已纳入新 P1 与 U1 的原始进度，之前两个旧尝试单独保留。独立评估与发布另需时间。[补位条件](parallel/backfill-20261212/README.md)。','',
+       *(['[F1 和 U1 故障复算与 W2 启动](parallel/fu-20261214/README.md)记录两次人工中止、关闭后的完整事件和 W2 实际缓存加载。中止不计正式完成，队列保留原退出码。',''] if closed else []),
        *(['[12 月 14 日加速记录](parallel/accelerate-20261214/README.md)包含 S1 切窗预编译、候补作业加载核验和双客户端实际对照。独立构建不计训练轮次。',''] if (OUT/'parallel/accelerate-20261214/README.md').exists() else []),
        *(['[12 月 14 日实测](parallel/mix-20261214/README.md)区分在更新、已结束但仍占卡和诊断编译。F2 早停后经单客户端释放，退出 134，独立复算单列。',''] if f2_post else []),
        *(['[独立 CUDA 与 MPS 混跑实测](parallel/mixing-20261212/README.md)覆盖七段负载变化。后续普通补位将比较含验证与测试耗时的每小时训练量。[调度快照](parallel/mixing-20261212/feedback.json)与正式结果分开记录。',''] if mix.is_file() else []),
        *(['[CPU 并行图表与核验](parallel/cpu-20261212/README.md)按测试记录更新逐任务关节图。阶段走势仅反映训练中的测试，正式结果仍采用原始选模和后续滚动评估。',''] if cpu.is_file() else []),
        *(['[CPU 核数与训练耗时对照](parallel/cpu-scale-20261212/README.md)单独记录 U1 同一批输入在 4 核与 12 核下的编译、更新与采样耗时。诊断更新不计入原训练进度。',''] if (OUT/'parallel/cpu-scale-20261212/step.json').is_file() else []),
        *(['[后续补位与 S1 显存保护](parallel/dispatch-20261212/README.md)已随 CPU 监听器升级启用。首次正式补位前，回放数据只用来核验调度判断。',''] if (OUT/'parallel/dispatch-20261212/confirmed.json').is_file() else []),
-       *(['[核心训练优先与动态补位](parallel/core-20261212/README.md)已经启用。U1、U2 保留当前运行，新扩展任务在核心训练和评估期间等待。',''] if (OUT/'parallel/core-20261212/confirmed.json').is_file() else []),
+       *(['[核心训练优先与动态补位](parallel/core-20261212/README.md)已经启用。当时保留了 U1、U2，后续状态以正式训练表为准。新扩展任务在核心训练和评估期间等待。',''] if (OUT/'parallel/core-20261212/confirmed.json').is_file() else []),
        *(['[电脑、Orin NX 与第二平台的离线准备](preparation-20261212/README.md)独立于 R2 正式成绩。板端已用 GPU 对公开 OMX 录制输入做逐帧推理。未开展 PiPER H 实机控制。',''] if (OUT/'preparation-20261212/README.md').is_file() else []),
        *(['[W1 早停及退出异常核验](parallel/w1-finish-20261213/README.md)保留原始退出码 143，独立回放与正式队列验收分列。W3 依赖 W2。',''] if post_done else []),
        *(['[12 月 13 日 23 时六路进度、S1 梯度与剩余工期](parallel/status-20261213-late/README.md)使用保存权重和现场速率。估算包含跑满预算与提前停止的情景。',''] if (OUT/'parallel/status-20261213-late/README.md').exists() else []),
@@ -133,6 +141,7 @@ def render():
         m=manifest[k];c=config[k];s=c['settings'];z=progress[k];f=z.get('first_logged_epoch_per_window',{})
         link='['+k+'](r2/'+k+'/manifest.json)' if m else k
         state=status.get(m.get('status'),'待执行')
+        if k in closed:state='误差恶化后人工中止，未完成'
         if f2_post and k=='F2':state='达到早停，释放 MPS 客户端后退出 134'
         if post_done and k=='W1':state='达到早停，进程退出 143'
         if post_done and k in ('W2','W3','W4') and (not m or m['status']=='pending'):
@@ -145,13 +154,16 @@ def render():
             state='已自动补位，GPU 预检中'
         if k in ('P2','P3') and not m and manifest['P1'].get('status') in ('failed','evaluation_incomplete'):state='父链阻塞'
         first=' / '.join(str(f.get(str(w),'未见')) if w in s.get('curriculum_steps',[])+[s['rollout_steps']] else '不适用' for w in (256,320))
-        lines.append(f"|{link}|{name}|{job}|{c['parent'] or '无'}|{s['epochs']}|{s['batch_size']}|{state}|{fmt(z.get('epoch',m.get('epoch')))}|{first}|{fmt(m.get('training_exit_code'))} / {fmt(m.get('evaluation_exit_code'))}|")
+        lines.append(f"|{link}|{name}|{job}|{c['parent'] or '无'}|{s['epochs']}|{s['batch_size']}|{state}|{fmt(closed[k]['last_logged_epoch'] if k in closed else z.get('epoch',m.get('epoch')))}|{first}|{fmt(m.get('training_exit_code'))} / {fmt(m.get('evaluation_exit_code'))}|")
     lines+=['','每个编号链接到独立清单。W4 使用 W1 的 best_test，W3 从首轮使用 320 步。测试参与原始选模和早停。OMX 的提示文字写 forceZ，实际判断采用任务的 Force。按作者发布说明读取 best_test，末次载荷微调 W3 以 EMA 为主。外部 R2-M 未在 D54 计分。','']
     for k,m in manifest.items():
         if not m:continue
         z=progress[k]
         lines.append(f"### {k}　{JOBS[k][1]}")
         lines.append('')
+        if k in closed:
+            e=closed[k]
+            lines+=[f"第 {e['last_logged_epoch']} 轮为[关闭日志](parallel/fu-20261214/closed.json)中的最后训练事件。周期权重只到第 {e['periodic_weight_epoch']} 轮。训练中止前的观察器快照到第 {e['earlier_observer_epoch']} 轮。下方损失取自该快照。未达到早停或训练上限，不能等价续训。",'']
         if k=='F2' and f2_post:
             lines+=['[F2 独立复核](parallel/mix-20261214/README.md)保留本次第 16800 轮早停、保存、测速和 Done 后的真实退出码 134。本次经授权释放与 12 月 12 日第一次扩容故障属于两次独立运行。CPU 复算覆盖两条轨迹，正式验收仍空缺。','']
         if k=='W1' and post_done:
@@ -187,14 +199,14 @@ def render():
             v=m['parameter_variant'];data=read(OUT/'r2'/k/v/'result.json')
             lines+=['',f"主参数为 {v}。[{data['n_tasks']} 个任务](r2/{k}/{v}/tasks.tsv)共 {data['n_steps']} 步。选中检查点 SHA-256 为 `{m['checkpoint_sha256']}`。"]
             if data['paper_cells']:lines.append(f"原表逐格在显示精度内的有 {data['within_display_precision']} / {data['paper_cells']}，其中未覆盖 {data['unavailable']} 格。")
-        if m.get('status') in ('failed','evaluation_incomplete','blocked_parent','blocked_diagnostic'):
+        if k not in closed and m.get('status') in ('failed','evaluation_incomplete','blocked_parent','blocked_diagnostic'):
             lines+=['','待核验的失败或依赖为 '+str(m.get('failure_type') or m.get('failed_variants') or m.get('reason'))+'。原始错误与资源采样保存在该次实验目录。']
         lines.append('')
     lines+=['## 论文对照与下一阶段','',
      '[R1 官方权重](r1/README.md)完成 21 条轨迹共 15,037 步。表 IV 和 V 的逐格吻合分别为 23/216 与 7/126。接触任务 300 步平均力误差与原表接近，负 Z 方向仍有约 0.202 N 的差异。七项载荷前 100 步仅有 300/700 帧标载，四项抓放均未标载。现有证据支持复算公开文件，不能确定原论文每个表格所用的精确切窗、数据版次和检查点。','',
      '尚不能进入整篇验收或冻结。仍需外部 R2-M 正式记录、作者未公开的精确实验配方与原设备试次，包括 100 g 示教、完整专家命令、策略与校准材料。原设备和 PiPER H 未执行实机动作。NX 仅做公开数据的离线直接前向。','',
      '## 现场查看','',
-     '在发布电脑执行下列命令。P1 由 na96-backfill 管理，U1 和普通补位由 na96-u1-retry 管理，na96-throughput 负责协调空位和 W2、W4，na96-exit-watch 只处理日志已结束的进程。旧 na96-original 的退出记录只属于旧队列。实际进展以服务器进程和各次回执为准。','',
+     '在发布电脑执行下列命令。P1 由 na96-backfill 管理，普通补位由 na96-u1-retry 管理，na96-throughput 负责协调空位和 W2、W4，na96-exit-watch 只处理日志已结束的进程。旧 na96-original 的退出记录只属于旧队列。实际进展以服务器进程和各次回执为准。','',
      '```powershell','ssh d54 "cd ~/autodl-tmp/neuralactuator-server96 && bash project/server96/status.sh"','```']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':

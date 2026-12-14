@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-14T21:58:03+08:00",
+  "code": "U1",
+  "job": "lift_hold",
+  "run_id": "U1-lift_hold-d7vjx6qa",
+  "pid": 166501,
+  "solver": "3.10.0",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "config_sha256": "2f5848ed0e61da7b36767e6c9c44300c0110f5ff21b8420974e6a8e624b0c93c",
+  "dataset_sha256": "237da8713a3fb2b8e87a35191ec554dfe68cea2b1697e57abe406989f76e78b6",
+  "seed": 0,
+  "execution": "CUDA",
+  "batch": 16,
+  "test_count": 141,
+  "best_test_epoch": 9900,
+  "best_logged_deg": 0.8202831745147705,
+  "last_epoch": 14100,
+  "last_logged_deg": 151.0078582763672,
+  "hashes": {
+    "best_test": {
+      "sha256": "bfe7fa525d5d4001d8de8a6517ddf21ef3c7fde26a5c1ce8d47027660c1f7070",
+      "mirror": true,
+      "raw_ema_finite": true,
+      "stats": "b166754ad1b7fdb137cb3ef3d3226ca53838ad41fcd9f9f5ec8bcb7ec3b24162"
+    },
+    "best_val": {
+      "sha256": "52222b3d175d1bd5b66b5096df5755cac6a16d5ed4eaa6850b7859177133a5f6",
+      "mirror": true,
+      "raw_ema_finite": true,
+      "stats": "b166754ad1b7fdb137cb3ef3d3226ca53838ad41fcd9f9f5ec8bcb7ec3b24162"
+    },
+    "best_train": {
+      "sha256": "c7cd3bf3706b8f39b8053a48f7695742a3a082031d22f28da182008ff3436bb5",
+      "mirror": true,
+      "raw_ema_finite": true,
+      "stats": "b166754ad1b7fdb137cb3ef3d3226ca53838ad41fcd9f9f5ec8bcb7ec3b24162"
+    },
+    "last": {
+      "sha256": "2552c5876e6e15823aa1bcf4c29b5717313b6e493c4a4ab1624b73723c2f157e",
+      "mirror": true,
+      "raw_ema_finite": true,
+      "stats": "b166754ad1b7fdb137cb3ef3d3226ca53838ad41fcd9f9f5ec8bcb7ec3b24162"
+    }
+  },
+  "environment": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "optimizer_and_sampler_in_checkpoint": false,
+  "formal_completion": false
+}

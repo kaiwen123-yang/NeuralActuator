@@ -1,0 +1,12 @@
+phase	start_cst	seconds	job	run_id	mode	events	first	last	eval_boundaries	horizon	work_per_event	substeps	regular_median_s	regular_n
+before	21:54:00	600	F1	F1-no_load_no_gripper-sfnjxv2c	MPS	33	16746	16778	0	256	16384	540672	17.6106	29
+before	21:54:00	600	P3	P3-franka_lift_hold_ft2-gb2hm5is	CUDA	24	1778	1801	1	128	16384	393216	13.3073	20
+payload	22:16:30	600	P3	P3-franka_lift_hold_ft2-gb2hm5is	CUDA	35	1851	1885	0	128	16384	573440	13.0322	31
+before	21:54:00	600	S1	S1-force_sensor-18xg3hei	CUDA	29	5804	5832	0	320	40960	1187840	20.2178	25
+payload	22:16:30	600	S1	S1-force_sensor-18xg3hei	CUDA	29	5872	5900	1	320	40960	1187840	19.8779	26
+before	21:54:00	600	U1	U1-lift_hold-d7vjx6qa	CUDA	32	14107	14138	0	320	20480	655360	18.355	28
+before	21:54:00	600	U2	U2-pick_place-471shviy	MPS	27	16348	16374	0	320	20480	552960	21.7539	23
+payload	22:16:30	600	U2	U2-pick_place-471shviy	MPS	28	16409	16436	0	320	20480	573440	20.6127	24
+payload	22:16:30	600	W2	W2-weight_all_ft1-iulkxoo9	CUDA	78	3	80	0	128	8192	638976	7.2853	70
+before	21:54:00	600	W4	W4-no_load_no_gripper_ft-9s244mkv	CUDA	74	1518	1591	0	128	6144	454656	7.6269	65
+payload	22:16:30	600	W4	W4-no_load_no_gripper_ft-9s244mkv	CUDA	76	1601	1676	0	128	6144	466944	7.5175	68

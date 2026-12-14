@@ -8,7 +8,7 @@
     "cgroup_mib": 103177.0,
     "compute_processes": 10,
     "w1_mib": 54492.0,
-    "other_mib": 20162.0,
+    "other_mib": 34698.0,
     "watts": 139.34,
     "mem_busy": 21,
     "min_free_mib": 13892.69
@@ -22,7 +22,7 @@
     "cgroup_mib": 103177.0,
     "compute_processes": 10,
     "w1_mib": 54492.0,
-    "other_mib": 20162.0,
+    "other_mib": 34698.0,
     "watts": 139.34,
     "mem_busy": 21,
     "min_free_mib": 13892.69

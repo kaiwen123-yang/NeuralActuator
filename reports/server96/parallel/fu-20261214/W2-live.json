@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-14T22:16:38+08:00",
+  "platform": "D54",
+  "run_id": "W2-weight_all_ft1-iulkxoo9",
+  "ticket": "W2-e28e5e46e573",
+  "pid": 422913,
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "started": "2026-12-14T22:15:13+08:00",
+  "batch": 16,
+  "seed": 0,
+  "max_epochs": 30000,
+  "solver": "3.10.0",
+  "qualification_sha256": "a724ed2fe3768be41e2f124510675b20b65eeff81eaa267d05b066539083db67",
+  "probe_gpu_peak_mib": 16292.0,
+  "probe_min_free_mib": 24587.75,
+  "preflight_elapsed_s": 654.619,
+  "actual_cache_load_s": 13.079878706485033,
+  "cold_build_s": 422.36300000000006,
+  "compile_delta_s": 409.283121293515,
+  "windows": [
+    128,
+    256,
+    320
+  ],
+  "gpu_diagnostic_updates": 6,
+  "parent_run_id": "W1-weight_all-znegww3m",
+  "resume_from": "outputs/weight_all_params_best_test.pkl",
+  "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "parent_exit": 143,
+  "training_events": 4,
+  "last_epoch": 3,
+  "first_four_losses": [
+    2.903096914291382,
+    0.11682072281837463,
+    0.47235384583473206,
+    0.7185478210449219
+  ],
+  "formal_status": "training",
+  "other_live_jobs": {
+    "W4": {
+      "pid": 383014,
+      "epoch": 1601
+    },
+    "P3": {
+      "pid": 373606,
+      "epoch": 1850
+    },
+    "S1": {
+      "pid": 336007,
+      "epoch": 5871
+    },
+    "U2": {
+      "pid": 70067,
+      "epoch": 16408
+    }
+  },
+  "current_resources": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282,
+      "P3": 6900
+    },
+    "free_mib": 24621.75,
+    "available_mib": 21904,
+    "slots": 1,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "W3_requires": "verified W2 best_test with successful original training and both evaluations",
+  "W3_entry": {
+    "parent": "W2",
+    "reference": "W1",
+    "windows": [
+      320,
+      320,
+      320
+    ],
+    "changed_settings": [
+      "curriculum_steps",
+      "epochs",
+      "eval_ema_params",
+      "eval_interval",
+      "force_huber_beta",
+      "init_pos_noise_std",
+      "log_dir",
+      "lr",
+      "lr_decay_epochs",
+      "lr_warmup_epochs",
+      "mask_invalid_force",
+      "resume_from",
+      "seed",
+      "target_force_threshold",
+      "target_gripper_threshold",
+      "target_mae_threshold"
+    ],
+    "config_sha256": "0c029125e51d7b55303d3fdbcf2da5bdbbe59b95075c6f5e3eb9b80964923524",
+    "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+    "seed": 0,
+    "budget": 15000,
+    "batch": 16,
+    "resume_from": "outputs/weight_all_ft1_params_best_test.pkl"
+  },
+  "simulated_after_W2_at_current_occupancy": "W3",
+  "actual_W3_launched": false
+}

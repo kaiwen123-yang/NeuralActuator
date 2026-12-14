@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T22:29:12+08:00",
+  "run_id": "W2-weight_all_ft1-iulkxoo9",
+  "checkpoint_sha256": "47ed8b64e6a00960d0b9165c57e8b41f3381db7d78c90cf1abc98d57c7694f98",
+  "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "archived_at": "2026-12-14T22:29:04+08:00",
+  "epoch": 100,
+  "finite_training_loss_events": 101,
+  "train_loss": 1.1848362684249878,
+  "val_loss": 5.741287708282471,
+  "original_pair_and_private_copy": true,
+  "normalization_matches_parent": true,
+  "raw_and_ema_finite": true,
+  "parameters_per_tree": 1441838,
+  "selection": false,
+  "formal_completion": false
+}

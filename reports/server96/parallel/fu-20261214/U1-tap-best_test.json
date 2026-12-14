@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T22:02:07+08:00",
+  "at_most_trajectory_delta": 0.0,
+  "diagnostic_only": true,
+  "normalization_sha256": "b166754ad1b7fdb137cb3ef3d3226ca53838ad41fcd9f9f5ec8bcb7ec3b24162",
+  "original_evaluator_sha256": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+  "solver": "3.10.0",
+  "tasks": 4,
+  "J1_fraction_within_2deg_limit": 0.0
+}

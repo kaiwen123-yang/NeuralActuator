@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-14T22:04:10+08:00",
+  "target_pids": {
+    "F1": 68857,
+    "U1": 166501
+  },
+  "before": {
+    "F1": 16779,
+    "U1": 14140
+  },
+  "unchanged": {
+    "W4": 383014,
+    "P3": 373606,
+    "S1": 336007,
+    "U2": 70067
+  },
+  "evidence": {
+    "F1": {
+      "3.10.0": [
+        1.8244260458349393,
+        157.67482779285325
+      ],
+      "3.17.0": [
+        1.8244260458349393,
+        157.67482779285325
+      ]
+    },
+    "U1": {
+      "3.10.0": [
+        0.8107550584430718,
+        151.34683749814434
+      ],
+      "3.17.0": [
+        0.8107550584430718,
+        151.34683749814434
+      ]
+    }
+  },
+  "simulated_allocatable_mib": {
+    "F1": 17086,
+    "U1": 12982,
+    "F1+U1": 27312
+  },
+  "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "cost": 17408,
+  "trigger": "one-time operator prioritization after severe repeated divergence",
+  "not_early_stop": true,
+  "resumable": false,
+  "formal_completion": false,
+  "unchanged_snapshots": {
+    "F1": "755525b774a62640ac203e519fdbf12d7a4b5709b630b6f0a1e6c2f1166d904e",
+    "U1": "dfbec688c28e821818da19d3abbdf0fb2694ea39eb83dac36f8b2f1a3a6946c1"
+  }
+}

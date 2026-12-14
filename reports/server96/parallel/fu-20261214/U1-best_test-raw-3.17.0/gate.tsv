@@ -1,0 +1,7 @@
+group	task	subset	n	tp	tn	fp	fn	precision	recall	fpr	f1	brier	force_alarm_0p5N_fp
+lift_hold	go_up_and_stay_still_no_force	empty	730	0	730	0	0	NA	NA	0.0	NA	5.947194104078562e-14	0
+lift_hold	go_up_and_stay_still_with_object_200g	loaded	1020	1020	0	0	0	1.0	1.0	NA	1.0	1.55850819831304e-10	0
+lift_hold	go_up_and_stay_still_with_object_300g	loaded	844	844	0	0	0	1.0	1.0	NA	1.0	0.0	0
+lift_hold	go_up_and_stay_still_with_object_400g	loaded	795	795	0	0	0	1.0	1.0	NA	1.0	2.8226457649203817e-11	0
+lift_hold	POOL	empty	730	0	730	0	0	NA	NA	0.0	NA	5.947194104078562e-14	0
+lift_hold	POOL	loaded	2659	2659	0	0	0	1.0	1.0	NA	1.0	6.822409554683984e-11	0

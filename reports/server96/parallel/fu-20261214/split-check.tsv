@@ -1,0 +1,7 @@
+job	split	unique_source	other_job	unique_other	same_hash
+F1	train	64	W4	64	64
+F1	validation	8	W4	8	8
+F1	test	8	W4	8	8
+U1	train	32	W3	72	32
+U1	validation	4	W3	9	4
+U1	test	4	W3	9	4
