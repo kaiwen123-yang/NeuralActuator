@@ -10,7 +10,9 @@ def position(p):
     assert x.shape==(7,192) and x.dtype==np.float64
     return x
 
-def main():
+def main(epoch=700,expected_hash="a400e7affbc86f2ba97d0e3d1c62c63129fb76d5c96424b902a1e02d2392b61e"):
+    assert epoch in (700,4700)
+    sample=epoch+1
     m=read(STATE/'jobs/S1.json')
     assert m['run_id']=='S1-force_sensor-18xg3hei' and m['restart_of']==tools.old.name
     run=ROOT/'runs'/m['run_id'];src=run/'code/NeuralActuator'
@@ -20,9 +22,9 @@ def main():
     assert m['dataset_sha256']==item['dataset_sha256'] and m['seed']==0 and m['batch']==32
     assert m['mjx']==md.version('mujoco-mjx')==tr.mujoco.__version__=='3.10.0'
     ckfile=base/'last.pkl'
-    assert sha(ckfile)=='a400e7affbc86f2ba97d0e3d1c62c63129fb76d5c96424b902a1e02d2392b61e'
+    assert sha(ckfile)==expected_hash
     text=(base/'train-console.log').read_text(errors='replace')
-    assert re.findall(r'\[Epoch (\d+)\] Last checkpoint saved',text)[-1]=='700'
+    assert re.findall(r'\[Epoch (\d+)\] Last checkpoint saved',text)[-1]==str(epoch)
     ck=pickle.loads(ckfile.read_bytes())
     s=init()
     assert s['train_config']['history_length']==8 and hasattr(s['state'].opt_state,'notfinite_count')
@@ -44,10 +46,10 @@ def main():
         err=float(np.max(abs(prior-ema)))
         return dict(attempts=n,estimated_updates=accepted,estimated_skips=n-accepted,
             residual=float(residual[accepted]),ema_max_abs_error_if_no_skips=err,ema_agrees_with_all_updates=err<1e-11)
-    results=dict(at=now(),run_id=m['run_id'],backend=jax.default_backend(),epoch=700,seed=0,
+    results=dict(at=now(),run_id=m['run_id'],backend=jax.default_backend(),epoch=epoch,seed=0,
         diagnostic_only=True,optimizer_steps_run_by_audit=0,solver=tr.mujoco.__version__,x64=jax.config.jax_enable_x64,
         sha256=sha(ckfile),source=REV,config_sha256=m['config_sha256'],dataset_sha256=m['dataset_sha256'],
-        count=infer(ck,701),nan_warnings=text.count('[WARN] NaN loss'),finite_raw_and_ema=True)
+        count=infer(ck,sample),nan_warnings=text.count('[WARN] NaN loss'),finite_raw_and_ema=True)
     write(base/'counts.json',results)
     print('counts',results['count'],flush=True)
     # Take the actual RNG stream at the entrance to the training loop.
@@ -61,23 +63,30 @@ def main():
     key=s['rng'];rng=s['np_rng']
     contact=np.r_[0,(np.linalg.norm(np.asarray(s['gt_force_jax']),axis=1)>.01).cumsum()]
     cases={}
-    for e in range(702):
-        idx,start=tr.sample_valid_indices(s['train_boundaries'],8,128,32,rng=rng)
+    for e in range(sample+1):
+        h=128 if e<2000 else 256
+        idx,start=tr.sample_valid_indices(s['train_boundaries'],8,h,32,rng=rng)
         key,step=jax.random.split(key)
-        f=float((contact[idx+129]-contact[idx+1]).sum())/(32*128)
+        f=float((contact[idx+h+1]-contact[idx+1]).sum())/(32*h)
         assert abs(ratios[e]-f)<1.e-6
-        if e==701:
-            cases[e]=(step,np.asarray(idx),np.asarray(start),128)
+        if e==sample:
+            cases[e]=(step,np.asarray(idx),np.asarray(start),h)
         if e%10==0:
             tr.sample_valid_indices(s['val_boundaries'],8,320,32,rng=rng)
             key,_=jax.random.split(key)
     grad,_=grad_fn(s)
     start=time.monotonic()
-    (v,aux),g=grad(jax.device_put(ck['params']),*args(s,cases,701))
+    (v,aux),g=grad(jax.device_put(ck['params']),*args(s,cases,sample))
     jax.block_until_ready((v,g));desc=collect(g)
-    results.update(at=now(),sampled_epoch=701,training_ratios_matched=702,batch=32,horizon=128,
-        gpu_logged_loss=history[701]['Loss/Train_Total'],cpu_loss=float(v),aux_finite=finite(collect(aux)),
+    results.update(at=now(),sampled_epoch=sample,training_ratios_matched=sample+1,batch=32,horizon=h,
+        gpu_logged_loss=history[sample]['Loss/Train_Total'],cpu_loss=float(v),aux_finite=finite(collect(aux)),
         derivative=desc,gradient_elapsed_s=time.monotonic()-start)
     write(base/'live.json',results)
     print('finished',results['cpu_loss'],results['gpu_logged_loss'],desc['nan'],desc['inf'],flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['mix14']:
+        main(4700,'6261d548231dcfc870d46509af8344633a75d59d3ac60fcebf9e61bc8ff39207')
+    else:
+        assert not sys.argv[1:]
+        main()

@@ -16,7 +16,14 @@ work.mkdir(parents=True,exist_ok=False)
 job=identity['job'];epoch=identity['epoch']
 item=read(PUBLIC/'r0/jobs.json')[code]
 cfg=item['settings']
-if case in ('evening-new','evening-more'):
+if case=='mix14-20261214':
+    assert code in ('U1','F1') and os.environ.get('CHECK_MODE')=='next'
+    live=read(STATE/'jobs'/(code+'.json'))
+    assert live['run_id']==identity['run_id'] and live['config_sha256']==identity['config_sha256']
+    if code=='U1':
+        assert live['restart_of']==SIX[code] and live['mjx']=='3.10.0' and live['seed']==0
+        SIX=dict(SIX,U1=live['run_id'])
+elif case in ('evening-new','evening-more'):
     from restart_capture import expected
     assert identity['restart_of']==SIX[code] and identity['run_id']==expected[code]
     SIX=expected
