@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-14T22:36:33+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "name": "training/W2",
+  "input": [
+    "W2-weight_all_ft1-iulkxoo9",
+    1,
+    100,
+    "1e87528f768c1869dbfa35c961a18e1a20419ea3da2bfb6e5fc0d03ba0ebc468"
+  ],
+  "result": {
+    "code": "W2",
+    "run_id": "W2-weight_all_ft1-iulkxoo9",
+    "kind": "training_test_diagnostics",
+    "tests": 1,
+    "last_epoch": 100,
+    "stages_observed": 1,
+    "training_window": 128,
+    "tasks_logged": 9,
+    "expected_tasks": 9,
+    "latest_pairs": 63,
+    "task_stage_rows": 378,
+    "aggregate_stage_rows": 49,
+    "missing_latest_values": 0,
+    "nonfinite_values": 0,
+    "unparsed_task_tags": 0,
+    "missing_intervals": 0,
+    "snapshot_sha256": "1e87528f768c1869dbfa35c961a18e1a20419ea3da2bfb6e5fc0d03ba0ebc468",
+    "figure": {
+      "code": "W2",
+      "run_id": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 100,
+      "test_windows": [
+        100,
+        300,
+        600
+      ],
+      "tests": 1,
+      "tasks": 9,
+      "snapshot_sha256": "1e87528f768c1869dbfa35c961a18e1a20419ea3da2bfb6e5fc0d03ba0ebc468",
+      "curve_points": 12,
+      "png_sha256": "4e10d087b3e12be4d1398c4317c47e65389e3f63bcb58bc08b02a06691e5c2f1"
+    }
+  },
+  "tables": {
+    "joints.png": "4e10d087b3e12be4d1398c4317c47e65389e3f63bcb58bc08b02a06691e5c2f1",
+    "latest_tasks.tsv": "51dbd49e2e2f905b938c2c7120baf6d0a9e4715d45973f976d9ebb87143301a5",
+    "stage_trends.tsv": "6aabdf31edb6f75c893c3c4940b24d8841b70412b94b36ae8e9cec7e16d97a95",
+    "task_trends.tsv": "67eaaba2234869d4155ff497beb555f2afcb0397abb1735bfd61a84dbfca58a4"
+  },
+  "worker_pid": 340403
+}

@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T22:36:40+08:00",
+  "run_id": "W2-weight_all_ft1-iulkxoo9",
+  "epoch": 100,
+  "training_continued_at": 101,
+  "post_test_loss": 0.15449029207229614,
+  "full_rollout_tasks_per_variant": [
+    "pick_place_no_force",
+    "pick_place_200g",
+    "pick_place_300g",
+    "pick_place_400g",
+    "pick_place_500g",
+    "go_up_stay_no_force",
+    "go_up_stay_200g",
+    "go_up_stay_300g",
+    "go_up_stay_400g"
+  ],
+  "test": {
+    "Test/J1_deg": 0.6990923881530762,
+    "Test/J2_deg": 0.7777786254882812,
+    "Test/J3_deg": 0.7020994424819946,
+    "Test/J4_deg": 0.9183483719825745,
+    "Test/Grip_mm": 0.16340403258800507,
+    "Test/Max_deg": 0.9183483719825745,
+    "Test/Max_deg_ema": 0.9020829200744629
+  },
+  "hashes": {
+    "last": "47ed8b64e6a00960d0b9165c57e8b41f3381db7d78c90cf1abc98d57c7694f98",
+    "best_test": "47ed8b64e6a00960d0b9165c57e8b41f3381db7d78c90cf1abc98d57c7694f98"
+  },
+  "cycle_1_to_101_seconds": 1220.7571132183075,
+  "e100_to_101_seconds": 461.09905457496643,
+  "events_per_hour_at_first_cycle": 294.89895746003435,
+  "formal_completion": false,
+  "first_cycle_includes_evaluation_compilation": true
+}
