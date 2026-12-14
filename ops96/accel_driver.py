@@ -41,6 +41,18 @@ def main(c,folder,stage):
                 shutil.copyfile(g,cache/g.name)
                 shutil.copyfile(f,cache/f.name)
                 assert sha(f)==sha(cache/f.name)
+        if c!='S1' and stage=='recheck':
+            from accel_native import cache_file
+            staged=work/'shadow'
+            staged.mkdir(mode=0o700)
+            for row in read(work/'build/result.json')['records']:
+                f=cache/row['cache_file']
+                assert f.is_file() and f.resolve()==f and sha(f)==row['sha256']
+                target=cache_file(work/'inputs'/f.name.removesuffix('-cache'),staged)
+                assert not os.path.lexists(staged/target)
+                shutil.copyfile(f,staged/target)
+                assert sha(staged/target)==row['sha256']
+            cache=staged
         physical=cache
         if c=='S1':
             cache=rt.AREA/'probes'/tasks[c]['admission']/'cache'

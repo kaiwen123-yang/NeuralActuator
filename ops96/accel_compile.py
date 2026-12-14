@@ -15,7 +15,7 @@ def prepare(code,work,reuse):
     assert not any(k.startswith('CUDA_MPS_') for k in os.environ)
     assert os.environ['JAX_PLATFORMS']=='cuda' and os.environ['CUDA_VISIBLE_DEVICES']=='0'
     assert not set(os.environ)&{'XLA_FLAGS','JAX_ENABLE_X64','JAX_DEFAULT_MATMUL_PRECISION','JAX_DISABLE_JIT'}
-    cache=work/'cache'
+    cache=work/('shadow' if reuse and code!='S1' else 'cache')
     if code=='S1':
         cache=ROOT/'backfill-mjx310/probes/S1-8dc03a8e6760/cache'
         assert (cache/'xla_gpu_per_fusion_autotune_cache_dir').is_dir()
@@ -39,7 +39,10 @@ def prepare(code,work,reuse):
     from jax._src import compiler,compilation_cache
     # Use the native target's compile options. Keep all executable I/O in a private
     # staging directory until a second Python process reloads each named executable.
-    cache=work/'cache'
+    cache=work/('shadow' if reuse and code!='S1' else 'cache')
+    if code!='S1' and not reuse:
+        from accel_native import bind
+        bind(work,cache,work/'shadow')
     get_store=compilation_cache.get_file_cache
     compilation_cache.get_file_cache=lambda path:get_store(str(cache))
     assert jax.__version__==md.version('jaxlib')=='0.6.2'
