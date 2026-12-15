@@ -10,3 +10,5 @@
 {"at": "2026-12-15T17:32:44+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
 {"at": "2026-12-15T18:17:18+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
 {"at": "2026-12-15T20:04:59+08:00", "event": "core_replan", "candidate": "X1", "next": null}
+{"at": "2026-12-15T20:29:58+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
+{"at": "2026-12-15T22:38:43+08:00", "event": "core_replan", "candidate": "X1", "next": null}

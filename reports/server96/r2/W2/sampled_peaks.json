@@ -9,8 +9,8 @@
     "compute_processes": 6,
     "w1_mib": 56344.0,
     "other_mib": 12386.0,
-    "watts": 126.02,
-    "mem_busy": 17,
+    "watts": 126.59,
+    "mem_busy": 18,
     "min_free_mib": 18735.75
   },
   "run": {
@@ -23,8 +23,8 @@
     "compute_processes": 6,
     "w1_mib": 56344.0,
     "other_mib": 12386.0,
-    "watts": 126.02,
-    "mem_busy": 17,
+    "watts": 126.59,
+    "mem_busy": 18,
     "min_free_mib": 18735.75
   }
 }

@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-15T22:39:00+08:00",
+  "task": "pick_place_object_200g",
+  "config_sha256": "d9630f97b8d8fbcad180475da756adbfcba4356b37569c13f80fe0f91c0a5215",
+  "csv_sha256": "e4c716ac129bc6c6c9a343d0e3cdf585d99627bc6beea0a2065318c11e4406e4",
+  "evaluator_sha256": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+  "first101_sentinel_counts": {
+    "force_x": 101,
+    "force_y": 101,
+    "force_z": 101
+  },
+  "first_valid_z_index": 280,
+  "official_missing_target": 0,
+  "force_error_trends": [
+    {
+      "code": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "stage": "3",
+      "train_steps": "320",
+      "task": "pick_place_object_200g",
+      "test_window": "100",
+      "metric": "Force",
+      "first_test": "5000",
+      "last_test": "20700",
+      "tests": "158",
+      "valid": "158",
+      "first_value": "0.4244396686553955",
+      "last_value": "0.5735138058662415",
+      "observed_mean": "0.26859336100176134",
+      "previous5_mean": "0.015821171075367603",
+      "last5_mean": "0.2509985836222768",
+      "last5_minus_previous5": "0.2351774125469092"
+    },
+    {
+      "code": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "stage": "3",
+      "train_steps": "320",
+      "task": "pick_place_object_200g",
+      "test_window": "300",
+      "metric": "Force",
+      "first_test": "5000",
+      "last_test": "20700",
+      "tests": "158",
+      "valid": "158",
+      "first_value": "0.5076477527618408",
+      "last_value": "0.4356766641139984",
+      "observed_mean": "0.3904362477456467",
+      "previous5_mean": "0.240126770734787",
+      "last5_mean": "0.2998391419649124",
+      "last5_minus_previous5": "0.059712371230125405"
+    },
+    {
+      "code": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "stage": "3",
+      "train_steps": "320",
+      "task": "pick_place_object_200g",
+      "test_window": "600",
+      "metric": "Force",
+      "first_test": "5000",
+      "last_test": "20700",
+      "tests": "158",
+      "valid": "158",
+      "first_value": "0.2908273935317993",
+      "last_value": "0.2236441820859909",
+      "observed_mean": "0.2110280586005766",
+      "previous5_mean": "0.13014512360095978",
+      "last5_mean": "0.16121009290218352",
+      "last5_minus_previous5": "0.031064969301223738"
+    }
+  ]
+}

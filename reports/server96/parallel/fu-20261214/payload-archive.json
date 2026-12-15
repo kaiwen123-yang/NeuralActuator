@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T19:47:47+08:00",
+  "at": "2026-12-15T22:19:46+08:00",
   "gpu_work": false,
   "control_signals": false,
   "pid": 422722,
@@ -9,15 +9,15 @@
   },
   "latest": {
     "W2": {
-      "at": "2026-12-15T19:47:47+08:00",
+      "at": "2026-12-15T22:19:46+08:00",
       "run_id": "W2-weight_all_ft1-iulkxoo9",
       "code": "W2",
-      "epoch": 5000,
-      "sha256": "fe0a05e4ffe351600193928fe4fb1ab1017c49e62e274e24a01ca33b5bed6c91",
+      "epoch": 5500,
+      "sha256": "f904779a2aaeaadc7b5c3de83cf866dd97c58b985b7f802dee649c119f014b96",
       "mirrors": true,
       "formal_selection": false,
       "full_resume": false,
-      "mtime_ns": 1797335267105958576
+      "mtime_ns": 1797344386262956441
     }
   },
   "errors": {},
