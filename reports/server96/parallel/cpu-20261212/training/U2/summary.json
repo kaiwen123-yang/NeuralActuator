@@ -1,19 +1,19 @@
 {
-  "at": "2026-12-14T22:13:58+08:00",
+  "at": "2026-12-15T11:01:19+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "name": "training/U2",
   "input": [
     "U2-pick_place-471shviy",
-    164,
-    16400,
-    "e75bfd46c654bb66bbb84d260a2cd74bb7a2f43aed4ff9132f6071af18b58cbe"
+    185,
+    18500,
+    "3a266508ed4b63c1d78125d8e00756adffb7251293d41f795acdbf7e56d8df82"
   ],
   "result": {
     "code": "U2",
     "run_id": "U2-pick_place-471shviy",
     "kind": "training_test_diagnostics",
-    "tests": 164,
-    "last_epoch": 16400,
+    "tests": 185,
+    "last_epoch": 18500,
     "stages_observed": 3,
     "training_window": 320,
     "tasks_logged": 5,
@@ -25,28 +25,28 @@
     "nonfinite_values": 0,
     "unparsed_task_tags": 0,
     "missing_intervals": 0,
-    "snapshot_sha256": "e75bfd46c654bb66bbb84d260a2cd74bb7a2f43aed4ff9132f6071af18b58cbe",
+    "snapshot_sha256": "3a266508ed4b63c1d78125d8e00756adffb7251293d41f795acdbf7e56d8df82",
     "figure": {
       "code": "U2",
       "run_id": "U2-pick_place-471shviy",
-      "epoch": 16400,
+      "epoch": 18500,
       "test_windows": [
         100,
         300,
         600
       ],
-      "tests": 164,
+      "tests": 185,
       "tasks": 5,
-      "snapshot_sha256": "e75bfd46c654bb66bbb84d260a2cd74bb7a2f43aed4ff9132f6071af18b58cbe",
-      "curve_points": 1968,
-      "png_sha256": "ebcea91f6e90c25322c2b62b3db92453b6b60a2ac1092273c694f307eb65523a"
+      "snapshot_sha256": "3a266508ed4b63c1d78125d8e00756adffb7251293d41f795acdbf7e56d8df82",
+      "curve_points": 2220,
+      "png_sha256": "5913326c7477329347d7e32871470bb8ee9e9c0be7fe1e70020c84167aa97f85"
     }
   },
   "tables": {
-    "joints.png": "ebcea91f6e90c25322c2b62b3db92453b6b60a2ac1092273c694f307eb65523a",
-    "latest_tasks.tsv": "ddc88a5522011df7b98b5eaf5b5a5dd910e2ddd4d7f9d679a009575c6783afa3",
-    "stage_trends.tsv": "34e1f816b9a8ef0e54d0661e92290a23e0375d37e2fe8e09d64faf6edc5bfb10",
-    "task_trends.tsv": "e2df6b2ca9eb4314f08c66e2c9080365f6b33d7bdcc75253d53b21ab961c86e6"
+    "joints.png": "5913326c7477329347d7e32871470bb8ee9e9c0be7fe1e70020c84167aa97f85",
+    "latest_tasks.tsv": "e60174e2e25971424f53cfa99673b36e5fa3d75fbd04750691734a77fdbd6654",
+    "stage_trends.tsv": "ace8f8bcac8bdfab4decde4a2d9ed4cb1a99782661237286487fef86d9929674",
+    "task_trends.tsv": "8727489757f086734e10e743110b9a6daf17f21afa8e9c43964adff7a2323399"
   },
-  "worker_pid": 340403
+  "worker_pid": 340402
 }

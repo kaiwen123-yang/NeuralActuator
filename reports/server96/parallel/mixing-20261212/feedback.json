@@ -1,67 +1,67 @@
 {
-  "at": "2026-12-14T22:37:09+08:00",
+  "at": "2026-12-15T11:18:08+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "pid": 340246,
   "mode": "watch",
-  "reason": "building_baseline",
+  "reason": "steady",
   "candidate": null,
   "ticket": null,
   "armed": true,
   "tracks": {
     "P3": {
       "run": "P3-franka_lift_hold_ft2-gb2hm5is",
-      "epoch": 1913,
-      "ts": 1797259026.4534585,
+      "epoch": 4350,
+      "ts": 1797304682.9352942,
       "horizon": 128,
       "work": 16384,
       "hourly": [
-        null,
-        null
+        191.06932,
+        191.38922
       ]
     },
     "S1": {
       "run": "S1-force_sensor-18xg3hei",
-      "epoch": 5915,
-      "ts": 1797259023.244546,
+      "epoch": 7829,
+      "ts": 1797304682.9595828,
       "horizon": 320,
       "work": 40960,
       "hourly": [
-        null,
-        null
+        150.45345,
+        150.56792
       ]
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 16467,
-      "ts": 1797259022.610128,
+      "epoch": 18548,
+      "ts": 1797304684.7253194,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        null,
-        null
+        163.92251,
+        164.17416
       ]
     },
     "W2": {
       "run": "W2-weight_all_ft1-iulkxoo9",
-      "epoch": 105,
-      "ts": 1797259029.4245098,
-      "horizon": 128,
-      "work": 8192,
+      "epoch": 3190,
+      "ts": 1797304682.7797112,
+      "horizon": 256,
+      "work": 16384,
       "hourly": [
-        294.91795,
-        null
+        186.79205,
+        186.93476
       ]
     },
     "W4": {
       "run": "W4-no_load_no_gripper_ft-9s244mkv",
-      "epoch": 1700,
-      "ts": 1797258567.7467196,
-      "horizon": 128,
-      "work": 6144,
+      "epoch": 4200,
+      "ts": 1797304457.3245733,
+      "horizon": 192,
+      "work": 9216,
       "hourly": [
-        null,
-        null
+        191.43113,
+        191.43334
       ]
     }
   },

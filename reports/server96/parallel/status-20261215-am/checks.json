@@ -1,0 +1,187 @@
+{
+  "at": "2026-12-15T11:17:33+08:00",
+  "platform": "D54",
+  "method": "Indirect AdamW decay estimate checked against EMA bounds. No direct per-step gradients.",
+  "cpu_only": true,
+  "training_writes": false,
+  "feedback_time": "2026-12-15T11:17:23+08:00",
+  "tracks": {
+    "P3": {
+      "run": "P3-franka_lift_hold_ft2-gb2hm5is",
+      "epoch": 4347,
+      "ts": 1797304643.4538372,
+      "horizon": 128,
+      "work": 16384,
+      "hourly": [
+        191.07835,
+        191.3868
+      ]
+    },
+    "S1": {
+      "run": "S1-force_sensor-18xg3hei",
+      "epoch": 7827,
+      "ts": 1797304643.1288426,
+      "horizon": 320,
+      "work": 40960,
+      "hourly": [
+        150.45125,
+        150.56452
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 18546,
+      "ts": 1797304643.5011072,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        163.94044,
+        164.13834
+      ]
+    },
+    "W2": {
+      "run": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 3187,
+      "ts": 1797304639.5854757,
+      "horizon": 256,
+      "work": 16384,
+      "hourly": [
+        186.83046,
+        186.90245
+      ]
+    },
+    "W4": {
+      "run": "W4-no_load_no_gripper_ft-9s244mkv",
+      "epoch": 4200,
+      "ts": 1797304457.3245733,
+      "horizon": 192,
+      "work": 9216,
+      "hourly": [
+        191.43113,
+        191.43334
+      ]
+    }
+  },
+  "budget": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282,
+      "P3": 6900
+    },
+    "free_mib": 24607.75,
+    "available_mib": 21904,
+    "slots": 1,
+    "reserve_mib": 12000,
+    "total_mib": 97887,
+    "action": null,
+    "owners": [
+      "P3",
+      "S1",
+      "U2",
+      "W2",
+      "W4"
+    ],
+    "anon_mib": 25801.1,
+    "disk_free_gib": 336.5
+  },
+  "verified_W2_copies": 31,
+  "checks": [
+    {
+      "job": "W2",
+      "run_id": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 3100,
+      "attempts": 3101,
+      "hashes": {
+        "best_test": "a9239a39c4b77c5a51b193140de9c957845b58804244e1d49a65cc2c8bf2bcfc",
+        "last": "a9239a39c4b77c5a51b193140de9c957845b58804244e1d49a65cc2c8bf2bcfc"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 1.2856382625159313e-13,
+      "EMA_ratio": 0.9999937361402866,
+      "lower": 0.9999937361403942,
+      "upper": 0.9999937361403942
+    },
+    {
+      "job": "W4",
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "epoch": 4200,
+      "attempts": 4201,
+      "hashes": {
+        "best_test": "ef122da8938898e85dcfcb08f6f5acc136fa0a8de2b44cc4a055907750bbc239",
+        "last": "3c180a2950bb1379a72e7e872615f33eb4c0f5dffa45fba12596ce05d9f01a3b"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 1.2656542480726785e-13,
+      "EMA_ratio": 0.9999887920809124,
+      "lower": 0.999988792081034,
+      "upper": 0.999988792081034
+    },
+    {
+      "job": "S1",
+      "run_id": "S1-force_sensor-18xg3hei",
+      "epoch": 7800,
+      "attempts": 7801,
+      "hashes": {
+        "best_test": "4d871b0a2d156db6c27b9365d44ec1058745277cd1ee57d945d5b1a619fddc7b",
+        "last": "e69f74d887fa1fbb1149fce08a1f61513f8f4dcc59c49d23e9388e783d5d4177"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 1.305622276959184e-13,
+      "EMA_ratio": 0.9999387428473303,
+      "lower": 0.9999387428474557,
+      "upper": 0.9999387428474557
+    },
+    {
+      "job": "P3",
+      "run_id": "P3-franka_lift_hold_ft2-gb2hm5is",
+      "epoch": 4300,
+      "attempts": 4301,
+      "hashes": {
+        "best_test": "aa6000c801a499ea353ce1edd4925f9e6dc528ef50781250c1aeb110590963b3",
+        "last": "b2d4826874e5458c06f9d353150061b65eec872728671294f709bb65c13747d0"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 2.3314683517128287e-15,
+      "EMA_ratio": 0.9999979936749452,
+      "lower": 0.9999979936749507,
+      "upper": 0.9999979936749507
+    },
+    {
+      "job": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "epoch": 18500,
+      "attempts": 18501,
+      "hashes": {
+        "best_test": "7cdeefd5d326be821cb51d69ebf8e7145fb919539e2c3292db99b71b7a83a832",
+        "last": "7cdeefd5d326be821cb51d69ebf8e7145fb919539e2c3292db99b71b7a83a832"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 1149,
+      "fit_valid": true,
+      "residual": 1.071365218763276e-13,
+      "EMA_ratio": 0.9998441595952144,
+      "lower": 0.999837704109634,
+      "upper": 0.9998441698484184
+    }
+  ]
+}
