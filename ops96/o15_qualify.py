@@ -16,13 +16,19 @@ def cohort():
     assert future.WITH_U1 and future.validate_context('O1',os.environ) is None
     future.require_pending('O1');future.require_pending('X1');future.require_pending('W3')
     fb=read(PUBLIC/'parallel/mixing-20261212/feedback.json')
-    assert fb['mode']=='watch' and fb['reason']=='extended_deferred_for_core' and fb['armed'] and fb['candidate']=='X1'
-    assert not (rt.AREA/'probes'/fb['ticket']).exists()
+    assert fb['mode']=='watch' and fb['armed'] and fb['pid']==340246
+    pending=[p.stem for p in (rt.AREA/'tickets').glob('*.json') if not any((rt.AREA/'events'/(p.stem+x)).is_file() for x in ('.allocated','.exit'))]
     inode=(STATE/'successor-registration.lock').stat().st_ino
     owners=[r.split() for r in Path('/proc/locks').read_text().splitlines() if f':{inode} ' in r]
-    assert len(owners)==2 and owners[0][-4]==str(fb['pid']) and '->' in owners[1]
-    waiting=psutil.Process(int(owners[1][-4]))
-    assert waiting.ppid()==165546 and waiting.cmdline()[-1]==fb['ticket'] and not waiting.children()
+    assert owners and owners[0][-4]==str(fb['pid'])
+    if pending:
+        assert pending==[fb['ticket']] and fb['reason']=='extended_deferred_for_core' and fb['candidate']=='X1'
+        assert not (rt.AREA/'probes'/fb['ticket']).exists() and len(owners)==2 and '->' in owners[1]
+        waiting=psutil.Process(int(owners[1][-4]))
+        assert waiting.ppid()==165546 and waiting.cmdline()[-1]==fb['ticket'] and not waiting.children()
+    else:
+        assert len(owners)==1 and fb['candidate'] is None and fb['reason'] in ('steady','building_baseline')
+        assert psutil.Process(165546).cmdline()[-1]=='wait' and 'select' in Path('/proc/165546/wchan').read_text()
     roster={'W2':422913,'S1':336007,'U2':70067,'W4':383014}
     t=rt.observe_plan({'U1','P1','P2','P3'})
     assert set(t['owners'])==set(roster) and t['action']=='O1' and t['cost_mib']==12771 and t['fraction']==.12

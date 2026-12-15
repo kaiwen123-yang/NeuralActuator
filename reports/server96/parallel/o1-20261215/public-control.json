@@ -1,0 +1,45 @@
+{
+  "input_sha256": "821c31ba3d8ec558df972fa8416ed747d99dd0a9fe171e9e6e4314388c160692",
+  "published_sha256": "3389cf2f41bf2e97e3ebb59cf7439a7da87308006696d922d700cc2b46d3f1f6",
+  "normalization_identical": true,
+  "horizon": 256,
+  "seed": 1,
+  "backend": "cpu",
+  "optimizer_updates": 0,
+  "diagnostic_only": true,
+  "checks": [
+    {
+      "role": "two_short_updates",
+      "scope": "row13",
+      "loss": 10.609812873192002,
+      "nonfinite": 1383270,
+      "bad_leaves": 74,
+      "norm_if_finite": null
+    },
+    {
+      "role": "public_raw",
+      "scope": "row13",
+      "loss": 0.02056142965485909,
+      "nonfinite": 0,
+      "bad_leaves": 0,
+      "norm_if_finite": 0.7713063112155369
+    },
+    {
+      "role": "two_short_updates",
+      "scope": "full_batch",
+      "loss": 163.5670949609504,
+      "nonfinite": 1383270,
+      "bad_leaves": 74,
+      "norm_if_finite": null
+    },
+    {
+      "role": "public_raw",
+      "scope": "full_batch",
+      "loss": 0.5442525011339012,
+      "nonfinite": 0,
+      "bad_leaves": 0,
+      "norm_if_finite": 9641.54790187502
+    }
+  ],
+  "at": "2026-12-15T17:49:35+08:00"
+}

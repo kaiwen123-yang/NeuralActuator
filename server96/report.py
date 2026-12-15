@@ -58,6 +58,14 @@ def render():
                    and o1['steps'][-1]['grad_finite'] is False and o1['steps'][-1]['window']==256
                    and o1['probe_metadata']['config_sha256']==config['O1']['config_sha256'])
 
+    so=OUT/'parallel/o1-20261215'
+    ready=read(so/'admission.json') if (so/'admission.json').is_file() else {}
+    agreed=read(so/'approval.json') if (so/'approval.json').is_file() else {}
+    dual_ok=(bool(agreed) and ready.get('key')==agreed['key'] and agreed['formal_seed']==1
+             and agreed['formal_parent'] is None and not agreed['strict_random_shortcut_passed']
+             and (so/'resource-status.json').exists() and recorded_hash(so/'resource-status.json')==agreed['resource_status_sha256']
+             and read(so/'resource-status.json')['status']=='dual_verified'
+             and all((so/f).is_file() and recorded_hash(so/f)==h for f,h in agreed['previous'].items()))
     f2_release=mix14/'F2-owner-exit.json'
     f2_post=(f2_release.is_file() and manifest['F2'].get('training_exit_code')==134 and
              read(f2_release)['run_id']==manifest['F2'].get('run_id') and
@@ -151,6 +159,9 @@ def render():
         if not m or m.get('status')=='pending':
             if k=='O1' and blocked_probe:
                 state='[12 月 15 日 256 步预检未过](parallel/status-20261215-pm/results.json)，未正式启动'
+                if dual_ok:
+                    stage={'waiting':'等待空位，载荷优先','registering':'注册中','blocked':'补位异常','exited':'工作进程已退出，待核验'}.get(ready.get('mode'),'查补位回执')
+                    state='[双重核验通过](parallel/o1-20261215/README.md)，'+stage
             if k==gate_watch.get('candidate') and gate_watch.get('reason')=='extended_deferred_for_core':
                 state='等待核心任务释放优先级'
 

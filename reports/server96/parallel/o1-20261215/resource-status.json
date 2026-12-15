@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-15T17:55:43+08:00",
+  "diagnostic_only": true,
+  "formal_updates": 0,
+  "public_weight": "3389cf2f41bf2e97e3ebb59cf7439a7da87308006696d922d700cc2b46d3f1f6",
+  "previous": {
+    "verdict.json": "6e600951d78edc92050871e7f824522a317b882d95cba740ee576d76785b47be",
+    "public-control.json": "82fa2e39b2dd40ea3861de73631a8c64e8a99c4da754557d577ed45a469bbe34",
+    "boundary.json": "a3936024531ed6b12a7f66e42b8f8d0744a14a7ed6b9f3385b944ae090f8c3f2",
+    "guard.json": "a7e06fafcb5d398e85b82b686afa028e21bfd08206fc541aaab63ac4a190691e",
+    "draws.json": "8141fa98fa820904a4b2948cc39ef5bcf13b6716ec508dbd32c6d4f494061258"
+  },
+  "script": "87f317f3bd60b61103372f3ef0f6fd84d9c8e8cb9dec029676e2466631242c57",
+  "provenance": "published weight for memory and compute only",
+  "formal_seed": 1,
+  "formal_parent": null,
+  "formal_initialization": "fresh_original_seed",
+  "exit_code": 0,
+  "resources_sha256": "2f2e904b815898fb0732b7d3223112daa51eec0d95fb5722d86751dbb571fd75",
+  "manifest_sha256": "2e9c7f4f82d533ac5246242d0c3a2aef7954e35c9a9d96e3d5960af2ad696c3e",
+  "ended": "2026-12-15T17:59:29+08:00",
+  "console_sha256": "cf3503cb07019cf9939609a359351be41d433ef9a87088c64aa9ee30987dd64a",
+  "status": "dual_verified",
+  "resource_sha256": "eaabd4d72e1c10b8a6aa1391a36efff7ce97633dfa6384905c6cd4942961152f",
+  "public_record_sha256": "eaabd4d72e1c10b8a6aa1391a36efff7ce97633dfa6384905c6cd4942961152f",
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9"
+}

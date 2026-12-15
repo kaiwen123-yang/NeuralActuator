@@ -1,0 +1,1 @@
+{"at": "2026-12-15T18:01:34+08:00", "mode": "waiting", "pid": 479638, "trigger": "inotify", "lane": "O1", "key": "O1-20261215a15d", "resume_from": null, "fresh_seed": 1, "priority": "W2 -> W3", "maximum_after_admission": 4, "reason": "four_active", "active": ["S1", "U2", "W2", "W4"], "dual_check": "4e03bf9774517a7c63959f3a72717b32f8f4045e577370b49bfeed26b0a08d2c"}

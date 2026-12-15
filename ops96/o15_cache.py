@@ -4,7 +4,7 @@ from common import *
 import os
 def deliver(tag):
     assert os.environ['CUDA_VISIBLE_DEVICES']=='' and os.environ['JAX_PLATFORMS']=='cpu' and not sys.flags.optimize
-    assert tag in ('O1-boundaries-20261215','O1-guard-20261215')
+    assert tag in ('O1-boundaries-20261215','O1-guard-20261215','O1-resource-20261215')
     folder=ROOT/'backfill-mjx310/probes'/tag
     path=folder/'cache'
     proof=compare('O1')

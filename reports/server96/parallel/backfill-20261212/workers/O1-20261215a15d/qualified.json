@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "at": "2026-12-15T18:01:08+08:00",
+  "mode": "dual",
+  "fraction": 0.12,
+  "windows": [
+    128,
+    256,
+    320
+  ],
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "diag_sha256": "4e03bf9774517a7c63959f3a72717b32f8f4045e577370b49bfeed26b0a08d2c",
+  "native_cache": [
+    {
+      "file": "jit_train_step-a12c18d110f383331c0b7b0c4c33b2b5d8d44ea9dec3ad29d37cfb3b52a5e346-cache",
+      "sha256": "abced7e42add158f6848d6a69ce188c0da05334d2ae8f2187bef00767bb9983b",
+      "window": 128
+    },
+    {
+      "file": "jit_train_step-926760ff964031d6eb9b834e1477d2cbe50e7f205346158f1c63ac74e6edc3d8-cache",
+      "sha256": "f1a71a2359c717f51894ef2ca2e3e264f5ebb41864b54072539588ff4f8819f4",
+      "window": 256
+    },
+    {
+      "file": "jit_train_step-e0f65ca34004ad97d7a5cf06b36ed31e8f79984d7f2221e5ea5f6156d5451804-cache",
+      "sha256": "a8031ed3065ec136be2f9b85c806168857139a3e3ba19f2eebe127287d56d6da",
+      "window": 320
+    }
+  ],
+  "formal_weights_copied": false,
+  "script": "265e2999ff0d53940206fbc93d267fa087d881cc36a7577e204f25f30e556b81"
+}

@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-15T18:01:52+08:00",
+  "run_id": "W2-weight_all_ft1-iulkxoo9",
+  "pid": 422913,
+  "keys": [
+    {
+      "window": 128,
+      "file": "jit_train_step-facbe2a50a0592c067bc57218c0c5dc0d93c942315a38e74cf7f2f0179cd0538-cache",
+      "sha256": "b1f1747b1fb3f95d8ac332f67b6eb9e2ed249b2e844c01b601939c322b899516",
+      "cold_s": 133.618
+    },
+    {
+      "window": 256,
+      "file": "jit_train_step-f9be30ecf7d96981ec79adde27b174a9ab098028268d8a0d7dcc47ff00d3ad6a-cache",
+      "sha256": "ac855b4a832b02aae943227e9502155d680234f0ea5c2a62a1da3c40b60da6fb",
+      "cold_s": 145.083
+    },
+    {
+      "window": 320,
+      "file": "jit_train_step-bf465bff183e5a9fe838be4741671113775ee5b5efe333cd4029b34058589518-cache",
+      "sha256": "ad5b93fa5bef61cc0d24905f79c67a02b4925ae6f66416ff588544878e6afc06",
+      "cold_s": 143.662
+    }
+  ],
+  "source_sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+  "changed": false,
+  "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+  "scope": "present in active cache; no transition credit"
+}

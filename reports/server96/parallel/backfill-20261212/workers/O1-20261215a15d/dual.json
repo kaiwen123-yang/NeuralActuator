@@ -1,0 +1,28 @@
+{
+  "code": "O1",
+  "key": "O1-20261215a15d",
+  "upstream_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "regime": "seed-1 short window and separate published-weight resource check",
+  "strict_random_shortcut_passed": false,
+  "seed1_first_two_updates_confirmed": true,
+  "resource_windows": [
+    128,
+    256,
+    320
+  ],
+  "resource_status_sha256": "016f685bf4834fbf3f237cc96b5223c80069a8878af0f0f9e30dc0f13c34e9fa",
+  "gpu_resource_sha256": "eaabd4d72e1c10b8a6aa1391a36efff7ce97633dfa6384905c6cd4942961152f",
+  "previous": {
+    "verdict.json": "6e600951d78edc92050871e7f824522a317b882d95cba740ee576d76785b47be",
+    "public-control.json": "82fa2e39b2dd40ea3861de73631a8c64e8a99c4da754557d577ed45a469bbe34",
+    "boundary.json": "a3936024531ed6b12a7f66e42b8f8d0744a14a7ed6b9f3385b944ae090f8c3f2",
+    "guard.json": "a7e06fafcb5d398e85b82b686afa028e21bfd08206fc541aaab63ac4a190691e",
+    "draws.json": "8141fa98fa820904a4b2948cc39ef5bcf13b6716ec508dbd32c6d4f494061258"
+  },
+  "formal_parent": null,
+  "formal_seed": 1,
+  "formal_initialization": "fresh_original_seed",
+  "environment_sha256": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "config_sha256": "ae679cf84f71c8aa3c4d1fb7d5b4979ead6381045ed7046119a1e745f082a2f9",
+  "authorization": "User approved independent qualification and fresh start at a vacancy, payload first"
+}

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# One event-driven supplementary O1 admission for D54. Re-entry after spending a ticket is prohibited.
+set -eu
+: "${NA_ROOT:?set NA_ROOT to the D54 project root}"
+cd "$NA_ROOT"
+core="$PWD/kits/fill-889d6cda102b"
+kit="$PWD/kits/fill-6a199fed86d0"
+od="$PWD/o15"
+a="$PWD/accel14"
+source "$core/server96/activate.sh"
+export NA96_U1_EXTENSION=1 WIDE_KIT="$core"
+export CUDA_VISIBLE_DEVICES='' JAX_PLATFORMS=cpu JAX_PLATFORM_NAME=cpu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$od:$PWD/s1-investigation/versions/paper310:$PWD/kits/fill-2e96da14a0a1/ops96:$core/server96:$a:$PWD/mix14:$kit/ops96";export PYTHONUNBUFFERED=1 JAX_COMPILATION_CACHE_DIR="$od/cpu-cache";
+exec taskset -c 94-97 nice -n 0 "$PWD/py310/bin/python" -B -u "$od/o15_lane.py" arm

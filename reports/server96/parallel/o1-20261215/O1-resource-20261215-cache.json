@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-15T17:55:43+08:00",
+  "files": [
+    {
+      "horizon": 128,
+      "cache_key": "jit_train_step-2f044b5e25e555a686e5c7ff3fc2a9ba4673303f2f1bda25c40340f313b8f47e-cache",
+      "sha256": "abced7e42add158f6848d6a69ce188c0da05334d2ae8f2187bef00767bb9983b",
+      "added": true,
+      "build_s": 193.161
+    },
+    {
+      "horizon": 256,
+      "cache_key": "jit_train_step-0a300ae51baf57d97b236a31de69e245fb30f55d507a97ee0bfabee027d1118b-cache",
+      "sha256": "f1a71a2359c717f51894ef2ca2e3e264f5ebb41864b54072539588ff4f8819f4",
+      "added": true,
+      "build_s": 199.939
+    },
+    {
+      "horizon": 320,
+      "cache_key": "jit_train_step-4b72a0f2ec341550e09e4cd9a8c3264b7f0990261afe0be974e0c155cac4e2e3-cache",
+      "sha256": "a8031ed3065ec136be2f9b85c806168857139a3e3ba19f2eebe127287d56d6da",
+      "added": true,
+      "build_s": 197.156
+    }
+  ],
+  "formal_credit": false
+}

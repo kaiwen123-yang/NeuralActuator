@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-15T18:00:58+08:00",
+  "passed": [
+    "four running, held",
+    "natural vacancy",
+    "W3 first",
+    "no preparing",
+    "no evaluating",
+    "W3 established",
+    "other lane",
+    "original plan after S1",
+    "original plan after W4",
+    "original plan after U2",
+    "reject backend",
+    "reject grad_finite",
+    "reject accepted",
+    "reject batch",
+    "reject max_param_delta",
+    "reject skip_delta",
+    "reject effective",
+    "reject ema_finite",
+    "reject batch_sha256",
+    "reject min_free_mib",
+    "reject process_mib",
+    "reject other_mib",
+    "explicit independent diagnostics",
+    "private lock release and watchdog",
+    "no real launch"
+  ],
+  "gpu_work": false,
+  "production_signals": false,
+  "actual_training_runs": 0
+}
