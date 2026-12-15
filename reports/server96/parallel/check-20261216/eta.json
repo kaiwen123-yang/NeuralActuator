@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-16T01:01:00+08:00",
+  "epoch": 6013,
+  "sample_time": "2026-12-16T01:00:57+08:00",
+  "ordinary_events": 911,
+  "median_ordinary_s": 14.272269010543823,
+  "validation_extra_s": 3.865565776824951,
+  "eval_extra_s": 359.6224639415741,
+  "latest_5_test_extras_s": [
+    358.2247986793518,
+    362.672324180603,
+    359.6224639415741,
+    359.87923765182495,
+    358.4945533275604
+  ],
+  "w2_full_320_cycle_observed": true,
+  "w2_estimated_events_h": 197.20570226363049,
+  "w3_estimated_events_h": 164.75011283791187,
+  "w3_measured": false,
+  "assumptions": "Four active jobs; same ordinary cost and same task sets, W3 tests every 50; one hour total for qualification, two final raw and EMA passes, handoff and publication. No estimate of early-stop probability.",
+  "scenarios": [
+    {
+      "w2_total": 10000,
+      "w3_total": 5000,
+      "w2_hours": 20.212397279828124,
+      "w3_hours": 30.34899287091361,
+      "w2_training_end": "2026-12-16T21:13:42+08:00",
+      "chain_with_one_hour_overhead": "2026-12-18T04:34:38+08:00"
+    },
+    {
+      "w2_total": 15000,
+      "w3_total": 7500,
+      "w2_hours": 45.566633707108764,
+      "w3_hours": 45.523489306370415,
+      "w2_training_end": "2026-12-17T22:34:57+08:00",
+      "chain_with_one_hour_overhead": "2026-12-19T21:06:21+08:00"
+    },
+    {
+      "w2_total": 30000,
+      "w3_total": 15000,
+      "w2_hours": 121.62934298895068,
+      "w3_hours": 91.04697861274083,
+      "w2_training_end": "2026-12-21T02:38:43+08:00",
+      "chain_with_one_hour_overhead": "2026-12-24T22:41:32+08:00"
+    }
+  ],
+  "w3_max_steps_by_dec17_if_w2_10000": 3916
+}

@@ -10,7 +10,7 @@
     "w1_mib": 68614.0,
     "other_mib": 28652.0,
     "watts": 126.79,
-    "mem_busy": 19,
+    "mem_busy": 22,
     "min_free_mib": 14957.25
   },
   "run": {
@@ -24,7 +24,7 @@
     "w1_mib": 68614.0,
     "other_mib": 28652.0,
     "watts": 126.79,
-    "mem_busy": 19,
+    "mem_busy": 22,
     "min_free_mib": 14957.25
   }
 }
