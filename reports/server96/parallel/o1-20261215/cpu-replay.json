@@ -1,0 +1,39 @@
+{
+  "diagnostic": true,
+  "backend": "cpu",
+  "rows": [
+    {
+      "at": "2026-12-15T17:24:15+08:00",
+      "index": 0,
+      "horizon": 128,
+      "loss": 149.7088608930557,
+      "ref_loss": 149.70884757844976,
+      "finite": true,
+      "delta": 5.066394805908203e-07,
+      "total": 0,
+      "batch_sha256": "9e1748fc3450e7bf198eb877e35cb230fe6d14f7afbd605802acd1a2334e319c"
+    },
+    {
+      "at": "2026-12-15T17:24:24+08:00",
+      "index": 1,
+      "horizon": 128,
+      "loss": 149.92828074599834,
+      "ref_loss": 149.9285294515899,
+      "finite": true,
+      "delta": 5.364418029785156e-07,
+      "total": 0,
+      "batch_sha256": "077f7d3f63a69305fb32661bedb05b7e7854552b5f318ed20e4509bf2ca98572"
+    },
+    {
+      "at": "2026-12-15T17:26:27+08:00",
+      "index": 2,
+      "horizon": 256,
+      "loss": 163.56631471206177,
+      "ref_loss": 163.57472299255795,
+      "finite": false,
+      "delta": 0.0,
+      "total": 1,
+      "batch_sha256": "230a250020a816dc0f7a5d62d42a3429ce14ea4d361fae3de92b130832f012d7"
+    }
+  ]
+}

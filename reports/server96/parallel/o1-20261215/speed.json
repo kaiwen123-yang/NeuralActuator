@@ -1,0 +1,31 @@
+{
+  "five": 17479954.569809783,
+  "four": 18239689.372917917,
+  "W2": {
+    "old": 186.77568705419495,
+    "new": 233.8734833723024,
+    "rate_ratio": 1.2521623507905584,
+    "same_horizon": true
+  },
+  "U2": {
+    "old": 163.8658036721497,
+    "new": 205.65123744538758,
+    "rate_ratio": 1.2549978875204433,
+    "same_horizon": true
+  },
+  "S1": {
+    "old": 150.63356878426097,
+    "new": 188.7394343477111,
+    "rate_ratio": 1.2529706085502479,
+    "same_horizon": true
+  },
+  "W4": {
+    "old": 191.37480446516557,
+    "new": 200.63489970559337,
+    "rate_ratio": 1.0483872224784603,
+    "same_horizon": false
+  },
+  "at": "2026-12-15T17:32:30+08:00",
+  "mixed_ratio": 1.043463202382705,
+  "caveat": "P3 finished and W4 changed horizon. In each run, elapsed times include actual validation and periodic evaluations. Proxy for total work, not a controlled benchmark."
+}

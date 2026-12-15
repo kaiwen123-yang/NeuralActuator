@@ -1,0 +1,171 @@
+{
+  "input_sha256": "821c31ba3d8ec558df972fa8416ed747d99dd0a9fe171e9e6e4314388c160692",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "seed": 1,
+  "live_batch": 16,
+  "horizon": 256,
+  "backend": "cpu",
+  "solver": "3.10.0",
+  "jax": "0.6.2",
+  "training_updates": 0,
+  "diagnostic_only": true,
+  "variables": [
+    "qpos",
+    "qvel",
+    "qacc_warmstart",
+    "ctrl"
+  ],
+  "probe": "Each row contributes 1/16 of its individual loss. All perturbations are zero.",
+  "modes": [
+    "uncut",
+    "control input cotangent blocked",
+    "dynamics state input cotangent blocked"
+  ],
+  "rows": [
+    {
+      "row": 8,
+      "mode": 0,
+      "seed_scale": 1.0,
+      "loss_contribution": 9.46084620132497,
+      "elapsed_s": 2.7381,
+      "bad_leaves": 0,
+      "bad_leaf_examples": [],
+      "output_kernels": [
+        {
+          "name": "params/Dense_0/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 1.536596655845642
+        },
+        {
+          "name": "params/Dense_1/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 2.364191770553589
+        },
+        {
+          "name": "params/Dense_2/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 1.1870052814483643
+        },
+        {
+          "name": "params/Dense_3/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 6.17510986328125
+        },
+        {
+          "name": "params/Dense_4/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 0.1690075695514679
+        },
+        {
+          "name": "params/Dense_5/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 1.2281086444854736
+        },
+        {
+          "name": "params/Dense_6/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 0.4037644863128662
+        },
+        {
+          "name": "params/Dense_7/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 0.0
+        },
+        {
+          "name": "params/Dense_8/kernel",
+          "dtype": "float32",
+          "nonfinite": 0,
+          "max_finite": 0.0
+        }
+      ],
+      "max_finite_grad": 6.17510986328125,
+      "adjoint_nonfinite": 0,
+      "step_nonfinite_count": 0,
+      "first_nonfinite_in_reverse": null,
+      "first_over_fp32_in_reverse": null,
+      "max_finite_adjoint": [
+        3.876597862054145,
+        0.7412173962002007,
+        0.006237270719905855,
+        0.1666747418274154
+      ],
+      "selected_offsets": {
+        "0": [
+          2.39562601708213,
+          0.12752190343438596,
+          0.0,
+          0.06972222676022607
+        ],
+        "16": [
+          1.8831935235932886,
+          0.10056558643326934,
+          0.0,
+          0.05451730495750273
+        ],
+        "32": [
+          1.644965829653278,
+          0.08734262785248494,
+          0.0,
+          0.04717159618124145
+        ],
+        "64": [
+          1.4620116097851017,
+          0.07465553185641621,
+          0.0,
+          0.04031629378393358
+        ],
+        "96": [
+          1.3637893000629668,
+          0.05468532566559011,
+          0.0,
+          0.026506646778794288
+        ],
+        "128": [
+          1.200979538722464,
+          0.06064679279392158,
+          0.0,
+          0.03303977732237501
+        ],
+        "160": [
+          0.9766213215929493,
+          0.04379289667126225,
+          0.0,
+          0.023507029951573194
+        ],
+        "192": [
+          0.7112516758735156,
+          0.040245131000495385,
+          0.0,
+          0.02163643101615243
+        ],
+        "224": [
+          0.6454941978106484,
+          0.06377751440256399,
+          3.054025499882516e-05,
+          0.030437576520289583
+        ],
+        "240": [
+          0.5988967270830994,
+          0.016315694170638755,
+          1.307822783279047e-06,
+          0.008046933711883477
+        ],
+        "255": [
+          0.0040693368633691746,
+          0.0005328612624933002,
+          4.018541832489744e-06,
+          0.00020206219508930648
+        ]
+      }
+    }
+  ],
+  "at": "2026-12-15T17:29:48+08:00"
+}

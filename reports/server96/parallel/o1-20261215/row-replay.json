@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-15T17:29:08+08:00",
+  "diagnostic": true,
+  "seed": 1,
+  "horizon": 256,
+  "training_updates": 0,
+  "samples": [
+    {
+      "row": 0,
+      "loss_contribution": 10.314670506927191,
+      "bad_leaves": 0,
+      "max_finite_component": 32.64442443847656
+    },
+    {
+      "row": 1,
+      "loss_contribution": 6.687241281469413,
+      "bad_leaves": 0,
+      "max_finite_component": 714861.125
+    },
+    {
+      "row": 2,
+      "loss_contribution": 5.1303208456834986,
+      "bad_leaves": 0,
+      "max_finite_component": 5.426513671875
+    },
+    {
+      "row": 3,
+      "loss_contribution": 10.289876904871813,
+      "bad_leaves": 0,
+      "max_finite_component": 8.428956985473633
+    },
+    {
+      "row": 4,
+      "loss_contribution": 13.542890509101442,
+      "bad_leaves": 0,
+      "max_finite_component": 1755960573952.0
+    },
+    {
+      "row": 5,
+      "loss_contribution": 9.05693179621714,
+      "bad_leaves": 0,
+      "max_finite_component": 9.218480110168457
+    },
+    {
+      "row": 6,
+      "loss_contribution": 12.536308362728926,
+      "bad_leaves": 0,
+      "max_finite_component": 76137.515625
+    },
+    {
+      "row": 7,
+      "loss_contribution": 10.080365042305342,
+      "bad_leaves": 0,
+      "max_finite_component": 35.46828079223633
+    },
+    {
+      "row": 8,
+      "loss_contribution": 9.46084620132497,
+      "bad_leaves": 0,
+      "max_finite_component": 6.17510986328125
+    },
+    {
+      "row": 9,
+      "loss_contribution": 10.276492856696821,
+      "bad_leaves": 0,
+      "max_finite_component": 3.175384521484375
+    },
+    {
+      "row": 10,
+      "loss_contribution": 7.229311793438653,
+      "bad_leaves": 0,
+      "max_finite_component": 652573707075584.0
+    },
+    {
+      "row": 11,
+      "loss_contribution": 16.50770738895288,
+      "bad_leaves": 0,
+      "max_finite_component": 6.573977470397949
+    },
+    {
+      "row": 12,
+      "loss_contribution": 12.65451769703709,
+      "bad_leaves": 0,
+      "max_finite_component": 12563736576.0
+    },
+    {
+      "row": 13,
+      "loss_contribution": 10.609812873192002,
+      "bad_leaves": 74,
+      "max_finite_component": 1.5049586315269524e+75
+    },
+    {
+      "row": 14,
+      "loss_contribution": 6.417926533805535,
+      "bad_leaves": 0,
+      "max_finite_component": 275471.84375
+    },
+    {
+      "row": 15,
+      "loss_contribution": 12.771298432839325,
+      "bad_leaves": 0,
+      "max_finite_component": 5577.412109375
+    }
+  ]
+}

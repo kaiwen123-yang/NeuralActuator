@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-15T17:35:11+08:00",
+  "code": "O1",
+  "diagnostic_only": true,
+  "training_credit": 0,
+  "prior_gpu_sha256": "270f27700e52565393f8f86670d049a1702142ce1109db7b4d95d6e4c5a7f30b",
+  "tool_sha256": "d7403637b6a415627fb5df2b0fe20aaf26ea7ea7bcd6243fad6b35636536e3cf",
+  "env": "5cefb8c34719e9632b069933d935b56cda789c7c35d3d37aef7ea45e951c08f9",
+  "old_gpu_cache_sha256": [
+    "a8031ed3065ec136be2f9b85c806168857139a3e3ba19f2eebe127287d56d6da",
+    "abced7e42add158f6848d6a69ce188c0da05334d2ae8f2187bef00767bb9983b",
+    "f1a71a2359c717f51894ef2ca2e3e264f5ebb41864b54072539588ff4f8819f4"
+  ],
+  "input_sha256": "2e9c7f4f82d533ac5246242d0c3a2aef7954e35c9a9d96e3d5960af2ad696c3e",
+  "resources": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282
+    },
+    "free_mib": 31127.06,
+    "available_mib": 28804,
+    "slots": 2,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0,
+    "action": "O1",
+    "fraction": 0.12,
+    "cost_mib": 12771,
+    "owners": [
+      "S1",
+      "U2",
+      "W2",
+      "W4"
+    ],
+    "anon_mib": 19407.0,
+    "disk_free_gib": 336.1
+  },
+  "intended_draws": [
+    0,
+    1,
+    6000,
+    6001,
+    12000,
+    12001
+  ],
+  "parameter_updates_required": 6,
+  "actual_formal_epochs": 0,
+  "max_attempts": [
+    2,
+    8,
+    8
+  ],
+  "criterion": "two consecutive finite gradients with verified clipping signal and nonzero parameter update per window",
+  "strict_first_six_passed": false,
+  "status": "running"
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-15T17:28:38+08:00",
+  "files": [
+    {
+      "horizon": 256,
+      "cache_key": "jit_train_step-7d2ee5c7288db2b86f704308f01750a161ac69c2c4f59ed72a8babb326fa5d6d-cache",
+      "sha256": "f1a71a2359c717f51894ef2ca2e3e264f5ebb41864b54072539588ff4f8819f4",
+      "added": true,
+      "build_s": 199.939
+    },
+    {
+      "horizon": 320,
+      "cache_key": "jit_train_step-496f13ba4976e931b18a678a1bd55e6278c61271919612f319d479c799c6326d-cache",
+      "sha256": "a8031ed3065ec136be2f9b85c806168857139a3e3ba19f2eebe127287d56d6da",
+      "added": true,
+      "build_s": 197.156
+    }
+  ],
+  "formal_credit": false
+}
