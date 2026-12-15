@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-15T22:53:12+08:00",
+  "tests": [
+    {
+      "code": "W2",
+      "independent_key_count": 2,
+      "idempotent": true,
+      "wrong_content_rejected": true
+    },
+    {
+      "code": "O1",
+      "independent_key_count": 3,
+      "idempotent": true,
+      "wrong_content_rejected": true
+    }
+  ],
+  "observed_normalization": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776",
+  "graph_checks": [
+    "W2",
+    "O1"
+  ],
+  "formal_launch": false,
+  "w3_parent_accepted": false,
+  "script_sha256": "e1d7e6fce3aa83b5b38ea23ea134ed2056b72dfb019ab3f94e3d20bd3236f969",
+  "verified_sources": {
+    "W2": "4805466b435ba0062cd7dd85ef6eab59cfae6fde46e51a3106a3c4fa9b5ee542",
+    "O1": "d24c9e51e8da19001995410e9f50f689f69ec14c283510f00bea9665af55313f"
+  },
+  "preserved_training_entries": {
+    "jit_train_step-a12c18d110f383331c0b7b0c4c33b2b5d8d44ea9dec3ad29d37cfb3b52a5e346-cache": "abced7e42add158f6848d6a69ce188c0da05334d2ae8f2187bef00767bb9983b",
+    "jit_train_step-926760ff964031d6eb9b834e1477d2cbe50e7f205346158f1c63ac74e6edc3d8-cache": "f1a71a2359c717f51894ef2ca2e3e264f5ebb41864b54072539588ff4f8819f4",
+    "jit_train_step-e0f65ca34004ad97d7a5cf06b36ed31e8f79984d7f2221e5ea5f6156d5451804-cache": "a8031ed3065ec136be2f9b85c806168857139a3e3ba19f2eebe127287d56d6da"
+  },
+  "delivered_O1": [
+    {
+      "phase": "validation",
+      "sha256": "5fa1fa83db1a2377df75dd579e26aab3b6b4ae6191c463acc7552c7b50d6bd25",
+      "cache_id": "jit_validate_step-90edb9f6c8d76572361f9d0f570c2bcfabfbd5c796c1fad6b21f84cc9569656a-cache",
+      "size": 1975488,
+      "added": true
+    },
+    {
+      "phase": "train_eval_datasets",
+      "sha256": "b79930bde2a0051ad41d020b3a12bb5911ca0117f39e0bcbf2d0b6d96065fed6",
+      "cache_id": "jit_eval_single_task-822f0923ae0dcd05a0095cce902020a104c80c1cb44c5e471b9078cfce683eec-cache",
+      "size": 571552,
+      "added": true
+    },
+    {
+      "phase": "test_datasets",
+      "sha256": "44ae600d602caf7a62824efb58e9ca0e1c6cec546089eb8293d1a29863af3fe4",
+      "cache_id": "jit_eval_single_task-fcbc14f8c5ba421f4d95d70989d0d016381e397d6b9c1d8a669fd92d1c498d58-cache",
+      "size": 571620,
+      "added": true
+    }
+  ],
+  "verified_total": 6
+}

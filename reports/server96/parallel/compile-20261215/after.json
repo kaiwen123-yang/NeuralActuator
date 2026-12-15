@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-15T22:53:44+08:00",
+  "tracks": {
+    "W2": {
+      "epoch": 5600,
+      "job": "W2-weight_all_ft1-iulkxoo9",
+      "pid": 422913,
+      "used_mib": 16270.0
+    },
+    "W4": {
+      "epoch": 6500,
+      "job": "W4-no_load_no_gripper_ft-9s244mkv",
+      "pid": 383014,
+      "used_mib": 11898.0
+    },
+    "S1": {
+      "epoch": 9880,
+      "job": "S1-force_sensor-18xg3hei",
+      "pid": 336007,
+      "used_mib": 27944.0
+    },
+    "U2": {
+      "epoch": 20775,
+      "job": "U2-pick_place-471shviy",
+      "pid": 70067,
+      "used_mib": 9936.0
+    }
+  },
+  "gpu_free_mib": 31123.06,
+  "o1_keys_verified": 6,
+  "o1_weights_present": false,
+  "original_files_unchanged": true,
+  "O1_status": "pending",
+  "W3_status": "pending",
+  "W3_cpu_only": true,
+  "active_gpu_jobs": 4
+}

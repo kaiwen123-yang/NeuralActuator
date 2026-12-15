@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-15T22:49:45+08:00",
+  "code": "W2",
+  "stage": "W2-h37jnrk5",
+  "exit_code": 0,
+  "seconds": 27.344,
+  "peak_mib": 662.0,
+  "min_free_mib": 30455.75,
+  "rss_mib": 2237.6,
+  "peers_changed": false,
+  "initial": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282
+    },
+    "free_mib": 31123.06,
+    "available_mib": 28804,
+    "slots": 2,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "checker_sha256": "b35ab979adf34c84cb326d9d975ee5d3a3ff18415caa580d411206d631e785cf",
+  "warm_sha256": "c6387a4254178312ae0422736d67034c3cb4ccc4d5daf914218eff7f6711d4b0",
+  "driver_sha256": "6e319be9d1eaa631a09a052e1793aeb849080095cea0df974c54f6f806190601",
+  "reload": {
+    "at": "2026-12-15T22:49:44+08:00",
+    "code": "W2",
+    "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "records": [
+      {
+        "name": "jit_eval_single_task",
+        "source": "jit_eval_single_task-2f920c245526af40bbf712d9097bf0bb0034e771ba3c7f00deb7869cb4634602-cache",
+        "staging": "jit_eval_single_task-f88f4173b3ae13564d57815a4d96f405066d04448472f2111c1a99dc5037ec52-cache",
+        "alternate": "jit_eval_single_task-178463a94468ac2f4b0aec41bc8a16a1321bc486e9e34162ab8aab5b60f383f6-cache",
+        "operation_sha256": "7e05ddc9c79a2385bec30dce2457613d46ffb267fdb937f443b85ccae53975d8",
+        "input_sha256": "b87ab1216b295419f178f57ab95e5c9b51c69ddb5864fe594913c7609596012f",
+        "sha256": "7f615f6ff37898e01bedb3657073cbe304505d1151d05b24baecafddf15f9f71",
+        "loaded": true,
+        "original_compile_s": 10,
+        "phase": "train_eval_datasets",
+        "paths": 5,
+        "lower_s": 1.6955539397895336,
+        "reload_s": 0.5269637741148472,
+        "xla_temp_bytes": 2632192,
+        "stablehlo_sha256": "0523001c34f445489d20573279b0c818a46b5c37256f1d97b04876e2f55d567c"
+      },
+      {
+        "name": "jit_eval_single_task",
+        "source": "jit_eval_single_task-ccf75c06063245121cefbf1398c8c69256204f259b702a5c6d8cf5780ef04851-cache",
+        "staging": "jit_eval_single_task-b5aff8b50f420fbb58134f10a77af0043a56d1931081f206c01910af3591917a-cache",
+        "alternate": "jit_eval_single_task-023f6c316ae13af59ef5121c62f29dd44679ab02b6e35c58acb369248c29575f-cache",
+        "operation_sha256": "3c07cc76af58436feea44e00f97331d2f8f4e92f36179d546d00127f3406a569",
+        "input_sha256": "7b875b6ce5f7ab803868399edf36360db7c3aa48cfee469058a16013e6ebd4f4",
+        "sha256": "835bb2cf4b31c2e3c384a530175ef618095989a2448af7c28897e66561bc8f43",
+        "loaded": true,
+        "original_compile_s": 8,
+        "phase": "test_datasets",
+        "paths": 9,
+        "lower_s": 1.4956586323678493,
+        "reload_s": 0.5819446705281734,
+        "xla_temp_bytes": 2654720,
+        "stablehlo_sha256": "86bd2f0c30b5c96777ef75333319036906ab9b66ecc954f3085941a013592a52"
+      }
+    ],
+    "seed": 0,
+    "job": "weight_all_ft1",
+    "original_config": "f313ba80d0a1fc1e6256bd711f6d567201b4679d93c5327900ede237342eef07",
+    "dataset_sha256": "1613f7b993d0ff2a3075c68a14414a12f77a1e7cef72878db6d7605c5701bc71",
+    "parent_sha256": "0d82c4d21d9e33d3f7d4ed0fe9b77344a67a32246c3bded8cc795fb6da36a8f9",
+    "trainer_sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+    "evaluator_sha256": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+    "norm_sha256": "d3f7e02ea6f6187605b6a3c199af37b008358f69626b9416ef4902c00e2a3776",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "solver": "3.10.0",
+    "jax": "0.6.2",
+    "training_steps": 0,
+    "scored_tasks": 0,
+    "cache_only": true
+  }
+}
