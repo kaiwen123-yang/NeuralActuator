@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-15T14:44:06+08:00",
+  "code": "diagnostics/O1",
+  "before": "2a16b0e49283009946cc275ca1ae7a185bc88ae49011b20f455e3b32ee53a470",
+  "after": "6e8432a6c6f781fd17665dee5be1fa94bf7ccedc13e62d1f802cfb2f1702bbc2",
+  "role": "cwd verification only",
+  "mps_client": false
+}

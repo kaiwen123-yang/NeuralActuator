@@ -1,52 +1,52 @@
 {
-  "at": "2026-12-15T10:55:08+08:00",
+  "at": "2026-12-15T16:56:38+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "name": "training/W4",
   "input": [
     "W4-no_load_no_gripper_ft-9s244mkv",
-    41,
-    4100,
-    "a0b150008a9642aceba4065316cc72f9800170d4b12616a696eb2f348531a465"
+    53,
+    5300,
+    "2d6f4297429433264cd463828bc5d834de2b84307825cc8a02ba912d8f080fc0"
   ],
   "result": {
     "code": "W4",
     "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
     "kind": "training_test_diagnostics",
-    "tests": 41,
-    "last_epoch": 4100,
-    "stages_observed": 2,
-    "training_window": 192,
+    "tests": 53,
+    "last_epoch": 5300,
+    "stages_observed": 3,
+    "training_window": 256,
     "tasks_logged": 8,
     "expected_tasks": 8,
     "latest_pairs": 56,
-    "task_stage_rows": 672,
-    "aggregate_stage_rows": 98,
+    "task_stage_rows": 1008,
+    "aggregate_stage_rows": 147,
     "missing_latest_values": 0,
     "nonfinite_values": 0,
     "unparsed_task_tags": 0,
     "missing_intervals": 0,
-    "snapshot_sha256": "a0b150008a9642aceba4065316cc72f9800170d4b12616a696eb2f348531a465",
+    "snapshot_sha256": "2d6f4297429433264cd463828bc5d834de2b84307825cc8a02ba912d8f080fc0",
     "figure": {
       "code": "W4",
       "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
-      "epoch": 4100,
+      "epoch": 5300,
       "test_windows": [
         100,
         300,
         600
       ],
-      "tests": 41,
+      "tests": 53,
       "tasks": 8,
-      "snapshot_sha256": "a0b150008a9642aceba4065316cc72f9800170d4b12616a696eb2f348531a465",
-      "curve_points": 492,
-      "png_sha256": "0ad14d6644cd01de9322c3052f17e38b76580536a74a556e9a9224ff94635ad9"
+      "snapshot_sha256": "2d6f4297429433264cd463828bc5d834de2b84307825cc8a02ba912d8f080fc0",
+      "curve_points": 636,
+      "png_sha256": "beefea3c7fa657528b0c33e6a0cce97cbe5967c1f3ae528d10a6445c1a7ae2b2"
     }
   },
   "tables": {
-    "joints.png": "0ad14d6644cd01de9322c3052f17e38b76580536a74a556e9a9224ff94635ad9",
-    "latest_tasks.tsv": "bec6bd4517f70a672b5708b69c6af5c310e9ce9d2ae3f37cc892cf179ad729dc",
-    "stage_trends.tsv": "ab7e930dc59c71edcc572d4c42fb23af1d8bd536d0c8e5fe928a34cc5a70183c",
-    "task_trends.tsv": "de40d432537b4833c537865a27bb89f4a211f377bf7e7643d7a9cc6c902b2c3e"
+    "joints.png": "beefea3c7fa657528b0c33e6a0cce97cbe5967c1f3ae528d10a6445c1a7ae2b2",
+    "latest_tasks.tsv": "580c8f163f7068d4a68abeed7fa82bddffbf0ad3c964b6bee040477e5192a927",
+    "stage_trends.tsv": "2a1fef033c07dd57955c5cbabf869b4b8a677b10b73bd35746f34e04d7c605fe",
+    "task_trends.tsv": "d0bf65a52e5ba2d4eb71b3a6014f783f75da1778145e9987f667ce26959aa620"
   },
-  "worker_pid": 340403
+  "worker_pid": 340402
 }

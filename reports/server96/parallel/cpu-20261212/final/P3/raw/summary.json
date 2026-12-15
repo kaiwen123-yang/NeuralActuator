@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-15T14:43:26+08:00",
+  "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
+  "name": "final/P3/raw",
+  "input": [
+    "6bedbcf2e2a464ed4d5230e49328ce64481687087b6e85e30d49800f27d8e7c4",
+    "7b20974b31e1b5ba754b027ef38dd36efec0286104e0afb2b8bcb756368d5afd",
+    "01830226ede7147cd2a85f5ed6c675113e63c1cbda08774c2a9623fb8002697f",
+    null
+  ],
+  "result": {
+    "code": "P3",
+    "variant": "raw",
+    "windows": 15,
+    "cells": 450,
+    "gaps": 15,
+    "matched_windows": {
+      "dev2_R1": 15,
+      "D54_R1": 0,
+      "D54_parent_P2": 15
+    },
+    "checkpoint_sha256": "aa6000c801a499ea353ce1edd4925f9e6dc528ef50781250c1aeb110590963b3",
+    "tasks_sha256": "7b20974b31e1b5ba754b027ef38dd36efec0286104e0afb2b8bcb756368d5afd",
+    "result_sha256": "6bedbcf2e2a464ed4d5230e49328ce64481687087b6e85e30d49800f27d8e7c4"
+  },
+  "tables": {
+    "comparison.tsv": "5fd48fd1c2b497c97ebef4b7c7a0c3eb7783b9b6f71dffa672884426c5ea7850",
+    "coverage.tsv": "31f414259a888b68646e4c94b5422120e5f5fdc5111ec460c5c1e882b0b0f9d7",
+    "missing.tsv": "21882980412aa20f8ff230da324ab318ca1a06150bc78ae4a28d41682d515003"
+  },
+  "worker_pid": 340406
+}

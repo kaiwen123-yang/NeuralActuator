@@ -6,3 +6,6 @@
 {"at": "2026-12-14T12:46:56+08:00", "event": "natural_exit_observed", "run_id": "P2-franka_lift_hold_ft1-r045oc1g"}
 {"at": "2026-12-14T12:46:58+08:00", "event": "owner_exit", "run_id": "P2-franka_lift_hold_ft1-r045oc1g", "exit_code": 0}
 {"at": "2026-12-14T15:02:49+08:00", "event": "owner_exit", "run_id": "F2-no_load_with_gripper-ejbilzih", "exit_code": 134}
+{"at": "2026-12-15T14:42:02+08:00", "event": "terminal_observed", "run_id": "P3-franka_lift_hold_ft2-gb2hm5is", "initial": {"at": "2026-12-15T14:42:02+08:00", "pid": 373606, "threads": 25, "thread_waits": {"0": 1, "futex_wait_queue_me": 21, "do_poll.constprop.0": 3}, "cpu_s": 91753.42, "rss_mib": 8428.898, "gpu_mib": 6518.0, "io": {"read_count": 2914705, "write_count": 5453994, "read_bytes": 16384, "write_bytes": 1650663424, "read_chars": 1338451597, "write_chars": 1630304460}}}
+{"at": "2026-12-15T14:42:08+08:00", "event": "natural_exit_observed", "run_id": "P3-franka_lift_hold_ft2-gb2hm5is"}
+{"at": "2026-12-15T14:42:13+08:00", "event": "owner_exit", "run_id": "P3-franka_lift_hold_ft2-gb2hm5is", "exit_code": 0}

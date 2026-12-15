@@ -13,15 +13,15 @@
   "dataset_sha256": "f3a471369bf28ab751f1d9590c1dad6feb5bae261ac43ddc4e70f57051560d09",
   "parent": "P2",
   "parent_checkpoint_sha256": "5a48aed83ca388f1f6445332ccd9046798505ee1a00eddf28373cd523ee83c69",
-  "checkpoint_sha256": null,
+  "checkpoint_sha256": "aa6000c801a499ea353ce1edd4925f9e6dc528ef50781250c1aeb110590963b3",
   "selection_rule": "best_test",
   "parameter_variant": "raw",
-  "epoch": null,
-  "training_exit_code": null,
-  "evaluation_exit_code": null,
-  "metrics_file": null,
-  "training_verified": false,
-  "status": "training",
+  "epoch": 4999,
+  "training_exit_code": 0,
+  "evaluation_exit_code": 0,
+  "metrics_file": "reports/server96/r2/P3/raw/tasks.tsv",
+  "training_verified": true,
+  "status": "complete",
   "seed": 3,
   "max_epochs": 5000,
   "batch": 16,
@@ -51,5 +51,77 @@
   "parent_run_id": "P2-franka_lift_hold_ft1-r045oc1g",
   "training_started": "2026-12-14T12:58:20+08:00",
   "training_path": "runs/P3-franka_lift_hold_ft2-gb2hm5is/code/NeuralActuator",
-  "output_path": "runs/P3-franka_lift_hold_ft2-gb2hm5is/code/NeuralActuator/outputs"
+  "output_path": "runs/P3-franka_lift_hold_ft2-gb2hm5is/code/NeuralActuator/outputs",
+  "training_s": 92628.928,
+  "peaks": {
+    "all": {
+      "card_mib": 83994.31,
+      "process_mib": 6518.0,
+      "gpu_pct": 100,
+      "rss_mib": 15469.67,
+      "cpu_pct": 215.81,
+      "cgroup_mib": 103176.8,
+      "compute_processes": 10,
+      "w1_mib": 75900.0,
+      "other_mib": 28180.0,
+      "watts": 128.47,
+      "mem_busy": 20,
+      "min_free_mib": 13892.69
+    },
+    "run": {
+      "card_mib": 83994.31,
+      "process_mib": 6518.0,
+      "gpu_pct": 100,
+      "rss_mib": 15469.67,
+      "cpu_pct": 215.81,
+      "cgroup_mib": 103176.8,
+      "compute_processes": 10,
+      "w1_mib": 75900.0,
+      "other_mib": 28180.0,
+      "watts": 128.47,
+      "mem_busy": 20,
+      "min_free_mib": 13892.69
+    }
+  },
+  "training_finished": "2026-12-15T14:42:09+08:00",
+  "checkpoint_file": "code/NeuralActuator/outputs/franka_lift_hold_ft2_params_best_test.pkl",
+  "stop_reason": "budget",
+  "training_summary": {
+    "at": "2026-12-15T14:42:12+08:00",
+    "epoch": 4999,
+    "events": 5000,
+    "train_loss": 1.2942957878112793,
+    "last_validation_epoch": 4990,
+    "validation_loss": 0.887690544128418,
+    "test_count": 99,
+    "last_test_epoch": 4950,
+    "best_logged_test_epoch": 50,
+    "best_logged_max_deg": 1.5704454183578491,
+    "first_logged_epoch_per_window": {
+      "128": 0
+    },
+    "current_window": 128,
+    "latest_event_at": "2026-12-15T14:41:54+08:00",
+    "missing_train_events": 0,
+    "all_logged_train_finite": true
+  },
+  "evaluation": {
+    "raw": {
+      "status": "verified",
+      "exit_code": 0,
+      "paper_cells": 10,
+      "within_display_precision": 0,
+      "unavailable": 5,
+      "dev2_max_abs_delta": {}
+    },
+    "ema": {
+      "status": "verified",
+      "exit_code": 0,
+      "paper_cells": 10,
+      "within_display_precision": 0,
+      "unavailable": 5,
+      "dev2_max_abs_delta": {}
+    }
+  },
+  "finished": "2026-12-15T14:44:04+08:00"
 }

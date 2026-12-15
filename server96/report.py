@@ -52,6 +52,12 @@ def render():
     mix14=OUT/'parallel/mix-20261214'
     mode_path=OUT/'parallel/mixing-20261212/feedback.json'
     gate_watch=read(mode_path) if mode_path.exists() else {}
+    afternoon=OUT/'parallel/status-20261215-pm/results.json'
+    o1=read(afternoon)['O1'] if afternoon.exists() else {}
+    blocked_probe=(o1 and o1['worker']['run_id'] is None and o1['probe_exit']!=0
+                   and o1['steps'][-1]['grad_finite'] is False and o1['steps'][-1]['window']==256
+                   and o1['probe_metadata']['config_sha256']==config['O1']['config_sha256'])
+
     f2_release=mix14/'F2-owner-exit.json'
     f2_post=(f2_release.is_file() and manifest['F2'].get('training_exit_code')==134 and
              read(f2_release)['run_id']==manifest['F2'].get('run_id') and
@@ -142,6 +148,12 @@ def render():
         link='['+k+'](r2/'+k+'/manifest.json)' if m else k
         state=status.get(m.get('status'),'待执行')
         if k in closed:state='误差恶化后人工中止，未完成'
+        if not m or m.get('status')=='pending':
+            if k=='O1' and blocked_probe:
+                state='[12 月 15 日 256 步预检未过](parallel/status-20261215-pm/results.json)，未正式启动'
+            if k==gate_watch.get('candidate') and gate_watch.get('reason')=='extended_deferred_for_core':
+                state='等待核心任务释放优先级'
+
         if f2_post and k=='F2':state='达到早停，释放 MPS 客户端后退出 134'
         if post_done and k=='W1':state='达到早停，进程退出 143'
         if post_done and k in ('W2','W3','W4') and (not m or m['status']=='pending'):

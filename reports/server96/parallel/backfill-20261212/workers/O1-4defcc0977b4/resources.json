@@ -1,0 +1,85 @@
+{
+  "exit_code": 1,
+  "elapsed_s": 105.376,
+  "at": "2026-12-15T14:45:52+08:00",
+  "samples": 512,
+  "peaks": {
+    "all": {
+      "card_mib": 79137.25,
+      "process_mib": 12376.0,
+      "gpu_pct": 99,
+      "rss_mib": 4024.86,
+      "cpu_pct": 396.83,
+      "cgroup_mib": 79581.48,
+      "compute_processes": 6,
+      "w1_mib": 66092.0,
+      "other_mib": 0,
+      "watts": 122.5,
+      "mem_busy": 15,
+      "min_free_mib": 18749.75
+    },
+    "run": {
+      "card_mib": 79015.25,
+      "process_mib": 12254.0,
+      "gpu_pct": 99,
+      "rss_mib": 2406.66,
+      "cpu_pct": 396.83,
+      "cgroup_mib": 77951.51,
+      "compute_processes": 6,
+      "w1_mib": 66092.0,
+      "other_mib": 0,
+      "watts": 122.5,
+      "mem_busy": 14,
+      "min_free_mib": 18871.75
+    },
+    "128": {
+      "card_mib": 79129.25,
+      "process_mib": 12368.0,
+      "gpu_pct": 99,
+      "rss_mib": 3488.55,
+      "cpu_pct": 154.79,
+      "cgroup_mib": 79025.2,
+      "compute_processes": 6,
+      "w1_mib": 66092.0,
+      "other_mib": 0,
+      "watts": 119.72,
+      "mem_busy": 15,
+      "min_free_mib": 18757.75
+    },
+    "256": {
+      "card_mib": 79137.25,
+      "process_mib": 12376.0,
+      "gpu_pct": 99,
+      "rss_mib": 4024.86,
+      "cpu_pct": 145.87,
+      "cgroup_mib": 79581.48,
+      "compute_processes": 6,
+      "w1_mib": 66092.0,
+      "other_mib": 0,
+      "watts": 121.34,
+      "mem_busy": 11,
+      "min_free_mib": 18749.75
+    }
+  },
+  "after": {
+    "at": "2026-12-15T14:45:52+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 5,
+    "total_mib": 97887.0,
+    "free_mib": 31131.0625,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 18800.03125,
+    "cgroup_memory_events": "low 0\nhigh 3160558\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 336.3782844543457
+  },
+  "solver_library": "libmujoco.so.3.10.0",
+  "observed_mujoco_libraries": [
+    "libmujoco.so.3.10.0"
+  ]
+}

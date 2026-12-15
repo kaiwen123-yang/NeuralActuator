@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T22:06:14+08:00",
+  "at": "2026-12-15T14:45:28+08:00",
   "pid": 389626,
   "script_sha256": "f3208772e42f136fe375a00cea2e83278f813245571595ef87a55ac5673a1919",
   "gpu_work": false,
@@ -21,6 +21,17 @@
         "jit_train_step-bf465bff183e5a9fe838be4741671113775ee5b5efe333cd4029b34058589518-cache"
       ],
       "training_credit": false
+    },
+    "O1-4defcc0977b4": {
+      "state": "supplied",
+      "code": "O1",
+      "at": "2026-12-15T14:44:07+08:00",
+      "entries": [
+        "jit_train_step-fd11ece5dd821b0f892521494a24b783fa6dee6e45058c59bccc420a5f1f1be7-cache",
+        "jit_train_step-70bb71998df0c4bbcb99067236629e531b939c986846495d4592b8df3c76a13c-cache",
+        "jit_train_step-7672133bd237279197e60bc4490b6d26090f6f3a43d4669d9ea6e5c3b69eec94-cache"
+      ],
+      "training_credit": false
     }
   },
   "read_after_copy": {
@@ -28,6 +39,10 @@
       "jit_train_step-bf465bff183e5a9fe838be4741671113775ee5b5efe333cd4029b34058589518-cache",
       "jit_train_step-f9be30ecf7d96981ec79adde27b174a9ab098028268d8a0d7dcc47ff00d3ad6a-cache",
       "jit_train_step-facbe2a50a0592c067bc57218c0c5dc0d93c942315a38e74cf7f2f0179cd0538-cache"
+    ],
+    "O1-4defcc0977b4": [
+      "jit_train_step-70bb71998df0c4bbcb99067236629e531b939c986846495d4592b8df3c76a13c-cache",
+      "jit_train_step-fd11ece5dd821b0f892521494a24b783fa6dee6e45058c59bccc420a5f1f1be7-cache"
     ]
   }
 }

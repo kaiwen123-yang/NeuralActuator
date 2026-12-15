@@ -1,0 +1,18 @@
+{
+  "job": "franka_lift_hold_ft2",
+  "group": "franka_lift_hold",
+  "mode": "MJX rollout",
+  "stage": "R2",
+  "variant": "raw",
+  "checkpoint_sha256": "aa6000c801a499ea353ce1edd4925f9e6dc528ef50781250c1aeb110590963b3",
+  "base_eval_config_sha256": "81a55c3a23ccaa53edf7109cd60414c56f645e24777a6475aebda9189c3fd2be",
+  "eval_config_sha256": "81a55c3a23ccaa53edf7109cd60414c56f645e24777a6475aebda9189c3fd2be",
+  "evaluation_exit_code": 0,
+  "n_tasks": 5,
+  "n_steps": 2094,
+  "windows": 15,
+  "paper_cells": 10,
+  "within_display_precision": 0,
+  "unavailable": 5,
+  "dev2_max_abs_delta": {}
+}
