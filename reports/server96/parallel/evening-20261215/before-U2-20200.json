@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-15T20:01:29+08:00",
+  "platform": "D54",
+  "method": "Indirect AdamW decay estimate checked against EMA bounds. No direct per-step gradients.",
+  "cpu_only": true,
+  "training_writes": false,
+  "feedback_time": "2026-12-15T20:01:07+08:00",
+  "tracks": {
+    "S1": {
+      "run": "S1-force_sensor-18xg3hei",
+      "epoch": 9331,
+      "ts": 1797336060.6255717,
+      "horizon": 320,
+      "work": 40960,
+      "hourly": [
+        189.08217,
+        188.54567
+      ]
+    },
+    "U2": {
+      "run": "U2-pick_place-471shviy",
+      "epoch": 20186,
+      "ts": 1797336067.0952015,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        206.73076,
+        205.56671
+      ]
+    },
+    "W2": {
+      "run": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 5030,
+      "ts": 1797336061.3102639,
+      "horizon": 320,
+      "work": 20480,
+      "hourly": [
+        null,
+        233.82198
+      ]
+    },
+    "W4": {
+      "run": "W4-no_load_no_gripper_ft-9s244mkv",
+      "epoch": 5906,
+      "ts": 1797336067.8111439,
+      "horizon": 256,
+      "work": 12288,
+      "hourly": [
+        201.35262,
+        200.24336
+      ]
+    }
+  },
+  "budget": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282
+    },
+    "free_mib": 31123.06,
+    "available_mib": 28804,
+    "slots": 2,
+    "reserve_mib": 12000,
+    "total_mib": 97887,
+    "action": "O1",
+    "fraction": 0.12,
+    "cost_mib": 12771,
+    "owners": [
+      "S1",
+      "U2",
+      "W2",
+      "W4"
+    ],
+    "anon_mib": 21079.9,
+    "disk_free_gib": 335.8
+  },
+  "verified_W2_copies": 50,
+  "checks": [
+    {
+      "job": "W2",
+      "run_id": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 5000,
+      "attempts": 5001,
+      "hashes": {
+        "best_test": "ede8094cc49cc197265b04339519d08a807972d13063ab40ff651b2340675e58",
+        "last": "fe0a05e4ffe351600193928fe4fb1ab1017c49e62e274e24a01ca33b5bed6c91"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 1.255662240851052e-13,
+      "EMA_ratio": 0.9999851004848229,
+      "lower": 0.9999851004849465,
+      "upper": 0.9999851004849465
+    },
+    {
+      "job": "W4",
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "epoch": 5900,
+      "attempts": 5901,
+      "hashes": {
+        "best_test": "6b49893bd732e5762552d48738e713471df7763ab3ed21010072e83e069463d5",
+        "last": "6b49893bd732e5762552d48738e713471df7763ab3ed21010072e83e069463d5"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 1.290079154614432e-13,
+      "EMA_ratio": 0.9999810603960759,
+      "lower": 0.999981060396203,
+      "upper": 0.999981060396203
+    },
+    {
+      "job": "S1",
+      "run_id": "S1-force_sensor-18xg3hei",
+      "epoch": 9300,
+      "attempts": 9301,
+      "hashes": {
+        "best_test": "c90a3928eac847b8c8d381c30c5778d87febb9a5bf7e874a2bc822ffd0ce4dcf",
+        "last": "ea12f44e156dabadf3270a64fe5cb17b7ab0c655ff2f3dcd667b747bc37e3a04"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 0,
+      "fit_valid": true,
+      "residual": 1.3100631690576847e-13,
+      "EMA_ratio": 0.9999254161767673,
+      "lower": 0.9999254161769001,
+      "upper": 0.9999254161769001
+    },
+    {
+      "job": "U2",
+      "run_id": "U2-pick_place-471shviy",
+      "epoch": 20100,
+      "attempts": 20101,
+      "hashes": {
+        "best_test": "fc557892cb75378bd00c870d5871cf8aba121a0aa3bf49e5c93ba8cd97ff4012",
+        "last": "147626fa679c7b06fce8f359887bf1cd41d0a9bd92c72fc4e42a847fa95adb7e"
+      },
+      "finite_raw_ema": true,
+      "mirrors": true,
+      "logged_nan": 0,
+      "estimated_missing_updates": 1150,
+      "fit_valid": true,
+      "residual": 9.903189379656396e-14,
+      "EMA_ratio": 0.9998291055433526,
+      "lower": 0.9998227185997558,
+      "upper": 0.9998291108342673
+    }
+  ]
+}

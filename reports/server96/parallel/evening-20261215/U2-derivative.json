@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-15T20:05:43+08:00",
+  "code": "U2",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "run_id": "U2-pick_place-471shviy",
+  "backend": "cpu",
+  "diagnostic_only": true,
+  "training_updates": 0,
+  "snapshot_epoch": 20100,
+  "checkpoint_sha256": "147626fa679c7b06fce8f359887bf1cd41d0a9bd92c72fc4e42a847fa95adb7e",
+  "epoch": 20101,
+  "steps": 320,
+  "batch": 16,
+  "seed": 0,
+  "solver": "3.17.0",
+  "gpu_logged_loss": 0.19568586349487305,
+  "cpu_loss": 0.19568586090406617,
+  "raw": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1421481,
+    "norm": 22.094302450008932
+  },
+  "clipped": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1421481,
+    "norm": 0.9999999607001757
+  },
+  "native_squared_norm_finite": true,
+  "seconds": 111.16534261777997,
+  "batch_sha256": "5401fe1fd95a13796674e27ab1bd90f19df3e2cada7ae51b2342719ec3cf4376"
+}

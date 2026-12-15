@@ -8,3 +8,5 @@
 {"at": "2026-12-15T14:45:52+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
 {"at": "2026-12-15T17:32:44+08:00", "event": "fresh_recheck", "report": {"at": "2026-12-15T17:32:44+08:00", "kind": "progress_recheck_only", "previous_ticket": "X1-2ef917a0cb06", "observation": {"code": "S1", "run": "S1-force_sensor-18xg3hei", "epoch": 8884, "wall_time": 1797327153.142109}, "eligible": "X1", "available_mib": 28804}}
 {"at": "2026-12-15T17:32:44+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
+{"at": "2026-12-15T18:17:18+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
+{"at": "2026-12-15T20:04:59+08:00", "event": "core_replan", "candidate": "X1", "next": null}

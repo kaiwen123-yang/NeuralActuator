@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-15T20:05:39+08:00",
+  "code": "S1",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "run_id": "S1-force_sensor-18xg3hei",
+  "backend": "cpu",
+  "diagnostic_only": true,
+  "training_updates": 0,
+  "snapshot_epoch": 9300,
+  "checkpoint_sha256": "ea12f44e156dabadf3270a64fe5cb17b7ab0c655ff2f3dcd667b747bc37e3a04",
+  "epoch": 9301,
+  "steps": 320,
+  "batch": 32,
+  "seed": 0,
+  "solver": "3.10.0",
+  "gpu_logged_loss": 11.047388076782227,
+  "cpu_loss": 11.047387801309867,
+  "raw": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1421481,
+    "norm": 10.828618071368208
+  },
+  "clipped": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1421481,
+    "norm": 0.999999912392396
+  },
+  "native_squared_norm_finite": true,
+  "seconds": 114.02635518461466,
+  "batch_sha256": "9af6559b9f2d011aa70f38f64313e3be714394d8d0e7df92a1ac5e94cb01feaf"
+}

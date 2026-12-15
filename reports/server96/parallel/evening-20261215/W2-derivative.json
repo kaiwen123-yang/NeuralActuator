@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-15T20:05:35+08:00",
+  "code": "W2",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "run_id": "W2-weight_all_ft1-iulkxoo9",
+  "backend": "cpu",
+  "diagnostic_only": true,
+  "training_updates": 0,
+  "snapshot_epoch": 5000,
+  "checkpoint_sha256": "fe0a05e4ffe351600193928fe4fb1ab1017c49e62e274e24a01ca33b5bed6c91",
+  "epoch": 5001,
+  "steps": 320,
+  "batch": 16,
+  "seed": 0,
+  "solver": "3.10.0",
+  "gpu_logged_loss": 0.20220135152339935,
+  "cpu_loss": 0.20220134492856906,
+  "raw": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1421481,
+    "norm": 14.691054799917364
+  },
+  "clipped": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1421481,
+    "norm": 0.9999999527329005
+  },
+  "native_squared_norm_finite": true,
+  "seconds": 110.93059687316418,
+  "batch_sha256": "e4cf0437eb52cc6b551309f75a7814e1857d8a2740cb6058ccd4fcf498e9d708"
+}
