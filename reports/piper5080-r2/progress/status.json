@@ -145,5 +145,6 @@
       "camera_age_ms_max": 72.812673,
       "source_predictions_sha256": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3"
     }
-  ]
+  ],
+  "verified_pause_epoch": 500
 }

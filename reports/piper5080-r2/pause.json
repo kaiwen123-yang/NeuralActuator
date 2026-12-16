@@ -1,0 +1,64 @@
+{
+  "paused": true,
+  "requested_epoch": 500,
+  "zero_based": true,
+  "trainer_exit": 75,
+  "lock_free": true,
+  "groups": {
+    "fixed": {
+      "last_epoch": 500,
+      "updates": 501,
+      "next_epoch": 501,
+      "ended_at": "2026-12-16T23:05:58+08:00",
+      "resume_matches_raw_and_ema_snapshots": true,
+      "seed_replay": true,
+      "passed": false,
+      "hash_sha256": {
+        "resume.pkl": "e483f6edd94354199657f29f0e089dae6ad8a74fc0c6ce7af8e40972f5cf4064",
+        "last.pkl": "0248f90a11fc7677a82d8ec5ae6f2401ff5ab0433444a2fbb0b659bfe70471f0",
+        "at_000500.pkl": "0248f90a11fc7677a82d8ec5ae6f2401ff5ab0433444a2fbb0b659bfe70471f0",
+        "at_000500.npz": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+        "best_train.pkl": "c9ade51ceec0a90cd1181d506313840866cb529ca7368d7eaabfce3380e0dd17",
+        "best_val.pkl": "12569725a0e19bf8faae8d0efe6879268d232bb74ba85e9c2bb4c9aaa6a503f3",
+        "best_test.pkl": "8a37b02dd4393b3ab71852bd7a96f95340ab45fc00d2b8d41aab808cb9697a86"
+      },
+      "best_epoch": {
+        "train": 131,
+        "val": 230,
+        "test": 300
+      },
+      "arm_deg": 41.924096029420774,
+      "slide_mm": 16.258055319687532,
+      "grad_clipped": 501,
+      "fallbacks": 0
+    },
+    "moving": {
+      "last_epoch": 500,
+      "updates": 501,
+      "next_epoch": 501,
+      "ended_at": "2026-12-16T23:06:05+08:00",
+      "resume_matches_raw_and_ema_snapshots": true,
+      "seed_replay": true,
+      "passed": false,
+      "hash_sha256": {
+        "resume.pkl": "6fba93d8687266c9855ba1270bf9de026322ad277752e0b91618e2105a6dd5e7",
+        "last.pkl": "0d3310d36bbfa0ed63c525b00c7ff6c32fb298ab72330f3c5807f7ef29c8699c",
+        "at_000500.pkl": "0d3310d36bbfa0ed63c525b00c7ff6c32fb298ab72330f3c5807f7ef29c8699c",
+        "at_000500.npz": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+        "best_train.pkl": "9a0de00c36c798afe8d291b4ed73d10476f0b35cbb06628741994c1b54c2478c",
+        "best_val.pkl": "c26fdddd631c5a67705dd71e53889a19bac67015f8dacb04cb0a1e1bfb0183bb",
+        "best_test.pkl": "30f4c19e3639c0a720131ea5967efe698c8a3264186c3f3a2dc121a46d48cc5f"
+      },
+      "best_epoch": {
+        "train": 390,
+        "val": 120,
+        "test": 100
+      },
+      "arm_deg": 43.54333687914251,
+      "slide_mm": 20.177838019807027,
+      "grad_clipped": 501,
+      "fallbacks": 0
+    }
+  },
+  "completed_budget_or_early_stop": false
+}

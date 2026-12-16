@@ -52,12 +52,21 @@ def progress(root,out):
         if 'source_predictions_sha256' in v and q.with_suffix('.mp4').exists():
             require(sha(q.with_suffix('.mp4'))==v['sha256'],'video checksum')
             data['recorded_videos'].append(v)
+    verified_pause=None
+    if (root/'PAUSE').is_file() and (BASE/'pause.json').is_file():
+        rec=read(BASE/'pause.json')
+        if rec.get('paused') and all(data[n]['epoch']==rec['groups'][n]['last_epoch']
+                         and not data[n]['finish'] and sha(root/n/'resume.pkl')==rec['groups'][n]['hash_sha256']['resume.pkl'] for n in CONFIG):
+            verified_pause=rec['requested_epoch']
+    data['verified_pause_epoch']=verified_pause
     dump(out/'status.json',data)
     title='个人 RTX 5080 · PiPER H 空载实验进度 · 第二轮'
     md=[f'# {title}','',
         '本页是训练日志的时间快照。所有轮号从 0 开始。两组共用一张卡，各自用固定随机种子独立训练。没有使用云训练服务器。','',
         '| 组别 | 记录时间 | 已更新 | 当前窗口 | 最近测试轮 | 六轴平均 MAE | 单指 MAE | 最差任务单轴 | 最近测试达标 |',
         '|---|---|---:|---:|---:|---:|---:|---:|---|']
+    if verified_pause is not None:
+        md[2:2]=[f"**两组均已按用户要求暂停在第 {verified_pause} 轮。** 已核验原始权重、EMA、优化器、随机状态和最后评估。[暂停记录](../pause.json) · [当前轮结果](../e{verified_pause:06d}/) · [七个时间窗口](../e{verified_pause:06d}/windows.md)。没有安排自动续训。",""]
     for name in CONFIG:
         item=data[name];r=item['last_test']
         md.append(f"| {LABEL[name]} | {item['date']} | {item['updates']:,} | {item['horizon']} | {r['epoch']} | {r['arm_deg']:.5f}° | {r['slide_mm']:.5f} mm | {r['worst_deg']:.5f}° | {'是' if r['pass_all'] else '否'} |")
@@ -67,7 +76,7 @@ def progress(root,out):
         md+=['[训练终点与选模结果](../final/) · [终点七窗口对照](../final/windows.md)','']
     for name in CONFIG:
         x=data[name]; f=x['finish']
-        md+=[f"**{LABEL[name]}**　"+(f"已结束，退出条件 {f['reason']}。" if f else '记录时尚无训练终点。')+
+        md+=[f"**{LABEL[name]}**　"+(f"已结束，退出条件 {f['reason']}。" if f else ('已暂停。' if verified_pause is not None else '记录时尚无训练终点。'))+
              f"释放前的最近 50 次更新中位数为 {x['median_s']:.3f} 秒，非有限状态回填 {x['nonfinite_replacements']} 次，裁剪前全局梯度范数超过 1 的有 {x['clipped_updates']} 次。", '']
     md+=['采用真实日志中的目标和电机遥测，并从分段初值滚动模拟。固定组 10 条测试、活动组 2 条。上游使用测试集选模，独立验证集权重另存。全任务每轴需小于 0.8°，单指小于 0.15 mm。样本断点处重启计算，分段结果不能当作不间断完整轨迹分数。没有接触、估力或实机闭环结论。','']
     (out/'README.md').write_text('\n'.join(md).replace('释放前的最近','最近'))
@@ -110,6 +119,9 @@ def local(data,out):
     page=['<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
           '<title>PiPER H 训练与回放</title><style>body{font:16px/1.75 "Microsoft Yahei",sans-serif;background:#eff4f7;color:#183546;margin:2% auto;padding:0 3%;max-width:1350px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:20px}h3{font-size:17px}section{padding:16px 24px;background:#fff;border-radius:14px;margin:15px 0}b{color:#027a7a}a{color:#006b81}small{color:#486573}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px;border-bottom:1px solid #e5ecf0;text-align:left}video,img{width:100%;height:auto}article{display:grid;grid-template-columns:1fr 1fr;gap:12px}article section{min-width:0}@media(max-width:850px){article{display:block}section{overflow:auto}}</style>',
           '<h1>PiPER H　空载模型训练与回放　/　第二轮</h1><p>个人 RTX 5080 Laptop　｜　仿真关节余量已核验　｜　固定夹爪 80 / 10 / 10　｜　活动夹爪 16 / 2 / 2</p>']
+    ep=data.get('verified_pause_epoch')
+    if ep is not None:
+        page+=[f'<section style="border-left:6px solid #007e82"><h2>训练已暂停　·　第 {ep:,} 轮</h2><p>固定和活动夹爪均已保存原始权重、EMA、优化器与随机状态。轮号从 0 开始，日志共 {ep+1:,} 次更新。训练进程已退出，没有安排自动续训。</p><p>按用户指定轮次暂停。下表列出各模型在该轮的实际测试结果。</p></section>']
     page+=['<section><h2>最近训练记录</h2><table><tr><th>组别</th><th>记录时间</th><th>更新次数</th><th>窗口</th><th>测试轮</th><th>六轴平均</th><th>单指</th><th>早停</th></tr>']
     for name in CONFIG:
         a=data[name];r=a['last_test']
@@ -129,10 +141,13 @@ def local(data,out):
     for q in sorted(dest.glob('comparison_*/receipt.json'),reverse=True):
         v=read(q)
         clip=q.parent/v['file']
+        if ep and ep!=v['epoch']:
+            continue
         if clip.is_file() and sha(clip)==v['sha256']:
             movie=e(clip.relative_to(dest).as_posix())
             pic=e((q.parent/'circle_cw_05.png').relative_to(dest).as_posix())
-            page+=[f"<section><h2>四画面阶段对照 · 第 {v['epoch']:,} 轮</h2><p>依次为实机腕部相机、实测角度回放、名义 PD 与 NeuralActuator。前 28 秒为固定夹爪，后 46 秒为活动夹爪。下方为对数坐标上的逐时刻误差。</p><video controls preload='none' poster='{pic}' src='{movie}'></video><p><a href='{movie}'>打开四画面合辑</a></p></section>"]
+            movie_label='暂停点四画面对照' if ep==v['epoch'] else '较早的四画面对照' if ep else '四画面阶段对照'
+            page+=[f"<section><h2>{movie_label} · 第 {v['epoch']:,} 轮</h2><p>依次为实机腕部相机、实测角度回放、名义 PD 与 NeuralActuator。前 28 秒为固定夹爪，后 46 秒为活动夹爪。下方为对数坐标上的逐时刻误差。</p><video controls preload='none' poster='{pic}' src='{movie}'></video><p><a href='{movie}'>打开四画面合辑</a></p></section>"]
     for name in CONFIG:
         scores=read(ROOT/data['run']/name/('test_%06d.json'%data[name]['last_test']['epoch']))['scores']
         bas=read(BASE/(name+'_baselines.json'))['method']
@@ -146,7 +161,7 @@ def local(data,out):
         page+=[f"<p>600 步仅覆盖 {scores['600']['files']} 条测试记录。线性电流组的夹爪无电流观测，仅按被动状态传播。理想目标跟踪直接使用逐步记录目标。</p></section>"]
     page+=['<h2>本地视频</h2><p>左侧为腕部相机裁切实拍，中间为实测关节角重建，右侧为模型分段预测。相机和状态按各自实际到达时间对应。模拟越过基面只反映模型偏差，未给硬件下发动作。</p><article>']
     for v in sorted(data['recorded_videos'],key=lambda v:(v['track']=='best_test',v['epoch_zero_based']),reverse=True):
-        which='终点按测试准则选出的模型' if v['track']=='best_test' else '训练快照'
+        which='终点按测试准则选出的模型' if v['track']=='best_test' else '暂停点' if ep==v['epoch_zero_based'] else '训练快照'
         src=e(v['file']);pic=e(Path(src).with_suffix('.png').name)
         label='活动夹爪' if v['trial'].startswith(('jaw_','pick_')) else '固定夹爪'
         page+=[f"<section><h3>{label}　{e(v['trial'])}　·　{which}　第 {v['epoch_zero_based']} 轮</h3><video controls preload='none' poster='{pic}' src='{src}'></video><small>{v['probe']['nb_read_frames']} 帧 · {v['restart_count']} 段 · 相机缺帧 {v['missing_camera_frames']}　<a href='{src}'>打开原片</a></small></section>"]
