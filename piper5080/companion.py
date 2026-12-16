@@ -39,14 +39,41 @@ def checked_branch():
     check(git('branch','--show-current')==BRANCH and git('remote','get-url','--push','origin')==REMOTE,'checkout changed')
     check(not git('status','--porcelain','--','piper5080','native'),'program has local changes')
     check(git('rev-parse','HEAD:piper5080')==tree,'reviewed controller code changed')
+def remote_head():
+    for protocol in ('HTTP/2','HTTP/1.1'):
+        try:
+            line=git('-c','http.version='+protocol,'ls-remote','origin','refs/heads/'+BRANCH)
+            check(len(line.split())==2 and line.split()[1]=='refs/heads/'+BRANCH,'unknown branch')
+            return line.split()[0]
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+            if protocol=='HTTP/1.1':raise
+
+def push_verified(local,base):
+    for protocol in ('HTTP/2','HTTP/1.1'):
+        checked_branch()
+        check(git('rev-parse','HEAD')==local,'head changed')
+        tip=remote_head()
+        if tip==local:return
+        check(tip==base and git('rev-parse',local+'^')==base,'unrelated remote or local advance')
+        try:
+            git('-c','http.version='+protocol,'push','origin',local+':refs/heads/'+BRANCH)
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+            print(now(),'checking publication after interrupted transport',protocol,flush=True)
+        tip=remote_head()
+        if tip==local:return
+        check(tip==base,'remote changed during transmission')
+    raise RuntimeError('no confirmed publication')
+
 def publish(dirs,reason):
     if not args.publish:return
     checked_branch()
-    remote=git('ls-remote','origin','refs/heads/'+BRANCH).split()[0]
+    remote=remote_head()
     current=git('rev-parse','HEAD')
     if current!=remote:
         # The only permissible retry is a single unpushed result commit of this companion.
         check(git('rev-parse','HEAD^')==remote and last.get('own_commit')==current,'unrelated local changes or remote advance')
+        push_verified(current,remote)
+        remote=current
     names=[]
     for dirname in dirs:
         allowed={'progress':['README.md','learning.png','tests.tsv','status.json','loss.tsv'],
@@ -75,8 +102,7 @@ def publish(dirs,reason):
     last['own_commit']=local
     write(receipt,last)
     checked_branch()
-    git('-c','http.version=HTTP/1.1','push','origin',local+':refs/heads/'+BRANCH)
-    check(git('ls-remote','origin','refs/heads/'+BRANCH).split()[0]==local,'remote hash mismatch')
+    push_verified(local,remote)
     print(now(),'published and verified',local,flush=True)
 
 def render(name,tag,e):
