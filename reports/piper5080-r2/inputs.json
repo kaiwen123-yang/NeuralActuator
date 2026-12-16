@@ -1,0 +1,351 @@
+{
+  "dataset": "edb86d77395d647da21b40a79a97402184e7bf637e7b4af201dfdad496a636ca",
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "source_files": {
+    "configs/no_load_no_gripper.yaml": "527ebb706bf106caac3c606a03aee87c2bf4b1195da5cdb9ff2642fb464e9a27",
+    "configs/no_load_with_gripper.yaml": "c646cd5de6b4f51317f2a369c0376e1a57e199026bcc83c4d54f285b5fa9a6ad",
+    "train_actuator_diffsim.py": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+    "models/transformer.py": "524a53b9d73ca27c7808ae052c472fbe9295bfdebb725c1e153e616216029490"
+  },
+  "features": 45,
+  "fixed": {
+    "train": {
+      "files": [
+        "j1_01",
+        "j1_03",
+        "j1_04",
+        "j1_05",
+        "j1_06",
+        "j1_07",
+        "j1_09",
+        "j1_10",
+        "j6_01",
+        "j6_02",
+        "j6_03",
+        "j6_04",
+        "j6_06",
+        "j6_07",
+        "j6_08",
+        "j6_09",
+        "j4_01",
+        "j4_02",
+        "j4_03",
+        "j4_04",
+        "j4_05",
+        "j4_06",
+        "j4_08",
+        "j4_09",
+        "j5_01",
+        "j5_02",
+        "j5_04",
+        "j5_05",
+        "j5_06",
+        "j5_07",
+        "j5_08",
+        "j5_09",
+        "j2_01",
+        "j2_03",
+        "j2_04",
+        "j2_05",
+        "j2_06",
+        "j2_07",
+        "j2_09",
+        "j2_10",
+        "j3_02",
+        "j3_03",
+        "j3_04",
+        "j3_05",
+        "j3_06",
+        "j3_07",
+        "j3_08",
+        "j3_09",
+        "lift_01",
+        "lift_02",
+        "lift_03",
+        "lift_04",
+        "lift_05",
+        "lift_06",
+        "lift_07",
+        "lift_09",
+        "extend_01",
+        "extend_02",
+        "extend_04",
+        "extend_05",
+        "extend_06",
+        "extend_07",
+        "extend_08",
+        "extend_09",
+        "circle_cw_02",
+        "circle_cw_03",
+        "circle_cw_04",
+        "circle_cw_06",
+        "circle_cw_07",
+        "circle_cw_08",
+        "circle_cw_09",
+        "circle_cw_10",
+        "circle_ccw_01",
+        "circle_ccw_02",
+        "circle_ccw_03",
+        "circle_ccw_04",
+        "circle_ccw_05",
+        "circle_ccw_06",
+        "circle_ccw_07",
+        "circle_ccw_09"
+      ],
+      "segments": 483,
+      "used_rows": 112258,
+      "supported": {
+        "128": 80,
+        "192": 80,
+        "256": 79
+      },
+      "excluded": {
+        "128": [],
+        "192": [],
+        "256": [
+          "j4_05"
+        ]
+      }
+    },
+    "config": {
+      "model_type": "transformer",
+      "hidden_dim": 192,
+      "latent_dim": 96,
+      "num_heads": 4,
+      "num_layers": 4,
+      "d_ff": 384,
+      "pool_type": "mean",
+      "use_gated_attention": true,
+      "dropout_rate": 0.1,
+      "feature_dim": 36,
+      "history_length": 8,
+      "epochs": 100000,
+      "batch_size": 16,
+      "lr": "1e-4",
+      "lr_schedule": "cosine",
+      "lr_warmup_epochs": 1000,
+      "grad_clip": 1.0,
+      "weight_decay": 0.0001,
+      "ema_decay": 0.999,
+      "zero_init_torque_head": false,
+      "skip_nonfinite_updates": true,
+      "rollout_steps": 256,
+      "curriculum_epochs": [
+        2000,
+        5000
+      ],
+      "curriculum_steps": [
+        128,
+        192
+      ],
+      "data_dt": 0.017,
+      "downsample_factor": 1,
+      "sim_step_size": 4,
+      "mjcf_path": "robot/scene.xml",
+      "use_residual_torque": false,
+      "torque_constant": 1.3,
+      "init_pos_noise_std": 0.15,
+      "goal_aperture_noise_std": 0.0,
+      "normalize_features": true,
+      "qvel_clip": 10.0,
+      "gripper_torque_clip": 1.5,
+      "pos_loss_weight": 100.0,
+      "gripper_loss_weight": 0.02,
+      "force_loss_weight": 0.0,
+      "gate_loss_weight": 0.0,
+      "condition_loss_weight": 0.0,
+      "force_focal_weight": 5.0,
+      "gate_focal_weight": 0.0,
+      "mask_invalid_force": false,
+      "val_interval": 10,
+      "eval_interval": 100,
+      "target_mae_threshold": 0.8,
+      "target_gripper_threshold": 0.15,
+      "target_force_threshold": 0.25,
+      "target_condition_threshold": 0.0,
+      "log_dir": "outputs/logs_no_load_no_gripper"
+    },
+    "stats_sha256": "13df9b982f21a3d260e19afab82dc1f3261400ac1688776714a96dea3f9c350b",
+    "validation": {
+      "files": [
+        "j1_08",
+        "j6_05",
+        "j4_07",
+        "j5_10",
+        "j2_08",
+        "j3_10",
+        "lift_10",
+        "extend_10",
+        "circle_cw_01",
+        "circle_ccw_08"
+      ],
+      "segments": 77,
+      "used_rows": 14981,
+      "supported": {
+        "128": 10,
+        "192": 10,
+        "256": 10
+      },
+      "excluded": {
+        "128": [],
+        "192": [],
+        "256": []
+      }
+    },
+    "test": {
+      "files": [
+        "j1_02",
+        "j6_10",
+        "j4_10",
+        "j5_03",
+        "j2_02",
+        "j3_01",
+        "lift_08",
+        "extend_03",
+        "circle_cw_05",
+        "circle_ccw_10"
+      ],
+      "segments": 73,
+      "used_rows": 14216,
+      "supported": {
+        "128": 10,
+        "192": 10,
+        "256": 10
+      },
+      "excluded": {
+        "128": [],
+        "192": [],
+        "256": []
+      }
+    }
+  },
+  "moving": {
+    "train": {
+      "files": [
+        "jaw_02",
+        "jaw_04",
+        "jaw_05",
+        "jaw_06",
+        "jaw_07",
+        "jaw_08",
+        "jaw_09",
+        "jaw_10",
+        "pick_empty_01",
+        "pick_empty_03",
+        "pick_empty_04",
+        "pick_empty_05",
+        "pick_empty_06",
+        "pick_empty_07",
+        "pick_empty_09",
+        "pick_empty_10"
+      ],
+      "segments": 124,
+      "used_rows": 27332,
+      "supported": {
+        "128": 16,
+        "192": 16,
+        "256": 16
+      },
+      "excluded": {
+        "128": [],
+        "192": [],
+        "256": []
+      }
+    },
+    "config": {
+      "model_type": "transformer",
+      "hidden_dim": 192,
+      "latent_dim": 96,
+      "num_heads": 4,
+      "num_layers": 4,
+      "d_ff": 384,
+      "pool_type": "mean",
+      "use_gated_attention": true,
+      "dropout_rate": 0.1,
+      "feature_dim": 36,
+      "history_length": 8,
+      "epochs": 100000,
+      "batch_size": 16,
+      "lr": "1e-4",
+      "lr_schedule": "cosine",
+      "lr_warmup_epochs": 1000,
+      "grad_clip": 1.0,
+      "weight_decay": 0.0001,
+      "ema_decay": 0.999,
+      "zero_init_torque_head": false,
+      "skip_nonfinite_updates": true,
+      "rollout_steps": 256,
+      "curriculum_epochs": [
+        2000,
+        5000
+      ],
+      "curriculum_steps": [
+        128,
+        192
+      ],
+      "data_dt": 0.017,
+      "downsample_factor": 1,
+      "sim_step_size": 4,
+      "mjcf_path": "robot/scene.xml",
+      "use_residual_torque": false,
+      "torque_constant": 1.3,
+      "init_pos_noise_std": 0.15,
+      "goal_aperture_noise_std": 0.0,
+      "normalize_features": true,
+      "qvel_clip": 10.0,
+      "gripper_torque_clip": 1.5,
+      "pos_loss_weight": 100.0,
+      "gripper_loss_weight": 0.02,
+      "force_loss_weight": 0.0,
+      "gate_loss_weight": 0.0,
+      "condition_loss_weight": 0.0,
+      "force_focal_weight": 5.0,
+      "gate_focal_weight": 0.0,
+      "mask_invalid_force": false,
+      "val_interval": 10,
+      "eval_interval": 100,
+      "target_mae_threshold": 0.8,
+      "target_gripper_threshold": 0.15,
+      "target_force_threshold": 0.25,
+      "target_condition_threshold": 0.0,
+      "log_dir": "outputs/logs_no_load_with_gripper"
+    },
+    "stats_sha256": "c8ed5ed9addfb73518af962998ce5a68cb8bf2593f7b62fec148c88cc37cfd3e",
+    "validation": {
+      "files": [
+        "jaw_01",
+        "pick_empty_02"
+      ],
+      "segments": 21,
+      "used_rows": 3051,
+      "supported": {
+        "128": 2,
+        "192": 2,
+        "256": 2
+      },
+      "excluded": {
+        "128": [],
+        "192": [],
+        "256": []
+      }
+    },
+    "test": {
+      "files": [
+        "jaw_03",
+        "pick_empty_08"
+      ],
+      "segments": 16,
+      "used_rows": 3404,
+      "supported": {
+        "128": 2,
+        "192": 2,
+        "256": 2
+      },
+      "excluded": {
+        "128": [],
+        "192": [],
+        "256": []
+      }
+    }
+  }
+}

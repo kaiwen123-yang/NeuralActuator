@@ -1,27 +1,27 @@
 {
   "fixed": {
-    "next_epoch": 251,
-    "sha256": "5e1aeb2f87232914bfabbb258f6b55af393dcef908e62d3e0f8fc6ee4e057d1d",
+    "next_epoch": 1151,
+    "sha256": "a86d92b41544af58efac0cc8bbaa325ac384fe2bd32b0e4e852030e1a3d1677a",
     "seed_replay": true,
     "finite": true,
     "optimizer_counters": [
       0,
       0,
-      251,
-      251
+      1151,
+      1151
     ],
-    "checkpoint_bytes": 23169752
+    "checkpoint_bytes": 23169757
   },
   "moving": {
-    "next_epoch": 276,
-    "sha256": "2e99a731d7cba75a9d7eb40aaf89cd0e70a59734f797046874e2e4a7d514b743",
+    "next_epoch": 1151,
+    "sha256": "6f206147b5d4bc2ed34ae10d287bc30a3588205c6664ff152f9367f340f54d62",
     "seed_replay": true,
     "finite": true,
     "optimizer_counters": [
       0,
       0,
-      276,
-      276
+      1151,
+      1151
     ],
     "checkpoint_bytes": 23168786
   }

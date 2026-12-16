@@ -69,5 +69,5 @@ def main():
             report[lab]=score_all(split,values)
             print(name,lab,report[lab]['segmented']['mae'],flush=True)
             np.savez_compressed(ROOT/(name+suffix+'_mjx_'+lab+'.npz'),**archive(split,values))
-        dump(HERE.parent/'reports/piper5080'/(name+suffix+'_mjx.json'),report)
+        dump(HERE.parent/'reports/piper5080-r2'/(name+suffix+'_mjx.json'),report)
 if __name__=='__main__':main()

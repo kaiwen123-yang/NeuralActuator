@@ -1,0 +1,26 @@
+{
+  "fixed": {
+    "original": {
+      "rows": 127239,
+      "source_check_j1_j4": false,
+      "source_check_j3_j6": false
+    },
+    "offline": {
+      "rows": 127239,
+      "source_check_j1_j4": true,
+      "source_check_j3_j6": true
+    }
+  },
+  "moving": {
+    "original": {
+      "rows": 30383,
+      "source_check_j1_j4": false,
+      "source_check_j3_j6": false
+    },
+    "offline": {
+      "rows": 30383,
+      "source_check_j1_j4": true,
+      "source_check_j3_j6": true
+    }
+  }
+}

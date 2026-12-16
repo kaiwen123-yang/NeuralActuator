@@ -10,13 +10,13 @@ import msvcrt
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parent
-ROOT=REPO.parent/'private'
-DEST=REPO.parent/'deliverables'
-REPORT=REPO/'reports/piper5080'
+ROOT=REPO.parent/'private02'
+DEST=REPO.parent/'deliverables02'
+REPORT=REPO/'reports/piper5080-r2'
 BRANCH='codex/piper-h-5080'
 REMOTE='https://github.com/kaiwen123-yang/NeuralActuator.git'
 MODES={'fixed':'circle_cw_05','moving':'pick_empty_08'}
-SPECIAL=(500,1000,2000,5000,10000,20000,30000)
+SPECIAL=(100,500,1000,2000,5000,10000,20000,30000)
 def check(b,why):
     if not b:raise RuntimeError(why)
 def read(p):return json.loads(p.read_text(encoding='utf8'))
@@ -130,7 +130,7 @@ def inspect():
             tag=f'at_{ep:06d}'
             if ep in last.get('archived',[]) or not all(latest[n]>=ep and (run/n/(tag+'.npz')).exists() for n in MODES):
                 continue
-            if ep in (500,1000,2000,5000,10000,20000,30000):
+            if ep in (100,500,1000,2000,5000,10000,20000,30000):
                 for n in MODES:render(n,tag,ep)
             linux('snapshot',args.run,ep)
             linux('prefix',args.run,ep)
@@ -160,8 +160,8 @@ def main():
     global args,run,receipt,exit_file,last,tree
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('data',help="WSL path to v2 dataset")
-    ap.add_argument('--run',default='primary01')
-    ap.add_argument('--log',default='fit01')
+    ap.add_argument('--run',default='primary02')
+    ap.add_argument('--log',default='fit02')
     ap.add_argument('--publish',action='store_true')
     ap.add_argument('--once',action='store_true')
     args=ap.parse_args()
@@ -174,7 +174,7 @@ def main():
     lock=(run/'companion.lock').open('a+b')
     lock.seek(0)
     msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-    last=read(receipt) if receipt.exists() else dict(posted=200)
+    last=read(receipt) if receipt.exists() else dict(posted=0)
     if args.publish:checked_branch()
     if not args.publish:
         linux('dashboard',args.run)

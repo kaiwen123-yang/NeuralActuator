@@ -7,8 +7,8 @@ import mujoco as mj
 from recordings import ROOT,UP,HERE,require,sha,dump
 from piper_physics import generate,independent,ARM,FINGERS
 
-def make(visual=False):
-    urdf=ROOT/'piper_h_with_gripper.urdf'
+def make(visual=False,*,audit_original=False):
+    urdf=ROOT.parent/'private/piper_h_with_gripper.urdf'
     original=ET.parse(urdf)
     text,chain=generate(urdf)
     xml=ET.fromstring(text)
@@ -18,6 +18,14 @@ def make(visual=False):
     for joint in xml.findall('.//worldbody//joint'):
         joint.set("armature",defaults.get("armature"))
         joint.set("damping",defaults.get("damping"))
+        # Simulator-only padding at the PiPER H rest-pose boundaries.
+        # Never modifies the source URDF, measured pose, controller, or device.
+        if not audit_original and joint.get("name") in ARM[1:3]:
+            span=list(map(float,joint.get('range').split()))
+            side=0 if joint.get("name")==ARM[1] else 1
+            require(span[side]==0,'unexpected rest limit')
+            span[side]=-.051 if side==0 else .051
+            joint.set('range',' '.join(map(str,span)))
     opt=xml.find('option')
     opt.set('integrator',author.find("option").get('integrator'))
     opt.set('timestep','0.00425')
@@ -71,7 +79,7 @@ def setup_scene(xml,src):
         mesh=link.find('collision/geometry/mesh')
         if mesh is None:continue
         name=link.get('name')
-        f=ROOT/'meshes'/Path(mesh.get('filename')).name
+        f=ROOT.parent/'private/meshes'/Path(mesh.get('filename')).name
         require(f.is_file(),'visual mesh')
         ET.SubElement(assets,'mesh',name=name,file=str(f))
         body=xml.find(f".//body[@name='{name}']")

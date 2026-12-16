@@ -165,6 +165,8 @@ def warm_check(e,train,valid):
 if __name__=='__main__':
     require(jax.default_backend()=='gpu','GPU not visible')
     print(jax.devices(),memory(),flush=True)
+    from range_check import verify
+    verify()
     engine=Engine(config('fixed'))
     print('created',memory(),flush=True)
     reports={}

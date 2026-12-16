@@ -39,7 +39,7 @@ def audit():
                 current_counts_range=[int(cur[:,j].min()),int(cur[:,j].max())]))
         report[mode]=dict(axes=desc,actual_width_mm=np.percentile(np.concatenate(width)*1e3,[0,50,100]).round(4).tolist(),
                           commanded_width_mm=np.percentile(np.concatenate(g),[0,50,100]).round(4).tolist())
-    dump(HERE.parent/'reports/piper5080/signals.json',report)
+    dump(HERE.parent/'reports/piper5080-r2/signals.json',report)
     return report
 if __name__=='__main__':
     for name,r in audit().items():print(name,r)

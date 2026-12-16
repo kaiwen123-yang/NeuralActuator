@@ -3,7 +3,7 @@ import csv,datetime,os,json,shutil,sys
 from pathlib import Path
 import numpy as np
 from recordings import HERE,ROOT,CONFIG,require,sha,dump,MANIFEST,REV
-BASE=HERE.parent/'reports/piper5080'
+BASE=HERE.parent/'reports/piper5080-r2'
 LABEL=dict(fixed="固定夹爪",moving="活动夹爪")
 NAMES=dict(hold="保持起点",target="理想目标跟踪",nominal_pd="名义 PD · MJX",
            current_linear="线性电流 · MJX",neural="NeuralActuator · RAW")
@@ -66,7 +66,7 @@ def report(root,epochs,out):
                 require(len(u)==test['scores']['segmented']['steps'],'prediction count')
                 tracks[name]['clip_fraction']=(np.abs(u)>=np.array([5.]*6+[1.5])).mean(0).tolist()
         dump(out/(name+'_scores.json'),test)
-        for file in sorted((ROOT.parent/'deliverables').glob('*_'+tag+f'_e{epoch:06d}.json')):
+        for file in sorted((ROOT.parent/'deliverables02').glob('*_'+tag+f'_e{epoch:06d}.json')):
             rec=read(file)
             if rec['source_predictions_sha256']!=sha(raw):continue
             require(sha(file.with_suffix('.mp4'))==rec['sha256'],'movie mismatch')

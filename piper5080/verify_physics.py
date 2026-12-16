@@ -22,7 +22,7 @@ def verify():
     require(sum(x.size for x in jax.tree.leaves(params))==1444146,'unexpected network')
     dummy=net.apply(params,jnp.zeros((2,360)),jnp.zeros((2,45)))
     require([x.shape for x in dummy[:-1]]==[(2,7),(2,3),(2,3),(2,1),(2,7)],'heads')
-    _,links=generate(ROOT/'piper_h_with_gripper.urdf')
+    _,links=generate(ROOT.parent/'private/piper_h_with_gripper.urdf')
     fn=jax.jit(e.advance)
     errors=[];checks=0
     from mujoco import mjx
@@ -79,5 +79,5 @@ def verify():
     print(result,flush=True)
     require(np.max(live)<1e-9,'MJX state loss')
     if not result['native_parity_pass']: print('Native vs MJX discrepancy retained. Use MJX controls for the primary comparison.')
-    dump(HERE.parent/'reports/piper5080/physics.json',result)
+    dump(HERE.parent/'reports/piper5080-r2/physics.json',result)
 if __name__=='__main__':verify()

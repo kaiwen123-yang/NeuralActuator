@@ -15,7 +15,7 @@ TASKS={'circle_cw_05':('fixed','固定夹爪','顺时针圆周'),
 TOOLS=Path(os.environ['NR'])/'tools/local/usr'
 FFENV=dict(os.environ,LD_LIBRARY_PATH=str(TOOLS/'lib/x86_64-linux-gnu'))
 FPS=15
-OUT=ROOT.parent/'deliverables'
+OUT=ROOT.parent/'deliverables02'
 W,H=1600,960
 DARK='#122838';SUB='#506577';BG='#edf2f5';TEAL='#007f83';ORANGE='#ce541b';BORDER='#d1dce3'
 FONT=Path(os.environ.get('FONT_DIR','/mnt/c/Windows/Fonts'))
@@ -69,7 +69,7 @@ def arrays(path,key):
     require(np.array_equal(np.isfinite(pred).all(1),valid),'invalid coverage')
     with np.load(DS/m['relative_root']/'wrist_clock.npz',allow_pickle=False) as z:
         c=z['obs_ns']
-    with (ROOT/'rgb'/key/'wrist.csv').open() as f:
+    with (ROOT.parent/'private/rgb'/key/'wrist.csv').open() as f:
         raw=np.array([(int(r['image_index']),int(r['obs_ns'])) for r in csv.DictReader(f)])
     require(np.array_equal(raw[:,0],np.arange(len(c))) and np.array_equal(c,raw[:,1]),'camera timing')
     return tr,pred,starts,tau,c
@@ -137,7 +137,7 @@ def video(run,key,tag,ep,preview=False):
     dst=OUT/f'{key}_{tag}_e{ep:06d}.mp4'
     stage=dst.with_name(dst.stem+'.writing.mp4')
     require(not dst.exists() or preview,'preserve existing output')
-    sensor=ROOT/'rgb'/key/'wrist.mp4'
+    sensor=ROOT.parent/'private/rgb'/key/'wrist.mp4'
     rd=subprocess.Popen([str(TOOLS/'bin/ffmpeg'),'-nostdin','-v','error','-threads','1','-i',str(sensor),
                          '-vf','crop=432:240:104:240,scale=504:280','-pix_fmt','rgb24','-f','rawvideo','pipe:1'],
                          stdout=subprocess.PIPE,env=FFENV)

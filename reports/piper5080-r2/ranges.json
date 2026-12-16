@@ -1,0 +1,507 @@
+{
+  "margin_rad": 0.05,
+  "urdf_range_rad": [
+    [
+      -2.6179938,
+      2.6179938
+    ],
+    [
+      0.0,
+      3.1415926
+    ],
+    [
+      -2.9670597,
+      0.0
+    ],
+    [
+      -2.3561944,
+      2.3561944
+    ],
+    [
+      -1.5620696,
+      1.5620696
+    ],
+    [
+      -2.9670597,
+      2.9670597
+    ]
+  ],
+  "simulation_range_rad": [
+    [
+      -2.6179938,
+      2.6179938
+    ],
+    [
+      -0.051,
+      3.1415926
+    ],
+    [
+      -2.9670597,
+      0.051
+    ],
+    [
+      -2.3561944,
+      2.3561944
+    ],
+    [
+      -1.5620696,
+      1.5620696
+    ],
+    [
+      -2.9670597,
+      2.9670597
+    ]
+  ],
+  "source_sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+  "test_used_for_limits": false,
+  "groups": {
+    "fixed": {
+      "train": {
+        "original": {
+          "passed": false,
+          "pass_axis": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "samples": 112258,
+          "distance_min_rad": [
+            2.1024933521309546,
+            -0.0004188790204786391,
+            0.0,
+            1.996708933966728,
+            1.2511566470497302,
+            2.47466741142736
+          ],
+          "outside_margin": [
+            0,
+            49538,
+            45394,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            94,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "offline": {
+          "passed": true,
+          "pass_axis": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "samples": 112258,
+          "distance_min_rad": [
+            2.1024933521309546,
+            0.05058112097952136,
+            0.051,
+            1.996708933966728,
+            1.2511566470497302,
+            2.47466741142736
+          ],
+          "outside_margin": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "validation": {
+        "original": {
+          "passed": false,
+          "pass_axis": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "samples": 14981,
+          "distance_min_rad": [
+            2.1493903491320423,
+            -0.00034906585039886593,
+            0.0,
+            2.0304985082853384,
+            1.2356755765845404,
+            2.5688977377425335
+          ],
+          "outside_margin": [
+            0,
+            6410,
+            5818,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "offline": {
+          "passed": true,
+          "pass_axis": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "samples": 14981,
+          "distance_min_rad": [
+            2.1493903491320423,
+            0.05065093414960113,
+            0.051,
+            2.0304985082853384,
+            1.2356755765845404,
+            2.5688977377425335
+          ],
+          "outside_margin": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "combined": {
+        "original": {
+          "passed": false,
+          "pass_axis": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "samples": 127239,
+          "distance_min_rad": [
+            2.1024933521309546,
+            -0.0004188790204786391,
+            0.0,
+            1.996708933966728,
+            1.2356755765845404,
+            2.47466741142736
+          ],
+          "outside_margin": [
+            0,
+            55948,
+            51212,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            106,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "offline": {
+          "passed": true,
+          "pass_axis": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "samples": 127239,
+          "distance_min_rad": [
+            2.1024933521309546,
+            0.05058112097952136,
+            0.051,
+            1.996708933966728,
+            1.2356755765845404,
+            2.47466741142736
+          ],
+          "outside_margin": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "moving": {
+      "train": {
+        "original": {
+          "passed": false,
+          "pass_axis": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "samples": 27332,
+          "distance_min_rad": [
+            2.359056752174121,
+            -0.0003665191429188092,
+            0.0,
+            2.3561944,
+            1.3693503439947863,
+            2.9670597
+          ],
+          "outside_margin": [
+            0,
+            10762,
+            11074,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            9,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "offline": {
+          "passed": true,
+          "pass_axis": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "samples": 27332,
+          "distance_min_rad": [
+            2.359056752174121,
+            0.050633480857081185,
+            0.051,
+            2.3561944,
+            1.3693503439947863,
+            2.9670597
+          ],
+          "outside_margin": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "validation": {
+        "original": {
+          "passed": false,
+          "pass_axis": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "samples": 3051,
+          "distance_min_rad": [
+            2.4508436175365027,
+            -0.0003665191429188092,
+            0.0,
+            2.3561944,
+            1.4328977820598998,
+            2.9670597
+          ],
+          "outside_margin": [
+            0,
+            1153,
+            1188,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "offline": {
+          "passed": true,
+          "pass_axis": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "samples": 3051,
+          "distance_min_rad": [
+            2.4508436175365027,
+            0.050633480857081185,
+            0.051,
+            2.3561944,
+            1.4328977820598998,
+            2.9670597
+          ],
+          "outside_margin": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "combined": {
+        "original": {
+          "passed": false,
+          "pass_axis": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "samples": 30383,
+          "distance_min_rad": [
+            2.359056752174121,
+            -0.0003665191429188092,
+            0.0,
+            2.3561944,
+            1.3693503439947863,
+            2.9670597
+          ],
+          "outside_margin": [
+            0,
+            11915,
+            12262,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            14,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "offline": {
+          "passed": true,
+          "pass_axis": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "samples": 30383,
+          "distance_min_rad": [
+            2.359056752174121,
+            0.050633480857081185,
+            0.051,
+            2.3561944,
+            1.3693503439947863,
+            2.9670597
+          ],
+          "outside_margin": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outside_range": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

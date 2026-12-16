@@ -146,6 +146,6 @@ def inspect():
                 info[name]['config']={k:v for k,v in cfg.items() if not isinstance(v,(dict,list)) or k.startswith('curriculum')}
                 info[name]['stats_sha256']=hashlib.sha256(mu.tobytes()+sd.tobytes()).hexdigest()
             print(name,split,data.audit()['supported'],data.audit()['excluded'])
-    dump(HERE.parent/'reports/piper5080/inputs.json',info)
+    dump(HERE.parent/'reports/piper5080-r2/inputs.json',info)
 
 if __name__=='__main__':inspect()

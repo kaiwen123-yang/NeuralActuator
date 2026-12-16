@@ -31,7 +31,7 @@ def accepted(c,r):
     return bool(r['files'] and r['worst_arm_deg']<c['target_mae_threshold'] and r['worst_slide_mm']<c['target_gripper_threshold'])
 
 def snapshot_hash():
-    return {name:sha(HERE/name) for name in ('engine.py','plant.py','recordings.py','evaluate.py','train.py')}
+    return {name:sha(HERE/name) for name in ('engine.py','plant.py','recordings.py','evaluate.py','train.py','range_check.py')}
 
 def message(log,**row):
     row.update(stamp=stamp())
@@ -164,6 +164,8 @@ def main():
     require(all({r['h'] for r in pre[n] if r['grad']>0 and not r['bad_steps']}=={128,192,256} for n in CONFIG),'preflight incomplete')
     names=subprocess.check_output(['nvidia-smi','--query-gpu=name','--format=csv,noheader'],text=True)
     require('RTX 5080 Laptop' in names and jax.default_backend()=='gpu' and len(jax.devices())==1,'requires the personal GPU')
+    from range_check import verify
+    verify()
     shared=config('fixed')
     other=config('moving')
     for k in shared:

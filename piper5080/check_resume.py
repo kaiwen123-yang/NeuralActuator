@@ -33,4 +33,4 @@ def test(name,run):
 if __name__=='__main__':
     results={n:test(n,sys.argv[1]) for n in CONFIG}
     print(results)
-    dump(HERE.parent/'reports/piper5080/recovery.json',results)
+    dump(HERE.parent/'reports/piper5080-r2/recovery.json',results)

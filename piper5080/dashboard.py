@@ -47,13 +47,13 @@ def progress(root,out):
     data['source_commit']=REV
     data['checkpoints']=sorted(int(p.name[1:]) for p in BASE.glob('e[0-9]*') if p.name[1:].isdigit() and (p/'checkpoint.json').exists())
     data['recorded_videos']=[]
-    for q in sorted((ROOT.parent/'deliverables').glob('*.json')):
+    for q in sorted((ROOT.parent/'deliverables02').glob('*.json')):
         v=read(q)
         if 'source_predictions_sha256' in v and q.with_suffix('.mp4').exists():
             require(sha(q.with_suffix('.mp4'))==v['sha256'],'video checksum')
             data['recorded_videos'].append(v)
     dump(out/'status.json',data)
-    title='个人 RTX 5080 · PiPER H 空载实验进度'
+    title='个人 RTX 5080 · PiPER H 空载实验进度 · 第二轮'
     md=[f'# {title}','',
         '本页是训练日志的时间快照。所有轮号从 0 开始。两组共用一张卡，各自用固定随机种子独立训练。没有使用云训练服务器。','',
         '| 组别 | 记录时间 | 已更新 | 当前窗口 | 最近测试轮 | 六轴平均 MAE | 单指 MAE | 最差任务单轴 | 最近测试达标 |',
@@ -109,14 +109,14 @@ def local(data,out):
     def e(v):return html.escape(str(v))
     page=['<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
           '<title>PiPER H 训练与回放</title><style>body{font:16px/1.75 "Microsoft Yahei",sans-serif;background:#eff4f7;color:#183546;margin:2% auto;padding:0 3%;max-width:1350px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:20px}h3{font-size:17px}section{padding:16px 24px;background:#fff;border-radius:14px;margin:15px 0}b{color:#027a7a}a{color:#006b81}small{color:#486573}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px;border-bottom:1px solid #e5ecf0;text-align:left}video,img{width:100%;height:auto}article{display:grid;grid-template-columns:1fr 1fr;gap:12px}article section{min-width:0}@media(max-width:850px){article{display:block}section{overflow:auto}}</style>',
-          '<h1>PiPER H　空载模型训练与回放</h1><p>个人 RTX 5080 Laptop　｜　固定夹爪 80 / 10 / 10　｜　活动夹爪 16 / 2 / 2</p>']
+          '<h1>PiPER H　空载模型训练与回放　/　第二轮</h1><p>个人 RTX 5080 Laptop　｜　仿真关节余量已核验　｜　固定夹爪 80 / 10 / 10　｜　活动夹爪 16 / 2 / 2</p>']
     page+=['<section><h2>最近训练记录</h2><table><tr><th>组别</th><th>记录时间</th><th>更新次数</th><th>窗口</th><th>测试轮</th><th>六轴平均</th><th>单指</th><th>早停</th></tr>']
     for name in CONFIG:
         a=data[name];r=a['last_test']
         page+=[f"<tr><td><b>{LABEL[name]}</b></td><td>{e(a['date'][:19])}</td><td>{a['updates']:,}</td><td>{a['horizon']}</td><td>{r['epoch']:,}</td><td>{r['arm_deg']:.4f}°</td><td>{r['slide_mm']:.4f} mm</td><td>{'达标' if r['pass_all'] else '未达标'}</td></tr>"]
     page+=['</table><p>测试每 100 轮进行。上表记录生成时的数据，测试集参与作者的早停与选模。每条轨迹的连续段分别初始化，按有效预测步汇总。</p><img src="learning.png" alt="训练及测试曲线"></section>']
     # Local-only supplemental videos stay out of the public progress metadata.
-    dest=ROOT.parent/'deliverables'
+    dest=ROOT.parent/'deliverables02'
     for q in sorted(dest.glob('comparison_*/receipt.json'),reverse=True):
         v=read(q)
         clip=q.parent/v['file']
@@ -141,7 +141,7 @@ def local(data,out):
         label='活动夹爪' if v['trial'].startswith(('jaw_','pick_')) else '固定夹爪'
         page+=[f"<section><h3>{label}　{e(v['trial'])}　·　第 {v['epoch_zero_based']} 轮</h3><video controls preload='none' poster='{pic}' src='{src}'></video><small>{v['probe']['nb_read_frames']} 帧 · {v['restart_count']} 段 · 相机缺帧 {v['missing_camera_frames']}　<a href='{src}'>打开原片</a></small></section>"]
     page+=['</article><p>模型使用实录电流、目标、电压与温度。数值对照不代表实际抓取成功率或在新命令下的独立预测。</p></html>']
-    dest=ROOT.parent/'deliverables'
+    dest=ROOT.parent/'deliverables02'
     shutil.copyfile(out/'learning.png',dest/'learning.png')
     temp=dest/'dashboard.writing'
     temp.write_text('\n'.join(page))

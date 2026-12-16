@@ -22,5 +22,5 @@ def inspect():
               beyond_omx_clip_samples=over.sum(0).tolist(),beyond_omx_clip_fraction=over.mean(0).tolist(),
               max_excess_nm=np.maximum(0,np.abs(bias)-5.).max(0).tolist())
     print(out,flush=True)
-    dump(HERE.parent/'reports/piper5080/static_capacity.json',out)
+    dump(HERE.parent/'reports/piper5080-r2/static_capacity.json',out)
 if __name__=='__main__':inspect()

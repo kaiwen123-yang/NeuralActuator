@@ -88,4 +88,4 @@ def run(name,where):
     dump(where/(name+'_baselines.json'),detail)
 
 if __name__=='__main__':
-    for name in CONFIG:run(name,HERE.parent/'reports/piper5080')
+    for name in CONFIG:run(name,HERE.parent/'reports/piper5080-r2')
