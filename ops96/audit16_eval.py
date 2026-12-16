@@ -14,10 +14,10 @@ def cases():
         ['pub-franka_lift_hold','P3-best_test','P3-last','P1-best_test','P2-best_test','P1-last','P2-last']
     ]
     return plan
-def score(tag,field):
+def score(tag,field,ref=None):
     assert os.environ['CUDA_VISIBLE_DEVICES']=='' and os.environ['JAX_PLATFORMS']=='cpu' and not sys.flags.optimize
     assert md.version('mujoco-mjx')==md.version('mujoco')=='3.10.0'
-    ref=read(OUT/'capture.json')['weights'][tag]
+    if ref is None:ref=read(OUT/'capture.json')['weights'][tag]
     name=tag+'-'+field
     if (OUT/'cases'/name/'verified.json').is_file():
         prev=read(OUT/'cases'/name/'verified.json');assert prev['sha256']==ref['sha256'] and prev['field']==field

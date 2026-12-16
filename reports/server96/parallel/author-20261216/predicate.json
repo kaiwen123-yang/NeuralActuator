@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T11:45:13+08:00",
+  "at": "2026-12-16T11:49:53+08:00",
   "commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
   "checks": [
     "W1-baseline",
@@ -19,7 +19,7 @@
     "P3-no-force",
     "P3-grip-equality"
   ],
-  "evals": 56,
-  "tasks": 384,
+  "evals": 61,
+  "tasks": 419,
   "method": "Frozen AST cross-checked against independent strict per-task comparisons, full trajectories only."
 }

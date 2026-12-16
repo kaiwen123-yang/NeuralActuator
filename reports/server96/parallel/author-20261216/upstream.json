@@ -1,0 +1,32 @@
+{
+  "pinned": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "compared_tip": "541a93aac4368e73883e86a51f31a7add6bde059",
+  "commits_in_path": 36,
+  "tag": "25cfd11050cea7b7b5d6321f23e3587302e7c287",
+  "tracked": 46,
+  "configs_seen": [
+    "configs/force_sensor.yaml",
+    "configs/franka_lift_hold.yaml",
+    "configs/franka_lift_hold_ft1.yaml",
+    "configs/franka_lift_hold_ft2.yaml",
+    "configs/lift_hold.yaml",
+    "configs/motor_condition.yaml",
+    "configs/no_load_no_gripper.yaml",
+    "configs/no_load_no_gripper_ft.yaml",
+    "configs/no_load_with_gripper.yaml",
+    "configs/pick_place.yaml",
+    "configs/so101_extended.yaml",
+    "configs/so101_extended_ft.yaml",
+    "configs/so101_weight.yaml",
+    "configs/weight_all.yaml",
+    "configs/weight_all_ft1.yaml",
+    "configs/weight_all_ft2.yaml",
+    "mjwarp/configs/train_mjwarp_omx.yaml",
+    "mjwarp/configs/train_mjwarp_omx_explicit.yaml",
+    "newton/configs/omx_newton.yaml",
+    "newton/configs/parity_smoke.yaml",
+    "superdex/configs/train_superdex_omx.yaml",
+    "superdex/configs/train_superdex_omx_explicit.yaml"
+  ],
+  "scope": "All commits on this tip touching NeuralActuator; file identity on named original MJX path."
+}

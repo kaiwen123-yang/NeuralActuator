@@ -1,0 +1,15 @@
+group	task	subset	n	tp	tn	fp	fn	precision	recall	fpr	f1	brier	force_alarm_0p5N_fp
+force_sensor	force_x_plus	contact	541	538	0	0	3	1.0	0.9944547134935305	NA	0.9972196478220574	0.0038396944561276693	0
+force_sensor	force_x_minus	contact	544	520	0	0	24	1.0	0.9558823529411765	NA	0.9774436090225563	0.03087536753376458	0
+force_sensor	force_y_plus	contact	775	774	0	0	1	1.0	0.9987096774193548	NA	0.9993544222078761	0.00040975646325809855	0
+force_sensor	force_y_minus	contact	728	727	0	0	1	1.0	0.9986263736263736	NA	0.9993127147766323	0.0014772955632872805	0
+force_sensor	force_z_plus	contact	811	810	0	0	1	1.0	0.998766954377312	NA	0.999383096853794	0.0013196326137159518	0
+force_sensor	force_z_minus	contact	500	500	0	0	0	1.0	1.0	NA	1.0	0.00028957369618461874	0
+force_sensor	force_x_plus_ref	ref	541	0	541	0	0	NA	NA	0.0	NA	0.0005760610294342476	0
+force_sensor	force_x_minus_ref	ref	544	0	544	0	0	NA	NA	0.0	NA	4.546106981210689e-12	0
+force_sensor	force_y_plus_ref	ref	775	0	775	0	0	NA	NA	0.0	NA	0.0005268695973892875	0
+force_sensor	force_y_minus_ref	ref	728	0	728	0	0	NA	NA	0.0	NA	0.00025415767713784626	1
+force_sensor	force_z_plus_ref	ref	811	0	811	0	0	NA	NA	0.0	NA	4.956231135270656e-07	0
+force_sensor	force_z_minus_ref	ref	500	0	500	0	0	NA	NA	0.0	NA	8.010598570047564e-09	0
+force_sensor	POOL	contact	3899	3869	0	0	30	1.0	0.9923057194152347	NA	0.9961380020597322	0.005509493707629421	0
+force_sensor	POOL	ref	3899	0	3899	0	0	NA	NA	0.0	NA	0.00023221485046791884	1
