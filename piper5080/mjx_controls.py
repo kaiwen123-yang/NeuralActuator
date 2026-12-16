@@ -39,7 +39,10 @@ def build(m):
 def main():
     m=make()
     fn=build(m)
-    require(jax.default_backend()=='cpu','use CPU while the 5080 trains')
+    import sys
+    gpu=sys.argv[1:]==['--gpu-control']
+    require(jax.default_backend()==('gpu' if gpu else 'cpu'),'backend')
+    suffix='_gpu' if gpu else ''
     for name in CONFIG:
         config(name)
         split=Split(name,'test')
@@ -65,6 +68,6 @@ def main():
         for lab,values in out.items():
             report[lab]=score_all(split,values)
             print(name,lab,report[lab]['segmented']['mae'],flush=True)
-            np.savez_compressed(ROOT/(name+'_mjx_'+lab+'.npz'),**archive(split,values))
-        dump(HERE.parent/'reports/piper5080'/(name+'_mjx.json'),report)
+            np.savez_compressed(ROOT/(name+suffix+'_mjx_'+lab+'.npz'),**archive(split,values))
+        dump(HERE.parent/'reports/piper5080'/(name+suffix+'_mjx.json'),report)
 if __name__=='__main__':main()

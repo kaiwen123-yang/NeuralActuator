@@ -26,10 +26,9 @@ def report(root,epochs,out):
         tag=f'at_{epoch:06d}'
         if not (folder/(tag+'.npz')).exists():
             info=read(folder/'best_test.json')
-            require(info['epoch']==epoch,'no archived prediction')
-            tag='best_test'
+            tag='best_test' if info['epoch']==epoch else 'no_retained_prediction'
         data=read(BASE/(name+'_baselines.json'))['method']
-        data.update(read(BASE/(name+'_mjx.json')))
+        data.update(read(BASE/(name+'_gpu_mjx.json')))
         data['neural']=test['scores']
         raw=folder/(tag+'.npz')
         model=folder/(tag+'.pkl')
@@ -39,7 +38,7 @@ def report(root,epochs,out):
         tracks[name]=dict(epoch=epoch,updates=len(trace),horizon=trace[-1]['h'],loss=trace[-1]['loss'],
                           grad_nonfinite=sum(not np.isfinite(z['grad_norm']) for z in trace),
                           bad_states=sum(z['fallbacks'] for z in trace),
-                          passed=test['pass_all'],snapshot_sha256=sha(model),prediction_sha256=sha(raw),
+                          passed=test['pass_all'],snapshot_sha256=sha(model) if model.exists() else None,prediction_sha256=sha(raw) if raw.exists() else None,
                           first_update=trace[0]['stamp'],last_update=trace[-1]['stamp'],
                           last50_median_update_s=round(float(np.median([r['seconds'] for r in trace[-50:]])),6))
         for i in range(0,len(trace),10):
@@ -60,11 +59,12 @@ def report(root,epochs,out):
                     episodes.append(dict(**fields,recording=key,steps=values['n'],
                         **{f'J{i+1}_deg':v for i,v in enumerate(values['mae'][:6])},slide_mm=values['mae'][6],
                         peak_joint_deg=max(values['peak'][:6])))
-        with np.load(raw,allow_pickle=False) as z:
-            u=np.concatenate([z[k] for k in z.files if k.endswith('_u')])
-            u=u[np.isfinite(u).all(1)]
-            require(len(u)==test['scores']['segmented']['steps'],'prediction count')
-            tracks[name]['clip_fraction']=(np.abs(u)>=np.array([5.]*6+[1.5])).mean(0).tolist()
+        if raw.exists():
+            with np.load(raw,allow_pickle=False) as z:
+                u=np.concatenate([z[k] for k in z.files if k.endswith('_u')])
+                u=u[np.isfinite(u).all(1)]
+                require(len(u)==test['scores']['segmented']['steps'],'prediction count')
+                tracks[name]['clip_fraction']=(np.abs(u)>=np.array([5.]*6+[1.5])).mean(0).tolist()
         dump(out/(name+'_scores.json'),test)
         for file in sorted((ROOT.parent/'deliverables').glob('*_'+tag+f'_e{epoch:06d}.json')):
             rec=read(file)
@@ -74,7 +74,7 @@ def report(root,epochs,out):
     table(out/'by_method.tsv',totals); table(out/'by_trial.tsv',episodes);table(out/'history.tsv',trends)
     dump(out/'checkpoint.json',dict(source=REV,manifest=MANIFEST,tracks=tracks,local_video_receipts=video))
     text=['# 个人 RTX 5080 · 测试快照','',
-          '以下为同一批测试文件的分段滚动。各文件对有效预测步求平均，再对文件等权。断段重新用真实起姿初始化。单指使用毫米，六轴平均使用度。早停按每条轨迹的最差单轴和单指分别判断。原版用测试数据监控和选模，分数不能解释为独立盲测。','',
+          '以下为同一批测试文件的分段滚动，两个物理对照和网络均用个人 RTX 5080 的 MJX。各文件对有效预测步求平均，再对文件等权。断段重新用真实起姿初始化。单指使用毫米，六轴平均使用度。早停按每条轨迹的最差单轴和单指分别判断。原版用测试数据监控和选模，分数不能解释为独立盲测。','',
           '[分窗口](by_method.tsv) · [逐轨迹与各轴](by_trial.tsv) · [训练和梯度](history.tsv) · [检查点和本机视频校验](checkpoint.json)','']
     for name,row in tracks.items():
         text.extend([f'## {LABEL[name]} · 零基第 {row["epoch"]} 轮','',
