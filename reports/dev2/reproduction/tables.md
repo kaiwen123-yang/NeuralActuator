@@ -1,5 +1,7 @@
 # 论文逐表复现清单
 
+**2026-12-16 · [PiPER H 电脑端被动实测](../piper-pc-20261216/)**　3 段共 150 秒，363,103 帧，主机 TX 增量为零。已核对反馈、时序和 H 版模型。无同源目标和外力参考，训练窗口为零，未执行运动。 三条 OMX 测试轨迹只验证原版前向计算。表 XII 的全套硬件时延及表 XIII 的行为克隆试次均不据此更新成绩。
+
 以 [arXiv v2 全文](https://arxiv.org/html/2607.11734v2)及附录为表号依据。每项分别列出目的与数学方法、数据与模型、程序与训练、评估及证据、可运行范围与验收。本文提及的 Python 文件、scripts、configs、models 和 data 路径均相对于[作者 3926da3 的 NeuralActuator 目录](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator)。每项计分使用对象标识核验后的本地数据。[实现与参数索引](../r0/training.tsv) · [源码函数行号](../r0/symbols.tsv) · [每个可比单元](../r1/paper_cells.tsv) · [实验材料检索记录](sources.md)
 
 **原版共用定义。** 下面的 OMX 主模型为 models/transformer.py 的 TransformerActuator。36 维输入，8 帧历史加当前帧，4 层、4 头、隐藏维 192、前馈 384、潜变量 96，带门控注意力和均值池化，dropout 0.1。模型输出仿真驱动量、原始三维力、接触门和电机工况。对外力使用门值与原始力的乘积。位置以 Smooth L1 监督，力以 Huber 监督，门控和工况用二元交叉熵。权重、有效通道掩码及任务专用分支以各 YAML 为准。保留训练 t+1 力标签和评估 t 力标签。MJX 中按原程序采用多子步、关闭接触的刚体传播。位置、速度由仿真推进，电流及命令等来自实录。

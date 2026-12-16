@@ -1,5 +1,9 @@
 # NeuralActuator 原论文及跨平台实机复现
 
+**2026-12-16 · [PiPER H 电脑端被动实测](reports/dev2/piper-pc-20261216/)**　3 段共 150 秒，363,103 帧，主机 TX 增量为零。已核对反馈、时序和 H 版模型。无同源目标和外力参考，训练窗口为零，未执行运动。
+
+以下按日期保留历史记录。第二平台 R2-F 已于 12 月 12 日因显存不足退出。D54 原版训练按用户决定结束。[当日交接](daily/2026-12-16.md) · [采集说明](reports/dev2/piper-pc-20261216/field.md)
+
 **2026-12-12 · [R2-M 人工提前终止与 R2-F 空载链启动](reports/dev2/motor-stop-free-20261212/)**　motor 在零基 46400 轮完成测试后按用户指令停止，保留 26500 raw、31165 EMA 和两份 last。R2-F 先运行固定夹爪，再按原脚本串行执行活动夹爪。
 
 **2026-12-12 · [R2-M 第 31165 轮与 26500、官方权重的 CPU 复算](reports/dev2/motor-31165-20261212/)**　31165 EMA 的 J3 分类全对，四轴平均误差 0.1510°。按作者默认 raw 口径，26500 分类全对。已记录 34500 轮后的退化与恢复。
@@ -14,10 +18,10 @@
 
 | 阶段 | 范围 | 已核实状态 |
 |---|---|---|
-| 一 | [原论文离线实验](reports/dev2/) | R0、R1 完成，R1-D 21 条完成。R2-W 首次 256 步更新显存失败，R2-M 人工提前终止，R2-F 首训中。R3-R 保留，R4 只汇总原始复现 |
+| 一 | [原论文离线实验](reports/dev2/) | R0、R1 完成，R1-D 21 条完成。R2-W 首次 256 步更新显存失败，R2-M 人工提前终止，R2-F 显存不足退出。R3-R 保留，R4 只汇总原始复现 |
 | 二 | [原设备实验与两套行为克隆](reports/dev2/reproduction/original-hardware.md) | 论文方法已梳理，完整示教、策略及硬件试次待核验 |
-| 三 | [PiPER H 与电脑](reports/dev2/reproduction/piper.md) | 信号映射与历史回读完成，缺同源数据，未执行实机动作 |
-| 四 | [PiPER H 与 Jetson Orin NX](reports/dev2/reproduction/piper.md) | 仅有方案，未接入 |
+| 三 | [PiPER H 与电脑](reports/dev2/reproduction/piper.md) | [静态接收与模型检查](reports/dev2/piper-pc-20261216/)完成，下一项为同源目标与反馈验证 |
+| 四 | [PiPER H 与 Jetson Orin NX](reports/dev2/reproduction/piper.md) | 历史离线推理单列，本轮未接入，实机未验收 |
 | 五 | [完整验收、文档与原始基线冻结](reports/dev2/reproduction/acceptance.md) | 未达到冻结条件 |
 
 ### 2026-12-10 第二平台

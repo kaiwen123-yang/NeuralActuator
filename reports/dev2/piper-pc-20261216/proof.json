@@ -1,0 +1,378 @@
+{
+  "total": {
+    "total_rx": 363103,
+    "history9": 8950,
+    "position8": 8955,
+    "rows": 8990,
+    "eligible_training_windows": 0,
+    "socket_drops": 0
+  },
+  "recordings": {
+    "A": {
+      "grid_hz": 60,
+      "grid_total": 1799,
+      "state_groups": 5996,
+      "motor_groups": 2998,
+      "rows": 1796,
+      "first_grid_index": 3,
+      "discarded_after_start": 0,
+      "history9": 1788,
+      "position8": 1789,
+      "age_ms": {
+        "state": {
+          "min": 1.646286,
+          "median": 3.718032,
+          "p99": 5.681302,
+          "max": 5.738137
+        },
+        "motor": {
+          "min": 2.390275,
+          "median": 6.106156,
+          "p99": 9.725565,
+          "max": 9.757061
+        },
+        "driver": {
+          "min": 42.160697,
+          "median": 45.604789,
+          "p99": 49.601378,
+          "max": 49.639395
+        }
+      },
+      "no_future_sources": true,
+      "actual_command_recorded": false,
+      "external_force_reference": false,
+      "eligible_training_windows": 0,
+      "authorization_to_move": false,
+      "readiness": "feedback_only",
+      "breaks_at_60hz": 0,
+      "host_intervals_screened": 0,
+      "link_delta": {
+        "rx_packets": 72657,
+        "rx_errors": 0,
+        "rx_dropped": 0,
+        "tx_packets": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "total_rx": 72581,
+      "socket_drops": 0,
+      "drive_enabled_all_axes": true,
+      "controller_fault_word_zero": true
+    },
+    "B": {
+      "grid_hz": 60,
+      "grid_total": 3600,
+      "state_groups": 11999,
+      "motor_groups": 6000,
+      "rows": 3597,
+      "first_grid_index": 3,
+      "discarded_after_start": 0,
+      "history9": 3573,
+      "position8": 3576,
+      "age_ms": {
+        "state": {
+          "min": 0.329502,
+          "median": 3.7789,
+          "p99": 5.7004,
+          "max": 5.75616
+        },
+        "motor": {
+          "min": 0.239374,
+          "median": 4.492366,
+          "p99": 8.084554,
+          "max": 8.130161
+        },
+        "driver": {
+          "min": 33.787111,
+          "median": 44.251234,
+          "p99": 47.603091,
+          "max": 50.080694
+        }
+      },
+      "no_future_sources": true,
+      "actual_command_recorded": false,
+      "external_force_reference": false,
+      "eligible_training_windows": 0,
+      "authorization_to_move": false,
+      "readiness": "feedback_only",
+      "breaks_at_60hz": 2,
+      "host_intervals_screened": 19,
+      "kernel_to_reader_ms": {
+        "min": 0.001585,
+        "median": 0.003252,
+        "p99": 0.117401,
+        "max": 16.212573
+      },
+      "delayed_over_5ms": 26,
+      "kernel_age_ms": {
+        "state": {
+          "min": 1.785836,
+          "median": 3.8083,
+          "p99": 5.724487,
+          "max": 5.769038
+        },
+        "motor": {
+          "min": 0.805894,
+          "median": 4.501027,
+          "p99": 8.089432,
+          "max": 8.133045
+        },
+        "driver": {
+          "min": 40.253828,
+          "median": 44.256717,
+          "p99": 47.606402,
+          "max": 50.083682
+        }
+      },
+      "link_delta": {
+        "rx_packets": 145268,
+        "rx_errors": 0,
+        "rx_dropped": 0,
+        "tx_packets": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "total_rx": 145261,
+      "socket_drops": 0,
+      "max_clock_bracket_us": 3.61,
+      "offset_span_ms": 0.002015,
+      "drive_enabled_all_axes": true,
+      "controller_fault_word_zero": true
+    },
+    "C": {
+      "grid_hz": 60,
+      "grid_total": 3600,
+      "state_groups": 12000,
+      "motor_groups": 6000,
+      "rows": 3597,
+      "first_grid_index": 3,
+      "discarded_after_start": 0,
+      "history9": 3589,
+      "position8": 3590,
+      "age_ms": {
+        "state": {
+          "min": 0.664217,
+          "median": 3.395909,
+          "p99": 5.137166,
+          "max": 6.761411
+        },
+        "motor": {
+          "min": 1.433508,
+          "median": 5.775075,
+          "p99": 9.162716,
+          "max": 9.181524
+        },
+        "driver": {
+          "min": 39.665496,
+          "median": 45.282263,
+          "p99": 49.043422,
+          "max": 49.059487
+        }
+      },
+      "no_future_sources": true,
+      "actual_command_recorded": false,
+      "external_force_reference": false,
+      "eligible_training_windows": 0,
+      "authorization_to_move": false,
+      "readiness": "feedback_only",
+      "breaks_at_60hz": 0,
+      "host_intervals_screened": 0,
+      "kernel_to_reader_ms": {
+        "min": 0.001669,
+        "median": 0.003291,
+        "p99": 0.105669,
+        "max": 2.537963
+      },
+      "delayed_over_5ms": 0,
+      "kernel_age_ms": {
+        "state": {
+          "min": 1.603359,
+          "median": 3.423391,
+          "p99": 5.150132,
+          "max": 6.792759
+        },
+        "motor": {
+          "min": 2.361227,
+          "median": 5.781666,
+          "p99": 9.167101,
+          "max": 9.184585
+        },
+        "driver": {
+          "min": 42.115365,
+          "median": 45.288465,
+          "p99": 49.046747,
+          "max": 49.063483
+        }
+      },
+      "link_delta": {
+        "rx_packets": 145272,
+        "rx_errors": 0,
+        "rx_dropped": 0,
+        "tx_packets": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "total_rx": 145261,
+      "socket_drops": 0,
+      "max_clock_bracket_us": 3.65,
+      "offset_span_ms": 0.001614,
+      "drive_enabled_all_axes": true,
+      "controller_fault_word_zero": true
+    }
+  },
+  "sdk_codec": {
+    "pyAgxArm": "1.0.0",
+    "python_can": "4.6.1",
+    "checked": 347956,
+    "counts": {
+      "0x2a1": 29998,
+      "0x2a2": 29996,
+      "0x2a3": 29996,
+      "0x2a4": 29996,
+      "0x2a5": 29996,
+      "0x2a6": 29996,
+      "0x2a7": 29996,
+      "0x2a8": 29996,
+      "0x251": 14998,
+      "0x261": 3000,
+      "0x252": 14998,
+      "0x253": 14998,
+      "0x254": 14998,
+      "0x255": 14998,
+      "0x256": 14998,
+      "0x266": 3000,
+      "0x265": 3000,
+      "other": 15147,
+      "0x264": 3000,
+      "0x263": 2999,
+      "0x262": 2999
+    },
+    "differing": 0,
+    "hardware_calibration": false
+  },
+  "archive_command_check_only": {
+    "sessions": 11,
+    "arm": 15484,
+    "grip": 15
+  },
+  "model": {
+    "urdf_sha256": "1a86430ca8e9c8ba9c0a01a1a704a227b0a1d2b23fea8399180c22e628f6cfd1",
+    "mujoco": "3.17.0",
+    "configurations": 33,
+    "modeled_mass_kg": 4.716554081330001,
+    "max_link_error_m": 4.1540741810552243e-16,
+    "max_rotation_element_error": 1.0547118733938987e-15,
+    "max_gravity_error_Nm": 2.8704807419899225e-09,
+    "static_pose": {
+      "flange_mm": [
+        66.388316,
+        1e-06,
+        214.163971
+      ],
+      "feedback_mm": [
+        66.388,
+        0.0,
+        214.163
+      ],
+      "difference_mm": 0.0010217092586363903,
+      "difference_deg": 0.0009994029698125392,
+      "model_gravity_Nm": [
+        0.0,
+        2.5817726,
+        -4.9555683,
+        -0.0108142,
+        -0.964528,
+        0.0006599
+      ]
+    },
+    "verified_contact_geometry": false,
+    "verified_mounted_inertia": false,
+    "calibrated_gripper_or_tcp": false,
+    "verified_physical_torque": false,
+    "validated_for_control": false,
+    "collision_shapes": 0,
+    "actuators": 0
+  },
+  "camera_cache_separate": {
+    "source": "existing wrist RGB observation cache, 6s polling, no new ROS nodes",
+    "size": [
+      640,
+      480,
+      3
+    ],
+    "frames": 91,
+    "observed_hz": 14.96,
+    "feedback_age_at_callback_ms": [
+      0.982,
+      3.2478,
+      5.4049,
+      5.6318
+    ],
+    "max_state_span_rad": 0.0,
+    "width_range_m": [
+      0.0071,
+      0.0071
+    ],
+    "optical_time_sync_verified": false,
+    "rgb_saved": false
+  },
+  "omx_gpu_offline": [
+    {
+      "task": "pick_place_no_force",
+      "frames": 893,
+      "cpu_gpu_abs_max": {
+        "gt_q": 0.0,
+        "tau": 0.0012859106063842773,
+        "force_pred": 1.4126184396445751e-05,
+        "force_gt": 0.0,
+        "gate": 1.4937948435544968e-05,
+        "cond": 5.6624412536621094e-05
+      },
+      "gate_flip_count": 0,
+      "timing": [
+        "Per-step forward latency after warmup: 0.66 ms (gpu, 500 steps timed)"
+      ],
+      "checkpoint": "omx_weight_all_ema.pkl",
+      "source": "96e174bd93ca90a30f4f64d9bb31e26e6723906a"
+    },
+    {
+      "task": "go_up_stay_200g",
+      "frames": 1020,
+      "cpu_gpu_abs_max": {
+        "gt_q": 0.0,
+        "tau": 0.001019120216369629,
+        "force_pred": 0.0019654035568237305,
+        "force_gt": 0.0,
+        "gate": 0.0010091960430145264,
+        "cond": 9.757280349731445e-05
+      },
+      "gate_flip_count": 0,
+      "timing": [
+        "Per-step forward latency after warmup: 0.67 ms (gpu, 500 steps timed)"
+      ],
+      "checkpoint": "omx_weight_all_ema.pkl",
+      "source": "95cf94e8b30b3eba314cdc6701bbbcbfe2e5b61c"
+    },
+    {
+      "task": "force_x_plus",
+      "frames": 541,
+      "cpu_gpu_abs_max": {
+        "gt_q": 0.0,
+        "tau": 0.0008888840675354004,
+        "force_pred": 0.0012472867965698242,
+        "force_gt": 0.0,
+        "gate": 0.0002491474151611328,
+        "cond": 0.00017720460891723633
+      },
+      "gate_flip_count": 0,
+      "timing": [
+        "Per-step forward latency after warmup: 0.66 ms (gpu, 500 steps timed)"
+      ],
+      "checkpoint": "omx_force_sensor.pkl",
+      "source": "936fa155032410457692e010aa78260b347a72c6"
+    }
+  ],
+  "hardware_control_trials": 0,
+  "trained": false,
+  "raw_data_uploaded": false
+}
