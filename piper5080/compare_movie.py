@@ -73,7 +73,7 @@ def clip(key,run,ep,wr,out,preview):
     valid=(ii>=0)&(ages<=150_000_000)
     scene=Scene()
     scene.fit(np.concatenate([tr['state'][jj],base[jj],y[jj]]))
-    source=ROOT/'rgb'/key/'wrist.mp4'
+    source=ROOT.parent/'private/rgb'/key/'wrist.mp4'
     rd=subprocess.Popen([str(TOOLS/'bin/ffmpeg'),'-nostdin','-v','error','-threads','1','-i',str(source),
              '-vf','crop=432:240:104:240,scale=450:250','-pix_fmt','rgb24','-f','rawvideo','pipe:1'],
              stdout=subprocess.PIPE,env=FFENV)

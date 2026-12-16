@@ -115,6 +115,15 @@ def local(data,out):
         a=data[name];r=a['last_test']
         page+=[f"<tr><td><b>{LABEL[name]}</b></td><td>{e(a['date'][:19])}</td><td>{a['updates']:,}</td><td>{a['horizon']}</td><td>{r['epoch']:,}</td><td>{r['arm_deg']:.4f}°</td><td>{r['slide_mm']:.4f} mm</td><td>{'达标' if r['pass_all'] else '未达标'}</td></tr>"]
     page+=['</table><p>测试每 100 轮进行。上表记录生成时的数据，测试集参与作者的早停与选模。每条轨迹的连续段分别初始化，按有效预测步汇总。</p><img src="learning.png" alt="训练及测试曲线"></section>']
+    if all(data[n]['finish'] for n in CONFIG):
+        page+=['<section><h2>两组训练已结束</h2><p>训练达到预算上限也会结束。下表为按原程序测试准则选出的参数，和上面的最近测试记录可能不同。</p><table><tr><th>模型</th><th>结束原因</th><th>选模轮号</th><th>六轴平均</th><th>单指平均</th><th>选中记录达标</th></tr>']
+        for n in CONFIG:
+            sel=read(ROOT/data['run']/n/'best_test.json')
+            u=sel['scores']['segmented']
+            why='达到更新上限' if data[n]['finish']['reason']=='budget' else '通过逐任务早停'
+            passed=read(ROOT/data['run']/n/('test_%06d.json'%sel['epoch']))['pass_all']
+            page+=[f"<tr><td>{LABEL[n]}</td><td>{why}</td><td>{sel['epoch']}</td><td>{u['mean_arm_deg']:.4f}°</td><td>{u['mae'][6]:.4f} mm</td><td>{'通过' if passed else '未通过'}</td></tr>"]
+        page+=['</table></section>']
     # Local-only supplemental videos stay out of the public progress metadata.
     dest=ROOT.parent/'deliverables02'
     for q in sorted(dest.glob('comparison_*/receipt.json'),reverse=True):
@@ -123,23 +132,24 @@ def local(data,out):
         if clip.is_file() and sha(clip)==v['sha256']:
             movie=e(clip.relative_to(dest).as_posix())
             pic=e((q.parent/'circle_cw_05.png').relative_to(dest).as_posix())
-            page+=[f"<section><h2>同一轨迹下的四画面对照 · 第 {v['epoch']:,} 轮</h2><p>依次为实机腕部相机、实测角度回放、名义 PD 与 NeuralActuator。前 28 秒为固定夹爪，后 46 秒为活动夹爪。下方为对数坐标上的逐时刻误差。</p><video controls preload='none' poster='{pic}' src='{movie}'></video><p><a href='{movie}'>打开四画面合辑</a></p></section>"]
+            page+=[f"<section><h2>四画面阶段对照 · 第 {v['epoch']:,} 轮</h2><p>依次为实机腕部相机、实测角度回放、名义 PD 与 NeuralActuator。前 28 秒为固定夹爪，后 46 秒为活动夹爪。下方为对数坐标上的逐时刻误差。</p><video controls preload='none' poster='{pic}' src='{movie}'></video><p><a href='{movie}'>打开四画面合辑</a></p></section>"]
     for name in CONFIG:
         scores=read(ROOT/data['run']/name/('test_%06d.json'%data[name]['last_test']['epoch']))['scores']
         bas=read(BASE/(name+'_baselines.json'))['method']
         bas.update(read(BASE/(name+'_gpu_mjx.json')))
         bas['neural']=scores
-        page+=[f'<section><h2>{LABEL[name]} · 五项同片段对照</h2><table><tr><th>方法</th><th>分段六轴平均</th><th>分段单指</th><th>100 步</th><th>300 步</th><th>600 步</th></tr>']
+        page+=[f'<section><h2>{LABEL[name]} · 最近测试的五项同片段对照</h2><table><tr><th>方法</th><th>分段六轴平均</th><th>分段单指</th><th>100 步</th><th>300 步</th><th>600 步</th></tr>']
         for method,title in NAMES.items():
             d=bas[method]
             page+=[f"<tr><td>{title}</td><td>{d['segmented']['mean_arm_deg']:.4f}°</td><td>{d['segmented']['mae'][6]:.4f} mm</td>"+
                    ''.join(f"<td>{d[k]['mean_arm_deg']:.4f}°</td>" for k in ('100','300','600'))+'</tr>']
         page+=[f"<p>600 步仅覆盖 {scores['600']['files']} 条测试记录。线性电流组的夹爪无电流观测，仅按被动状态传播。理想目标跟踪直接使用逐步记录目标。</p></section>"]
     page+=['<h2>本地视频</h2><p>左侧为腕部相机裁切实拍，中间为实测关节角重建，右侧为模型分段预测。相机和状态按各自实际到达时间对应。模拟越过基面只反映模型偏差，未给硬件下发动作。</p><article>']
-    for v in sorted(data['recorded_videos'],key=lambda v:v['epoch_zero_based'],reverse=True):
+    for v in sorted(data['recorded_videos'],key=lambda v:(v['track']=='best_test',v['epoch_zero_based']),reverse=True):
+        which='终点按测试准则选出的模型' if v['track']=='best_test' else '训练快照'
         src=e(v['file']);pic=e(Path(src).with_suffix('.png').name)
         label='活动夹爪' if v['trial'].startswith(('jaw_','pick_')) else '固定夹爪'
-        page+=[f"<section><h3>{label}　{e(v['trial'])}　·　第 {v['epoch_zero_based']} 轮</h3><video controls preload='none' poster='{pic}' src='{src}'></video><small>{v['probe']['nb_read_frames']} 帧 · {v['restart_count']} 段 · 相机缺帧 {v['missing_camera_frames']}　<a href='{src}'>打开原片</a></small></section>"]
+        page+=[f"<section><h3>{label}　{e(v['trial'])}　·　{which}　第 {v['epoch_zero_based']} 轮</h3><video controls preload='none' poster='{pic}' src='{src}'></video><small>{v['probe']['nb_read_frames']} 帧 · {v['restart_count']} 段 · 相机缺帧 {v['missing_camera_frames']}　<a href='{src}'>打开原片</a></small></section>"]
     page+=['</article><p>模型使用实录电流、目标、电压与温度。数值对照不代表实际抓取成功率或在新命令下的独立预测。</p></html>']
     dest=ROOT.parent/'deliverables02'
     shutil.copyfile(out/'learning.png',dest/'learning.png')
