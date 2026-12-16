@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-16T11:04:48+08:00",
+  "code": "W4",
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+  "backend": "cpu",
+  "diagnostic_only": true,
+  "training_updates": 0,
+  "snapshot_epoch": 8900,
+  "checkpoint_sha256": "436a1bfea6545dec077980bfed96909bd95c6db44d19301f990344bc9e1db357",
+  "epoch": 8901,
+  "steps": 256,
+  "batch": 12,
+  "seed": 0,
+  "solver": "3.10.0",
+  "gpu_logged_loss": 0.004342378582805395,
+  "cpu_loss": 0.004342378807640629,
+  "raw": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1383653,
+    "norm": 0.11933384371267981
+  },
+  "clipped": {
+    "size": 1441838,
+    "bad": 0,
+    "nonzero": 1383653,
+    "norm": 0.11933384371267981
+  },
+  "native_squared_norm_finite": true,
+  "seconds": 43.32080239057541,
+  "batch_sha256": "7c4cd9987b03327c0bca65fb39d6c462d0ea0bf38ac4b813ef84a3951423c11e"
+}

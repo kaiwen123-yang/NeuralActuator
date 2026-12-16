@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-16T11:05:32+08:00",
+  "observed_at": "2026-12-16T11:05+08:00",
+  "epoch": 8002,
+  "w2_events_h": 197.62969897980105,
+  "w3_estimated_events_h": 165.0747649972272,
+  "cycles": 20,
+  "scenarios": [
+    {
+      "w2_total": 10000,
+      "w3_total": 5000,
+      "w2_end": "2026-12-16T21:11+08:00",
+      "combined_end": "2026-12-18T04:29+08:00"
+    },
+    {
+      "w2_total": 15000,
+      "w3_total": 7500,
+      "w2_end": "2026-12-17T22:29+08:00",
+      "combined_end": "2026-12-19T20:55+08:00"
+    },
+    {
+      "w2_total": 30000,
+      "w3_total": 15000,
+      "w2_end": "2026-12-21T02:23+08:00",
+      "combined_end": "2026-12-24T22:15+08:00"
+    }
+  ],
+  "assumptions": "Four active runs, W3 starts after W2, no change of test workload, one additional hour for handoff, final evaluation and publication. No prediction of early stop."
+}

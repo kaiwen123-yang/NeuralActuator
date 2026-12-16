@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-16T01:01:40+08:00",
+  "at": "2026-12-16T11:07:11+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "pid": 340246,
   "mode": "watch",
-  "reason": "building_baseline",
-  "candidate": null,
-  "ticket": null,
+  "reason": "extended_deferred_for_core",
+  "candidate": "X1",
+  "ticket": "X1-691134ff9fde",
   "armed": true,
   "tracks": {
     "S1": {
       "run": "S1-force_sensor-18xg3hei",
-      "epoch": 10283,
-      "ts": 1797354098.2488723,
+      "epoch": 12189,
+      "ts": 1797390429.6571968,
       "horizon": 320,
       "work": 40960,
       "hourly": [
@@ -22,8 +22,8 @@
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 21211,
-      "ts": 1797354084.392647,
+      "epoch": 23290,
+      "ts": 1797390426.8452246,
       "horizon": 320,
       "work": 20480,
       "hourly": [
@@ -33,8 +33,8 @@
     },
     "W2": {
       "run": "W2-weight_all_ft1-iulkxoo9",
-      "epoch": 6016,
-      "ts": 1797354100.1731203,
+      "epoch": 8009,
+      "ts": 1797390427.3532314,
       "horizon": 320,
       "work": 20480,
       "hourly": [
@@ -44,8 +44,8 @@
     },
     "W4": {
       "run": "W4-no_load_no_gripper_ft-9s244mkv",
-      "epoch": 6910,
-      "ts": 1797354093.2814207,
+      "epoch": 8946,
+      "ts": 1797390425.1556196,
       "horizon": 256,
       "work": 12288,
       "hourly": [
@@ -62,7 +62,15 @@
     "U1": 166501,
     "U2": 70067
   },
-  "comparisons": [],
+  "comparisons": [
+    {
+      "core": [
+        "S1",
+        "W2",
+        "W4"
+      ]
+    }
+  ],
   "baseline": {},
   "gpu_work": false
 }

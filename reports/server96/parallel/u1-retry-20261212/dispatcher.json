@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-15T23:35:30+08:00",
+  "at": "2026-12-16T11:05:02+08:00",
   "git": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
   "controller_commit": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "supervisor_pid": 165546,
   "stage": "checking_candidate",
   "trigger": "inotify and pidfd",
   "candidate": "X1",
-  "ticket": "X1-d1e4ac19f599",
+  "ticket": "X1-691134ff9fde",
   "allocation_fraction": 0.12
 }
