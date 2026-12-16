@@ -1,11 +1,11 @@
 {
   "fixed": {
-    "epoch": 1115,
-    "updates": 1116,
-    "date": "2026-12-16T22:17:17+08:00",
+    "epoch": 1150,
+    "updates": 1151,
+    "date": "2026-12-16T22:19:48+08:00",
     "horizon": 128,
     "finish": null,
-    "elapsed_s": 6423.0,
+    "elapsed_s": 6574.0,
     "last_test": {
       "mode": "fixed",
       "epoch": 1100,
@@ -24,17 +24,17 @@
     "best_validation_loss": 57.19159331622031,
     "max_unclipped_grad": 1.180982233401877e+16,
     "nonfinite_replacements": 0,
-    "clipped_updates": 1116,
+    "clipped_updates": 1151,
     "zero_norm_updates": 0,
-    "median_s": 2.3277
+    "median_s": 1.9526
   },
   "moving": {
-    "epoch": 1114,
-    "updates": 1115,
-    "date": "2026-12-16T22:17:15+08:00",
+    "epoch": 1150,
+    "updates": 1151,
+    "date": "2026-12-16T22:19:51+08:00",
     "horizon": 128,
     "finish": null,
-    "elapsed_s": 6417.0,
+    "elapsed_s": 6573.0,
     "last_test": {
       "mode": "moving",
       "epoch": 1100,
@@ -53,9 +53,9 @@
     "best_validation_loss": 61.409150763060396,
     "max_unclipped_grad": 7107091788169682.0,
     "nonfinite_replacements": 0,
-    "clipped_updates": 1115,
+    "clipped_updates": 1151,
     "zero_norm_updates": 0,
-    "median_s": 2.3336
+    "median_s": 1.9597
   },
   "input_manifest": "edb86d77395d647da21b40a79a97402184e7bf637e7b4af201dfdad496a636ca",
   "source_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
