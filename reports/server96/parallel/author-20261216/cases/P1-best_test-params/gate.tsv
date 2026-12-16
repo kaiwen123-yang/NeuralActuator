@@ -1,0 +1,7 @@
+group	task	subset	n	tp	tn	fp	fn	precision	recall	fpr	f1	brier	force_alarm_0p5N_fp
+franka_lift_hold	200g	loaded	417	417	0	0	0	1.0	1.0	NA	1.0	8.190459247710958e-08	0
+franka_lift_hold	300g	loaded	422	422	0	0	0	1.0	1.0	NA	1.0	4.551615738759272e-08	0
+franka_lift_hold	400g	loaded	420	420	0	0	0	1.0	1.0	NA	1.0	2.744217362710673e-08	0
+franka_lift_hold	500g	loaded	417	417	0	0	0	1.0	1.0	NA	1.0	2.212460000815886e-08	0
+franka_lift_hold	600g	loaded	418	418	0	0	0	1.0	1.0	NA	1.0	2.8246911204159143e-08	0
+franka_lift_hold	POOL	loaded	2094	2094	0	0	0	1.0	1.0	NA	1.0	4.1031954866592366e-08	0

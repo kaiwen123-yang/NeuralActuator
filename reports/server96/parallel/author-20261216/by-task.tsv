@@ -1,0 +1,385 @@
+case	field	origin	role	epoch	job	task	joints	max_joint_deg	grip_mm	force_N	force_checked	joint_ok	grip_ok	force_ok	task_pass	failed
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	backward_forward	4	2.716275950544021	0.4408560772964052	0.15501187664029745	True	False	False	True	False	joint + grip
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	circular_ccw	4	1.4743908524088523	0.24244780488245046	0.23953844905712335	True	False	False	True	False	joint + grip
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	circular_cw	4	1.689846465191193	0.29548138510971544	0.20714736659751348	True	False	False	True	False	joint + grip
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	go_up_and_stay_still	4	1.4447456461704216	0.2684659009845503	0.24986462026052447	True	False	False	True	False	joint + grip
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	joint_sweep_motor11	4	1.2077999669193165	0.24113499848341297	0.3059161042355097	True	False	False	False	False	joint + grip + force
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	joint_sweep_motor12	4	4.030304005850772	0.2821787562669149	0.28897817150216476	True	False	False	False	False	joint + grip + force
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	joint_sweep_motor13	4	2.6393215634947675	0.412454786786738	0.15794152954528978	True	False	False	True	False	joint + grip
+F1-best_test	params	D54	best_test	700	no_load_no_gripper	joint_sweep_motor14	4	3.035279187060314	0.2097039026058672	0.3218218817523081	True	False	False	False	False	joint + grip + force
+F1-last	params	D54	last	16700	no_load_no_gripper	backward_forward	4	156.66253074290188	8.683733359949407	0.26548657838424544	True	False	False	False	False	joint + grip + force
+F1-last	params	D54	last	16700	no_load_no_gripper	circular_ccw	4	155.2139204853295	8.817331187084914	0.2448526630136399	True	False	False	True	False	joint + grip
+F1-last	params	D54	last	16700	no_load_no_gripper	circular_cw	4	156.84055504330652	8.153108962165039	0.2541142265036675	True	False	False	False	False	joint + grip + force
+F1-last	params	D54	last	16700	no_load_no_gripper	go_up_and_stay_still	4	156.65302013219517	8.958088120735159	0.24744328127934423	True	False	False	True	False	joint + grip
+F1-last	params	D54	last	16700	no_load_no_gripper	joint_sweep_motor11	4	160.68949254565754	8.09137065816928	0.2434568416035955	True	False	False	True	False	joint + grip
+F1-last	params	D54	last	16700	no_load_no_gripper	joint_sweep_motor12	4	158.9543393953465	8.461890403622185	0.2529314799854706	True	False	False	False	False	joint + grip + force
+F1-last	params	D54	last	16700	no_load_no_gripper	joint_sweep_motor13	4	157.59226021940435	8.67134686254302	0.2724708871542358	True	False	False	False	False	joint + grip + force
+F1-last	params	D54	last	16700	no_load_no_gripper	joint_sweep_motor14	4	158.73581492692833	8.519931849498608	0.2512327107030762	True	False	False	False	False	joint + grip + force
+F2-best_test	ema_params	D54	best_test	12400	no_load_with_gripper	joint_sweep_motor15	4	0.4065249217691098	0.1683852866713443	0.09401024096596515	True	True	False	True	False	grip
+F2-best_test	ema_params	D54	best_test	12400	no_load_with_gripper	pick_place_empty	4	0.35166464190518126	0.06423110443088204	0.1379154268414534	True	True	True	True	True	none
+F2-best_test	params	D54	best_test	12400	no_load_with_gripper	joint_sweep_motor15	4	0.2976307770121986	0.16644700187104663	0.08558966580227177	True	True	False	True	False	grip
+F2-best_test	params	D54	best_test	12400	no_load_with_gripper	pick_place_empty	4	0.391493549571311	0.06067506766751066	0.13042277262532984	True	True	True	True	True	none
+F2-last	ema_params	D54	last	16800	no_load_with_gripper	joint_sweep_motor15	4	0.7013002065586715	0.14395832819259963	0.08845776513752662	True	True	True	True	True	none
+F2-last	ema_params	D54	last	16800	no_load_with_gripper	pick_place_empty	4	0.4807472097893432	0.09968591915243681	0.11778782014090178	True	True	True	True	True	none
+F2-last	params	D54	last	16800	no_load_with_gripper	joint_sweep_motor15	4	0.4538871929531366	0.1430728962721048	0.08927670550493957	True	True	True	True	True	none
+F2-last	params	D54	last	16800	no_load_with_gripper	pick_place_empty	4	0.34802551371050816	0.09025389031100726	0.1159865847975894	True	True	True	True	True	none
+P1-best_test	params	D54	best_test	8300	franka_lift_hold	200g	7	1.5674196481704712	0.0	0.4674900088264479	True	False	True	False	False	joint + force
+P1-best_test	params	D54	best_test	8300	franka_lift_hold	300g	7	1.497378945350647	0.0	0.48601205149680027	True	True	True	False	False	force
+P1-best_test	params	D54	best_test	8300	franka_lift_hold	400g	7	1.4720487594604492	0.0	0.47039671243107245	True	True	True	False	False	force
+P1-best_test	params	D54	best_test	8300	franka_lift_hold	500g	7	1.378774642944336	0.0	0.42461476777054086	True	True	True	False	False	force
+P1-best_test	params	D54	best_test	8300	franka_lift_hold	600g	7	1.4111992120742798	0.0	0.35755580438632834	True	True	True	False	False	force
+P1-last	params	D54	last	8999	franka_lift_hold	200g	7	2.1143929958343506	0.0	0.4671948882138255	True	False	True	False	False	joint + force
+P1-last	params	D54	last	8999	franka_lift_hold	300g	7	2.0034091472625732	0.0	0.4875060562035834	True	False	True	False	False	joint + force
+P1-last	params	D54	last	8999	franka_lift_hold	400g	7	2.1264026165008545	0.0	0.47343546800158265	True	False	True	False	False	joint + force
+P1-last	params	D54	last	8999	franka_lift_hold	500g	7	2.2069098949432373	0.0	0.4266806208977705	True	False	True	False	False	joint + force
+P1-last	params	D54	last	8999	franka_lift_hold	600g	7	2.3692524433135986	0.0	0.3510173352999695	True	False	True	False	False	joint + force
+P2-best_test	params	D54	best_test	50	franka_lift_hold_ft1	200g	7	1.7385210990905762	0.0	0.46353521305706175	True	False	True	False	False	joint + force
+P2-best_test	params	D54	best_test	50	franka_lift_hold_ft1	300g	7	1.8157936334609985	0.0	0.4801663089897379	True	False	True	False	False	joint + force
+P2-best_test	params	D54	best_test	50	franka_lift_hold_ft1	400g	7	1.856805682182312	0.0	0.46521363965549833	True	False	True	False	False	joint + force
+P2-best_test	params	D54	best_test	50	franka_lift_hold_ft1	500g	7	1.9565125703811646	0.0	0.4215593304485695	True	False	True	False	False	joint + force
+P2-best_test	params	D54	best_test	50	franka_lift_hold_ft1	600g	7	1.7077025175094604	0.0	0.35909538918420053	True	False	True	False	False	joint + force
+P2-last	params	D54	last	1399	franka_lift_hold_ft1	200g	7	5.2488694190979	0.0	0.43519394986300347	True	False	True	False	False	joint + force
+P2-last	params	D54	last	1399	franka_lift_hold_ft1	300g	7	4.047301292419434	0.0	0.4451138925552011	True	False	True	False	False	joint + force
+P2-last	params	D54	last	1399	franka_lift_hold_ft1	400g	7	4.092962741851807	0.0	0.43594808185817613	True	False	True	False	False	joint + force
+P2-last	params	D54	last	1399	franka_lift_hold_ft1	500g	7	4.449723243713379	0.0	0.40956332480263086	True	False	True	False	False	joint + force
+P2-last	params	D54	last	1399	franka_lift_hold_ft1	600g	7	4.630456447601318	0.0	0.3612384849322774	True	False	True	False	False	joint + force
+P3-best_test	ema_params	D54	best_test	50	franka_lift_hold_ft2	200g	7	1.7464574575424194	0.0	0.4639430706497224	True	False	True	False	False	joint + force
+P3-best_test	ema_params	D54	best_test	50	franka_lift_hold_ft2	300g	7	1.8047504425048828	0.0	0.4798987427083514	True	False	True	False	False	joint + force
+P3-best_test	ema_params	D54	best_test	50	franka_lift_hold_ft2	400g	7	1.8205931186676025	0.0	0.46512251358153445	True	False	True	False	False	joint + force
+P3-best_test	ema_params	D54	best_test	50	franka_lift_hold_ft2	500g	7	1.906449317932129	0.0	0.42137604867947404	True	False	True	False	False	joint + force
+P3-best_test	ema_params	D54	best_test	50	franka_lift_hold_ft2	600g	7	1.6722387075424194	0.0	0.3585354437198754	True	False	True	False	False	joint + force
+P3-best_test	params	D54	best_test	50	franka_lift_hold_ft2	200g	7	1.7148528099060059	0.0	0.4609671197489733	True	False	True	False	False	joint + force
+P3-best_test	params	D54	best_test	50	franka_lift_hold_ft2	300g	7	1.7007824182510376	0.0	0.47960560618853715	True	False	True	False	False	joint + force
+P3-best_test	params	D54	best_test	50	franka_lift_hold_ft2	400g	7	1.5645501613616943	0.0	0.46344743327121113	True	False	True	False	False	joint + force
+P3-best_test	params	D54	best_test	50	franka_lift_hold_ft2	500g	7	1.7979313135147095	0.0	0.4186334156056753	True	False	True	False	False	joint + force
+P3-best_test	params	D54	best_test	50	franka_lift_hold_ft2	600g	7	1.387585163116455	0.0	0.3584873241930343	True	True	True	False	False	force
+P3-last	ema_params	D54	last	4999	franka_lift_hold_ft2	200g	7	2.3628740310668945	0.0	0.4479063507752932	True	False	True	False	False	joint + force
+P3-last	ema_params	D54	last	4999	franka_lift_hold_ft2	300g	7	2.2448060512542725	0.0	0.46689194117246674	True	False	True	False	False	joint + force
+P3-last	ema_params	D54	last	4999	franka_lift_hold_ft2	400g	7	2.712263345718384	0.0	0.45959660959288934	True	False	True	False	False	joint + force
+P3-last	ema_params	D54	last	4999	franka_lift_hold_ft2	500g	7	3.0961365699768066	0.0	0.4204770389635137	True	False	True	False	False	joint + force
+P3-last	ema_params	D54	last	4999	franka_lift_hold_ft2	600g	7	3.34689998626709	0.0	0.3548847955956695	True	False	True	False	False	joint + force
+P3-last	params	D54	last	4999	franka_lift_hold_ft2	200g	7	2.4824934005737305	0.0	0.44921365307839667	True	False	True	False	False	joint + force
+P3-last	params	D54	last	4999	franka_lift_hold_ft2	300g	7	2.7159337997436523	0.0	0.46955501553212475	True	False	True	False	False	joint + force
+P3-last	params	D54	last	4999	franka_lift_hold_ft2	400g	7	3.2504007816314697	0.0	0.46188471210295756	True	False	True	False	False	joint + force
+P3-last	params	D54	last	4999	franka_lift_hold_ft2	500g	7	3.5772438049316406	0.0	0.4219085654056434	True	False	True	False	False	joint + force
+P3-last	params	D54	last	4999	franka_lift_hold_ft2	600g	7	3.868823289871216	0.0	0.3528662088946997	True	False	True	False	False	joint + force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_x_plus	4	1.2778331329718005	0.05141083727942462	0.5021272593284138	True	True	True	False	False	force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_x_minus	4	2.3435935245745596	0.04478075874831128	0.463766701380065	True	False	True	False	False	joint + force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_y_plus	4	1.4552050034718256	0.20468874062008904	0.458364803231747	True	True	True	False	False	force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_y_minus	4	2.111928446783916	0.21482676460804317	0.41697925046685	True	False	True	False	False	joint + force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_z_plus	4	2.9205839237844606	0.22234330849348236	0.5232014071479845	True	False	True	False	False	joint + force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_z_minus	4	2.636744547605549	0.039332893388728044	0.43499191085507877	True	False	True	False	False	joint + force
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_x_plus_ref	4	0.6303819686554545	0.04634552439296073	0.000673947533360056	True	True	True	True	True	none
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_x_minus_ref	4	0.9542127479852125	0.03433309595924776	2.1819286816081193e-07	True	True	True	True	True	none
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_y_plus_ref	4	0.5356007237356826	0.10198715674494202	0.00010786109841783585	True	True	True	True	True	none
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_y_minus_ref	4	0.5304443734173778	0.11621177537422919	0.00042220781391881735	True	True	True	True	True	none
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_z_plus_ref	4	0.44888212487442586	0.0849017977384901	3.5049400059889964e-06	True	True	True	True	True	none
+S1-best_test	ema_params	D54	best_test	12100	force_sensor	force_z_minus_ref	4	0.40285122466738393	0.034415394976763054	3.6034572769104384e-06	True	True	True	True	True	none
+S1-best_test	params	D54	best_test	12100	force_sensor	force_x_plus	4	1.1987472947353022	0.05962813047701326	0.5171357246278973	True	True	True	False	False	force
+S1-best_test	params	D54	best_test	12100	force_sensor	force_x_minus	4	2.3880313040146808	0.04289370918124734	0.46542986751612236	True	False	True	False	False	joint + force
+S1-best_test	params	D54	best_test	12100	force_sensor	force_y_plus	4	1.4065284616222427	0.19027718484141418	0.4618378882153663	True	True	True	False	False	force
+S1-best_test	params	D54	best_test	12100	force_sensor	force_y_minus	4	2.0865101063617244	0.20380117358605304	0.4238961767724369	True	False	True	False	False	joint + force
+S1-best_test	params	D54	best_test	12100	force_sensor	force_z_plus	4	2.514917171003	0.2125014848361266	0.5349702170384597	True	False	True	False	False	joint + force
+S1-best_test	params	D54	best_test	12100	force_sensor	force_z_minus	4	2.6625241838429643	0.04265114915595426	0.43802561384771993	True	False	True	False	False	joint + force
+S1-best_test	params	D54	best_test	12100	force_sensor	force_x_plus_ref	4	0.6079523269655557	0.046817899465926516	0.0009461135338238068	True	True	True	True	True	none
+S1-best_test	params	D54	best_test	12100	force_sensor	force_x_minus_ref	4	1.0163180868106552	0.032276831585938276	2.816194734249953e-07	True	True	True	True	True	none
+S1-best_test	params	D54	best_test	12100	force_sensor	force_y_plus_ref	4	0.5662680629612928	0.10097058474021518	8.803130429857356e-05	True	True	True	True	True	none
+S1-best_test	params	D54	best_test	12100	force_sensor	force_y_minus_ref	4	0.47290693693579516	0.1244018744935439	0.0005788619032301694	True	True	True	True	True	none
+S1-best_test	params	D54	best_test	12100	force_sensor	force_z_plus_ref	4	0.4645732745770218	0.08393215999723778	4.803752811954779e-06	True	True	True	True	True	none
+S1-best_test	params	D54	best_test	12100	force_sensor	force_z_minus_ref	4	0.45268699857269745	0.03599654974046163	4.431145206038289e-06	True	True	True	True	True	none
+S1-last	ema_params	D54	last	12200	force_sensor	force_x_plus	4	1.27381564596798	0.05146565447858078	0.5026410842560937	True	True	True	False	False	force
+S1-last	ema_params	D54	last	12200	force_sensor	force_x_minus	4	2.3458475501704985	0.04502137894658739	0.46411575361780033	True	False	True	False	False	joint + force
+S1-last	ema_params	D54	last	12200	force_sensor	force_y_plus	4	1.4488808020645518	0.20359936079732047	0.4585014621882385	True	True	True	False	False	force
+S1-last	ema_params	D54	last	12200	force_sensor	force_y_minus	4	2.109435496305199	0.2139318674801561	0.4174519515452727	True	False	True	False	False	joint + force
+S1-last	ema_params	D54	last	12200	force_sensor	force_z_plus	4	2.8996327352596287	0.22172645963863843	0.5235297418259943	True	False	True	False	False	joint + force
+S1-last	ema_params	D54	last	12200	force_sensor	force_z_minus	4	2.633288048413794	0.03920046863184347	0.4352458328994369	True	False	True	False	False	joint + force
+S1-last	ema_params	D54	last	12200	force_sensor	force_x_plus_ref	4	0.6271909442106862	0.046364238640111646	0.0007085050084613677	True	True	True	True	True	none
+S1-last	ema_params	D54	last	12200	force_sensor	force_x_minus_ref	4	0.9514799522582287	0.034332043085381236	2.1732193287866966e-07	True	True	True	True	True	none
+S1-last	ema_params	D54	last	12200	force_sensor	force_y_plus_ref	4	0.5332090982201637	0.10191131636908544	0.00010973174890628192	True	True	True	True	True	none
+S1-last	ema_params	D54	last	12200	force_sensor	force_y_minus_ref	4	0.5302973186787976	0.11659962287048496	0.00042877782861666533	True	True	True	True	True	none
+S1-last	ema_params	D54	last	12200	force_sensor	force_z_plus_ref	4	0.4483577249742653	0.08487295145582462	3.566839213955224e-06	True	True	True	True	True	none
+S1-last	ema_params	D54	last	12200	force_sensor	force_z_minus_ref	4	0.40532077953929985	0.034443101823357865	3.677057506913453e-06	True	True	True	True	True	none
+S1-last	params	D54	last	12200	force_sensor	force_x_plus	4	1.2225598042014465	0.055943028210906985	0.517926855765573	True	True	True	False	False	force
+S1-last	params	D54	last	12200	force_sensor	force_x_minus	4	2.419122682011005	0.04209328194010603	0.46579909199427055	True	False	True	False	False	joint + force
+S1-last	params	D54	last	12200	force_sensor	force_y_plus	4	1.4410738188427032	0.19107328412650848	0.4622409974044353	True	True	True	False	False	force
+S1-last	params	D54	last	12200	force_sensor	force_y_minus	4	2.1523912648327426	0.20125214194019436	0.4249856058343175	True	False	True	False	False	joint + force
+S1-last	params	D54	last	12200	force_sensor	force_z_plus	4	2.618814240703224	0.2206148744795344	0.5289809713049712	True	False	True	False	False	joint + force
+S1-last	params	D54	last	12200	force_sensor	force_z_minus	4	2.49498207751045	0.042510910602668664	0.437440939924165	True	False	True	False	False	joint + force
+S1-last	params	D54	last	12200	force_sensor	force_x_plus_ref	4	0.5739119288442702	0.04717117370280214	0.0011827812385077896	True	True	True	True	True	none
+S1-last	params	D54	last	12200	force_sensor	force_x_minus_ref	4	0.9730400308757079	0.032221428164688815	3.2784965225210895e-07	True	True	True	True	True	none
+S1-last	params	D54	last	12200	force_sensor	force_y_plus_ref	4	0.5284528709321024	0.10758605154502152	0.00023582139236108247	True	True	True	True	True	none
+S1-last	params	D54	last	12200	force_sensor	force_y_minus_ref	4	0.6372402644454953	0.13463786177080514	0.0006447685203235531	True	True	True	True	True	none
+S1-last	params	D54	last	12200	force_sensor	force_z_plus_ref	4	0.4355620642165576	0.09837398036970646	6.590084050145395e-06	True	True	True	True	True	none
+S1-last	params	D54	last	12200	force_sensor	force_z_minus_ref	4	0.4286103599922803	0.03703913369777612	5.4743216386884525e-06	True	True	True	True	True	none
+U1-best_test	params	D54	best_test	9900	lift_hold	go_up_and_stay_still_no_force	4	0.583326534982398	0.0670995467843244	4.769247420915774e-07	True	True	True	True	True	none
+U1-best_test	params	D54	best_test	9900	lift_hold	go_up_and_stay_still_with_object_200g	4	1.4783342812512368	0.028480377066194815	0.14700644183624542	True	False	True	True	False	joint
+U1-best_test	params	D54	best_test	9900	lift_hold	go_up_and_stay_still_with_object_300g	4	0.7524349115973245	0.058901959141715414	0.3362742351748725	True	True	True	False	False	force
+U1-best_test	params	D54	best_test	9900	lift_hold	go_up_and_stay_still_with_object_400g	4	0.626163068710521	0.040984230129758374	0.26999744501605427	True	True	True	False	False	force
+U1-last	params	D54	last	14100	lift_hold	go_up_and_stay_still_no_force	4	150.15106098480774	16.425415165453185	0.011075054665378878	True	False	False	True	False	joint + grip
+U1-last	params	D54	last	14100	lift_hold	go_up_and_stay_still_with_object_200g	4	154.54682379049245	15.370113482093528	0.6707289153843675	True	False	False	False	False	joint + grip + force
+U1-last	params	D54	last	14100	lift_hold	go_up_and_stay_still_with_object_300g	4	154.97804434153105	15.631190904992778	1.004070683700775	True	False	False	False	False	joint + grip + force
+U1-last	params	D54	last	14100	lift_hold	go_up_and_stay_still_with_object_400g	4	133.2070627872442	16.509783228276763	1.3301774200904806	True	False	False	False	False	joint + grip + force
+U2-best_test	ema_params	D54	best_test	22500	pick_place	pick_place_no_force	4	0.4502998345625003	0.066408972277822	1.271418056935119e-06	True	True	True	True	True	none
+U2-best_test	ema_params	D54	best_test	22500	pick_place	pick_place_object_200g	4	0.7207438090929846	0.10622078823536318	0.09094119380434677	True	True	True	True	True	none
+U2-best_test	ema_params	D54	best_test	22500	pick_place	pick_place_object_300g	4	0.551454965417703	0.08965881610765589	0.03584220965070432	True	True	True	True	True	none
+U2-best_test	ema_params	D54	best_test	22500	pick_place	pick_place_object_400g	4	0.4720296036366602	0.10264100935370567	0.1417177523376254	True	True	True	True	True	none
+U2-best_test	ema_params	D54	best_test	22500	pick_place	pick_place_object_500g	4	0.7336136027225663	0.23136690122932219	0.10096800278346826	True	True	False	True	False	grip
+U2-best_test	params	D54	best_test	22500	pick_place	pick_place_no_force	4	0.5990518018935178	0.0631062916575032	1.1329858285505306e-06	True	True	True	True	True	none
+U2-best_test	params	D54	best_test	22500	pick_place	pick_place_object_200g	4	0.6200843801596004	0.10825820779994284	0.09481073509447595	True	True	True	True	True	none
+U2-best_test	params	D54	best_test	22500	pick_place	pick_place_object_300g	4	0.5504983113313746	0.08650005864256988	0.030037739732959694	True	True	True	True	True	none
+U2-best_test	params	D54	best_test	22500	pick_place	pick_place_object_400g	4	0.5328702122040929	0.1053092231774522	0.1659088524413475	True	True	True	True	True	none
+U2-best_test	params	D54	best_test	22500	pick_place	pick_place_object_500g	4	0.7725306030359654	0.23723875720284648	0.09967736159148848	True	True	False	True	False	grip
+U2-last	ema_params	D54	last	23300	pick_place	pick_place_no_force	4	0.4414649902300924	0.06443678376951273	1.2090894209486428e-06	True	True	True	True	True	none
+U2-last	ema_params	D54	last	23300	pick_place	pick_place_object_200g	4	0.6950791331306295	0.10217767312343172	0.09180957815645395	True	True	True	True	True	none
+U2-last	ema_params	D54	last	23300	pick_place	pick_place_object_300g	4	0.543389064318572	0.09021637127533792	0.03572745845223015	True	True	True	True	True	none
+U2-last	ema_params	D54	last	23300	pick_place	pick_place_object_400g	4	0.44736477857464696	0.09901959072634776	0.14924383615806444	True	True	True	True	True	none
+U2-last	ema_params	D54	last	23300	pick_place	pick_place_object_500g	4	0.6996991976241026	0.2272462262139404	0.09685696352865215	True	True	False	True	False	grip
+U2-last	params	D54	last	23300	pick_place	pick_place_no_force	4	0.6500923476919579	0.09732885002503928	1.2259424995801442e-06	True	True	True	True	True	none
+U2-last	params	D54	last	23300	pick_place	pick_place_object_200g	4	0.9729990614119338	0.10707199134795045	0.12225708962302814	True	False	True	True	False	joint
+U2-last	params	D54	last	23300	pick_place	pick_place_object_300g	4	0.5636033887544732	0.09171545300320276	0.035477073419016555	True	True	True	True	True	none
+U2-last	params	D54	last	23300	pick_place	pick_place_object_400g	4	0.4512549026425208	0.0850740214788592	0.15512202717634888	True	True	True	True	True	none
+U2-last	params	D54	last	23300	pick_place	pick_place_object_500g	4	0.688913944786347	0.21911469825182758	0.0889490360896475	True	True	False	True	False	grip
+W1-best_test	ema_params	D54	best_test	13600	weight_all	pick_place_no_force	4	0.7597268286066018	0.0957226621066134	1.3145483118232038e-05	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	pick_place_200g	4	0.9405716462009868	0.1114137987529556	0.15334231069011472	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	pick_place_300g	4	1.1180605520823756	0.1927763005473311	0.03112816279607286	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	pick_place_400g	4	1.5042893585575539	0.11559898319383861	0.15317479040066595	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	pick_place_500g	4	1.3277809370491958	0.21788487747585125	0.09236942665600391	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	go_up_stay_no_force	4	0.9809174351122744	0.06603826005809785	5.467382594152968e-06	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	go_up_stay_200g	4	2.5142124008475686	0.09259860750250747	0.14246208830250404	True	False	True	True	False	joint
+W1-best_test	ema_params	D54	best_test	13600	weight_all	go_up_stay_300g	4	0.9949662385097529	0.4247383762812995	0.009165093953297038	True	True	True	True	True	none
+W1-best_test	ema_params	D54	best_test	13600	weight_all	go_up_stay_400g	4	0.9121232040519148	0.05693730556711356	0.1686241456074571	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	pick_place_no_force	4	0.7045628153020733	0.10282685889834138	1.145484006179867e-05	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	pick_place_200g	4	0.9982515050379548	0.10531222697433668	0.11714031994350162	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	pick_place_300g	4	1.0888743467287816	0.25865067816306775	0.036492504731830196	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	pick_place_400g	4	1.4113286310914281	0.21187835391399398	0.1462308585234115	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	pick_place_500g	4	1.1370611216222266	0.3407759368825472	0.09039166823205036	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	go_up_stay_no_force	4	0.9020457675139368	0.06605114930737364	5.834036727303328e-06	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	go_up_stay_200g	4	2.253834587353811	0.08755495930149826	0.14799256885921377	True	False	True	True	False	joint
+W1-best_test	params	D54	best_test	13600	weight_all	go_up_stay_300g	4	0.942201618699762	0.3596188495019244	0.013166382056880708	True	True	True	True	True	none
+W1-best_test	params	D54	best_test	13600	weight_all	go_up_stay_400g	4	1.1999168995652678	0.07612337690452173	0.12825736053541023	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	pick_place_no_force	4	0.7477149865544793	0.09569921703764517	1.2087738532623475e-05	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	pick_place_200g	4	0.9289390223011958	0.10869542849035536	0.1536824203780046	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	pick_place_300g	4	1.1114694896407389	0.191022582662226	0.024846355659246266	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	pick_place_400g	4	1.4845625645611333	0.11542090507986937	0.1525926408576879	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	pick_place_500g	4	1.3011752418592244	0.22007541312053266	0.09338576723164474	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	go_up_stay_no_force	4	0.9708381847428069	0.06652867156177207	5.312372106229853e-06	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	go_up_stay_200g	4	2.4894941990324853	0.0944510093247668	0.14729370747489592	True	False	True	True	False	joint
+W1-last	ema_params	D54	last	13800	weight_all	go_up_stay_300g	4	0.9648440707655269	0.4256991287596191	0.00894762024111712	True	True	True	True	True	none
+W1-last	ema_params	D54	last	13800	weight_all	go_up_stay_400g	4	0.96790025038224	0.05229160292274672	0.12157599981506359	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	pick_place_no_force	4	0.750442898342209	0.09962820935341041	8.579073731263862e-06	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	pick_place_200g	4	0.9565583343525662	0.1344994881385611	0.1249047273023505	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	pick_place_300g	4	1.0687796916010137	0.18392582516779327	0.037462767615547274	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	pick_place_400g	4	1.3780492648142535	0.1675467394085247	0.1617026240026335	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	pick_place_500g	4	1.0970294308141875	0.21488530670338452	0.09472047634627107	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	go_up_stay_no_force	4	0.9645926619200887	0.06740317197727687	4.748511051112145e-06	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	go_up_stay_200g	4	1.9932872181762835	0.11078602737023462	0.1407933173859388	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	go_up_stay_300g	4	1.0803811408632593	0.3652420743388683	0.0073977073653694525	True	True	True	True	True	none
+W1-last	params	D54	last	13800	weight_all	go_up_stay_400g	4	1.4025430531032375	0.07895344284332736	0.12684060422054977	True	True	True	True	True	none
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	pick_place_no_force	4	0.7013420126536761	0.0767849919020887	2.3054047096995496e-05	True	False	True	True	False	joint
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	pick_place_200g	4	0.7799305068692933	0.09781820218013956	0.12522908193321017	True	False	True	False	False	joint + force
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	pick_place_300g	4	0.8254669126059853	0.1515369630541701	0.035089457728658104	True	False	False	True	False	joint + grip
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	pick_place_400g	4	0.8595230104635568	0.09095897981096393	0.16776415946503173	True	False	True	False	False	joint + force
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	pick_place_500g	4	0.9702141249056259	0.20008295047752708	0.05591014894304204	True	False	False	True	False	joint + grip
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	go_up_stay_no_force	4	0.6640501130712658	0.06695917605978026	2.140380453459322e-06	True	False	True	True	False	joint
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	go_up_stay_200g	4	1.953399871889824	0.07629156880056671	0.15009992346357096	True	False	True	False	False	joint + force
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	go_up_stay_300g	4	0.7858985591646224	0.3589866929921408	0.004631335836010859	True	False	False	True	False	joint + grip
+W2-best_test	ema_params	D54	best_test	7200	weight_all_ft1	go_up_stay_400g	4	0.843007713239133	0.04436697615823312	0.19800240845404865	True	False	True	False	False	joint + force
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	pick_place_no_force	4	0.689862338774623	0.07625285787433114	5.128447517470403e-06	True	False	True	True	False	joint
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	pick_place_200g	4	0.7251101530935742	0.11457242909916843	0.11283328273046948	True	False	True	False	False	joint + force
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	pick_place_300g	4	0.8637887885100693	0.1590384198860589	0.033004810181780427	True	False	False	True	False	joint + grip
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	pick_place_400g	4	0.9104387572491224	0.08134508811681146	0.17221470703722322	True	False	True	False	False	joint + force
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	pick_place_500g	4	1.1288902854180651	0.21007889126098123	0.07626766704346327	True	False	False	True	False	joint + grip
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	go_up_stay_no_force	4	0.6803885070951481	0.06632543146030401	1.95286364069477e-06	True	False	True	True	False	joint
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	go_up_stay_200g	4	1.8927649023577786	0.07570992933174793	0.13977649582652585	True	False	True	False	False	joint + force
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	go_up_stay_300g	4	0.6959311117771664	0.3805074600087861	0.004908349999984237	True	False	False	True	False	joint + grip
+W2-best_test	params	D54	best_test	7200	weight_all_ft1	go_up_stay_400g	4	0.8025956918757855	0.04453187523658768	0.16482876188178527	True	False	True	False	False	joint + force
+W2-last	ema_params	D54	last	8100	weight_all_ft1	pick_place_no_force	4	0.6900045002671794	0.07519209993910918	4.959705252329151e-06	True	False	True	True	False	joint
+W2-last	ema_params	D54	last	8100	weight_all_ft1	pick_place_200g	4	0.7665406922569551	0.09847109829291018	0.12788267020609906	True	False	True	False	False	joint + force
+W2-last	ema_params	D54	last	8100	weight_all_ft1	pick_place_300g	4	0.8143207713761718	0.15126606240875806	0.035094987944964955	True	False	False	True	False	joint + grip
+W2-last	ema_params	D54	last	8100	weight_all_ft1	pick_place_400g	4	0.8182176377376708	0.08963437091282624	0.17000848652159908	True	False	True	False	False	joint + force
+W2-last	ema_params	D54	last	8100	weight_all_ft1	pick_place_500g	4	0.9707600551992548	0.20328972485880006	0.0954846290669699	True	False	False	True	False	joint + grip
+W2-last	ema_params	D54	last	8100	weight_all_ft1	go_up_stay_no_force	4	0.6787045616237204	0.06601594914140622	1.7244392270994923e-06	True	False	True	True	False	joint
+W2-last	ema_params	D54	last	8100	weight_all_ft1	go_up_stay_200g	4	1.9066558379665877	0.07470400680052641	0.15113774103599353	True	False	True	False	False	joint + force
+W2-last	ema_params	D54	last	8100	weight_all_ft1	go_up_stay_300g	4	0.7613157703056957	0.3512693458576535	0.004561221033512002	True	False	False	True	False	joint + grip
+W2-last	ema_params	D54	last	8100	weight_all_ft1	go_up_stay_400g	4	0.754215639416699	0.04377006912858209	0.19085237809456534	True	False	True	False	False	joint + force
+W2-last	params	D54	last	8100	weight_all_ft1	pick_place_no_force	4	0.6756271849268941	0.08122809088791587	2.934968778703252e-06	True	False	True	True	False	joint
+W2-last	params	D54	last	8100	weight_all_ft1	pick_place_200g	4	0.7825731393492505	0.09860912762021759	0.12157200339364926	True	False	True	False	False	joint + force
+W2-last	params	D54	last	8100	weight_all_ft1	pick_place_300g	4	0.8666436622993984	0.1504613308426105	0.021196767592886374	True	False	False	True	False	joint + grip
+W2-last	params	D54	last	8100	weight_all_ft1	pick_place_400g	4	0.7927371281037703	0.10054006476780435	0.1690023325624148	True	False	True	False	False	joint + force
+W2-last	params	D54	last	8100	weight_all_ft1	pick_place_500g	4	1.014049710994882	0.23331099957956736	0.07985357722611199	True	False	False	True	False	joint + grip
+W2-last	params	D54	last	8100	weight_all_ft1	go_up_stay_no_force	4	0.6844737369369899	0.06601594914140622	1.3834491131396748e-06	True	False	True	True	False	joint
+W2-last	params	D54	last	8100	weight_all_ft1	go_up_stay_200g	4	1.9185766090400658	0.07134705441224201	0.1616265185498609	True	False	True	False	False	joint + force
+W2-last	params	D54	last	8100	weight_all_ft1	go_up_stay_300g	4	0.8176395021804068	0.3019130695911295	0.006511767777136986	True	False	False	True	False	joint + grip
+W2-last	params	D54	last	8100	weight_all_ft1	go_up_stay_400g	4	0.6176424005964848	0.03743191559550179	0.19527608094612534	True	False	True	False	False	joint + force
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	backward_forward	4	0.3020580117684829	0.20119885509064814	0.0034631315035230635	True	True	False	True	False	grip
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	circular_ccw	4	0.12783800780643917	0.07060068116661337	0.0005481278598716672	True	True	True	True	True	none
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	circular_cw	4	0.16819662512701478	0.06755641718788541	0.00010228476102463482	True	True	True	True	True	none
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	go_up_and_stay_still	4	0.5284041435476177	0.06777225325606905	0.0001528558124030326	True	True	True	True	True	none
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor11	4	0.1759969513032774	0.04162285391504851	6.0209186597462687e-05	True	True	True	True	True	none
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor12	4	1.872804895165408	0.16569659521714666	0.39269512750494745	True	False	False	False	False	joint + grip + force
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor13	4	0.6363619047884816	0.07214521480163379	0.10356129993845896	True	True	True	True	True	none
+W4-best_test	ema_params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor14	4	1.2706386054597345	0.06839413302838378	0.07591772188801153	True	False	True	True	False	joint
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	backward_forward	4	0.34770275644077353	0.2121121921584482	0.002466646611345291	True	True	False	True	False	grip
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	circular_ccw	4	0.13508532081150657	0.07106162375287639	0.0005630256023829239	True	True	True	True	True	none
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	circular_cw	4	0.15336325560678293	0.06808522463758505	0.0001321353046606494	True	True	True	True	True	none
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	go_up_and_stay_still	4	0.5098430796612508	0.06749694327419274	0.00017769001296434074	True	True	True	True	True	none
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor11	4	0.15905935827625506	0.041782327801431804	7.791971917854148e-05	True	True	True	True	True	none
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor12	4	1.6919870507866097	0.16798456845403	0.3996298253973446	True	False	False	False	False	joint + grip + force
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor13	4	0.6111524596144664	0.07306855096622585	0.10719350575789129	True	True	True	True	True	none
+W4-best_test	params	D54	best_test	7500	no_load_no_gripper_ft	joint_sweep_motor14	4	1.071700381879457	0.06855156787634965	0.0707633750955706	True	False	True	True	False	joint
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	backward_forward	4	0.33878073441114603	0.22380501510475176	0.0029290241444355314	True	True	False	True	False	grip
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	circular_ccw	4	0.12425595127173485	0.07124637710484226	0.0006168112834592398	True	True	True	True	True	none
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	circular_cw	4	0.15373213856818058	0.06774206185935584	0.00012538867803376508	True	True	True	True	True	none
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	go_up_and_stay_still	4	0.47507951152543226	0.06733532306595079	0.00017587055407953609	True	True	True	True	True	none
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor11	4	0.16501772563531267	0.041745532823273236	8.100037723352278e-05	True	True	True	True	True	none
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor12	4	1.7441567655073982	0.17509127803237076	0.4068301001472885	True	False	False	False	False	joint + grip + force
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor13	4	0.6649284562504301	0.07477328463190117	0.10906410351914105	True	True	True	True	True	none
+W4-last	ema_params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor14	4	1.3160521592920964	0.06853468873800557	0.06979415732752647	True	False	True	True	False	joint
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	backward_forward	4	0.3917216106063695	0.2304032850291227	0.003304796599083676	True	True	False	True	False	grip
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	circular_ccw	4	0.1450371989846147	0.07113273049453377	0.0005649892875626852	True	True	True	True	True	none
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	circular_cw	4	0.15221766639626985	0.06896483129532027	0.00013850681760306356	True	True	True	True	True	none
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	go_up_and_stay_still	4	0.4626731936892809	0.06740083629890241	0.0001838149137869938	True	True	True	True	True	none
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor11	4	0.1608845802839617	0.04203249511796496	9.408690081080622e-05	True	True	True	True	True	none
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor12	4	1.8748158827556223	0.18263074317171246	0.39267642727449814	True	False	False	False	False	joint + grip + force
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor13	4	0.8375635577404855	0.07696051568567376	0.12911635790210993	True	False	True	True	False	joint
+W4-last	params	D54	last	9000	no_load_no_gripper_ft	joint_sweep_motor14	4	1.3900091375395394	0.06864706277318446	0.0660218859534358	True	False	True	True	False	joint
+pub-franka_lift_hold	ema_params	public	release	NA	franka_lift_hold_ft2	200g	7	1.583214282989502	0.0	0.47090820992580723	True	False	True	False	False	joint + force
+pub-franka_lift_hold	ema_params	public	release	NA	franka_lift_hold_ft2	300g	7	1.264742136001587	0.0	0.47424983846859164	True	True	True	False	False	force
+pub-franka_lift_hold	ema_params	public	release	NA	franka_lift_hold_ft2	400g	7	1.2683011293411255	0.0	0.4420384924928236	True	True	True	False	False	force
+pub-franka_lift_hold	ema_params	public	release	NA	franka_lift_hold_ft2	500g	7	1.4245556592941284	0.0	0.38423113765184275	True	True	True	False	False	force
+pub-franka_lift_hold	ema_params	public	release	NA	franka_lift_hold_ft2	600g	7	1.5350843667984009	0.0	0.3360561287174932	True	False	True	False	False	joint + force
+pub-franka_lift_hold	params	public	release	NA	franka_lift_hold_ft2	200g	7	1.3481369018554688	0.0	0.4638249762290543	True	True	True	False	False	force
+pub-franka_lift_hold	params	public	release	NA	franka_lift_hold_ft2	300g	7	1.431518316268921	0.0	0.4665296444264518	True	True	True	False	False	force
+pub-franka_lift_hold	params	public	release	NA	franka_lift_hold_ft2	400g	7	1.4534449577331543	0.0	0.4322897611941664	True	True	True	False	False	force
+pub-franka_lift_hold	params	public	release	NA	franka_lift_hold_ft2	500g	7	1.4278451204299927	0.0	0.3758265296329024	True	True	True	False	False	force
+pub-franka_lift_hold	params	public	release	NA	franka_lift_hold_ft2	600g	7	1.4484845399856567	0.0	0.334227864672808	True	True	True	False	False	force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_x_plus	4	1.0252822208662755	0.04729156482371383	0.5349951360512313	True	True	True	False	False	force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_x_minus	4	1.844104393598067	0.03257194326230527	0.4811197855676268	True	True	True	False	False	force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_y_plus	4	1.3930474837437972	0.1515363146628139	0.47982923210392464	True	True	True	False	False	force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_y_minus	4	2.28591797746548	0.1976232018910669	0.44136113077570444	True	False	True	False	False	joint + force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_z_plus	4	2.2048814438372735	0.17860737674203872	0.5556889180284299	True	False	True	False	False	joint + force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_z_minus	4	2.183576013466551	0.04110919375942125	0.44402168642584033	True	False	True	False	False	joint + force
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_x_plus_ref	4	0.6313788564620639	0.04473614389655312	0.0003475829150936753	True	True	True	True	True	none
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_x_minus_ref	4	0.7887671018056002	0.03234468117468306	5.47795538494697e-07	True	True	True	True	True	none
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_y_plus_ref	4	0.5094592355980964	0.0917662535440432	0.0006327971685426953	True	True	True	True	True	none
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_y_minus_ref	4	0.666082224593049	0.13334924701252032	0.0006194583470342299	True	True	True	True	True	none
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_z_plus_ref	4	0.48442333876585936	0.077789839306913	1.0761448225653031e-05	True	True	True	True	True	none
+pub-omx_force_sensor	ema_params	public	release	NA	force_sensor	force_z_minus_ref	4	0.4539553697121262	0.03294173905256204	2.0484985098757554e-06	True	True	True	True	True	none
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_x_plus	4	1.0299571944890482	0.04684479337487421	0.5417355811778264	True	True	True	False	False	force
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_x_minus	4	1.7766511725412473	0.033081806420116676	0.48291598475817893	True	True	True	False	False	force
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_y_plus	4	1.3897683061859583	0.1565684705494428	0.4828840425744293	True	True	True	False	False	force
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_y_minus	4	2.2393145648686246	0.1974510290496593	0.44382137690769846	True	False	True	False	False	joint + force
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_z_plus	4	2.2696142452560566	0.16946052920579086	0.565438664590853	True	False	True	False	False	joint + force
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_z_minus	4	2.1841178523734075	0.040933944927910706	0.44626698441032553	True	False	True	False	False	joint + force
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_x_plus_ref	4	0.6664011413354738	0.04608607789288148	0.00044821248956905345	True	True	True	True	True	none
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_x_minus_ref	4	0.7897055018058804	0.03273264379462145	4.2207562109945805e-07	True	True	True	True	True	none
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_y_plus_ref	4	0.5130940674157088	0.09184740854722515	0.0006531989179794596	True	True	True	True	True	none
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_y_minus_ref	4	0.6667783100616205	0.13365437398588606	0.0007449124138408682	True	True	True	True	True	none
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_z_plus_ref	4	0.48931346218943284	0.07953617568126664	1.0998552549082358e-05	True	True	True	True	True	none
+pub-omx_force_sensor	params	public	release	NA	force_sensor	force_z_minus_ref	4	0.46200696545346304	0.03425020629170351	1.826607418627068e-06	True	True	True	True	True	none
+pub-omx_motor_condition	ema_params	public	release	NA	motor_condition	pick_place_empty	4	2.7623488974492623	0.057357774434103385	0.1272942104731045	True	False	True	True	False	joint
+pub-omx_motor_condition	ema_params	public	release	NA	motor_condition	pick_place_object_200g	4	1.8183848630697605	0.06474768558795743	0.25997982318193147	True	False	True	False	False	joint + force
+pub-omx_motor_condition	ema_params	public	release	NA	motor_condition	pick_place_empty_degrade	4	2.3876004167377824	0.03211665144123484	0.2589485084571023	True	False	True	False	False	joint + force
+pub-omx_motor_condition	ema_params	public	release	NA	motor_condition	pick_place_object_200g_degrade	4	2.167062479655049	0.05044363871484212	0.4107767530432284	True	False	True	False	False	joint + force
+pub-omx_motor_condition	params	public	release	NA	motor_condition	pick_place_empty	4	1.745822162102917	0.05776425830618144	0.13164195660782885	True	False	True	True	False	joint
+pub-omx_motor_condition	params	public	release	NA	motor_condition	pick_place_object_200g	4	1.5379189967734281	0.06951809440167639	0.2566757289626096	True	False	True	False	False	joint + force
+pub-omx_motor_condition	params	public	release	NA	motor_condition	pick_place_empty_degrade	4	2.2475210779146946	0.035248933366192066	0.2671427439594785	True	False	True	False	False	joint + force
+pub-omx_motor_condition	params	public	release	NA	motor_condition	pick_place_object_200g_degrade	4	2.2027229476553556	0.05399503753838139	0.41019646190642206	True	False	True	False	False	joint + force
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	backward_forward	4	0.3568671277057121	0.21221164829157374	0.023068801936465766	True	True	False	True	False	grip
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	circular_ccw	4	0.15478532323381922	0.07729297260923394	1.1470565132679245e-08	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	circular_cw	4	0.14549896804048115	0.07111923270849464	2.529254051002625e-09	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	go_up_and_stay_still	4	0.48022087298533356	0.07534163773129131	7.801270429788221e-06	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor11	4	0.14383047764048387	0.04399085245028644	2.8958032090552103e-09	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor12	4	1.8537157796470782	0.1368283511945978	0.4056852640585917	True	False	True	False	False	joint + force
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor13	4	0.6212169889065365	0.07808810832659843	0.10016587254814095	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	ema_params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor14	4	1.4653085537915993	0.08920525194989545	0.0810632032114877	True	False	True	True	False	joint
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	backward_forward	4	0.3437832708929222	0.21076029458480114	0.023369086644662498	True	True	False	True	False	grip
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	circular_ccw	4	0.12760838636996238	0.07430911715732949	1.0981106789825353e-08	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	circular_cw	4	0.1439896169129644	0.07270714808085144	2.0334336100903768e-09	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	go_up_and_stay_still	4	0.4637775158223909	0.08054527598976315	6.194395033244876e-05	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor11	4	0.1424196774455544	0.04371021010763883	2.882617432454128e-09	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor12	4	1.722211750724958	0.12922423800236357	0.40815391197437917	True	False	True	False	False	joint + force
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor13	4	0.571408565512027	0.07814702404782548	0.09618706674849066	True	True	True	True	True	none
+pub-omx_no_load_no_gripper	params	public	release	NA	no_load_no_gripper_ft	joint_sweep_motor14	4	1.105179871550683	0.11041938688239844	0.08046719687231552	True	False	True	True	False	joint
+pub-omx_no_load_with_gripper	ema_params	public	release	NA	no_load_with_gripper	joint_sweep_motor15	4	0.7334742521241004	0.35617223920589486	0.12780679085925598	True	True	False	True	False	grip
+pub-omx_no_load_with_gripper	ema_params	public	release	NA	no_load_with_gripper	pick_place_empty	4	0.524543774756204	0.2039133501001539	0.12776129722220372	True	True	False	True	False	grip
+pub-omx_no_load_with_gripper	params	public	release	NA	no_load_with_gripper	joint_sweep_motor15	4	0.7144347091529177	0.3620886690321624	0.12759631056930784	True	True	False	True	False	grip
+pub-omx_no_load_with_gripper	params	public	release	NA	no_load_with_gripper	pick_place_empty	4	0.5092271409410452	0.2037228634258109	0.12876750584506716	True	True	False	True	False	grip
+pub-omx_pick_place	ema_params	public	release	NA	pick_place	pick_place_no_force	4	1.2094024670753138	0.13155895819490232	0.0001387629120194205	True	False	True	True	False	joint
+pub-omx_pick_place	ema_params	public	release	NA	pick_place	pick_place_object_200g	4	1.5511574218078605	0.17034067417890406	0.24633322817017397	True	False	False	True	False	joint + grip
+pub-omx_pick_place	ema_params	public	release	NA	pick_place	pick_place_object_300g	4	1.6506498791022206	0.16225147118872335	0.08519659661920885	True	False	False	True	False	joint + grip
+pub-omx_pick_place	ema_params	public	release	NA	pick_place	pick_place_object_400g	4	2.4805811186600604	0.17577443064856912	0.15583615934005282	True	False	False	True	False	joint + grip
+pub-omx_pick_place	ema_params	public	release	NA	pick_place	pick_place_object_500g	4	2.2899944826149885	0.28919806467826453	0.07957478931200798	True	False	False	True	False	joint + grip
+pub-omx_pick_place	params	public	release	NA	pick_place	pick_place_no_force	4	1.161690812182219	0.16165453990662404	3.181925295988271e-05	True	False	False	True	False	joint + grip
+pub-omx_pick_place	params	public	release	NA	pick_place	pick_place_object_200g	4	1.4199372333129856	0.1964649501244675	0.2246575800659267	True	False	False	True	False	joint + grip
+pub-omx_pick_place	params	public	release	NA	pick_place	pick_place_object_300g	4	1.538521024160687	0.21745470305236442	0.07675201668886165	True	False	False	True	False	joint + grip
+pub-omx_pick_place	params	public	release	NA	pick_place	pick_place_object_400g	4	1.999259993898123	0.20291831425861395	0.13579518414412295	True	False	False	True	False	joint + grip
+pub-omx_pick_place	params	public	release	NA	pick_place	pick_place_object_500g	4	1.7095389450875231	0.3034502933718217	0.08791148813385002	True	False	False	True	False	joint + grip
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	pick_place_no_force	4	0.6644157554106149	0.0686929075739399	6.423038511656234e-07	True	False	True	True	False	joint
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	pick_place_200g	4	0.726573427383029	0.09528170369208293	0.12925573859792114	True	False	True	False	False	joint + force
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	pick_place_300g	4	0.656763872296005	0.13661493364341948	0.029547222487368695	True	False	True	True	False	joint
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	pick_place_400g	4	0.8356412712844721	0.09064852585060869	0.17324073464944706	True	False	True	False	False	joint + force
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	pick_place_500g	4	0.8181536081506074	0.21822193298523668	0.1272621499886896	True	False	False	False	False	joint + grip + force
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	go_up_stay_no_force	4	0.6179303391963417	0.06603746014131115	5.930246142136093e-07	True	False	True	True	False	joint
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	go_up_stay_200g	4	0.9979824781324997	0.05538287713412721	0.021204883676047368	True	False	True	True	False	joint
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	go_up_stay_300g	4	0.9812939215226674	0.28597854751721935	0.004854296116336861	True	False	False	True	False	joint + grip
+pub-omx_weight_all	ema_params	public	release	NA	weight_all_ft2	go_up_stay_400g	4	0.7224026095164526	0.046940722517697105	0.22715443572774127	True	False	True	False	False	joint + force
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	pick_place_no_force	4	0.648539449420393	0.06823316338551766	6.805679858568424e-07	True	False	True	True	False	joint
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	pick_place_200g	4	0.7118354160598793	0.09662329963588928	0.12613727556763846	True	False	True	False	False	joint + force
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	pick_place_300g	4	0.6526661094472852	0.13935426743831808	0.028579141851339265	True	False	True	True	False	joint
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	pick_place_400g	4	0.8576434131424121	0.08777837448659698	0.17226928153826015	True	False	True	False	False	joint + force
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	pick_place_500g	4	0.8225068661254443	0.22138926527005526	0.11491626697932691	True	False	False	False	False	joint + grip + force
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	go_up_stay_no_force	4	0.6177285408754182	0.066038714237326	5.455005235374401e-07	True	False	True	True	False	joint
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	go_up_stay_200g	4	0.9727672845374966	0.0539345383085516	0.018138825446568727	True	False	True	True	False	joint
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	go_up_stay_300g	4	0.9856805477417525	0.28778346059798904	0.0027525233640398362	True	False	False	True	False	joint + grip
+pub-omx_weight_all	params	public	release	NA	weight_all_ft2	go_up_stay_400g	4	0.7304781366974171	0.04684234044045275	0.23712638949987733	True	False	True	False	False	joint + force
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	pick_place_no_force	4	0.662239137680999	0.06861378723743781	6.557045386428892e-07	True	False	True	True	False	joint
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	pick_place_200g	4	0.727561066848918	0.09566673136434134	0.12990558328302695	True	False	True	False	False	joint + force
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	pick_place_300g	4	0.6559283568019497	0.1364855993625415	0.029300827344629323	True	False	True	True	False	joint
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	pick_place_400g	4	0.8383627779167322	0.09000210127225966	0.17329709017342051	True	False	True	False	False	joint + force
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	pick_place_500g	4	0.8174114964454012	0.21809685368294468	0.1267535644094032	True	False	False	False	False	joint + grip + force
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	go_up_stay_no_force	4	0.6169705930921907	0.06603742314356503	5.878595002263692e-07	True	False	True	True	False	joint
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	go_up_stay_200g	4	0.9963693753366573	0.055054456827223174	0.020684836725660724	True	False	True	True	False	joint
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	go_up_stay_300g	4	0.9801955751671956	0.28606784579329997	0.004753293407174845	True	False	False	True	False	joint + grip
+pub-omx_weight_all_ema	ema_params	public	release	NA	weight_all_ft2	go_up_stay_400g	4	0.7203988868908312	0.04683996752160136	0.22787712229977106	True	False	True	False	False	joint + force
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	pick_place_no_force	4	0.6576058442207747	0.0680524956196373	8.597536835089401e-07	True	False	True	True	False	joint
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	pick_place_200g	4	0.7427136614662891	0.09505293545662896	0.14051345288364772	True	False	True	False	False	joint + force
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	pick_place_300g	4	0.6462532186839531	0.1367348638062554	0.029580298552095843	True	False	True	True	False	joint
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	pick_place_400g	4	0.8664280124498557	0.08594604180995942	0.17266707535770642	True	False	True	False	False	joint + force
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	pick_place_500g	4	0.805265790091916	0.216464500469211	0.12685076326667513	True	False	False	False	False	joint + grip + force
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	go_up_stay_no_force	4	0.6075307685329242	0.0660296166191348	6.067788009383317e-07	True	False	True	True	False	joint
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	go_up_stay_200g	4	1.0007472155235326	0.055439168614278535	0.018097766761298806	True	False	True	True	False	joint
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	go_up_stay_300g	4	0.9448862036304968	0.2921538446089653	0.004675158784472617	True	False	False	True	False	joint + grip
+pub-omx_weight_all_ema	params	public	release	NA	weight_all_ft2	go_up_stay_400g	4	0.7309655572551219	0.04624355025206204	0.23067616805178445	True	False	True	False	False	joint + force
+pub-so101_weight	ema_params	public	release	NA	so101_weight	go_up_and_stay_still_300g	6	1.47098970413208	NA	0.1555854821284355	True	True	NA	True	True	none
+pub-so101_weight	ema_params	public	release	NA	so101_weight	go_up_and_stay_still_400g	6	2.4907314777374268	NA	0.19169024400681142	True	False	NA	True	False	joint
+pub-so101_weight	ema_params	public	release	NA	so101_weight	go_up_and_stay_still_500g	6	1.9073351621627808	NA	0.1967829186324858	True	True	NA	True	True	none
+pub-so101_weight	ema_params	public	release	NA	so101_weight	pick_and_place_300g	6	2.494922161102295	NA	0.3402993995323139	True	False	NA	False	False	joint + force
+pub-so101_weight	ema_params	public	release	NA	so101_weight	pick_and_place_400g	6	2.3932254314422607	NA	0.27457965416113067	True	False	NA	False	False	joint + force
+pub-so101_weight	ema_params	public	release	NA	so101_weight	pick_and_place_500g	6	2.2806284427642822	NA	0.2296039033446463	True	False	NA	True	False	joint
+pub-so101_weight	params	public	release	NA	so101_weight	go_up_and_stay_still_300g	6	1.4225419759750366	NA	0.13598700319394239	True	True	NA	True	True	none
+pub-so101_weight	params	public	release	NA	so101_weight	go_up_and_stay_still_400g	6	2.462313652038574	NA	0.18052269500015605	True	False	NA	True	False	joint
+pub-so101_weight	params	public	release	NA	so101_weight	go_up_and_stay_still_500g	6	1.7819164991378784	NA	0.19123943213089842	True	True	NA	True	True	none
+pub-so101_weight	params	public	release	NA	so101_weight	pick_and_place_300g	6	2.338470220565796	NA	0.30143620662735915	True	False	NA	False	False	joint + force
+pub-so101_weight	params	public	release	NA	so101_weight	pick_and_place_400g	6	2.249936103820801	NA	0.26207678011325714	True	False	NA	False	False	joint + force
+pub-so101_weight	params	public	release	NA	so101_weight	pick_and_place_500g	6	2.3594584465026855	NA	0.24432437966079237	True	False	NA	True	False	joint
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	go_up_and_stay_still_empty	6	0.8340242505073547	NA	4.016869318819459e-05	True	True	NA	True	True	none
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	go_up_and_stay_still_200g	6	2.011505365371704	NA	0.14554122709404024	True	False	NA	True	False	joint
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	go_up_and_stay_still_300g	6	1.9815759658813477	NA	0.22194562439675283	True	True	NA	True	True	none
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	go_up_and_stay_still_400g	6	1.6285817623138428	NA	0.42127302956650337	True	True	NA	False	False	force
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	go_up_and_stay_still_500g	6	1.4536590576171875	NA	0.4922387309360426	True	True	NA	False	False	force
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	pick_and_place_empty	6	1.0189208984375	NA	0.004375028328901791	True	True	NA	True	True	none
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	pick_and_place_200g	6	1.7274863719940186	NA	0.21430299124139682	True	True	NA	True	True	none
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	pick_and_place_300g	6	1.7745029926300049	NA	0.47149481143767624	True	True	NA	False	False	force
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	pick_and_place_400g	6	1.564821720123291	NA	0.4420622499152509	True	True	NA	False	False	force
+pub-so101_weight_extended	ema_params	public	release	NA	so101_extended_ft	pick_and_place_500g	6	1.1594442129135132	NA	0.2451685929258064	True	True	NA	True	True	none
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	go_up_and_stay_still_empty	6	0.9594563841819763	NA	2.7324809268139156e-05	True	True	NA	True	True	none
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	go_up_and_stay_still_200g	6	1.9286682605743408	NA	0.14250797343233554	True	True	NA	True	True	none
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	go_up_and_stay_still_300g	6	1.983612298965454	NA	0.22220620780387504	True	True	NA	True	True	none
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	go_up_and_stay_still_400g	6	1.579123616218567	NA	0.42332210802147	True	True	NA	False	False	force
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	go_up_and_stay_still_500g	6	1.4334962368011475	NA	0.493447468891917	True	True	NA	False	False	force
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	pick_and_place_empty	6	1.007757306098938	NA	0.003990951389507871	True	True	NA	True	True	none
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	pick_and_place_200g	6	1.6782642602920532	NA	0.21656299856284078	True	True	NA	True	True	none
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	pick_and_place_300g	6	1.7526966333389282	NA	0.4667789522484445	True	True	NA	False	False	force
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	pick_and_place_400g	6	1.5555169582366943	NA	0.4041788348273519	True	True	NA	False	False	force
+pub-so101_weight_extended	params	public	release	NA	so101_extended_ft	pick_and_place_500g	6	1.0965803861618042	NA	0.24026884749544655	True	True	NA	True	True	none

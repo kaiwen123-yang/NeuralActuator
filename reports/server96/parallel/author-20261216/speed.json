@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-16T11:40:53+08:00",
+  "w1_solo_steady_rate": 1740.7123486948174,
+  "w2_rate": 197.62969897980105,
+  "w3_estimated_rate": 165.07476499722722,
+  "w2_four_to_five_ratio": 1.2521623507905584,
+  "s1_four_to_five_ratio": 1.2529706085502479,
+  "current_four": [
+    "W2",
+    "W4",
+    "S1",
+    "U2"
+  ],
+  "note": "NVML compute count includes an MPS service. Different windows, builds and jobs must not be treated as a matched speed ratio."
+}

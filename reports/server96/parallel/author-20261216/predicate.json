@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-16T11:45:13+08:00",
+  "commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "checks": [
+    "W1-baseline",
+    "W1-joint-equality",
+    "W1-force-equality",
+    "W1-no-force",
+    "W1-grip-equality",
+    "W1-classification-equality",
+    "W1-classification-low",
+    "O1-baseline",
+    "O1-joint-equality",
+    "O1-force-equality",
+    "O1-no-force",
+    "P3-baseline",
+    "P3-joint-equality",
+    "P3-force-equality",
+    "P3-no-force",
+    "P3-grip-equality"
+  ],
+  "evals": 56,
+  "tasks": 384,
+  "method": "Frozen AST cross-checked against independent strict per-task comparisons, full trajectories only."
+}

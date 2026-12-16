@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T11:07:11+08:00",
+  "at": "2026-12-16T11:45:06+08:00",
   "git": "6a199fed86d0ba338cf88ebc713a0425b9dc59a5",
   "controller": "2e96da14a0a13b341d3335f09a8da46c28c55907",
   "pid": 340246,
@@ -11,45 +11,45 @@
   "tracks": {
     "S1": {
       "run": "S1-force_sensor-18xg3hei",
-      "epoch": 12189,
-      "ts": 1797390429.6571968,
+      "epoch": 12300,
+      "ts": 1797392518.4734492,
       "horizon": 320,
       "work": 40960,
       "hourly": [
-        null,
+        188.48923,
         null
       ]
     },
     "U2": {
       "run": "U2-pick_place-471shviy",
-      "epoch": 23290,
-      "ts": 1797390426.8452246,
+      "epoch": 23417,
+      "ts": 1797392703.7867727,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        null,
+        205.34027,
         null
       ]
     },
     "W2": {
       "run": "W2-weight_all_ft1-iulkxoo9",
-      "epoch": 8009,
-      "ts": 1797390427.3532314,
+      "epoch": 8140,
+      "ts": 1797392702.8913987,
       "horizon": 320,
       "work": 20480,
       "hourly": [
-        null,
+        197.37375,
         null
       ]
     },
     "W4": {
       "run": "W4-no_load_no_gripper_ft-9s244mkv",
-      "epoch": 8946,
-      "ts": 1797390425.1556196,
+      "epoch": 9086,
+      "ts": 1797392706.3654182,
       "horizon": 256,
       "work": 12288,
       "hourly": [
-        null,
+        200.39303,
         null
       ]
     }
