@@ -1,0 +1,56 @@
+{
+  "recordings": 30,
+  "sdk_mismatches": 0,
+  "frame_counts": {
+    "0x2a1": 85821,
+    "0x2a2": 85800,
+    "0x2a3": 85800,
+    "0x2a4": 85800,
+    "0x2a5": 85800,
+    "0x2a6": 85800,
+    "0x2a7": 85801,
+    "0x2a8": 85800,
+    "0x251": 42900,
+    "0x252": 42900,
+    "0x253": 42900,
+    "0x254": 42900,
+    "0x264": 8580,
+    "0x255": 42900,
+    "0x256": 42900,
+    "other": 43329,
+    "0x263": 8580,
+    "0x262": 8580,
+    "0x261": 8580,
+    "0x266": 8580,
+    "0x265": 8580
+  },
+  "tx_start": 690,
+  "tx_end": 21091,
+  "drop_and_error_increments": 0,
+  "controller_fault_frames": 0,
+  "q_min_deg": [
+    -4.965,
+    0.0,
+    -2.98,
+    -1.973,
+    -1.61,
+    -4.963
+  ],
+  "q_max_deg": [
+    4.922,
+    2.111,
+    0.0,
+    2.017,
+    1.987,
+    5.015
+  ],
+  "gripper_raw_range_mm": [
+    7.1,
+    19.8
+  ],
+  "max_abs_final_deg": 0.0,
+  "dynamic_history_next": 4170,
+  "dynamic_definition": "maximum command excursion over nine ticks and one following tick exceeds 0.1 degree on at least one axis",
+  "max_driver_C": 46,
+  "max_motor_C": 41
+}

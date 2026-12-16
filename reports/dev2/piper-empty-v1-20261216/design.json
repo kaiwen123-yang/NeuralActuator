@@ -1,0 +1,534 @@
+{
+  "name": "PiPER H unloaded fixed jaw v1",
+  "rows": [
+    {
+      "id": "base_01",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        3000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 80,
+      "samples": 207,
+      "duration": 13,
+      "plan_sha256": "89fdf0df7cda7c28cceb0c78a06efc51b8fdfeb896255c2c7bc36b84e7d44ac8"
+    },
+    {
+      "id": "base_02",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        -3500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 85,
+      "samples": 217,
+      "duration": 14,
+      "plan_sha256": "512f331759b6acd074902434629d931ebaa6f19b990e46ffe167c1ecf424ed86"
+    },
+    {
+      "id": "base_03",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        4000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 90,
+      "samples": 227,
+      "duration": 14,
+      "plan_sha256": "46d107d6b5eab8907d12a14e2e9912bdeacd16b43d2576191638b0c8fd82b442"
+    },
+    {
+      "id": "base_04",
+      "family": "base",
+      "split": "validation",
+      "peak_mdeg": [
+        -4500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 94,
+      "samples": 235,
+      "duration": 15,
+      "plan_sha256": "ed5de710bd8cab7b2926db7daacdd182420831ee20fefedeb5b79ca8f45dc324"
+    },
+    {
+      "id": "base_05",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        5000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 98,
+      "samples": 243,
+      "duration": 15,
+      "plan_sha256": "c9c337198dfe3022be8837cc47aab28e5d97dd3b35d0a18df012adce64eede95"
+    },
+    {
+      "id": "base_06",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        -2500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 78,
+      "samples": 203,
+      "duration": 13,
+      "plan_sha256": "7a5e1bb80e53b78f1dcb985b8d678516a0ca62b6609432657086cef4afffb9be"
+    },
+    {
+      "id": "base_07",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        3750,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 86,
+      "samples": 219,
+      "duration": 14,
+      "plan_sha256": "227f9c23101db4ee5ec037e31e6b7dbf3b85919c31d497cf6495c7d50343fbb9"
+    },
+    {
+      "id": "base_08",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        -5000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 96,
+      "samples": 239,
+      "duration": 15,
+      "plan_sha256": "012e9a98a4f9cd543519d228d441c5f32956c53cdc4c26ef2a25d9cbad391464"
+    },
+    {
+      "id": "base_09",
+      "family": "base",
+      "split": "test",
+      "peak_mdeg": [
+        4500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 93,
+      "samples": 233,
+      "duration": 15,
+      "plan_sha256": "5379d511df637ae3e7b53db48b35559738fb845641394b73c3d118cf953c8684"
+    },
+    {
+      "id": "base_10",
+      "family": "base",
+      "split": "train",
+      "peak_mdeg": [
+        -4000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leg": 88,
+      "samples": 223,
+      "duration": 14,
+      "plan_sha256": "78f7909f5d022ebe4d85d87a413323abfbade8eaf32e292cf82ca29dcb2a9c39"
+    },
+    {
+      "id": "wrist_01",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2000
+      ],
+      "leg": 80,
+      "samples": 207,
+      "duration": 13,
+      "plan_sha256": "d0fe69c765662c2cd781ae28caacfeab9ba7c6b9723a95f30b8ba23a8fc114ef"
+    },
+    {
+      "id": "wrist_02",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2500
+      ],
+      "leg": 85,
+      "samples": 217,
+      "duration": 14,
+      "plan_sha256": "8ae2d3f66565dff5b99d621dee0041cdd355281499c27d1501aa4f357a2e3194"
+    },
+    {
+      "id": "wrist_03",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3500
+      ],
+      "leg": 90,
+      "samples": 227,
+      "duration": 14,
+      "plan_sha256": "3d291a1be213731dc5b87199dbd04dea6d4a34af6f337c27d5e5299da1eb7f11"
+    },
+    {
+      "id": "wrist_04",
+      "family": "wrist",
+      "split": "validation",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -4000
+      ],
+      "leg": 94,
+      "samples": 235,
+      "duration": 15,
+      "plan_sha256": "1891021de3c0994d0fadaaccb9c0063e560e872096ae7e2309aae3859289acae"
+    },
+    {
+      "id": "wrist_05",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4500
+      ],
+      "leg": 98,
+      "samples": 243,
+      "duration": 15,
+      "plan_sha256": "e6c17e7b33bb4f2f6a3a367b380318aa86f0a77e35e849ef8de011e76992a04b"
+    },
+    {
+      "id": "wrist_06",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -5000
+      ],
+      "leg": 95,
+      "samples": 237,
+      "duration": 15,
+      "plan_sha256": "1674a92ecaebe51d00043e6dec5da218f2e9e3d30a07bdc333d32ba88cc6c34d"
+    },
+    {
+      "id": "wrist_07",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5000
+      ],
+      "leg": 95,
+      "samples": 237,
+      "duration": 15,
+      "plan_sha256": "0e7975c67369b6d3da9ec3dd51cab94f6e9ec3ade16378b8023f4be8b500bd7b"
+    },
+    {
+      "id": "wrist_08",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -3500
+      ],
+      "leg": 96,
+      "samples": 239,
+      "duration": 15,
+      "plan_sha256": "0194be276f646917b7da8f4e4fe45eda4df812521195d946356c0500340a8e7d"
+    },
+    {
+      "id": "wrist_09",
+      "family": "wrist",
+      "split": "test",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4000
+      ],
+      "leg": 93,
+      "samples": 233,
+      "duration": 15,
+      "plan_sha256": "ce99281eb1cb775cbf433cda548b1de25139a79535c4a54e19f6f1dd14958836"
+    },
+    {
+      "id": "wrist_10",
+      "family": "wrist",
+      "split": "train",
+      "peak_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -4500
+      ],
+      "leg": 88,
+      "samples": 223,
+      "duration": 14,
+      "plan_sha256": "689dc182c298fcb1942f4ff96cd09b6cc32f06f9468419162e98bb4f2866719e"
+    },
+    {
+      "id": "combined_01",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        1800,
+        1200,
+        -2000,
+        1000,
+        -1200,
+        -1500
+      ],
+      "leg": 80,
+      "samples": 207,
+      "duration": 13,
+      "plan_sha256": "741d94b13fdead915da2d7c661a5baae428b6a9e8f4d2849d4f5fd8994a84c52"
+    },
+    {
+      "id": "combined_02",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        -2200,
+        1800,
+        -2600,
+        -1600,
+        1000,
+        2300
+      ],
+      "leg": 85,
+      "samples": 217,
+      "duration": 14,
+      "plan_sha256": "67ba951ca737293d80c304b0e8613b6fb32647582040514af3e3c655d1628f32"
+    },
+    {
+      "id": "combined_03",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        -1500,
+        2100,
+        -1400,
+        1300,
+        1400,
+        2000
+      ],
+      "leg": 90,
+      "samples": 227,
+      "duration": 14,
+      "plan_sha256": "fbd1a1dcae09aa0bfe72739ec2444a3f849a5c29fe4f506e26fb8a8e10602255"
+    },
+    {
+      "id": "combined_04",
+      "family": "combined",
+      "split": "validation",
+      "peak_mdeg": [
+        2300,
+        1400,
+        -2800,
+        -1300,
+        -1100,
+        -2000
+      ],
+      "leg": 94,
+      "samples": 235,
+      "duration": 15,
+      "plan_sha256": "8d3894187c8b9c9958332f24bed349ef020fef37350014ed02cf38ea702f6cb2"
+    },
+    {
+      "id": "combined_05",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        -2600,
+        2200,
+        -2000,
+        1700,
+        900,
+        -1800
+      ],
+      "leg": 98,
+      "samples": 243,
+      "duration": 15,
+      "plan_sha256": "7ccaf6367a30f5eb031b42601155e6b5b79022b05ae03f203e2f884ce1ab292a"
+    },
+    {
+      "id": "combined_06",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        2100,
+        1500,
+        -1800,
+        -2000,
+        1700,
+        2500
+      ],
+      "leg": 78,
+      "samples": 203,
+      "duration": 13,
+      "plan_sha256": "5cd8b54c09c87e947cd13f87066004d783261fa17827ccdfba1119e15014d619"
+    },
+    {
+      "id": "combined_07",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        -2800,
+        1900,
+        -3000,
+        1200,
+        -1600,
+        -2100
+      ],
+      "leg": 86,
+      "samples": 219,
+      "duration": 14,
+      "plan_sha256": "d505b575a8eca0b8191418d8e5ddfb030efb04154f77386cf035c2529f74228f"
+    },
+    {
+      "id": "combined_08",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        2500,
+        1300,
+        -2300,
+        2000,
+        1900,
+        -1400
+      ],
+      "leg": 96,
+      "samples": 239,
+      "duration": 15,
+      "plan_sha256": "c273a778bb6a22717ec941e7b94e1d1745e5cf61bfd869ee809664dd6134bf07"
+    },
+    {
+      "id": "combined_09",
+      "family": "combined",
+      "split": "test",
+      "peak_mdeg": [
+        -2400,
+        2000,
+        -1600,
+        -1000,
+        2000,
+        1900
+      ],
+      "leg": 93,
+      "samples": 233,
+      "duration": 15,
+      "plan_sha256": "1019fe7b3670ef1958afb0bacbf5433bc15baa9ccce1799235b5ca99fec6ebe3"
+    },
+    {
+      "id": "combined_10",
+      "family": "combined",
+      "split": "train",
+      "peak_mdeg": [
+        2900,
+        1600,
+        -2500,
+        -1800,
+        -1400,
+        2200
+      ],
+      "leg": 88,
+      "samples": 223,
+      "duration": 14,
+      "plan_sha256": "b66317ae231c40c3e86fe5c426051f0564e8b594e42116febf1952a6764b93df"
+    }
+  ],
+  "geometry": [
+    {
+      "samples": 1,
+      "intersections": [],
+      "clearance_above_pick_m": 0.19329380155903528,
+      "camera_center_min_base_z_m": 0.28777273035706114,
+      "max_fk_difference": 7.665550945515732e-08,
+      "gripper_min_base_z_m": 0.18578523806977798
+    },
+    {
+      "samples": 382,
+      "intersections": [],
+      "clearance_above_pick_m": 0.1936705227197071,
+      "camera_center_min_base_z_m": 0.28743213627195263,
+      "max_fk_difference": 7.728461502362616e-08,
+      "gripper_min_base_z_m": 0.1857184177462054
+    }
+  ],
+  "plan_script_sha256": "93ec9c22ffe468633e4b2fa1ae70619dbe0484f11c09d7c8ea218223232ce9d5"
+}

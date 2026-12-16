@@ -1,0 +1,7 @@
+train command 24 5146
+train grid60 24 8441
+validation command 3 675
+validation grid60 3 1150
+test command 3 669
+test grid60 3 1155
+OK: unique episodes, frozen splits, checksums, status, clocks, windows, next state and reader
