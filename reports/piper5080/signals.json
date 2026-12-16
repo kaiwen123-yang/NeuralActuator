@@ -1,0 +1,162 @@
+{
+  "fixed": {
+    "axes": [
+      {
+        "axis": 1,
+        "intervals": 18353,
+        "sign_agreement": 0.9987467988884651,
+        "velocity_ratio_ls": 0.9855614755223703,
+        "max_abs_position_difference_rad": 0.0027143492649442658,
+        "current_counts_range": [
+          -434,
+          359
+        ]
+      },
+      {
+        "axis": 2,
+        "intervals": 45349,
+        "sign_agreement": 0.9999779487971069,
+        "velocity_ratio_ls": 0.9648212521928518,
+        "max_abs_position_difference_rad": 0.014021879004955667,
+        "current_counts_range": [
+          -507,
+          1427
+        ]
+      },
+      {
+        "axis": 3,
+        "intervals": 38087,
+        "sign_agreement": 0.9999737443222096,
+        "velocity_ratio_ls": 0.9849377803605196,
+        "max_abs_position_difference_rad": 0.009605708940705449,
+        "current_counts_range": [
+          -1780,
+          -530
+        ]
+      },
+      {
+        "axis": 4,
+        "intervals": 6731,
+        "sign_agreement": 0.9979200713118407,
+        "velocity_ratio_ls": 0.9839093847350586,
+        "max_abs_position_difference_rad": 0.005,
+        "current_counts_range": [
+          -258,
+          226
+        ]
+      },
+      {
+        "axis": 5,
+        "intervals": 35246,
+        "sign_agreement": 0.9632866140838676,
+        "velocity_ratio_ls": 0.9625753844441625,
+        "max_abs_position_difference_rad": 0.012,
+        "current_counts_range": [
+          -1310,
+          -445
+        ]
+      },
+      {
+        "axis": 6,
+        "intervals": 9142,
+        "sign_agreement": 0.9967184423539707,
+        "velocity_ratio_ls": 0.9637071976075636,
+        "max_abs_position_difference_rad": 0.006,
+        "current_counts_range": [
+          -305,
+          319
+        ]
+      }
+    ],
+    "actual_width_mm": [
+      19.8,
+      19.8,
+      20.2
+    ],
+    "commanded_width_mm": [
+      20.0,
+      20.0,
+      20.0
+    ]
+  },
+  "moving": {
+    "axes": [
+      {
+        "axis": 1,
+        "intervals": 6667,
+        "sign_agreement": 0.99970001499925,
+        "velocity_ratio_ls": 0.9842148158509297,
+        "max_abs_position_difference_rad": 0.002679692237127329,
+        "current_counts_range": [
+          -409,
+          342
+        ]
+      },
+      {
+        "axis": 2,
+        "intervals": 4367,
+        "sign_agreement": 1.0,
+        "velocity_ratio_ls": 0.9712211038012134,
+        "max_abs_position_difference_rad": 0.013195182230652362,
+        "current_counts_range": [
+          -270,
+          1358
+        ]
+      },
+      {
+        "axis": 3,
+        "intervals": 8278,
+        "sign_agreement": 1.0,
+        "velocity_ratio_ls": 0.9959115972293459,
+        "max_abs_position_difference_rad": 0.00934319705446146,
+        "current_counts_range": [
+          -1714,
+          -697
+        ]
+      },
+      {
+        "axis": 4,
+        "intervals": 0,
+        "sign_agreement": null,
+        "velocity_ratio_ls": null,
+        "max_abs_position_difference_rad": 0.0,
+        "current_counts_range": [
+          -121,
+          9
+        ]
+      },
+      {
+        "axis": 5,
+        "intervals": 3361,
+        "sign_agreement": 0.8937816126152931,
+        "velocity_ratio_ls": 0.8673547156228897,
+        "max_abs_position_difference_rad": 0.010317592777773568,
+        "current_counts_range": [
+          -1284,
+          -581
+        ]
+      },
+      {
+        "axis": 6,
+        "intervals": 0,
+        "sign_agreement": null,
+        "velocity_ratio_ls": null,
+        "max_abs_position_difference_rad": 0.0,
+        "current_counts_range": [
+          8,
+          104
+        ]
+      }
+    ],
+    "actual_width_mm": [
+      15.6,
+      21.4,
+      39.1
+    ],
+    "commanded_width_mm": [
+      15.13,
+      21.455,
+      39.7
+    ]
+  }
+}
