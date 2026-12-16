@@ -1,11 +1,13 @@
 {
-  "at": "2026-12-13T21:15:07+08:00",
-  "stage": "training",
+  "at": "2026-12-16T16:08:29+08:00",
+  "stage": "worker_exited",
   "supervisor_pid": 333695,
   "attempt_limit": 1,
   "old_run_id": "S1-force_sensor-bn1cm4f2",
   "commit": "889d6cda102bd1a5a8952eaeb1767e9be5e3ce0f",
   "run_id": "S1-force_sensor-18xg3hei",
-  "job": "force_sensor",
-  "dest": "S1-force_sensor-18xg3hei"
+  "worker_exit": 2,
+  "reported": "failed",
+  "training_exit_code": 143,
+  "evaluation_exit_code": null
 }

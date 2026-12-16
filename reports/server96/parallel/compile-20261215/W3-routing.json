@@ -1,9 +1,11 @@
 {
-  "at": "2026-12-15T22:53:14+08:00",
-  "mode": "waiting_for_verified_W2_and_W3_probe",
+  "at": "2026-12-16T16:08:30+08:00",
+  "mode": "closed_without_copy",
   "pid": 509698,
   "trigger": "inotify",
   "gpu_work": false,
   "scope": "W3 evaluation programs only",
-  "training_jobs_started": 0
+  "training_jobs_started": 0,
+  "parent": "failed",
+  "child": "pending"
 }

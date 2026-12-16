@@ -1,12 +1,20 @@
 {
-  "at": "2026-12-16T12:00:35+08:00",
-  "mode": "waiting",
+  "at": "2026-12-16T16:08:30+08:00",
+  "mode": "finished",
   "pid": 542833,
-  "pending": [
-    "W2",
-    "W4"
-  ],
-  "results": {},
+  "pending": [],
+  "results": {
+    "W4": {
+      "status": "not_qualified",
+      "state": "failed",
+      "at": "2026-12-16T16:08:29+08:00"
+    },
+    "W2": {
+      "status": "not_qualified",
+      "state": "failed",
+      "at": "2026-12-16T16:08:30+08:00"
+    }
+  },
   "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
   "trigger": "inotify",
   "gpu_work": false,

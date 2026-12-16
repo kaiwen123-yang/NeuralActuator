@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-16T16:09:43+08:00",
+  "platform": "D54",
+  "reason": "user_requested_stop",
+  "project_processes": 0,
+  "project_tmux_sessions": 0,
+  "active_gpu_compute_processes": 0,
+  "author_completion_claimed": false,
+  "training_relaunch": false,
+  "jobs": {
+    "W2": {
+      "status": "operator_interrupted",
+      "run_id": "W2-weight_all_ft1-iulkxoo9",
+      "training_exit_code": 143,
+      "training_finished": "2026-12-16T16:08:30+08:00",
+      "last_saved_epoch": 9000,
+      "hashes": {
+        "best_val": "a9239a39c4b77c5a51b193140de9c957845b58804244e1d49a65cc2c8bf2bcfc",
+        "best_train": "2b15cebcbdd6b366d1a071a87a4f3ef2a293fb4a897ac4500a8646d688b85757",
+        "best_test": "e1153a18a9c7437afc1b84bfd0e37a0baea3a483f426b716dfac7dfcdba8716a",
+        "last": "f4a98eb1ece96224a7ec85ba5bbfaff1b796d19bf2551978560a8755adfd92e6",
+        "best_test_ema": "51f3db81a3136693f46f2c45cc615faae2073b42ad98fd33889482bbeb654929"
+      },
+      "training_verified": false
+    },
+    "W4": {
+      "status": "operator_interrupted",
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "training_exit_code": 143,
+      "training_finished": "2026-12-16T16:08:29+08:00",
+      "last_saved_epoch": 9900,
+      "hashes": {
+        "best_val": "c97f47024f0cd6180855f6054b88ceb45a1814d292f294cce0e1f7d77e79271b",
+        "best_train": "14405333360430696ab94f60c6440c93af90b90eea780dcc92de95e75b9803b9",
+        "best_test": "4a49a7a75511f791f7aa6fb0ab837181ebd3ce6a963a93904d19d81943654457",
+        "last": "1c8764cbffce433301d64523f41ac8837701a801be2c0f89f2f311f6f6d125ed",
+        "best_test_ema": "1c8764cbffce433301d64523f41ac8837701a801be2c0f89f2f311f6f6d125ed"
+      },
+      "training_verified": false
+    },
+    "S1": {
+      "status": "operator_interrupted",
+      "run_id": "S1-force_sensor-18xg3hei",
+      "training_exit_code": 143,
+      "training_finished": "2026-12-16T16:08:29+08:00",
+      "last_saved_epoch": 13100,
+      "hashes": {
+        "best_val": "cde13829f523473935fc020a7030b6510731e34708dbc0914f2aa1fafd711735",
+        "best_train": "887521ed6a00ccf96654af1c2eec3368906e4de22a46af33d2bec73f95a7cbb8",
+        "best_test": "6994394ce05ecd488c284b965252518f9505e1371fec498dc53e88c0fa882b97",
+        "last": "27c7d353fbc105c0001fd518507652a8be35c13e8c2e1ced07e527cbe910905f",
+        "best_test_ema": "27c7d353fbc105c0001fd518507652a8be35c13e8c2e1ced07e527cbe910905f"
+      },
+      "training_verified": false
+    },
+    "U2": {
+      "status": "operator_interrupted",
+      "run_id": "U2-pick_place-471shviy",
+      "training_exit_code": 143,
+      "training_finished": "2026-12-16T16:08:42+08:00",
+      "last_saved_epoch": 24300,
+      "hashes": {
+        "best_val": "2979144f07f23bd656ea7552eef33ec6805e528913c5ebdcbac498d8790138f7",
+        "best_train": "ecfecb438aa1fb038528cec99f997d963495fa4ccd4b64b6bc2e0b2e42c80783",
+        "best_test": "32ead4f2034f8499bffca233b6acb690e64404ab4c3a65bbe87f1b867e40db7b",
+        "last": "51a7f3024281ba0f2d8f62b190ee4894d7c26692e5f2e334581076c3211dcc28"
+      },
+      "training_verified": false
+    }
+  },
+  "not_started": [
+    "W3",
+    "O1",
+    "X1",
+    "X2"
+  ]
+}

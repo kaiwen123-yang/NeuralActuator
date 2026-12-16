@@ -17,3 +17,9 @@
 {"at": "2026-12-16T01:29:34+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
 {"at": "2026-12-16T11:04:46+08:00", "event": "core_replan", "candidate": "X1", "next": null}
 {"at": "2026-12-16T11:05:02+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
+{"at": "2026-12-16T14:35:21+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["S1", "W2", "W4"]}
+{"at": "2026-12-16T16:08:29+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["W2", "W4"]}
+{"at": "2026-12-16T16:08:29+08:00", "event": "hold_extended_only", "candidate": "X1", "active_core": ["W2"]}
+{"at": "2026-12-16T16:08:29+08:00", "event": "payload_worker_exit", "key": "W4-b9452a213882", "worker_exit": 2, "reported": "failed"}
+{"at": "2026-12-16T16:08:30+08:00", "event": "core_activity_ended", "candidate": "X1"}
+{"at": "2026-12-16T16:08:30+08:00", "event": "payload_worker_exit", "key": "W2-e28e5e46e573", "worker_exit": 2, "reported": "failed"}

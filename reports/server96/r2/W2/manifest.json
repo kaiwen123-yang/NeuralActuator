@@ -17,11 +17,11 @@
   "selection_rule": "best_test",
   "parameter_variant": "raw",
   "epoch": null,
-  "training_exit_code": null,
+  "training_exit_code": 143,
   "evaluation_exit_code": null,
   "metrics_file": null,
   "training_verified": false,
-  "status": "training",
+  "status": "failed",
   "seed": 0,
   "max_epochs": 30000,
   "batch": 16,
@@ -66,5 +66,58 @@
   "parent_run_id": "W1-weight_all-znegww3m",
   "training_started": "2026-12-14T22:15:13+08:00",
   "training_path": "runs/W2-weight_all_ft1-iulkxoo9/code/NeuralActuator",
-  "output_path": "runs/W2-weight_all_ft1-iulkxoo9/code/NeuralActuator/outputs"
+  "output_path": "runs/W2-weight_all_ft1-iulkxoo9/code/NeuralActuator/outputs",
+  "training_s": 150797.176,
+  "peaks": {
+    "all": {
+      "card_mib": 79151.25,
+      "process_mib": 16270.0,
+      "gpu_pct": 100,
+      "rss_mib": 6226.01,
+      "cpu_pct": 153.33,
+      "cgroup_mib": 120831.59,
+      "compute_processes": 6,
+      "w1_mib": 56344.0,
+      "other_mib": 12386.0,
+      "watts": 127.24,
+      "mem_busy": 20,
+      "min_free_mib": 18735.75
+    },
+    "run": {
+      "card_mib": 79151.25,
+      "process_mib": 16270.0,
+      "gpu_pct": 100,
+      "rss_mib": 6226.01,
+      "cpu_pct": 153.33,
+      "cgroup_mib": 120831.59,
+      "compute_processes": 6,
+      "w1_mib": 56344.0,
+      "other_mib": 12386.0,
+      "watts": 127.24,
+      "mem_busy": 20,
+      "min_free_mib": 18735.75
+    }
+  },
+  "training_finished": "2026-12-16T16:08:30+08:00",
+  "failure_type": "RuntimeError",
+  "failure_at": "2026-12-16T16:08:30+08:00",
+  "resources_after": {
+    "at": "2026-12-16T16:08:30+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 2,
+    "total_mib": 97887.0,
+    "free_mib": 87253.0625,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 7460.0625,
+    "cgroup_memory_events": "low 0\nhigh 3168668\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 333.30754470825195
+  },
+  "resource_exhausted": false,
+  "nan_abort": false
 }
