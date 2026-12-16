@@ -25,6 +25,9 @@ case "$1" in
   baseline) exec "$P" -Bu baselines.py ;;
   controls) export XLA_PYTHON_CLIENT_MEM_FRACTION=0.09; exec "$P" -Bu mjx_controls.py --gpu-control ;;
   rescore) shift; export JAX_PLATFORMS=cpu; exec nice -n 12 "$P" -Bu rescore.py "$@" ;;
+  aligned) shift; exec nice -n 12 "$P" -Bu ../reports/piper5080/diagnostics/aligned.py "$@" ;;
+  compare) shift; exec nice -n 14 "$P" -Bu ../reports/piper5080/diagnostics/compare_movie.py "$@" ;;
+  prefix) shift; exec nice -n 10 "$P" -Bu prefix_eval.py "$@" ;;
   snapshot) shift; exec nice -n 10 "$P" -Bu snapshot.py "$@" ;;
   render) shift; exec nice -n 14 "$P" -Bu render.py "$@" ;;
   dashboard) shift; exec nice -n 12 "$P" -Bu dashboard.py "$@" ;;

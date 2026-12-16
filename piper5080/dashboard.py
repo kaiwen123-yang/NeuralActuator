@@ -63,6 +63,8 @@ def progress(root,out):
         md.append(f"| {LABEL[name]} | {item['date']} | {item['updates']:,} | {item['horizon']} | {r['epoch']} | {r['arm_deg']:.5f}° | {r['slide_mm']:.5f} mm | {r['worst_deg']:.5f}° | {'是' if r['pass_all'] else '否'} |")
     md+=['','[测试趋势](tests.tsv) · [损失和梯度](loss.tsv) · [状态及视频回执](status.json) · [方法和限制](../README.md)','']
     md+=[' · '.join(f'[第 {e} 轮五项对照](../e{e:06d}/)' for e in data['checkpoints']),'']
+    if all(data[n]['finish'] for n in CONFIG) and (BASE/'final/README.md').exists():
+        md+=['[训练终点与选模结果](../final/) · [终点七窗口对照](../final/windows.md)','']
     for name in CONFIG:
         x=data[name]; f=x['finish']
         md+=[f"**{LABEL[name]}**　"+(f"已结束，退出条件 {f['reason']}。" if f else '记录时尚无训练终点。')+
@@ -113,6 +115,15 @@ def local(data,out):
         a=data[name];r=a['last_test']
         page+=[f"<tr><td><b>{LABEL[name]}</b></td><td>{e(a['date'][:19])}</td><td>{a['updates']:,}</td><td>{a['horizon']}</td><td>{r['epoch']:,}</td><td>{r['arm_deg']:.4f}°</td><td>{r['slide_mm']:.4f} mm</td><td>{'达标' if r['pass_all'] else '未达标'}</td></tr>"]
     page+=['</table><p>测试每 100 轮进行。上表记录生成时的数据，测试集参与作者的早停与选模。每条轨迹的连续段分别初始化，按有效预测步汇总。</p><img src="learning.png" alt="训练及测试曲线"></section>']
+    # Local-only supplemental videos stay out of the public progress metadata.
+    dest=ROOT.parent/'deliverables'
+    for q in sorted(dest.glob('comparison_*/receipt.json'),reverse=True):
+        v=read(q)
+        clip=q.parent/v['file']
+        if clip.is_file() and sha(clip)==v['sha256']:
+            movie=e(clip.relative_to(dest).as_posix())
+            pic=e((q.parent/'circle_cw_05.png').relative_to(dest).as_posix())
+            page+=[f"<section><h2>同一轨迹下的四画面对照 · 第 {v['epoch']:,} 轮</h2><p>依次为实机腕部相机、实测角度回放、名义 PD 与 NeuralActuator。前 28 秒为固定夹爪，后 46 秒为活动夹爪。下方为对数坐标上的逐时刻误差。</p><video controls preload='none' poster='{pic}' src='{movie}'></video><p><a href='{movie}'>打开四画面合辑</a></p></section>"]
     for name in CONFIG:
         scores=read(ROOT/data['run']/name/('test_%06d.json'%data[name]['last_test']['epoch']))['scores']
         bas=read(BASE/(name+'_baselines.json'))['method']

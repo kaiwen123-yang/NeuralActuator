@@ -1,6 +1,6 @@
 # NeuralActuator 原论文及跨平台实机复现
 
-**个人电脑 RTX 5080 Laptop · PiPER H 空载训练**　[最近训练进度](reports/piper5080/progress/) · [第 100 轮对照](reports/piper5080/e000100/) · [第 200 轮对照](reports/piper5080/e000200/) · [每日记录](daily/2026-12-16-piper5080.md)。两组均未达标，详见后续检查点。没有进行实机控制或启动大显存服务器。 [本分支实验入口](reports/piper5080/)。下文为第二平台采集历史。
+**个人电脑 RTX 5080 Laptop · PiPER H 空载训练**　[最近训练进度](reports/piper5080/progress/) · [第 1,000 轮分段对照](reports/piper5080/e001000/) · [七个时间窗口](reports/piper5080/e001000/windows.md) · [误差诊断](reports/piper5080/diagnostics/) · [每日记录](daily/2026-12-16-piper5080.md)。第 1,000 轮固定组和活动组均未达标，后续状态见训练进度。没有使用大显存服务器或下发实机动作。 [本分支实验入口](reports/piper5080/)。下文为第二平台采集历史。
 
 **[空载数据集 v2](reports/dev2/piper-free-v2-20261216/)**　PiPER H 空载 v2 共 12 类、120 条，按整条轨迹划分 96/12/12。实采 3,285 秒，7,953,192 帧 CAN，含 55,470 帧腕部 RGB。59,243/59,245 个指令间隔配对通过。 所有动作已结束，未启动训练。下列旧记录保持原日期的实验范围。
 

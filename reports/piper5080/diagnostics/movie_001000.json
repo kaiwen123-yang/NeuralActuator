@@ -1,0 +1,48 @@
+{
+  "file": "PiPER_H_comparison.mp4",
+  "epoch": 1000,
+  "sha256": "f3fe93a0b416bb38a829e99e3af5ff6c88b0a1e08b4b71b5a114a5c59462ffaa",
+  "clips": [
+    {
+      "trial": "circle_cw_05",
+      "frames": 420,
+      "missing_camera": 0,
+      "segments": 8,
+      "scored_steps": 1492,
+      "pd_mae_deg_mm": [
+        0.2887486149888967,
+        0.09514170590258758
+      ],
+      "net_mae_deg_mm": [
+        41.42198689210713,
+        26.75747441717818
+      ],
+      "pd_sha256": "168b64b3f01bb38e064137b047a8a7a33117e350ba117a88d10552c61a9e2912",
+      "net_sha256": "ad54f3989cbf5d31fd70c7b4058f451b4f24dfaee0eda5d2d72400de1cf9e80c"
+    },
+    {
+      "trial": "pick_empty_08",
+      "frames": 690,
+      "missing_camera": 1,
+      "segments": 11,
+      "scored_steps": 2539,
+      "pd_mae_deg_mm": [
+        0.4548513423979636,
+        0.17382332880274423
+      ],
+      "net_mae_deg_mm": [
+        45.65702791308048,
+        20.46045615923365
+      ],
+      "pd_sha256": "1064cccb8d6df4e5567af7b5c427e4b94b5c3a7c82a41b1588b1daa3e54da491",
+      "net_sha256": "2d7d42bb37eb7d01fff21195cc302c041509182356b415f84dec5cf80716f41a"
+    }
+  ],
+  "probe": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "duration": "74.000000",
+    "nb_read_frames": "1110"
+  }
+}

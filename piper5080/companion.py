@@ -54,6 +54,8 @@ def publish(dirs,reason):
                  'final':['README.md','status.json','fixed_best_test.json','moving_best_test.json','fixed_best_val.json','moving_best_val.json']}
         kind=dirname if dirname in ('progress','final') else 'snapshot'
         check(kind!='snapshot' or re.fullmatch(r'e[0-9]{6}',dirname),'snapshot name')
+        if kind in ('snapshot','final'):
+            allowed[kind].extend(['windows.md','windows.tsv','windows_by_trial.tsv'])
         for name in allowed[kind]:
             path=REPORT/dirname/name
             check(path.is_file() and path.resolve().parent.parent==REPORT and path.stat().st_size<5000000,'invalid output')
@@ -100,8 +102,9 @@ def finalize(points):
             v=read(result_dir/f'{n}_{tag}.json')
             check(v['checkpoint_sha256']==hashlib.sha256((run/n/(tag+'.pkl')).read_bytes()).hexdigest(),'final checksum')
             write(finals/f'{n}_{tag}.json',v)
+    linux('prefix',args.run,'best')
     write(finals/'status.json',points)
-    md=['# PiPER H · 训练终点','',
+    md=['# PiPER H · 训练终点','','[七个时间窗口与逐轴对照](windows.md)','',
         '下表使用 5080 上按原版测试准则保存的 RAW 参数。达到预算也会产生终点，是否满足误差阈值见单独列。逐段计分，测试集参与选模。','',
         '| 组 | 最后轮 | 终止原因 | 选模轮 | 最优记录的六轴均值 | 单指 | 该记录达标 |',
         '|---|---:|---|---:|---:|---:|---|']
@@ -130,6 +133,7 @@ def inspect():
             if ep in (500,1000,2000,5000,10000,20000,30000):
                 for n in MODES:render(n,tag,ep)
             linux('snapshot',args.run,ep)
+            linux('prefix',args.run,ep)
             dirs.append(f'e{ep:06d}')
             ready.append(ep)
         if completed and not last.get('finished'):

@@ -1,6 +1,6 @@
 # PiPER H 空载适配 · 个人 RTX 5080
 
-**个人电脑 RTX 5080 Laptop · PiPER H 空载训练**　[最近训练进度](progress/) · [第 100 轮对照](e000100/) · [第 200 轮对照](e000200/) · [每日记录](../../daily/2026-12-16-piper5080.md)。两组均未达标，详见后续检查点。没有进行实机控制或启动大显存服务器。
+**个人电脑 RTX 5080 Laptop · PiPER H 空载训练**　[最近训练进度](progress/) · [第 1,000 轮分段对照](e001000/) · [七个时间窗口](e001000/windows.md) · [误差诊断](diagnostics/) · [每日记录](../../daily/2026-12-16-piper5080.md)。第 1,000 轮固定组和活动组均未达标，后续状态见训练进度。没有使用大显存服务器或下发实机动作。
 
 基于 [v2 实测轨迹](../dev2/piper-free-v2-20261216/) 和 [作者 3926da3](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator)，复现[论文](https://arxiv.org/html/2607.11734v2)表 III 和附录 B 的空载学习方法。PiPER H 的几何与电机信号不同，结果只归入跨设备适配。
 

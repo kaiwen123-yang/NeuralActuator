@@ -88,6 +88,8 @@ def report(root,epochs,out):
                         ' | '.join(f"{vals[k]['arm_deg']:.5f}" for k in ('100','300','600'))+' |')
         text.extend(['',f"分段评估覆盖 {full['files']} 条、{full['steps']:,} 个有效步。600 步仅 {vals['600']['files']} 条。",''])
     text.extend(['线性电流组没有夹爪电流，夹爪为被动响应。理想跟踪直接读取每步已记录目标。所有组均不代表未知未来命令的预测或实机策略性能。原始视频与模型参数只在本地保存。',''])
+    if all(v['prediction_sha256'] for v in tracks.values()) and all(v['epoch'] in (100,500,1000,2000,5000,10000,20000,30000) for v in tracks.values()):
+        text.extend(['[按作者七个时间窗口评估](windows.md) · 从各文件的首段和最长连续段分别计算，各窗口沿用同一段的起点。',''])
     (out/'README.md').write_text('\n'.join(text))
     print(json.dumps(tracks,indent=2))
 if __name__=='__main__':
