@@ -1,49 +1,49 @@
 {
   "fixed": {
-    "epoch": 205,
-    "updates": 206,
-    "date": "2026-12-16T22:44:05+08:00",
+    "epoch": 500,
+    "updates": 501,
+    "date": "2026-12-16T23:05:58+08:00",
     "horizon": 128,
     "finish": null,
-    "elapsed_s": 950.0,
+    "elapsed_s": 2263.0,
     "last_test": {
       "mode": "fixed",
-      "epoch": 200,
+      "epoch": 500,
       "horizon": 128,
-      "arm_deg": 37.706724342993134,
-      "slide_mm": 15.396853963443277,
-      "max_mean_axis": 76.32306969948795,
-      "worst_deg": 98.12545689638362,
-      "worst_slide_mm": 17.840316418293085,
+      "arm_deg": 41.924096029420774,
+      "slide_mm": 16.258055319687532,
+      "max_mean_axis": 79.96415229512621,
+      "worst_deg": 113.46732264397518,
+      "worst_slide_mm": 18.099256659273777,
       "pass_all": false,
       "steps": 14143,
       "files": 10
     },
-    "best_test_criterion_epoch": 200,
-    "best_validation_epoch": 200,
-    "best_validation_loss": 61.20734958824985,
-    "max_unclipped_grad": 5006743399728.143,
+    "best_test_criterion_epoch": 300,
+    "best_validation_epoch": 230,
+    "best_validation_loss": 57.89464510952917,
+    "max_unclipped_grad": 8516353190030.283,
     "nonfinite_replacements": 0,
-    "clipped_updates": 206,
+    "clipped_updates": 501,
     "zero_norm_updates": 0,
-    "median_s": 1.918
+    "median_s": 1.8734
   },
   "moving": {
-    "epoch": 204,
-    "updates": 205,
-    "date": "2026-12-16T22:44:01+08:00",
+    "epoch": 500,
+    "updates": 501,
+    "date": "2026-12-16T23:06:05+08:00",
     "horizon": 128,
     "finish": null,
-    "elapsed_s": 941.0,
+    "elapsed_s": 2265.0,
     "last_test": {
       "mode": "moving",
-      "epoch": 200,
+      "epoch": 500,
       "horizon": 128,
-      "arm_deg": 35.3626309941504,
-      "slide_mm": 13.786986250328264,
-      "max_mean_axis": 62.48615617348541,
-      "worst_deg": 72.75975120432345,
-      "worst_slide_mm": 14.995907768633206,
+      "arm_deg": 43.54333687914251,
+      "slide_mm": 20.177838019807027,
+      "max_mean_axis": 67.90898027723463,
+      "worst_deg": 73.9384564282051,
+      "worst_slide_mm": 20.67599560959253,
       "pass_all": false,
       "steps": 3388,
       "files": 2
@@ -51,17 +51,18 @@
     "best_test_criterion_epoch": 100,
     "best_validation_epoch": 120,
     "best_validation_loss": 63.03935037829288,
-    "max_unclipped_grad": 387404709355.9115,
+    "max_unclipped_grad": 38670585622778.055,
     "nonfinite_replacements": 0,
-    "clipped_updates": 205,
+    "clipped_updates": 501,
     "zero_norm_updates": 0,
-    "median_s": 1.9051
+    "median_s": 1.868
   },
   "input_manifest": "edb86d77395d647da21b40a79a97402184e7bf637e7b4af201dfdad496a636ca",
   "source_commit": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
   "checkpoints": [
     100,
-    200
+    200,
+    500
   ],
   "recorded_videos": [
     {
@@ -85,6 +86,26 @@
       "source_predictions_sha256": "406c4e142bc41dbb685f81cfe7c2b568f82d0dd057719d31862da580e85a2aa6"
     },
     {
+      "file": "circle_cw_05_at_000500_e000500.mp4",
+      "sha256": "320b5984a9967a7398bd17285d8bb3afa8811856f58c17f4ae4291fb1bdb772d",
+      "trial": "circle_cw_05",
+      "epoch_zero_based": 500,
+      "track": "at_000500",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 960,
+        "duration": "28.000000",
+        "nb_read_frames": "420"
+      },
+      "paired_camera_frames": 420,
+      "missing_camera_frames": 0,
+      "predicted_frames": 380,
+      "restart_count": 8,
+      "camera_age_ms_max": 68.140244,
+      "source_predictions_sha256": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc"
+    },
+    {
       "file": "pick_empty_08_at_000100_e000100.mp4",
       "sha256": "9a79adfe5e6d51381a65d698131ad3b4a2e01f31bb307bcb06ee74447104600c",
       "trial": "pick_empty_08",
@@ -103,6 +124,26 @@
       "restart_count": 11,
       "camera_age_ms_max": 72.812673,
       "source_predictions_sha256": "ee661164e9da9439378b7550047b65fba545490dfc1d31c594e787ce6833fd90"
+    },
+    {
+      "file": "pick_empty_08_at_000500_e000500.mp4",
+      "sha256": "6bca7da3f50996cbfd87e2071ae444e3a4bffd32907ca9ed855005f1ab68d740",
+      "trial": "pick_empty_08",
+      "epoch_zero_based": 500,
+      "track": "at_000500",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 960,
+        "duration": "46.000000",
+        "nb_read_frames": "690"
+      },
+      "paired_camera_frames": 689,
+      "missing_camera_frames": 1,
+      "predicted_frames": 652,
+      "restart_count": 11,
+      "camera_age_ms_max": 72.812673,
+      "source_predictions_sha256": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3"
     }
   ]
 }
