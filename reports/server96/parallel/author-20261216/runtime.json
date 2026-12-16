@@ -1,0 +1,46 @@
+{
+  "start": "2026-12-16T12:01:49+08:00",
+  "end": "2026-12-16T12:02:49+08:00",
+  "wall_s": 60.345253475010395,
+  "cgroup": {
+    "usage_usec": 243707538,
+    "user_usec": 104446224,
+    "system_usec": 139261314,
+    "nr_periods": 603,
+    "nr_throttled": 0,
+    "throttled_usec": 0
+  },
+  "cgroup_cores": 4.038553555847137,
+  "before": {
+    "at": "2026-12-16T12:01:49+08:00",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "595.58.03",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_process_count": 5,
+    "total_mib": 97887.0,
+    "free_mib": 31123.0625,
+    "cpu_max": "2500000 100000",
+    "memory_max": 128849018880,
+    "anon_mib": 20872.50390625,
+    "cgroup_memory_events": "low 0\nhigh 3168668\nmax 0\noom 0\noom_kill 0\n",
+    "disk_free_gib": 333.40999603271484
+  },
+  "pids": {
+    "W2": 422913,
+    "W4": 383014,
+    "S1": 336007,
+    "U2": 70067
+  },
+  "observations": 61,
+  "power_w": 114.36796721311475,
+  "clock_mhz": 2332,
+  "gpu_mean": 98.8688524590164,
+  "memory_mean": 1.901639344262295,
+  "peak_c": 35,
+  "event_masks": [
+    0
+  ]
+}

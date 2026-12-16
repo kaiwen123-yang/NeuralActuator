@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-16T12:00:23+08:00",
+  "passed": [
+    {
+      "code": "W2",
+      "run_id": "W2-weight_all_ft1-iulkxoo9",
+      "target_key": "jit_eval_single_task-ee308543554ff4f26fcba19dac1d19119ad668fe7570a37dbbb4920787770611-cache",
+      "digest": "d8ef69be2cce17a27a8d771d0f9ccae64cbc17c80149354ee40884d407bfa1c0",
+      "cache_additions": 0,
+      "negative_tests": 8
+    },
+    {
+      "code": "W4",
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "target_key": "jit_eval_single_task-5a925a402c4cf3d5978a702dc9a61745de32464344a84a51105bc9e18eb41122-cache",
+      "digest": "ad987a9d9678510c8a431c49706994e5646aaf3752b7cfc18c86b99d1a3017a6",
+      "cache_additions": 0,
+      "negative_tests": 8
+    }
+  ],
+  "script_sha256": "05c13732cd72193e4f17761aa873980a670aa241cd93f063efbf5f33673b2048"
+}

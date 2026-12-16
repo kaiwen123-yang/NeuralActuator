@@ -1,0 +1,375 @@
+{
+  "at": "2026-12-16T11:58:17+08:00",
+  "code": "W2",
+  "phase": "verify",
+  "stage": "finish-W2-_ejmynbb",
+  "exit_code": 0,
+  "seconds": 6.542252287268639,
+  "peak_mib": 580.0,
+  "min_free_mib": 30537.75,
+  "pid_stable": true,
+  "initial": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282
+    },
+    "free_mib": 31123.06,
+    "available_mib": 28804,
+    "slots": 2,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "cache_before": {
+    "jit_train_step-facbe2a50a0592c067bc57218c0c5dc0d93c942315a38e74cf7f2f0179cd0538-cache": "b1f1747b1fb3f95d8ac332f67b6eb9e2ed249b2e844c01b601939c322b899516",
+    "jit_train_step-f9be30ecf7d96981ec79adde27b174a9ab098028268d8a0d7dcc47ff00d3ad6a-cache": "ac855b4a832b02aae943227e9502155d680234f0ea5c2a62a1da3c40b60da6fb",
+    "jit_train_step-bf465bff183e5a9fe838be4741671113775ee5b5efe333cd4029b34058589518-cache": "ad5b93fa5bef61cc0d24905f79c67a02b4925ae6f66416ff588544878e6afc06",
+    "jit_validate_step-45af1887172b6d8186f76c20dc0d24f816c40f53b48ab7bf1a4bf0f45821caa8-cache": "53f2cad9d7f9e5295d0fb2cfb1d8d41cf5b0735816d8414c4f6e52b421500457",
+    "jit_eval_single_task-2f920c245526af40bbf712d9097bf0bb0034e771ba3c7f00deb7869cb4634602-cache": "7f615f6ff37898e01bedb3657073cbe304505d1151d05b24baecafddf15f9f71",
+    "jit_eval_single_task-ccf75c06063245121cefbf1398c8c69256204f259b702a5c6d8cf5780ef04851-cache": "835bb2cf4b31c2e3c384a530175ef618095989a2448af7c28897e66561bc8f43"
+  },
+  "source_sha256": "b9cdbae2f696ab7c110b3613b11834c4aa6ea1f699ad09723bb3d0c6638d55af",
+  "driver_sha256": "3069c70cc28380946196f0b784e6bbb5df59e77503bb4b094935370f0444fd3d",
+  "keys_sha256": "b35ab979adf34c84cb326d9d975ee5d3a3ff18415caa580d411206d631e785cf",
+  "graph": {
+    "at": "2026-12-16T11:58:13+08:00",
+    "job": "W2",
+    "phase": "verify",
+    "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+    "run_id": "W2-weight_all_ft1-iulkxoo9",
+    "admission": "W2-e28e5e46e573",
+    "config_sha256": "661dcce5c756e32e6eca565d11f26ac1c4b3333655b793183659bd7784cfad69",
+    "evaluator_sha256": "120b1f771751788e4174fa9225fe34117d56263a9fae8fbd9a877e32de9c54de",
+    "dynamics_sha256": "50297343ed38c67e2bcaf149070ee7a509ee8027fca554f24691571fa2bb137c",
+    "shape_checkpoint_sha256": "e1153a18a9c7437afc1b84bfd0e37a0baea3a483f426b716dfac7dfcdba8716a",
+    "normalization": "420796494dad3ad6c9a2d89300b8b3ceadee6c97cc9d6e1139e4ecadf89a6fca",
+    "steps": 0,
+    "trajectories": 0,
+    "x64": false,
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "solver": "3.10.0",
+    "jax": "0.6.2",
+    "lower_s": 1.7592091523110867,
+    "compile_or_load_s": 0.7895265743136406,
+    "compiled_sha256": "d8ef69be2cce17a27a8d771d0f9ccae64cbc17c80149354ee40884d407bfa1c0",
+    "staged": "jit_eval_single_task-e2b0fd8ca3f4079cf89a3316c0440ff2fb81aaf7d108e9306ed593dddde030b1-cache",
+    "temp_bytes": 327936,
+    "shapes": [
+      [
+        192
+      ],
+      [
+        36,
+        192
+      ],
+      [
+        96
+      ],
+      [
+        192,
+        96
+      ],
+      [
+        192
+      ],
+      [
+        96,
+        192
+      ],
+      [
+        5
+      ],
+      [
+        192,
+        5
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        3
+      ],
+      [
+        192,
+        3
+      ],
+      [
+        1
+      ],
+      [
+        192,
+        1
+      ],
+      [
+        96
+      ],
+      [
+        192,
+        96
+      ],
+      [
+        5
+      ],
+      [
+        96,
+        5
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        16,
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        384,
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        384,
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        384,
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        384,
+        192
+      ],
+      [
+        384
+      ],
+      [
+        192,
+        384
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        192
+      ],
+      [
+        5
+      ],
+      [
+        8,
+        36
+      ],
+      [
+        1021,
+        36
+      ],
+      []
+    ],
+    "signature": "5cf11283c7bba528edb69b6ce5885a022169da1e5ff10086fe4a269e7b100943",
+    "key": {
+      "name": "jit_eval_single_task",
+      "source": "jit_eval_single_task-5f22c6690faa600143239f9777873be53f18eec42fa6b09d9c679aa733253def-cache",
+      "staging": "jit_eval_single_task-e2b0fd8ca3f4079cf89a3316c0440ff2fb81aaf7d108e9306ed593dddde030b1-cache",
+      "alternate": "jit_eval_single_task-ee308543554ff4f26fcba19dac1d19119ad668fe7570a37dbbb4920787770611-cache",
+      "operation_sha256": "8f0cbbf132918dce16a541a0142f4bef76ea35cba8ae4c64470853b286f1e397",
+      "input_sha256": "53389834d6c438a09ad6d07e5275a715af58f6e5a6c5984554d63f03cbdc0280",
+      "sha256": "d8ef69be2cce17a27a8d771d0f9ccae64cbc17c80149354ee40884d407bfa1c0",
+      "loaded": true,
+      "original_compile_s": 23
+    },
+    "exists_at_target": false
+  }
+}

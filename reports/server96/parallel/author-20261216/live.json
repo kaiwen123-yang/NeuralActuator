@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-16T12:06:22+08:00",
+  "jobs": [
+    {
+      "job": "W2",
+      "pid": 422913,
+      "run_id": "W2-weight_all_ft1-iulkxoo9",
+      "epoch": 8200,
+      "window": 320,
+      "batch": 16,
+      "latest_test": 8200,
+      "latest_max_mean_deg": 0.731193482875824,
+      "best": 7200,
+      "best_max_mean_deg": 0.7087122797966003,
+      "loss": 0.11778339743614197,
+      "all_logged_train_finite": true,
+      "hourly": 197.64157766280226,
+      "last_event": "2026-12-16T11:59:41+08:00",
+      "context": "CUDA"
+    },
+    {
+      "job": "W4",
+      "pid": 383014,
+      "run_id": "W4-no_load_no_gripper_ft-9s244mkv",
+      "epoch": 9141,
+      "window": 256,
+      "batch": 12,
+      "latest_test": 9100,
+      "latest_max_mean_deg": 0.4387873113155365,
+      "best": 7500,
+      "best_max_mean_deg": 0.4147447645664215,
+      "loss": 0.012452364899218082,
+      "all_logged_train_finite": true,
+      "hourly": 200.60545429589072,
+      "last_event": "2026-12-16T12:05:56+08:00",
+      "context": "CUDA"
+    },
+    {
+      "job": "S1",
+      "pid": 336007,
+      "run_id": "S1-force_sensor-18xg3hei",
+      "epoch": 12371,
+      "window": 320,
+      "batch": 32,
+      "latest_test": 12300,
+      "latest_max_mean_deg": 1.1740546226501465,
+      "best": 12100,
+      "best_max_mean_deg": 1.1511459350585938,
+      "loss": 7.635098934173584,
+      "all_logged_train_finite": true,
+      "hourly": 188.75074031817636,
+      "last_event": "2026-12-16T12:05:57+08:00",
+      "context": "CUDA"
+    },
+    {
+      "job": "U2",
+      "pid": 70067,
+      "run_id": "U2-pick_place-471shviy",
+      "epoch": 23492,
+      "window": 320,
+      "batch": 16,
+      "latest_test": 23400,
+      "latest_max_mean_deg": 0.5338903665542603,
+      "best": 22500,
+      "best_max_mean_deg": 0.48952460289001465,
+      "loss": 0.20583969354629517,
+      "all_logged_train_finite": true,
+      "hourly": 205.62038362958086,
+      "last_event": "2026-12-16T12:06:10+08:00",
+      "context": "MPS"
+    }
+  ],
+  "capacity": {
+    "committed_mib": {
+      "S1": 28433,
+      "U2": 9936,
+      "W2": 17408,
+      "W4": 12282
+    },
+    "free_mib": 31123.06,
+    "available_mib": 28804,
+    "slots": 2,
+    "reserve_mib": 12000,
+    "total_mib": 97887.0
+  },
+  "estimate": {
+    "w2_snapshot": "2026-12-16T11:59+08:00",
+    "w2_full_budget_training": "2026-12-21T02:17+08:00",
+    "w3_estimated_hourly": 165.09047317124345,
+    "w3_full_budget_training": "2026-12-24T21:08+08:00",
+    "early_stop_predicted": false,
+    "assumptions": "Constant four-job rate. W3 test frequency doubled. No queue gaps, preflight, stage transitions, final evaluation or publication."
+  }
+}

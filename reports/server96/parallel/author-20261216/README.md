@@ -14,7 +14,7 @@ W1 原脚本无初始文件，以作者种子 0 训练。W2 和 W4 均从 D54 �
 
 首批 CPU 复算 56 组，384 个全程任务判定，含同一文件不同字段。每次使用作者评估程序，隔离目录内开启 JAX x64、CPU、MuJoCo 与 MJX 3.10.0。[文件及参数指纹](weights.tsv) 区分文件名、文件内 params 和 ema_params。额外检查 EMA 字段只在评估副本中启用。每个任务核对原始轨迹与结果，再直接执行冻结源码中的规则，并以独立实现逐条复查。16 项边界检查通过。
 
-10 份有对应配置的公开文件，在相应末阶段配置下默认 params 均未全部通过。另有 SO-101 residual 缺少唯一对应的残差启用配置和动力学标定，保留未判定。详见 [判定汇总](checks-full.tsv)、[逐任务原因](by-task.tsv) 和 [逐窗口记录](cases/)。一份发布文件未达某个门槛，不能证明作者在原训练中没有触发过早停。W1 和 F2 的停止时点均通过，两个 best_test 却分别只有 8/9、1/2，直接说明了这种区别。F2 原退出码 134，F1 与 U1 均为中断样本。
+10 份有对应配置的公开文件，在相应末阶段配置下默认 params 均未全部通过。另有 SO-101 residual 缺少唯一对应的残差启用配置和动力学标定，保留未判定。该文件清单中的 O1 仅标出所属设备基准，没有以直驱配置对残差文件打分。详见 [判定汇总](checks-full.tsv)、[逐任务原因](by-task.tsv) 和 [逐窗口记录](cases/)。一份发布文件未达某个门槛，不能证明作者在原训练中没有触发过早停。W1 和 F2 的停止时点均通过，两个 best_test 却分别只有 8/9、1/2，直接说明了这种区别。F2 原退出码 134，F1 与 U1 均为中断样本。
 
 [速度原始区间](timings.tsv) 和 [单卡同步诊断](solo-diagnostic.tsv) 分开列出实际训练和资源诊断。未改脚本、精度、训练并发或当前进程。
 
@@ -50,3 +50,32 @@ U1 没有专属发布文件。F1 与 W4 同测试集但训练路线不同，F1 �
 [论文](https://arxiv.org/html/2607.11734v2) 的约 1.5 小时是 RTX 4090 空载实验，[README](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/README.md#L224-L242) 的数小时针对单卡 A100 外力模型，缺少对应日志。作者所述最优权重通常在 30000 轮以内出现，不能替代配置中的停止规则。原版本没有提供所有任务的端到端速度基线。
 
 W1 独占设备的 128 步两段稳定完整周期约 1741 轮/时，同一模型后期共享时约 831 轮/时。W2 256 步五路时约 187 轮/时，四路时约 234 轮/时。S1 同一长窗的速度分别约 151 和 189 轮/时。各区间不是随机对照。四路下 W2 最近 2000 轮长窗约 198 轮/时，其中常规更新估计占 78.2%，验证占 2.1%，周期性测试与保存等额外耗时约 19.7%。另三项约 201、189、206 轮/时，见 [完整区间与采样数](timings.tsv)。GPU 忙碌率均约 98.8%，显存读写忙碌率约 1.9%，功耗约 115 W。显存容量与每秒完成的长滚动更新数没有一一对应关系，不能凭利用率区分内核调度、串行依赖和各类算术瓶颈。未把总吞吐估算当成单个 W2 作业的速度。
+
+## 现场复测和后台加速
+
+![D54 原训练曲线对照作者公开文件](comparison.png)
+
+[逐轮数据](chart-data.tsv) 中 S1、U2 保留第 2000 轮之前的初期大误差，图上从第 2000 轮开始显示这两项。W2、W4 展示全部测试。相同作者文件和先前 D54 R1 结果的 [逐指标核对](r1-agreement.tsv) 覆盖 45 个载荷与 54 个外力任务窗口组合，四关节 MAE 逐格差的最大值分别为 0.001371° 和 0.001567°。R1 中的作者载荷 EMA 和外力公开文件验证了模型加载及推理路径。固定步长和全程数字均单列。
+
+[12:01:49 至 12:02:49 现场采样](runtime.json) 共 61 点。四个训练进程和原有 MPS 服务一直在场，W2、W4、S1 使用独立 CUDA，U2 仍为 MPS 客户端。GPU 平均忙碌约 98.87%，显存读写忙碌平均 1.90%，功耗约 114 W，频率 2332 MHz，温度最高 35°C，未观察到限频事件。cgroup 有 25 核配额，约占用 4.04 核，CPU 限速 0 次。[逐进程采样](runtime-threads.tsv) 显示每项约占一核，未观察到磁盘读入，四项的可运行线程等候 CPU 的时间各自低于 0.04 秒。样本支持排除当时的 CPU 配额、读盘与热限频，未区分主机提交、设备同步或具体内核耗时。没有把一核使用量当作已经证明的 CPU 瓶颈。
+
+作者 [训练代码](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/train_actuator_diffsim.py#L1259-L1264) 启用 JAX x64，每个控制点四次 MJX 子步。W2 的单样本 320 步要沿时间方向经过 1280 次仿真子步，整个 batch 还要计算梯度。共享一张卡时四项都需要这些计算。W4 实际上限是 256 步。后续主干 [跨后端对比](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/541a93aac4368e73883e86a51f31a7add6bde059/NeuralActuator/README.md) 的 8 ms 使用 A100、float32、128 步，不能作为这里的每轮速度。
+
+|独立评估预编译|编译耗时|隔离进程验证加载|额外显存峰值|整卡最低剩余|
+|---|---:|---:|---:|---:|
+|[W2](W2-build.json) · [验证](W2-verify.json)|24.00 秒|0.79 秒|722 MiB|30395.75 MiB|
+|[W4](W4-build.json) · [验证](W4-verify.json)|24.19 秒|0.86 秒|730 MiB|30387.75 MiB|
+
+只为作者独立评估入口做预编译，保持该入口的默认精度，和训练内部的 x64 评估分别计。四次短任务逐个退出 0，未执行训练更新或计分，原四个训练 PID 与缓存保持不变。启动、加载模型、检查在内共用时约 73 秒，不能从总工期中直接减去编译时间差。
+
+单次 CPU 文件事件监听器 `na96-final-eval-cache` 已在 tmux 中启动。[保护测试](handoff-tests.json) 和 [等候回执](handoff.json) 列出适用范围。只有指定训练进程正常退出、队列原有验证生效并切换到正式评估，且源码、运行版本、best_test 文件、归一化统计、JAX 原生缓存键全部核对后，才会尝试增加对应的缺失评估程序。没有替换现有缓存的逻辑。校验失败则放弃，正式程序自主编译。两个事件处理完自动退出。未增加定时任务、训练作业或模型替换。正式命中与实际节省时间需后续确认。
+
+## 原始证据和复算入口
+
+[最新训练快照](live.tsv) 与 [各项完整 2000 轮区间](latest-rates.tsv) 的取样时间晚于模型对照。模型对照固定到最初复制并验证的文件，没有用后续变化覆盖它们。按当时四路吞吐、W3 每 50 轮测试一次、两项都耗尽配置上限估算，W2 训练约到北京时间 12 月 21 日凌晨，W3 约到 12 月 24 日晚。见 [情景计算](live.json)。未计后续预检、评估、队列切换与发布，也没有假定必然早停。
+
+核查代码位于 [ops96](../../../../ops96/)。audit16_capture 只冻结当前状态。audit16_launch 与 audit16_eval 使用隔离的 CPU 副本。audit16_ema 另查最佳 EMA，随后 audit16_gates 逐条执行作者规则，audit16_compare 汇总固定窗口与论文差值。audit16_speed 和 audit16_runtime 分别读取原训练区间与现场采样。audit16_history 使用独立的作者历史仓库。audit16_chart 在发布电脑交叉核对 R1 并生成图。audit16_prepare 和 audit16_warm 只生成、验证独立评估程序。audit16_handoff 只处理已绑定的 W2、W4 运行实例。相关文件均为本次复核记录，不应用于从头启动新的正式队列。
+
+12:06 的原训练快照包含 W2 第 8200 轮，W4 第 9141 轮，S1 第 12371 轮和 U2 第 23492 轮。W2 后续更新在[正式测试序列](../../r2/W2/tests.tsv)中可查。第 8200 轮的 raw 与 EMA 关节指标分别为 0.7312° 和 0.7440°，仍有九条轨迹没有同时达到微调阈值。冻结表和图里的 W2 最佳 EMA 是第 8100 轮，不能当作最新 EMA。正式载荷结论须等 W3。
+
+原仓库的训练入口可直接核对 [W1 种子](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/scripts/train_weight_all.sh#L5-L8)、[W2 父文件](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/configs/weight_all_ft1.yaml)、[W3 父文件](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/configs/weight_all_ft2.yaml) 和 [W4 父文件](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator/configs/no_load_no_gripper_ft.yaml)。
