@@ -1,0 +1,44 @@
+test_bad_clock (test_piper_passive.Passive) ... ok
+test_bad_gripper (test_piper_passive.Passive) ... ok
+test_between_tick_fault (test_piper_passive.Passive) ... ok
+test_causal (test_piper_passive.Passive) ... ok
+test_damaged_group (test_piper_passive.Passive) ... ok
+test_gap (test_piper_passive.Passive) ... ok
+test_no_future (test_piper_passive.Passive) ... ok
+test_receiver_source (test_piper_passive.Passive) ... ok
+test_refuse_tx (test_piper_passive.Passive) ... ok
+test_separate (test_piper_passive.Passive) ... ok
+test_socket_drops (test_piper_passive.Passive) ... ok
+test_stale (test_piper_passive.Passive) ... ok
+test_corruption (test_piper_passive.Targets) ... ok
+test_in_flight_and_stale (test_piper_passive.Targets) ... ok
+test_join (test_piper_passive.Targets) ... ok
+test_orphan_command (test_piper_passive.Targets) ... ok
+test_wrong_boot (test_piper_passive.Targets) ... ok
+test_01_units (test_piper_offline.Check) ... ok
+test_02_sign_conflict (test_piper_offline.Check) ... ok
+test_03_state (test_piper_offline.Check) ... ok
+test_04_timestamps (test_piper_offline.Check) ... ok
+test_05_pairs (test_piper_offline.Check) ... ok
+test_06_command (test_piper_offline.Check) ... ok
+test_07_nine (test_piper_offline.Check) ... ok
+test_08_split (test_piper_offline.Check) ... ok
+test_09_gap (test_piper_offline.Check) ... ok
+test_10_future (test_piper_offline.Check) ... ok
+test_11_proxy (test_piper_offline.Check) ... ok
+test_12_missing (test_piper_offline.Check) ... ok
+test_13_nan (test_piper_offline.Check) ... ok
+test_14_bounds (test_piper_offline.Check) ... ok
+test_15_fault (test_piper_offline.Check) ... ok
+test_16_stale (test_piper_offline.Check) ... ok
+test_17_force (test_piper_offline.Check) ... ok
+test_18_bad_tx (test_piper_offline.Check) ... ok
+test_19_duplicate (test_piper_offline.Check) ... ok
+test_20_invalid (test_piper_offline.Check) ... ok
+test_21_cli (test_piper_offline.Check) ... ok
+test_22_original_features (test_piper_offline.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.487s
+
+OK

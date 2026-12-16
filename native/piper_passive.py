@@ -102,7 +102,7 @@ def check_link(root, *, recorded_tx=0):
     return delta
 
 
-def build(data, clock=None):
+def build(data, clock=None, *, step_ns=None):
     ts = {k: np.array([r[0] for r in data[k]], dtype=np.int64) for k in SOURCES}
     ticks = {}
     for k in SOURCES:
@@ -111,11 +111,15 @@ def build(data, clock=None):
         ticks[hex(k)] = dict(n=len(wall), hz=round((len(wall)-1)*1e9/(int(ts[k][-1])-int(ts[k][0])), 5),
                              host_ms=stats(dt / 1e6), kernel_ms=stats(np.diff(wall) / 1e6),
                              gaps_over_1p5_median=int(sum(dt > 1.5*np.median(dt))))
-    # Grid anchored to the start of this recording, at 60 Hz for comparison with the paper.
+    # Grid anchored to the start of this recording, with a legacy 60 Hz default and optional integer-ns grid.
     left = min(x[0] for x in ts.values())
     right = max(x[-1] for x in ts.values())
     require(0 < right - left < 125_000_000_000, "invalid segment duration")
-    t = left + np.arange((right-left)*60//10**9+1, dtype=np.int64)*10**9//60
+    if step_ns is None:
+        t = left + np.arange((right-left)*60//10**9+1, dtype=np.int64)*10**9//60
+    else:
+        require(type(step_ns) is int and step_ns > 0, "positive grid period")
+        t = np.arange(left, right+1, step_ns, dtype=np.int64)
     selections = []
     sizes = []
     for keys, span in zip((STATE, HIGH), MAX_SPAN):
@@ -131,7 +135,7 @@ def build(data, clock=None):
     lim = np.repeat(MAX_AGE, [8, 6, 6])
     valid = ((sel >= 0) & (age >= 0) & (age <= lim)).all(axis=1)
     valid[1:] &= (~valid[:-1]) | (np.diff(src[:, :14], axis=0)>0).all(axis=1)
-    # Screen both clocks, including stalls that fall between two 60 Hz ticks.
+    # Screen both clocks, including stalls that fall between two grid ticks.
     cut = np.zeros(len(t), dtype=bool)
     delays = []
     kernel_age = None
@@ -204,7 +208,7 @@ def build(data, clock=None):
         ranges[key] = [x.min(axis=0).tolist(), x.max(axis=0).tolist()]
     ages = {name: stats(age[valid, sl].max(axis=1)*1e-6)
             for name,sl in zip(("state","motor","driver"),(slice(8),slice(8,14),slice(14,20)))}
-    summary = dict(streams=ticks, grid_hz=60, grid_total=len(t),
+    summary = dict(streams=ticks, grid_hz=60 if step_ns is None else 1e9/step_ns, grid_total=len(t),
                    state_groups=sizes[0], motor_groups=sizes[1],
                    rows=len(which), first_grid_index=int(which[0]),
                    discarded_after_start=int(len(t)-len(which)-which[0]),
@@ -216,7 +220,7 @@ def build(data, clock=None):
                    no_future_sources=True, actual_command_recorded=False,
                    external_force_reference=False, eligible_training_windows=0,
                    authorization_to_move=False, readiness="feedback_only")
-    summary["breaks_at_60hz"] = int(cut.sum())
+    summary["breaks_at_60hz" if step_ns is None else "grid_breaks"] = int(cut.sum())
     summary["host_intervals_screened"] = sum(v["gaps_over_1p5_median"] for v in ticks.values())
     if kernel_age is not None:
         delay = np.concatenate(delays)

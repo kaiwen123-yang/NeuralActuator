@@ -1,0 +1,76 @@
+{
+  "sdk_mismatches": 0,
+  "counts": {
+    "0x252": 328507,
+    "0x253": 328507,
+    "0x254": 328507,
+    "0x264": 65702,
+    "0x255": 328508,
+    "0x256": 328509,
+    "other": 331793,
+    "0x2a1": 657088,
+    "0x2a2": 657010,
+    "0x2a3": 657007,
+    "0x2a4": 657008,
+    "0x2a5": 657005,
+    "0x2a6": 657008,
+    "0x2a7": 657008,
+    "0x2a8": 657010,
+    "0x251": 328506,
+    "0x263": 65703,
+    "0x262": 65705,
+    "0x261": 65700,
+    "0x266": 65701,
+    "0x265": 65700
+  },
+  "dynamic_threshold": "max command change across ten instants exceeds 0.1 degree or 0.1 mm",
+  "dynamic_sequences": 53946,
+  "observations": 59245,
+  "trajectory_pattern_checks": 120,
+  "flagged_patterns": [],
+  "command_grid_min_deg": [
+    -29.536,
+    -0.023,
+    -48.575,
+    -21.602,
+    -18.701,
+    -29.534
+  ],
+  "command_grid_max_deg": [
+    29.339,
+    43.886,
+    0.0,
+    21.458,
+    18.504,
+    29.346
+  ],
+  "axis_range_deg": [
+    58.875,
+    43.909,
+    48.575,
+    43.06,
+    37.205,
+    58.88
+  ],
+  "fraction_of_controller_range": [
+    0.19625,
+    0.243939,
+    0.285735,
+    0.159481,
+    0.207849,
+    0.173176
+  ],
+  "clamp_range_mm": [
+    15.6,
+    39.1
+  ],
+  "max_abs_final_deg": 0.0,
+  "max_driver_C": 46,
+  "max_motor_C": 41,
+  "kernel_drop_and_error_increment": 0,
+  "command_counters_contiguous": true,
+  "video_exceptions": 0,
+  "max_fk_discrepancy_mm": 2.5022,
+  "circles": 20,
+  "mean_circle_radius_error_mm": 0.134
+}

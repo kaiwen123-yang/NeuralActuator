@@ -1,0 +1,9 @@
+receipts 120 families {'j1': 10, 'j6': 10, 'j4': 10, 'j5': 10, 'j2': 10, 'j3': 10, 'jaw': 10, 'lift': 10, 'extend': 10, 'circle_cw': 10, 'circle_ccw': 10, 'pick_empty': 10} flags [] max FK diff 2.5022
+{'episodes': 120, 'capture_seconds': 3285, 'frames': 7953192, 'checked_frames': 7621399, 'tx': 183184, 'arm_targets': 59365, 'grip_targets': 5088, 'intervals': 59245, 'matched': 59243, 'history9': 58098, 'history9_next': 57955, 'rows17': 175242, 'history9_17': 169154, 'history9_next_17': 168419, 'strict_next_17': 89317, 'breaks': 22, 'grid_breaks': 146, 'rgb': 55470, 'rgb_matched': 59243}
+train command 96 46154
+train nad17 96 134380
+validation command 12 5985
+validation nad17 12 17180
+test command 12 5816
+test nad17 12 16859
+OK: unique episodes, frozen splits, checksums, status, clocks, windows, next state and reader

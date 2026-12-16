@@ -1,0 +1,3455 @@
+{
+  "name": "PiPER H free motion v2",
+  "rows": [
+    {
+      "id": "j1_01",
+      "family": "j1",
+      "split": "train",
+      "samples": 404,
+      "duration": 23,
+      "plan_sha256": "ff31dfb731b06c5cd35ca1032c624f1b7c665df36e4a0786214be8f183891284",
+      "events": {},
+      "min": [
+        -15300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        17400,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_02",
+      "family": "j1",
+      "split": "test",
+      "samples": 397,
+      "duration": 22,
+      "plan_sha256": "388906ceed18986608992759b62041e62c61d4d38ee828d6b9d69b1d8c375811",
+      "events": {},
+      "min": [
+        -18750,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        16860,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_03",
+      "family": "j1",
+      "split": "train",
+      "samples": 438,
+      "duration": 24,
+      "plan_sha256": "0fb953f16c113d67322343fea53b89cea863a9c55ebba1d34ab7c79f6c76ee4b",
+      "events": {},
+      "min": [
+        -18420,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        20100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_04",
+      "family": "j1",
+      "split": "train",
+      "samples": 435,
+      "duration": 24,
+      "plan_sha256": "2a537ba2e2b08be43566a2e01727255bf27e1f5d5bc0ec94a8e013e0e68dbf5f",
+      "events": {},
+      "min": [
+        -21450,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        19980,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_05",
+      "family": "j1",
+      "split": "train",
+      "samples": 452,
+      "duration": 25,
+      "plan_sha256": "62459b23c7ddf2e84e3292f9265f1da9043be632cef0e8334971183db8159098",
+      "events": {},
+      "min": [
+        -21540,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        22800,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_06",
+      "family": "j1",
+      "split": "train",
+      "samples": 470,
+      "duration": 26,
+      "plan_sha256": "752c54db28e4d5b5d9133496d34ede20e323ab18919257c0131c41a030dc868a",
+      "events": {},
+      "min": [
+        -24150,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        23100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_07",
+      "family": "j1",
+      "split": "train",
+      "samples": 509,
+      "duration": 28,
+      "plan_sha256": "34ee30e694724a5e09fac39017654c4213c155196f7f89442724d962e3a4600a",
+      "events": {},
+      "min": [
+        -24660,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        25500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_08",
+      "family": "j1",
+      "split": "validation",
+      "samples": 518,
+      "duration": 29,
+      "plan_sha256": "efa3ce87929780ca1986177ea6bab2c0a1fd79f2c099d3c2fdc02146ca55158f",
+      "events": {},
+      "min": [
+        -26850,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        26220,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_09",
+      "family": "j1",
+      "split": "train",
+      "samples": 541,
+      "duration": 30,
+      "plan_sha256": "d355c85c68b42244f7891c3e618e00db8f66e86602d40383ae5de03e222f30d3",
+      "events": {},
+      "min": [
+        -27780,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        28200,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j1_10",
+      "family": "j1",
+      "split": "train",
+      "samples": 565,
+      "duration": 31,
+      "plan_sha256": "82f092570c1a4aa8149ad9a176750fbedf06a7ebc1acd4812bbf4f55205e67bb",
+      "events": {},
+      "min": [
+        -29550,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        29340,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j6_01",
+      "family": "j6",
+      "split": "train",
+      "samples": 404,
+      "duration": 23,
+      "plan_sha256": "f95cded0f1b8470e7580d78527fe1aad48f5aaad17b7f12f66256205627195ac",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -15300,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        17400,
+        20000
+      ]
+    },
+    {
+      "id": "j6_02",
+      "family": "j6",
+      "split": "train",
+      "samples": 397,
+      "duration": 22,
+      "plan_sha256": "75f455be4acdf0e203e2ff5308cc01038ebaa81733ddb5b575177ce838beb3b9",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -18750,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        16860,
+        20000
+      ]
+    },
+    {
+      "id": "j6_03",
+      "family": "j6",
+      "split": "train",
+      "samples": 438,
+      "duration": 24,
+      "plan_sha256": "3f840e7cf832ba93b17a59fab1762e2bb38b91275e8d758a0828bdc870e1b1a9",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -18420,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        20100,
+        20000
+      ]
+    },
+    {
+      "id": "j6_04",
+      "family": "j6",
+      "split": "train",
+      "samples": 435,
+      "duration": 24,
+      "plan_sha256": "beae0aafe54e6d2043d2cab616100d30c7d3180a310ca2417f7ff361f614dad0",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -21450,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        19980,
+        20000
+      ]
+    },
+    {
+      "id": "j6_05",
+      "family": "j6",
+      "split": "validation",
+      "samples": 452,
+      "duration": 25,
+      "plan_sha256": "1ddcc96f3d47c62d7de53ba128f2c5dbfd704e7b3034e05acccec68189d4daba",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -21540,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        22800,
+        20000
+      ]
+    },
+    {
+      "id": "j6_06",
+      "family": "j6",
+      "split": "train",
+      "samples": 470,
+      "duration": 26,
+      "plan_sha256": "9d0bf9d65276612ee36d23075f70fc4ef51f2b8ba92f301db3141e9f17738b4f",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -24150,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        23100,
+        20000
+      ]
+    },
+    {
+      "id": "j6_07",
+      "family": "j6",
+      "split": "train",
+      "samples": 509,
+      "duration": 28,
+      "plan_sha256": "231fb8139f071b4cf68d1755fee45b6f1c5d8f9da1892ff0f77cd808854cc734",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -24660,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        25500,
+        20000
+      ]
+    },
+    {
+      "id": "j6_08",
+      "family": "j6",
+      "split": "train",
+      "samples": 518,
+      "duration": 29,
+      "plan_sha256": "6c0c9bd72a9300ff6df136214f8a42e300f6ed6a8b739f760de0877610e23fe8",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -26850,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        26220,
+        20000
+      ]
+    },
+    {
+      "id": "j6_09",
+      "family": "j6",
+      "split": "train",
+      "samples": 541,
+      "duration": 30,
+      "plan_sha256": "634045f42de461633656323859ca0a2d1bee9110d7fcdc5de1df65983b757aac",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -27780,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        28200,
+        20000
+      ]
+    },
+    {
+      "id": "j6_10",
+      "family": "j6",
+      "split": "test",
+      "samples": 565,
+      "duration": 31,
+      "plan_sha256": "60a40b91061017388366b7c798bb002a12d026563cf78d82bde95250ff60c417",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -29550,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        29340,
+        20000
+      ]
+    },
+    {
+      "id": "j4_01",
+      "family": "j4",
+      "split": "train",
+      "samples": 316,
+      "duration": 18,
+      "plan_sha256": "4dbda80f8dc483a77fdca1bcc7a91a0aa9429ac90273c840ca7af0f9b155c667",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -11220,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        12760,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_02",
+      "family": "j4",
+      "split": "train",
+      "samples": 313,
+      "duration": 18,
+      "plan_sha256": "5872ece23db57b0af250f316c2d834f8cee59af532c1406a10299a8d59cb495a",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -13750,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        12364,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_03",
+      "family": "j4",
+      "split": "train",
+      "samples": 342,
+      "duration": 20,
+      "plan_sha256": "fe779a4accb723535d0f78772d092cbbf6ffe9d131c42ced35c37e1f26ba3ea1",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -13508,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        14740,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_04",
+      "family": "j4",
+      "split": "train",
+      "samples": 341,
+      "duration": 20,
+      "plan_sha256": "44210adb87d66d21ac95f5faca6642ddb5acad76e7e56797730d4925f0c9322b",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -15730,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        14652,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_05",
+      "family": "j4",
+      "split": "train",
+      "samples": 354,
+      "duration": 20,
+      "plan_sha256": "4ba33d29d158a86d814bab264fe028dc1b4e4151acf0a4c0e6d42dcfff6a6974",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -15796,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        16720,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_06",
+      "family": "j4",
+      "split": "train",
+      "samples": 366,
+      "duration": 21,
+      "plan_sha256": "732dd20303e44aa6de3a429230f78d3de6867dff535721493f4e8910ee08dafe",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -17710,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        16940,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_07",
+      "family": "j4",
+      "split": "validation",
+      "samples": 395,
+      "duration": 22,
+      "plan_sha256": "08b708ae922b50c10cfcd52df65a0feea67cd1e37490775b27d4d621e734bee4",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -18084,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        18700,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_08",
+      "family": "j4",
+      "split": "train",
+      "samples": 401,
+      "duration": 23,
+      "plan_sha256": "230642baf8731fc0de62e18be915342b932ddc5d723b09c47b9814f92ed44634",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -19690,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        19228,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_09",
+      "family": "j4",
+      "split": "train",
+      "samples": 419,
+      "duration": 24,
+      "plan_sha256": "257fc74a5be373e8a8dc1d5b934185858a9a1dfb5dc5943a613dcb31e7bd0da4",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -20372,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        20680,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j4_10",
+      "family": "j4",
+      "split": "test",
+      "samples": 436,
+      "duration": 24,
+      "plan_sha256": "7e856e574d0109800cbd5a3b1f19c231e9a0578255bae310bf4a5561b4fa9e4b",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        -21670,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        21516,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_01",
+      "family": "j5",
+      "split": "train",
+      "samples": 388,
+      "duration": 22,
+      "plan_sha256": "a8fdef915612151fc76d2d5384eff7f1cb02109a3ee0b3bc08f112983b96e6cb",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -9690,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        11020,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_02",
+      "family": "j5",
+      "split": "train",
+      "samples": 377,
+      "duration": 21,
+      "plan_sha256": "c5db2a67f100478119e4ab64d08ba1e2dfe745ba29f6fbc26b070b2dea27daf0",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -11875,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        10678,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_03",
+      "family": "j5",
+      "split": "test",
+      "samples": 407,
+      "duration": 23,
+      "plan_sha256": "220b82cb1480e8d20acdc379acb12b37511ee1766ece101d6d8730506f17ac63",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -11666,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        12730,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_04",
+      "family": "j5",
+      "split": "train",
+      "samples": 401,
+      "duration": 23,
+      "plan_sha256": "b81c3648a9cb4d4b60cbf61fde363474124189765d3f301d89eed54c78a1ec1b",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -13585,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        12654,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_05",
+      "family": "j5",
+      "split": "train",
+      "samples": 412,
+      "duration": 23,
+      "plan_sha256": "685ad34eaddd3a72005c0866847b286c8327f4a6cce133eb4fbaa58f735dfe00",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -13642,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        14440,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_06",
+      "family": "j5",
+      "split": "train",
+      "samples": 422,
+      "duration": 24,
+      "plan_sha256": "c6be501b9f608e282739c27c27ebdddf7713f9dc7f2b609a9f18f5a2adacaefe",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -15295,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        14630,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_07",
+      "family": "j5",
+      "split": "train",
+      "samples": 449,
+      "duration": 25,
+      "plan_sha256": "2986b7c4e4553a3bdd95fe620af55471f1e30506fb21e208eec917e720f44cc7",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -15618,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        16150,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_08",
+      "family": "j5",
+      "split": "train",
+      "samples": 452,
+      "duration": 25,
+      "plan_sha256": "19343b3fa20aa1b0c1bbc9ff5e302b4164e304373f659a8d7ee2f22e79424d52",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -17005,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        16606,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_09",
+      "family": "j5",
+      "split": "train",
+      "samples": 468,
+      "duration": 26,
+      "plan_sha256": "2ac5fd91b625ee0fc00ec1d51726f3c231822a4c3a06b6ae669524ed2f1f0d89",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -17594,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        17860,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j5_10",
+      "family": "j5",
+      "split": "validation",
+      "samples": 482,
+      "duration": 27,
+      "plan_sha256": "de22dff6a112b0f73c6449083c174332b2b4d86ca8d417ae7ca8071253aaef0c",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -8000,
+        0,
+        -18715,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        3000,
+        0,
+        0,
+        18582,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_01",
+      "family": "j2",
+      "split": "train",
+      "samples": 467,
+      "duration": 26,
+      "plan_sha256": "9fb693677ab7672dc7ac50891a14ff47b36b679e96b20e607807a50e45487c26",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -12000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        25000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_02",
+      "family": "j2",
+      "split": "test",
+      "samples": 457,
+      "duration": 25,
+      "plan_sha256": "c723441faf48db6b27c5a48c69737c2f2870970e39d78c24f1cdc8a2cf4f92a2",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -13500,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        26550,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_03",
+      "family": "j2",
+      "split": "train",
+      "samples": 499,
+      "duration": 28,
+      "plan_sha256": "ceeeeacc9ff24ebf634996ee43c6f059b043d5e8e50e8326b2a5e0f7be1f4f3e",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -15000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        28100,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_04",
+      "family": "j2",
+      "split": "train",
+      "samples": 459,
+      "duration": 26,
+      "plan_sha256": "c95daa6dbbe31c62a54a142c32bf04d0c749b7ee2f8b31c2430cdc3dc56b9187",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -12000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        29650,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_05",
+      "family": "j2",
+      "split": "train",
+      "samples": 477,
+      "duration": 26,
+      "plan_sha256": "232bf2ceeb265a796a38b63de35f2bedd7489104359501cd84cbcca0fc0a81b7",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -13500,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        31200,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_06",
+      "family": "j2",
+      "split": "train",
+      "samples": 495,
+      "duration": 27,
+      "plan_sha256": "9f32ee96caf3e0fb62f5de6ac5c80fbdf2508b1e63c805b2f20f9520e9e0044c",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -15000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        32750,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_07",
+      "family": "j2",
+      "split": "train",
+      "samples": 497,
+      "duration": 27,
+      "plan_sha256": "997bc7ee39c83bb04c7712211f0908755e82710797d40a8bfd1d3f135eb68248",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -12000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        34300,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_08",
+      "family": "j2",
+      "split": "validation",
+      "samples": 507,
+      "duration": 28,
+      "plan_sha256": "39d86aa8f5bd7a87e793920626fb82222c41c20fa89b4c7874641a54dc283cc5",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -13500,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        35850,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_09",
+      "family": "j2",
+      "split": "train",
+      "samples": 533,
+      "duration": 29,
+      "plan_sha256": "70b398ec250cf318a48eabc182f763c5008835bd57b4cac53f472c6aa0eced6e",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -15000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        37400,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j2_10",
+      "family": "j2",
+      "split": "train",
+      "samples": 521,
+      "duration": 29,
+      "plan_sha256": "9480e591125d3203f9748df44c04507dba86bf63327b32e5910761ec6e23327a",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -12000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        38950,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_01",
+      "family": "j3",
+      "split": "test",
+      "samples": 477,
+      "duration": 26,
+      "plan_sha256": "44b330f3823de978b12a1c15b593bed0438fb3464f3282be60bbdd3ec8116b29",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -27000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        11000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_02",
+      "family": "j3",
+      "split": "train",
+      "samples": 473,
+      "duration": 26,
+      "plan_sha256": "969854fa2f5e1a05c3df268e2f7405875777b083dc15e798641bfabc4c92de60",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -29400,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        12500,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_03",
+      "family": "j3",
+      "split": "train",
+      "samples": 523,
+      "duration": 29,
+      "plan_sha256": "66809de6f56f5b22641dfc92350062a45594d1f8bb966d82aa9361e1b0cb45b0",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -31800,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        14000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_04",
+      "family": "j3",
+      "split": "train",
+      "samples": 487,
+      "duration": 27,
+      "plan_sha256": "d3e9e6b23824e8cfbce82c6ecb1a2648366740a848b6e78284f5a96b44d4e17f",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -34200,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        11000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_05",
+      "family": "j3",
+      "split": "train",
+      "samples": 513,
+      "duration": 28,
+      "plan_sha256": "200aa0b5389149a6f60a91afef608843935b4c27350e5aabcbf948cbbc41f089",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -36600,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        12500,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_06",
+      "family": "j3",
+      "split": "train",
+      "samples": 537,
+      "duration": 30,
+      "plan_sha256": "e6f753f68c7fbb41f402299dbeb00f21007a6cce18cd6932df12268cc38f4365",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -39000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        14000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_07",
+      "family": "j3",
+      "split": "train",
+      "samples": 549,
+      "duration": 30,
+      "plan_sha256": "c9b53662cc3795a2f9cde465c22a2d4285e5e140a056caa2c68e440addbe1f0e",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -41400,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        11000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_08",
+      "family": "j3",
+      "split": "train",
+      "samples": 565,
+      "duration": 31,
+      "plan_sha256": "e6ca1339f73e99ff84cbea0b559758658234d4f4f8d3b938027e09c86cd49643",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -43800,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        12500,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_09",
+      "family": "j3",
+      "split": "train",
+      "samples": 597,
+      "duration": 33,
+      "plan_sha256": "e0b1b9f309f7e08aee2cd22bedef41379918a9b0fa5a76fff6e33500823d5a28",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -46200,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        14000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "j3_10",
+      "family": "j3",
+      "split": "validation",
+      "samples": 591,
+      "duration": 32,
+      "plan_sha256": "c91e3286ca7064c9506ca02ce3af4914ab43a47b992c916d0c31488d09ab4c3f",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -48600,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        11000,
+        0,
+        0,
+        0,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "jaw_01",
+      "family": "jaw",
+      "split": "validation",
+      "samples": 269,
+      "duration": 16,
+      "plan_sha256": "2bac68ff23750c88a525c5dc5b8b9ce8edafa0ce246f4129ea080b5653c09637",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17200
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        33000
+      ]
+    },
+    {
+      "id": "jaw_02",
+      "family": "jaw",
+      "split": "train",
+      "samples": 280,
+      "duration": 16,
+      "plan_sha256": "3da9aa6a42ffeefa0992fad194c827b35aa001146d9abcda6da4c0d20ffa7ab9",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16970
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        33700
+      ]
+    },
+    {
+      "id": "jaw_03",
+      "family": "jaw",
+      "split": "test",
+      "samples": 290,
+      "duration": 17,
+      "plan_sha256": "b3cb27a3dad1fc0e7dcf07dfc42632d43b318e8530377f53d761e21cf977b9f8",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16740
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34400
+      ]
+    },
+    {
+      "id": "jaw_04",
+      "family": "jaw",
+      "split": "train",
+      "samples": 300,
+      "duration": 17,
+      "plan_sha256": "72c48a754a8215d1e49caa290062ef49f4164babedea0336143af1c3cbf058bc",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16510
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        35100
+      ]
+    },
+    {
+      "id": "jaw_05",
+      "family": "jaw",
+      "split": "train",
+      "samples": 311,
+      "duration": 18,
+      "plan_sha256": "7a2c6a433854f264202ac254f72d698c88625410feef2c42b1f8dbb589a6ef69",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16280
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        35800
+      ]
+    },
+    {
+      "id": "jaw_06",
+      "family": "jaw",
+      "split": "train",
+      "samples": 322,
+      "duration": 19,
+      "plan_sha256": "bb450210b94c56d49d6808ac421ea1aa612026d099ce2351834a5c2664da48d3",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16050
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        36500
+      ]
+    },
+    {
+      "id": "jaw_07",
+      "family": "jaw",
+      "split": "train",
+      "samples": 333,
+      "duration": 19,
+      "plan_sha256": "7d048ebf60b3bdbb3266ae2dbd592a27cb92051756ef9676ddd6d9635bb07a89",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15820
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37300
+      ]
+    },
+    {
+      "id": "jaw_08",
+      "family": "jaw",
+      "split": "train",
+      "samples": 343,
+      "duration": 20,
+      "plan_sha256": "1a4e524975c68c242db29f3d9d07df265b15063786f924d8489e685350b96d90",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15590
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        38100
+      ]
+    },
+    {
+      "id": "jaw_09",
+      "family": "jaw",
+      "split": "train",
+      "samples": 354,
+      "duration": 20,
+      "plan_sha256": "ff6d70d00b0c251205b246cba007246e52076f94f9fbdcd263a1e3c055730a10",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15360
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        38900
+      ]
+    },
+    {
+      "id": "jaw_10",
+      "family": "jaw",
+      "split": "train",
+      "samples": 364,
+      "duration": 21,
+      "plan_sha256": "5ccfb6e561523a97d551ebd7cf4c4dfe0dfdc343ba0267920927bc69ac3078f4",
+      "events": {},
+      "min": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15130
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        39700
+      ]
+    },
+    {
+      "id": "lift_01",
+      "family": "lift",
+      "split": "train",
+      "samples": 406,
+      "duration": 23,
+      "plan_sha256": "866bf4ccdb1ece28cb84d8d5a42cf2db3d4fcbaf594e0f9c5a5e57700f289bed",
+      "events": {
+        "hold_start": 175,
+        "hold_end": 225
+      },
+      "min": [
+        0,
+        0,
+        -30000,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        16000,
+        0,
+        0,
+        7000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_02",
+      "family": "lift",
+      "split": "train",
+      "samples": 394,
+      "duration": 22,
+      "plan_sha256": "e8b211846efb6087c234543464d0cba403b1081fb3a5e8e1259b01170c602e12",
+      "events": {
+        "hold_start": 168,
+        "hold_end": 220
+      },
+      "min": [
+        0,
+        0,
+        -31900,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        16750,
+        0,
+        0,
+        7500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_03",
+      "family": "lift",
+      "split": "train",
+      "samples": 426,
+      "duration": 24,
+      "plan_sha256": "d90057bbaebaf64f845f012ddba8589c5db5468332694fa4c46ad9c7adbd005c",
+      "events": {
+        "hold_start": 183,
+        "hold_end": 237
+      },
+      "min": [
+        0,
+        0,
+        -33800,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        17500,
+        0,
+        0,
+        8000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_04",
+      "family": "lift",
+      "split": "train",
+      "samples": 418,
+      "duration": 23,
+      "plan_sha256": "a22017d5877bd9db5278474580d82fec04559159d99b0253a4e1c2dfd1404aed",
+      "events": {
+        "hold_start": 178,
+        "hold_end": 234
+      },
+      "min": [
+        0,
+        0,
+        -35700,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        18250,
+        0,
+        0,
+        8500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_05",
+      "family": "lift",
+      "split": "train",
+      "samples": 430,
+      "duration": 24,
+      "plan_sha256": "5573ff8149db879e2864781edfd319b4e475fb5c9dffdc96d23214a5b16be5d9",
+      "events": {
+        "hold_start": 183,
+        "hold_end": 241
+      },
+      "min": [
+        0,
+        0,
+        -37600,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        19000,
+        0,
+        0,
+        9000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_06",
+      "family": "lift",
+      "split": "train",
+      "samples": 442,
+      "duration": 25,
+      "plan_sha256": "947d623eb48df5008d96fc8aabebde6bf6cd5935bae19475efe78ee76c59402b",
+      "events": {
+        "hold_start": 188,
+        "hold_end": 248
+      },
+      "min": [
+        0,
+        0,
+        -39500,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        19750,
+        0,
+        0,
+        9500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_07",
+      "family": "lift",
+      "split": "train",
+      "samples": 474,
+      "duration": 26,
+      "plan_sha256": "6331cb67d0a42107370dbae0e6a3b78c00ea9bb6203c4c2a6cb008e9b8d96cb9",
+      "events": {
+        "hold_start": 203,
+        "hold_end": 265
+      },
+      "min": [
+        0,
+        0,
+        -41400,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        20500,
+        0,
+        0,
+        10000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_08",
+      "family": "lift",
+      "split": "test",
+      "samples": 478,
+      "duration": 27,
+      "plan_sha256": "6feaf09bb750eab6f9be1fdb733ed8178baaca6f58d5366ecd6028b3cb8504fa",
+      "events": {
+        "hold_start": 204,
+        "hold_end": 268
+      },
+      "min": [
+        0,
+        0,
+        -43300,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        21250,
+        0,
+        0,
+        10500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_09",
+      "family": "lift",
+      "split": "train",
+      "samples": 496,
+      "duration": 27,
+      "plan_sha256": "6c846b561cc1abc5ea0dafe67145a06fe03ae8ac637fad5a56ec3ae54bd79537",
+      "events": {
+        "hold_start": 212,
+        "hold_end": 278
+      },
+      "min": [
+        0,
+        0,
+        -45200,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        22000,
+        0,
+        0,
+        11000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "lift_10",
+      "family": "lift",
+      "split": "validation",
+      "samples": 512,
+      "duration": 28,
+      "plan_sha256": "abbd48fa8323650a5f923e5bdde8bf9e5551979be8cf2cb0185c9f17fa3462e3",
+      "events": {
+        "hold_start": 219,
+        "hold_end": 287
+      },
+      "min": [
+        0,
+        0,
+        -47100,
+        0,
+        0,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        22750,
+        0,
+        0,
+        11500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_01",
+      "family": "extend",
+      "split": "train",
+      "samples": 528,
+      "duration": 29,
+      "plan_sha256": "0e7cb6f89e0e9881a109ca7f3276fb458a63f263a669efcc8a6b26598922fb1d",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -21000,
+        0,
+        -6000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        34000,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_02",
+      "family": "extend",
+      "split": "train",
+      "samples": 499,
+      "duration": 28,
+      "plan_sha256": "72089f806af3068aa345c50850d527e92b7e1d1e281dbf33554f94e666c1881b",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -21850,
+        0,
+        -7000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        35100,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_03",
+      "family": "extend",
+      "split": "test",
+      "samples": 530,
+      "duration": 29,
+      "plan_sha256": "e68b7f2d39f22d21cfc59be012c0d9f82482903b6118a39affcddefd95d6c780",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -22700,
+        0,
+        -8000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        36200,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_04",
+      "family": "extend",
+      "split": "train",
+      "samples": 511,
+      "duration": 28,
+      "plan_sha256": "20f266fc85c787840fab1859b009e336c0ff0a4c74e6512a18772a3d630d8caa",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -23550,
+        0,
+        -9000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        37300,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_05",
+      "family": "extend",
+      "split": "train",
+      "samples": 518,
+      "duration": 29,
+      "plan_sha256": "24a01a2759f3caaa388247388198fd220c501e1f4a324f537d929968ba5acf17",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -24400,
+        0,
+        -6000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        38400,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_06",
+      "family": "extend",
+      "split": "train",
+      "samples": 523,
+      "duration": 29,
+      "plan_sha256": "c2b90093ef2080364ffcece36b15255a32ff8e59e00126b2616d5fe958bcb10a",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -25250,
+        0,
+        -7000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        39500,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_07",
+      "family": "extend",
+      "split": "train",
+      "samples": 553,
+      "duration": 30,
+      "plan_sha256": "921cf322d00b915fec348ce8809bb91be3b927040ee0b9d0f08b0413f556f52b",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -26100,
+        0,
+        -8000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        40600,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_08",
+      "family": "extend",
+      "split": "train",
+      "samples": 550,
+      "duration": 30,
+      "plan_sha256": "d0f74a23a50b76d695840e0ff2e604fd733ddeaeeb39c297be83f021cacc7182",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -26950,
+        0,
+        -9000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        41700,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_09",
+      "family": "extend",
+      "split": "train",
+      "samples": 563,
+      "duration": 31,
+      "plan_sha256": "9a90216633a4568847479b65a3803f7b16d083137c92c081238d87ef8a8140d8",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -27800,
+        0,
+        -6000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        42800,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "extend_10",
+      "family": "extend",
+      "split": "validation",
+      "samples": 576,
+      "duration": 32,
+      "plan_sha256": "e4dcceda879ca1e967b92c2bcc505b39b69b1fdba60cc7406937e8fdb6adbfea",
+      "events": {},
+      "min": [
+        0,
+        0,
+        -28650,
+        0,
+        -7000,
+        0,
+        20000
+      ],
+      "max": [
+        0,
+        43900,
+        0,
+        0,
+        6000,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_01",
+      "family": "circle_cw",
+      "split": "validation",
+      "samples": 498,
+      "duration": 28,
+      "plan_sha256": "897a0e8f4e16aac5dc1a490cc95774cc0a124d3a87f87fa51e42b976aa8ebd3f",
+      "events": {
+        "circle_start": 136,
+        "circle_end": 356,
+        "center_mm": [
+          264,
+          0,
+          285
+        ],
+        "radius_mm": 23.0
+      },
+      "min": [
+        -4997,
+        0,
+        -22789,
+        0,
+        -2782,
+        0,
+        20000
+      ],
+      "max": [
+        4997,
+        35571,
+        0,
+        0,
+        10219,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_02",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 488,
+      "duration": 27,
+      "plan_sha256": "769561d491bfeedef8864f2a55cf7fbcbd4a30d5966cb6bcea9ae18904b42f5f",
+      "events": {
+        "circle_start": 131,
+        "circle_end": 351,
+        "center_mm": [
+          267,
+          0,
+          290
+        ],
+        "radius_mm": 24.45
+      },
+      "min": [
+        -5254,
+        0,
+        -24163,
+        0,
+        -2690,
+        0,
+        20000
+      ],
+      "max": [
+        5254,
+        36853,
+        0,
+        0,
+        10601,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_03",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 511,
+      "duration": 28,
+      "plan_sha256": "3c3fd3276ff31d762bd4d450fcedd278b57acac64569a3bffbc40d04fa3412e9",
+      "events": {
+        "circle_start": 140,
+        "circle_end": 365,
+        "center_mm": [
+          270,
+          0,
+          295
+        ],
+        "radius_mm": 25.9
+      },
+      "min": [
+        -5504,
+        0,
+        -25553,
+        0,
+        -2551,
+        0,
+        20000
+      ],
+      "max": [
+        5504,
+        38104,
+        0,
+        0,
+        10998,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_04",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 510,
+      "duration": 28,
+      "plan_sha256": "4e8cf7671495add78cf0502dc0ee652a147b7d1947783036459d99ef65e3e669",
+      "events": {
+        "circle_start": 137,
+        "circle_end": 367,
+        "center_mm": [
+          264,
+          0,
+          300
+        ],
+        "radius_mm": 27.35
+      },
+      "min": [
+        -5946,
+        0,
+        -26373,
+        0,
+        -368,
+        0,
+        20000
+      ],
+      "max": [
+        5946,
+        36741,
+        0,
+        0,
+        13990,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_05",
+      "family": "circle_cw",
+      "split": "test",
+      "samples": 508,
+      "duration": 28,
+      "plan_sha256": "ec70a6b33c6c3f97d1fd2795bd9387ca8a60f0b41151d0e30d1e020b944da3af",
+      "events": {
+        "circle_start": 121,
+        "circle_end": 381,
+        "center_mm": [
+          267,
+          0,
+          285
+        ],
+        "radius_mm": 28.8
+      },
+      "min": [
+        -6192,
+        0,
+        -23354,
+        0,
+        -4920,
+        0,
+        20000
+      ],
+      "max": [
+        6192,
+        38274,
+        0,
+        0,
+        11092,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_06",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 519,
+      "duration": 29,
+      "plan_sha256": "b1342af1f799980ea13f92eecadc8cf428f0997ca41e1fc9df686ea893e5a9c4",
+      "events": {
+        "circle_start": 124,
+        "circle_end": 389,
+        "center_mm": [
+          270,
+          0,
+          290
+        ],
+        "radius_mm": 30.25
+      },
+      "min": [
+        -6433,
+        0,
+        -24758,
+        0,
+        -4724,
+        0,
+        20000
+      ],
+      "max": [
+        6433,
+        39483,
+        0,
+        0,
+        11447,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_07",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 540,
+      "duration": 30,
+      "plan_sha256": "479158cfe48b11cb17035b442aaf4a195110845c7b2659e4f077b81e072382a5",
+      "events": {
+        "circle_start": 132,
+        "circle_end": 402,
+        "center_mm": [
+          264,
+          0,
+          295
+        ],
+        "radius_mm": 31.7
+      },
+      "min": [
+        -6896,
+        0,
+        -25540,
+        0,
+        -2506,
+        0,
+        20000
+      ],
+      "max": [
+        6896,
+        38046,
+        0,
+        0,
+        14500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_08",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 547,
+      "duration": 30,
+      "plan_sha256": "96b121a67389bb428e43e568c0872a87ac3360609e4482bf51398db5f54a0424",
+      "events": {
+        "circle_start": 133,
+        "circle_end": 408,
+        "center_mm": [
+          267,
+          0,
+          300
+        ],
+        "radius_mm": 33.15
+      },
+      "min": [
+        -7132,
+        0,
+        -26943,
+        0,
+        -2327,
+        0,
+        20000
+      ],
+      "max": [
+        7132,
+        39270,
+        0,
+        0,
+        14806,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_09",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 549,
+      "duration": 30,
+      "plan_sha256": "a34963b24b5d5a5702a161b347028d883a78e181cd5f4d79213f6f5166d83c9f",
+      "events": {
+        "circle_start": 119,
+        "circle_end": 424,
+        "center_mm": [
+          270,
+          0,
+          285
+        ],
+        "radius_mm": 34.6
+      },
+      "min": [
+        -7362,
+        0,
+        -24004,
+        0,
+        -6932,
+        0,
+        20000
+      ],
+      "max": [
+        7362,
+        40936,
+        0,
+        0,
+        11972,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_cw_10",
+      "family": "circle_cw",
+      "split": "train",
+      "samples": 564,
+      "duration": 31,
+      "plan_sha256": "5b763a5105292c77b536eed2b4c46eb0051ee0be57593909ec8742e8b055e8c1",
+      "events": {
+        "circle_start": 124,
+        "circle_end": 434,
+        "center_mm": [
+          264,
+          0,
+          290
+        ],
+        "radius_mm": 36.05
+      },
+      "min": [
+        -7848,
+        0,
+        -24744,
+        0,
+        -4680,
+        0,
+        20000
+      ],
+      "max": [
+        7848,
+        39424,
+        0,
+        0,
+        15085,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_01",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 498,
+      "duration": 28,
+      "plan_sha256": "20e81e2df3a638a78e2254e17862676cfdc63ddd4c45f7ed53226bfc963754e3",
+      "events": {
+        "circle_start": 136,
+        "circle_end": 356,
+        "center_mm": [
+          264,
+          0,
+          285
+        ],
+        "radius_mm": 23.0
+      },
+      "min": [
+        -4997,
+        0,
+        -22789,
+        0,
+        -2782,
+        0,
+        20000
+      ],
+      "max": [
+        4997,
+        35571,
+        0,
+        0,
+        10219,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_02",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 488,
+      "duration": 27,
+      "plan_sha256": "394b8ac36f479178ad4a6e407e5a00861c0c786d8b1a0f00aa34f7515e0ae733",
+      "events": {
+        "circle_start": 131,
+        "circle_end": 351,
+        "center_mm": [
+          267,
+          0,
+          290
+        ],
+        "radius_mm": 24.45
+      },
+      "min": [
+        -5254,
+        0,
+        -24163,
+        0,
+        -2690,
+        0,
+        20000
+      ],
+      "max": [
+        5254,
+        36853,
+        0,
+        0,
+        10601,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_03",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 511,
+      "duration": 28,
+      "plan_sha256": "913bd25b4eb6aa015a187bf535aadf0608fe3c342cbc6b2e4024738c8ae0e5c3",
+      "events": {
+        "circle_start": 140,
+        "circle_end": 365,
+        "center_mm": [
+          270,
+          0,
+          295
+        ],
+        "radius_mm": 25.9
+      },
+      "min": [
+        -5504,
+        0,
+        -25553,
+        0,
+        -2551,
+        0,
+        20000
+      ],
+      "max": [
+        5504,
+        38104,
+        0,
+        0,
+        10998,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_04",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 510,
+      "duration": 28,
+      "plan_sha256": "cb21066ff69e7866fa6231c6ddec278977800dc8eb21bae4cc481faf094c4c6d",
+      "events": {
+        "circle_start": 137,
+        "circle_end": 367,
+        "center_mm": [
+          264,
+          0,
+          300
+        ],
+        "radius_mm": 27.35
+      },
+      "min": [
+        -5946,
+        0,
+        -26373,
+        0,
+        -368,
+        0,
+        20000
+      ],
+      "max": [
+        5946,
+        36741,
+        0,
+        0,
+        13990,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_05",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 508,
+      "duration": 28,
+      "plan_sha256": "5742daa8e771e6a7b928dcd1c2201a3c6bf559aff6714ae9894b7d7b49dae0fd",
+      "events": {
+        "circle_start": 121,
+        "circle_end": 381,
+        "center_mm": [
+          267,
+          0,
+          285
+        ],
+        "radius_mm": 28.8
+      },
+      "min": [
+        -6192,
+        0,
+        -23354,
+        0,
+        -4920,
+        0,
+        20000
+      ],
+      "max": [
+        6192,
+        38274,
+        0,
+        0,
+        11092,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_06",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 519,
+      "duration": 29,
+      "plan_sha256": "684e434b9b3ad680f45114de799521a09c4654680e41e883718273329ae8fc53",
+      "events": {
+        "circle_start": 124,
+        "circle_end": 389,
+        "center_mm": [
+          270,
+          0,
+          290
+        ],
+        "radius_mm": 30.25
+      },
+      "min": [
+        -6433,
+        0,
+        -24758,
+        0,
+        -4724,
+        0,
+        20000
+      ],
+      "max": [
+        6433,
+        39483,
+        0,
+        0,
+        11447,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_07",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 540,
+      "duration": 30,
+      "plan_sha256": "b1ec28e1953a7c3849acfa0a77a73d995bae4833884445bcbea9691aba281830",
+      "events": {
+        "circle_start": 132,
+        "circle_end": 402,
+        "center_mm": [
+          264,
+          0,
+          295
+        ],
+        "radius_mm": 31.7
+      },
+      "min": [
+        -6896,
+        0,
+        -25540,
+        0,
+        -2506,
+        0,
+        20000
+      ],
+      "max": [
+        6896,
+        38046,
+        0,
+        0,
+        14500,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_08",
+      "family": "circle_ccw",
+      "split": "validation",
+      "samples": 547,
+      "duration": 30,
+      "plan_sha256": "192c8f8da887f1376809120be0f2961b03053a488a6c73ea58980d7b7466e35b",
+      "events": {
+        "circle_start": 133,
+        "circle_end": 408,
+        "center_mm": [
+          267,
+          0,
+          300
+        ],
+        "radius_mm": 33.15
+      },
+      "min": [
+        -7132,
+        0,
+        -26943,
+        0,
+        -2327,
+        0,
+        20000
+      ],
+      "max": [
+        7132,
+        39270,
+        0,
+        0,
+        14806,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_09",
+      "family": "circle_ccw",
+      "split": "train",
+      "samples": 549,
+      "duration": 30,
+      "plan_sha256": "bf9e5895e4b9977e4c0279e4f059b2d27feb3bc1d0eb32b8d117c178b0494d3f",
+      "events": {
+        "circle_start": 119,
+        "circle_end": 424,
+        "center_mm": [
+          270,
+          0,
+          285
+        ],
+        "radius_mm": 34.6
+      },
+      "min": [
+        -7362,
+        0,
+        -24004,
+        0,
+        -6932,
+        0,
+        20000
+      ],
+      "max": [
+        7362,
+        40936,
+        0,
+        0,
+        11972,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "circle_ccw_10",
+      "family": "circle_ccw",
+      "split": "test",
+      "samples": 564,
+      "duration": 31,
+      "plan_sha256": "37e01ffefe190e8bbf433bb838106d1f73d1f94fa3866f028729a5d86d96924d",
+      "events": {
+        "circle_start": 124,
+        "circle_end": 434,
+        "center_mm": [
+          264,
+          0,
+          290
+        ],
+        "radius_mm": 36.05
+      },
+      "min": [
+        -7848,
+        0,
+        -24744,
+        0,
+        -4680,
+        0,
+        20000
+      ],
+      "max": [
+        7848,
+        39424,
+        0,
+        0,
+        15085,
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "pick_empty_01",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 795,
+      "duration": 43,
+      "plan_sha256": "4afceb563e1516208dfe1d677f83252ca3779b81f0cd43e16fc2900b927b6635",
+      "events": {},
+      "min": [
+        -9000,
+        0,
+        -23000,
+        0,
+        0,
+        0,
+        17000
+      ],
+      "max": [
+        9000,
+        18000,
+        0,
+        0,
+        7000,
+        0,
+        32000
+      ]
+    },
+    {
+      "id": "pick_empty_02",
+      "family": "pick_empty",
+      "split": "validation",
+      "samples": 767,
+      "duration": 41,
+      "plan_sha256": "83793f3288e7e6f1f35ec814e5826181d5a769bf365826ffbdb8f4cb935004d7",
+      "events": {},
+      "min": [
+        -9650,
+        0,
+        -23250,
+        0,
+        0,
+        0,
+        17450
+      ],
+      "max": [
+        9650,
+        18750,
+        0,
+        0,
+        7450,
+        0,
+        32750
+      ]
+    },
+    {
+      "id": "pick_empty_03",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 797,
+      "duration": 43,
+      "plan_sha256": "2fed9c268cdcb2c8d484f8f86bac78b639e2fbe290fbcbeabf46cbb8063ae415",
+      "events": {},
+      "min": [
+        -10300,
+        0,
+        -23500,
+        0,
+        0,
+        0,
+        17900
+      ],
+      "max": [
+        10300,
+        19500,
+        0,
+        0,
+        7900,
+        0,
+        33500
+      ]
+    },
+    {
+      "id": "pick_empty_04",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 794,
+      "duration": 43,
+      "plan_sha256": "199ed52c4aab8c390d259071adb77937157d13b2e034f4325b43004b5e1094de",
+      "events": {},
+      "min": [
+        -10950,
+        0,
+        -23750,
+        0,
+        0,
+        0,
+        17000
+      ],
+      "max": [
+        10950,
+        20250,
+        0,
+        0,
+        8350,
+        0,
+        34250
+      ]
+    },
+    {
+      "id": "pick_empty_05",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 806,
+      "duration": 43,
+      "plan_sha256": "a9c0397a897e5a958ce9fa2a51bb6e13bf61e5e45e56e1b5de5004584c45924e",
+      "events": {},
+      "min": [
+        -11600,
+        0,
+        -24000,
+        0,
+        0,
+        0,
+        17450
+      ],
+      "max": [
+        11600,
+        21000,
+        0,
+        0,
+        8800,
+        0,
+        35000
+      ]
+    },
+    {
+      "id": "pick_empty_06",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 818,
+      "duration": 44,
+      "plan_sha256": "c740f288db24cd338c77a2eaf4a26b28c082101afa5dc05fc320dd17f03f306a",
+      "events": {},
+      "min": [
+        -12250,
+        0,
+        -24250,
+        0,
+        0,
+        0,
+        17900
+      ],
+      "max": [
+        12250,
+        21750,
+        0,
+        0,
+        9250,
+        0,
+        35750
+      ]
+    },
+    {
+      "id": "pick_empty_07",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 858,
+      "duration": 46,
+      "plan_sha256": "c3043ae13a54b3bc8f74bd90e1ee227664f69b0f1c415b3e19025d1452284703",
+      "events": {},
+      "min": [
+        -12900,
+        0,
+        -24500,
+        0,
+        0,
+        0,
+        17000
+      ],
+      "max": [
+        12900,
+        22500,
+        0,
+        0,
+        9700,
+        0,
+        36500
+      ]
+    },
+    {
+      "id": "pick_empty_08",
+      "family": "pick_empty",
+      "split": "test",
+      "samples": 863,
+      "duration": 46,
+      "plan_sha256": "e680e0f807e0f87a3abc62c1952e6925678222be4c3630ca6d2d4c447ee6251a",
+      "events": {},
+      "min": [
+        -13550,
+        0,
+        -24750,
+        0,
+        0,
+        0,
+        17450
+      ],
+      "max": [
+        13550,
+        23250,
+        0,
+        0,
+        10150,
+        0,
+        37250
+      ]
+    },
+    {
+      "id": "pick_empty_09",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 878,
+      "duration": 47,
+      "plan_sha256": "f4cf1703e015e8a7175dced3a30bcd5e170645c3e158e253dbbf138ab7bf0f78",
+      "events": {},
+      "min": [
+        -14200,
+        0,
+        -25000,
+        0,
+        0,
+        0,
+        17900
+      ],
+      "max": [
+        14200,
+        24000,
+        0,
+        0,
+        10600,
+        0,
+        38000
+      ]
+    },
+    {
+      "id": "pick_empty_10",
+      "family": "pick_empty",
+      "split": "train",
+      "samples": 905,
+      "duration": 48,
+      "plan_sha256": "489eac733e9aef6b95afaf831e9b19822ccf6abc9f78388336c6640efac0d2f6",
+      "events": {},
+      "min": [
+        -14850,
+        0,
+        -25250,
+        0,
+        0,
+        0,
+        17000
+      ],
+      "max": [
+        14850,
+        24750,
+        0,
+        0,
+        11050,
+        0,
+        38750
+      ]
+    }
+  ]
+}
