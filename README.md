@@ -1,6 +1,8 @@
 # NeuralActuator 原论文及跨平台实机复现
 
-**2026-12-16 · [PiPER H 电脑端被动实测](reports/dev2/piper-pc-20261216/)**　3 段共 150 秒，363,103 帧，主机 TX 增量为零。已核对反馈、时序和 H 版模型。无同源目标和外力参考，训练窗口为零，未执行运动。
+**2026-12-16 18:29 · [PiPER H 首次空载动态试验](reports/dev2/piper-j1-20261216/)**　J1 单次 0° → +3° → 0°。峰值 2.923°，结束六轴均为 0°，夹爪未动作。220/220 相邻指令间隔能配对状态和电机反馈。暂不训练，不自动重试。
+
+**2026-12-16 早先记录 · [PiPER H 电脑端被动实测](reports/dev2/piper-pc-20261216/)**　3 段共 150 秒，363,103 帧，主机 TX 增量为零。已核对反馈、时序和 H 版模型。无同源目标和外力参考，训练窗口为零，未执行运动。
 
 以下按日期保留历史记录。第二平台 R2-F 已于 12 月 12 日因显存不足退出。D54 原版训练按用户决定结束。[当日交接](daily/2026-12-16.md) · [采集说明](reports/dev2/piper-pc-20261216/field.md)
 
@@ -20,7 +22,7 @@
 |---|---|---|
 | 一 | [原论文离线实验](reports/dev2/) | R0、R1 完成，R1-D 21 条完成。R2-W 首次 256 步更新显存失败，R2-M 人工提前终止，R2-F 显存不足退出。R3-R 保留，R4 只汇总原始复现 |
 | 二 | [原设备实验与两套行为克隆](reports/dev2/reproduction/original-hardware.md) | 论文方法已梳理，完整示教、策略及硬件试次待核验 |
-| 三 | [PiPER H 与电脑](reports/dev2/reproduction/piper.md) | [静态接收与模型检查](reports/dev2/piper-pc-20261216/)完成，下一项为同源目标与反馈验证 |
+| 三 | [PiPER H 与电脑](reports/dev2/reproduction/piper.md) | [静态接收与模型检查](reports/dev2/piper-pc-20261216/)完成。J1 单轴已获得同源位置目标和反馈，其余动态工况待验证 |
 | 四 | [PiPER H 与 Jetson Orin NX](reports/dev2/reproduction/piper.md) | 历史离线推理单列，本轮未接入，实机未验收 |
 | 五 | [完整验收、文档与原始基线冻结](reports/dev2/reproduction/acceptance.md) | 未达到冻结条件 |
 

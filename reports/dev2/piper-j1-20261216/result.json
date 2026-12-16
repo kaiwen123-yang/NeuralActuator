@@ -1,0 +1,183 @@
+{
+  "protocol": "PiPER H J1 only, one no-payload sweep, 3 percent MOVE_J rate",
+  "trials": 1,
+  "logged_seconds": 17,
+  "nominal_leg_seconds": [
+    4,
+    1,
+    4
+  ],
+  "requested_peak_deg": 3,
+  "actual_leg_seconds": [
+    4.036601414,
+    1.007933847,
+    4.033607263
+  ],
+  "command_span_seconds": 11.093515599,
+  "command_intervals_ms": {
+    "min": 49.883052,
+    "median": 50.378816,
+    "p99": 51.553213,
+    "max": 52.522972
+  },
+  "command_groups": 221,
+  "position_tx": 663,
+  "speed_setup_tx": 1,
+  "gripper_tx": 0,
+  "controller_ack_per_command": false,
+  "link_delta": {
+    "rx_packets": 41168,
+    "rx_errors": 0,
+    "rx_dropped": 0,
+    "tx_packets": 664,
+    "tx_errors": 0,
+    "tx_dropped": 0
+  },
+  "peak_deg": 2.923,
+  "minimum_deg": -0.005,
+  "plateau_deg": {
+    "min": 2.923,
+    "median": 2.923,
+    "p99": 2.923,
+    "max": 2.923
+  },
+  "plateau_shortfall_deg": 0.077,
+  "final_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_peak_abs_deg": 0.0,
+  "other_axes_peak_abs_deg": 0.0,
+  "gripper_mm": {
+    "min": 7.1,
+    "median": 7.1,
+    "p99": 7.1,
+    "max": 7.1
+  },
+  "unique_J1_readings": 119,
+  "max_flange_y_mm": 3.385,
+  "max_flange_z_span_mm": 0.0,
+  "max_controller_yaw_deg": 2.922,
+  "tracking": {
+    "samples": 2183,
+    "abs_error_deg": {
+      "min": 0.0,
+      "median": 0.053,
+      "p99": 0.148,
+      "max": 0.174
+    },
+    "MAE_deg": 0.05002015574896937,
+    "RMSE_deg": 0.06468075164631164
+  },
+  "motor_J1": {
+    "outward": {
+      "samples": 404,
+      "signed_current_mA_median": 47.5,
+      "motor_speed_rad_s_median": 0.0,
+      "current_counts_range": [
+        -169,
+        290
+      ]
+    },
+    "hold": {
+      "samples": 100,
+      "signed_current_mA_median": 106.5,
+      "motor_speed_rad_s_median": 0.0,
+      "current_counts_range": [
+        88,
+        123
+      ]
+    },
+    "inward": {
+      "samples": 404,
+      "signed_current_mA_median": -30.0,
+      "motor_speed_rad_s_median": 0.0,
+      "current_counts_range": [
+        -324,
+        128
+      ]
+    },
+    "onboard_position_range": [
+      0,
+      52
+    ]
+  },
+  "captured_frames": 41154,
+  "socket_drops": 0,
+  "checked_feedback_frames": 39437,
+  "complete_states": 3399,
+  "complete_motor_groups": 1700,
+  "rows_60Hz": 1018,
+  "breaks_60Hz": 0,
+  "feedback_history9": 1010,
+  "grid_60Hz_eligible_arm_only_rows": 566,
+  "grid_60Hz_eligible_arm_only_history9": 330,
+  "command_grid": {
+    "possible": 220,
+    "matched": 220,
+    "history9": 212,
+    "max_age_ms": 10.677477
+  },
+  "kernel_to_reader_ms": {
+    "min": 0.002096,
+    "median": 0.003494,
+    "p99": 0.112384,
+    "max": 0.914336
+  },
+  "status": {
+    "controller": {
+      "ctrl": [
+        1
+      ],
+      "arm_status": [
+        0
+      ],
+      "mode": [
+        1
+      ],
+      "teach": [
+        2
+      ],
+      "motion": [
+        0,
+        1
+      ],
+      "trajectory": [
+        0
+      ],
+      "fault_word": [
+        0
+      ]
+    },
+    "drive": [
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ]
+    ],
+    "gripper": [
+      64
+    ]
+  },
+  "force_reference": false,
+  "gripper_target_available": false,
+  "full_training_windows": 0
+}

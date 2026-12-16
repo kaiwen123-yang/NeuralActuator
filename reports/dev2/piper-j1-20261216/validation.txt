@@ -1,0 +1,10 @@
+Identical independent replay arrays feedback.npz 46
+Identical independent replay arrays plot_arrays.npz 9
+state all 220 command intervals independently bounded
+motor_group all 220 command intervals independently bounded
+strict_history9 330 continuous windows
+tick_history9 212 continuous windows
+Raw J1 minimum, maximum and final (deg) -0.005 2.923 0
+Other five joints and jaw width unchanged in every raw report
+Cross-decoded 39437 feedback frames with zero mismatches
+Verified full receive count and dynamic TX count
