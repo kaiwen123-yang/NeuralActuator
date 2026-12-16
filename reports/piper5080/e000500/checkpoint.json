@@ -1,0 +1,94 @@
+{
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "manifest": "edb86d77395d647da21b40a79a97402184e7bf637e7b4af201dfdad496a636ca",
+  "tracks": {
+    "fixed": {
+      "epoch": 500,
+      "updates": 501,
+      "horizon": 128,
+      "loss": 49.64728285141016,
+      "grad_nonfinite": 0,
+      "bad_states": 0,
+      "passed": false,
+      "snapshot_sha256": "4486881a5e8cd42aaf8ac012bf475a474c1cef263b66b8e92dce553c0ee07f05",
+      "prediction_sha256": "78d6e3a694718abaa952f0c612548fd3ce1c8f243546dea3eb65e53ad23bda8c",
+      "first_update": "2026-12-16T20:30:14+08:00",
+      "last_update": "2026-12-16T21:19:10+08:00",
+      "last50_median_update_s": 1.853695,
+      "clip_fraction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "moving": {
+      "epoch": 500,
+      "updates": 501,
+      "horizon": 128,
+      "loss": 58.971957392256826,
+      "grad_nonfinite": 0,
+      "bad_states": 0,
+      "passed": false,
+      "snapshot_sha256": "dc3cdd1b11445cbfd2e09eca0cf0bdc1fdcfc3d66a92a25592c337fa5d5eab70",
+      "prediction_sha256": "a93fdfe739793ba448a1abadfb8e60233dfb0fc87ad0e8a83dbc2fc8c3cb4ce3",
+      "first_update": "2026-12-16T20:30:18+08:00",
+      "last_update": "2026-12-16T21:19:17+08:00",
+      "last50_median_update_s": 1.86791,
+      "clip_fraction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "local_video_receipts": [
+    {
+      "file": "circle_cw_05_at_000500_e000500.mp4",
+      "sha256": "3af4970aaa5883492e583ee4aac2ded423ee19b607b56368dcd64196c21116fc",
+      "trial": "circle_cw_05",
+      "epoch_zero_based": 500,
+      "track": "at_000500",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 960,
+        "duration": "28.000000",
+        "nb_read_frames": "420"
+      },
+      "paired_camera_frames": 420,
+      "missing_camera_frames": 0,
+      "predicted_frames": 380,
+      "restart_count": 8,
+      "camera_age_ms_max": 68.140244,
+      "source_predictions_sha256": "78d6e3a694718abaa952f0c612548fd3ce1c8f243546dea3eb65e53ad23bda8c"
+    },
+    {
+      "file": "pick_empty_08_at_000500_e000500.mp4",
+      "sha256": "0095285849b352b494030b606d289a7c436500062cf13adc2d6d223986b5c01d",
+      "trial": "pick_empty_08",
+      "epoch_zero_based": 500,
+      "track": "at_000500",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 960,
+        "duration": "46.000000",
+        "nb_read_frames": "690"
+      },
+      "paired_camera_frames": 689,
+      "missing_camera_frames": 1,
+      "predicted_frames": 652,
+      "restart_count": 11,
+      "camera_age_ms_max": 72.812673,
+      "source_predictions_sha256": "a93fdfe739793ba448a1abadfb8e60233dfb0fc87ad0e8a83dbc2fc8c3cb4ce3"
+    }
+  ]
+}
