@@ -1,0 +1,44 @@
+{
+  "source": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "manifest": "edb86d77395d647da21b40a79a97402184e7bf637e7b4af201dfdad496a636ca",
+  "tracks": {
+    "fixed": {
+      "epoch": 200,
+      "updates": 201,
+      "horizon": 128,
+      "loss": 52.91462997085493,
+      "grad_nonfinite": 0,
+      "bad_states": 0,
+      "passed": false,
+      "snapshot_sha256": "7f38e382cd94b99875a77a8e2b2b37868aad7d41cb918cf920fad860bdc11daf",
+      "prediction_sha256": "daf9729d96263fd45c2415053e41df0fa392a90d01447ba97ec26f9a53c3bf35",
+      "first_update": "2026-12-16T22:28:15+08:00",
+      "last_update": "2026-12-16T22:43:40+08:00",
+      "last50_median_update_s": 1.941985,
+      "clip_fraction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "moving": {
+      "epoch": 200,
+      "updates": 201,
+      "horizon": 128,
+      "loss": 53.28192646903911,
+      "grad_nonfinite": 0,
+      "bad_states": 0,
+      "passed": false,
+      "snapshot_sha256": null,
+      "prediction_sha256": null,
+      "first_update": "2026-12-16T22:28:20+08:00",
+      "last_update": "2026-12-16T22:43:46+08:00",
+      "last50_median_update_s": 1.91986
+    }
+  },
+  "local_video_receipts": []
+}

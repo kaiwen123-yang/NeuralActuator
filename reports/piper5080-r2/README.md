@@ -1,6 +1,6 @@
 # PiPER H 空载 · RTX 5080 Laptop 第二轮
 
-[最新训练进展](progress/) · [第 100 轮对照](e000100/) · [作者七窗口评估](e000100/windows.md) · [两轮对照与诊断](diagnostics/) · [每日记录](../../daily/2026-12-16-piper5080.md) · [运行手册](../../piper5080/RUNBOOK.md) · [训练程序](../../piper5080/train.py) · [数据审计](inputs.json) · [第一轮历史](../piper5080/)
+[最新训练进展](progress/) · [第 200 轮对照](e000200/) · [第 100 轮对照](e000100/) · [作者七窗口评估](e000100/windows.md) · [两轮对照与诊断](diagnostics/) · [每日记录](../../daily/2026-12-16-piper5080.md) · [运行手册](../../piper5080/RUNBOOK.md) · [训练程序](../../piper5080/train.py) · [数据审计](inputs.json) · [第一轮历史](../piper5080/)
 
 本轮用 [v2 的 120 条空载记录](../dev2/piper-free-v2-20261216/)做[原论文](https://arxiv.org/html/2607.11734v2)的跨设备适配。[作者程序](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/3926da3d8631fbe7d7f42ac6f6d116608a001d03/NeuralActuator)与两份配置有固定版本和 SHA-256。训练、评估均在个人电脑进行。机械臂不参与计算。
 

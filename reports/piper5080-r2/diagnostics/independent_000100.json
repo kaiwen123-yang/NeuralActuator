@@ -1,0 +1,120 @@
+{
+  "fixed": {
+    "cpu_scores": {
+      "at_000100": {
+        "epoch": 100,
+        "checkpoint_sha256": "6696d400e6cd1ecf5423c8f711567fa626d1c9abd687feaf8b5dc61fadc98655",
+        "params": {
+          "arm_deg": 38.85158506788867,
+          "finger_mm": 16.52859150289507,
+          "worst_task_arm_deg": 107.9685683651195
+        },
+        "ema_params": {
+          "arm_deg": 38.11794211149992,
+          "finger_mm": 16.955751533519805,
+          "worst_task_arm_deg": 106.97277954363045
+        }
+      },
+      "best_val": {
+        "epoch": 60,
+        "checkpoint_sha256": "ee6bb4982a32ef312c8ffa3c29e38cafec868bc83b4740e681b95ae25c3b6e07",
+        "params": {
+          "arm_deg": 38.540939451482295,
+          "finger_mm": 16.96608959838042,
+          "worst_task_arm_deg": 102.81328381344107
+        },
+        "ema_params": {
+          "arm_deg": 38.02655666870942,
+          "finger_mm": 16.63564110434434,
+          "worst_task_arm_deg": 116.08859106919245
+        }
+      }
+    },
+    "equal_segment_backend_deltas": {
+      "1": {
+        "segments": 73,
+        "mean_arm_backend_delta_deg": 1.1814155671585913e-06,
+        "finger_backend_delta_mm": 9.900086546597415e-06
+      },
+      "10": {
+        "segments": 66,
+        "mean_arm_backend_delta_deg": 0.00016737925316155785,
+        "finger_backend_delta_mm": 0.0026000938801602883
+      },
+      "100": {
+        "segments": 39,
+        "mean_arm_backend_delta_deg": 2.4893633443933014,
+        "finger_backend_delta_mm": 4.714141653564114
+      },
+      "300": {
+        "segments": 17,
+        "mean_arm_backend_delta_deg": 14.252966400958002,
+        "finger_backend_delta_mm": 13.628145845894537
+      },
+      "600": {
+        "segments": 3,
+        "mean_arm_backend_delta_deg": 16.19110891291614,
+        "finger_backend_delta_mm": 17.867742882420618
+      }
+    }
+  },
+  "moving": {
+    "cpu_scores": {
+      "at_000100": {
+        "epoch": 100,
+        "checkpoint_sha256": "30f4c19e3639c0a720131ea5967efe698c8a3264186c3f3a2dc121a46d48cc5f",
+        "params": {
+          "arm_deg": 34.73974641745877,
+          "finger_mm": 13.448569530167719,
+          "worst_task_arm_deg": 59.04587250969871
+        },
+        "ema_params": {
+          "arm_deg": 34.004716283277766,
+          "finger_mm": 15.595299573336487,
+          "worst_task_arm_deg": 65.23524488223444
+        }
+      },
+      "best_val": {
+        "epoch": 120,
+        "checkpoint_sha256": "c26fdddd631c5a67705dd71e53889a19bac67015f8dacb04cb0a1e1bfb0183bb",
+        "params": {
+          "arm_deg": 34.66921126956825,
+          "finger_mm": 15.429364697495135,
+          "worst_task_arm_deg": 75.53667838889054
+        },
+        "ema_params": {
+          "arm_deg": 35.84245937197354,
+          "finger_mm": 14.93195428164316,
+          "worst_task_arm_deg": 79.23395321039553
+        }
+      }
+    },
+    "equal_segment_backend_deltas": {
+      "1": {
+        "segments": 16,
+        "mean_arm_backend_delta_deg": 1.1670949562915972e-06,
+        "finger_backend_delta_mm": 1.7811544239521027e-05
+      },
+      "10": {
+        "segments": 16,
+        "mean_arm_backend_delta_deg": 0.0001427577210322659,
+        "finger_backend_delta_mm": 0.0014093238860368729
+      },
+      "100": {
+        "segments": 12,
+        "mean_arm_backend_delta_deg": 2.291954069876403,
+        "finger_backend_delta_mm": 7.731408123315002
+      },
+      "300": {
+        "segments": 3,
+        "mean_arm_backend_delta_deg": 12.772418442308428,
+        "finger_backend_delta_mm": 1.7092479392886162
+      },
+      "600": {
+        "segments": 1,
+        "mean_arm_backend_delta_deg": 12.8484444404909,
+        "finger_backend_delta_mm": 2.0627817139029503
+      }
+    }
+  }
+}
