@@ -26,3 +26,15 @@ for clip in circle_cw_05 extend_03 jaw_03 pick_empty_08; do
 done
 bash transfer/run.sh "$DS" movies join
 ```
+
+## 终点复核与本地报告
+
+在训练结束且校验通过后，replay 重新打开 A 终点、B0 和 B 终点权重，不创建优化器，不更新参数。重算每段测试位置和控制量，逐时刻与原存档比较，另用相同口径评估完整验证记录。curves 输出不含底层遥测的对照图。page 在本机将预测及实测曲线写进 HTML，供离线拖动查看。它只引用同一输出目录的媒体文件。切勿将该生成页面作为公开报告提交。
+
+```bash
+bash transfer/run.sh "$DS" replay
+bash transfer/run.sh "$DS" curves 500
+bash transfer/run.sh "$DS" page 500
+```
+
+tested 和 matched_updates 两类表分别用于回答整段预测表现与等次数训练过程的问题。验证批次沿用前次训练的抽样时刻，完整验证曲线重放只作检查，均不反向调整这次已经固定的实验。

@@ -1,0 +1,94 @@
+{
+  "fixed": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 73,
+      "files": 10,
+      "scored_steps": 14143,
+      "score_reproduced": true,
+      "start_mask_sha256": "8f7a3921edba57593b9daa8b9214a781db2c4b26d1a93f54966e090ebee0601e"
+    },
+    "reference_sha256": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+    "records": [
+      80,
+      10,
+      10
+    ],
+    "sampling": {
+      "train_windows": 3200,
+      "validation_windows": 320,
+      "indices_sha256": "c4f619d3be6a0c5d3e5225a9c6b79757caf4e68127f708e573757bbf072fd89c",
+      "matched_initial_draws": 200,
+      "reference_updates": 501,
+      "verified_B_at": 200
+    },
+    "changed_at_100": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "changed_layers": [
+      "Dense_0",
+      "Dense_1",
+      "Dense_2",
+      "Dense_3",
+      "LayerNorm_0",
+      "LearnablePositionalEncoding_0",
+      "TransformerEncoderLayer_0",
+      "TransformerEncoderLayer_1",
+      "TransformerEncoderLayer_2",
+      "TransformerEncoderLayer_3"
+    ],
+    "last_step": 200,
+    "weight_sha256": "fb308fa560ed3bf2cac1671585a2f9c3979aa01a62264029cfae3fcfb123c1c7",
+    "nonfinite_fallbacks": 0,
+    "grad_clip_hits": 200
+  },
+  "moving": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 16,
+      "files": 2,
+      "scored_steps": 3388,
+      "score_reproduced": true,
+      "start_mask_sha256": "de4362139cfab53afb02c2df399e034adf0bc04b6e1a3b461f09eed5f2c5b835"
+    },
+    "reference_sha256": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+    "records": [
+      16,
+      2,
+      2
+    ],
+    "sampling": {
+      "train_windows": 3200,
+      "validation_windows": 320,
+      "indices_sha256": "4caf0e7342b12b915a76258dc6f8fba304c90772fb3e3e813d0da6d4de3e56da",
+      "matched_initial_draws": 200,
+      "reference_updates": 501,
+      "verified_B_at": 200
+    },
+    "changed_at_100": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "changed_layers": [
+      "Dense_0",
+      "Dense_1",
+      "Dense_2",
+      "Dense_3",
+      "LayerNorm_0",
+      "LearnablePositionalEncoding_0",
+      "TransformerEncoderLayer_0",
+      "TransformerEncoderLayer_1",
+      "TransformerEncoderLayer_2",
+      "TransformerEncoderLayer_3"
+    ],
+    "last_step": 200,
+    "weight_sha256": "719fd60c8750c33770c429dc80aa3b1e4cc8780c85a0cb525a71c8ec61b75998",
+    "nonfinite_fallbacks": 0,
+    "grad_clip_hits": 200
+  }
+}

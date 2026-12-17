@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>PiPER H · 权重迁移与从头训练对照</title>
+<style>
+:root{--ink:#142f43;--soft:#4c6476;--edge:#dae5e9;--bg:#eff4f5;--b:#01776f;--a:#bc461a;--z:#425caa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.72 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,header>div{width:min(1340px,94%);margin:auto}header{background:#112e41;color:white;padding:39px 0 33px}header small{color:#9bdcd1;letter-spacing:2px;font-weight:bold}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,40px);margin:6px 0 10px;line-height:1.4}header p{font-size:15px;color:#c4d6de}h2{font-size:23px;margin:0 0 9px}h3{font-size:17px}p{color:var(--soft);margin:5px 0}
+a{color:var(--b);font-weight:bold;text-underline-offset:4px}nav a{color:#dcf6f3;text-decoration:none}nav{display:flex;gap:22px;margin-top:21px;flex-wrap:wrap;font-size:14px}
+section,.tile{background:white;border:1px solid var(--edge);border-radius:15px;padding:24px 27px;margin:18px 0}main{padding-bottom:35px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tile{margin-bottom:0;border-top:4px solid var(--b)}
+.tile h2{font-size:20px}.big{font-weight:700;font-size:34px;color:var(--b);line-height:1.3;display:inline-block;margin:4px 15px 6px 0}.metric{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0 0}.metric small{color:var(--soft);display:block}
+button,select{font:inherit;color:var(--ink);background:white;border:1px solid #c2d2da;border-radius:8px;padding:7px 12px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--b)}button:focus-visible,select:focus-visible{outline:3px solid #8fd2ca}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.controls label{cursor:pointer}.controls small{color:var(--soft)}
+video,img{width:100%;height:auto;display:block}video{border-radius:9px;background:#e7eef2;aspect-ratio:16/9}.notice{background:#edf7f5;border-left:4px solid var(--b);border-radius:5px;padding:10px 16px;margin:18px 0 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:22px;margin:12px 0;font-weight:bold}.legend span{display:inline-flex;gap:7px;align-items:center}.legend span:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+canvas{display:block;width:100%;height:310px;cursor:crosshair}input[type=range]{width:100%;accent-color:var(--b);margin:10px 0}input[type=checkbox]{accent-color:var(--b)}.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;white-space:nowrap;margin:12px 0}
+td,th{padding:10px 12px;border-bottom:1px solid var(--edge)}th{background:#edf3f5;font-weight:bold}td:first-child,th:first-child{text-align:left}tr.hl{color:var(--b);background:#f1faf7;font-weight:bold}.fine{font-size:14px;color:var(--soft)}.end{font-size:14px;line-height:1.9}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}section,.tile{padding:16px}.big{font-size:26px}.legend{font-size:13px;gap:12px}.controls{gap:7px;font-size:14px}select{max-width:100%}canvas{height:245px}nav{gap:14px}h2{font-size:20px}}
+</style></head>
+<body><header><div><small>NEURALACTUATOR　 /　 PiPER H　 /　 RTX 5080</small>
+<h1>空载轨迹对照　<span id="heading"></span></h1><p>两套官方 OMX 权重分别迁移　·　同一份 PiPER H 实机数据　·　六轴与单指位置独立计分</p>
+<nav><a href="#summary">两组结果</a><a href="#clips" id="clipnav">实拍与仿真</a><a href="#motion">逐帧查看</a><a href="#curves">训练曲线</a><a href="#full">完整指标</a></nav></div></header>
+<main><div id="summary" class="grid"></div>
+<div class="notice" id="warning"></div>
+<section id="clips" hidden>
+<h2>实拍、实测关节回放与两种仿真</h2>
+<p>第一列为腕部相机实拍，第二列依据实测关节角重建整臂姿态。后两列使用相同的三维模型、视角和起姿，分别展示 A 和 B 的预测。</p>
+<div id="clipButtons" class="controls"></div>
+<video id="video" preload="none" controls playsinline></video>
+<div class="controls"><a id="direct" href="#">打开当前片段</a><a href="PiPER_H_A_vs_B.mp4">打开四段合辑</a><small id="missing"></small></div>
+<p class="fine">下方曲线可跟随视频播放。相机按主机时间查找最近的先前帧，超过 150 毫秒时显示缺帧提示。仿真未启用碰撞，越过基面的预测原样保留。</p></section>
+<section id="motion"><h2>逐帧对照　<span id="trialtitle"></span></h2>
+<p>选择测试记录与关节，拖动时间轴查看同一时刻的实测和预测。灰色标记表示重新初始化。预测空白处不插值。</p>
+<div class="controls"><select aria-label="测试轨迹" id="trial"></select><select aria-label="关节" id="axis"></select>
+<label><input type="checkbox" id="showA" checked> 显示从头训练</label><label><input type="checkbox" id="show0" checked> 显示迁移初值</label>
+<label id="syncbox"><input type="checkbox" id="sync" checked> 同步视频</label></div>
+<div id="read" class="legend" aria-live="off"></div>
+<canvas id="plot" aria-label="关节位置与单指位置随时间变化"></canvas>
+<input type="range" id="seek" aria-label="关节轨迹时间轴" min="0" max="1" value="0" step="1">
+<p id="position" class="fine"></p></section>
+<section id="curves"><h2>各次测试与逐条记录</h2>
+<p>六轴平均与单指误差分开显示。对照图使用同一批有效时刻，单指位置按夹爪总开度的一半计算。</p>
+<img src="trend.png" alt="训练过程中各次测试的六轴和单指误差"><img src="trials.png" alt="12 条轨迹的分项对照"></section>
+<section id="full"><h2>各组分段平均绝对误差</h2><div id="tables"></div>
+<div id="val"></div>
+<p class="end">更低的数字代表更接近实测。每条记录先按有效预测步求均值，各条记录再等权平均。每段从实测姿态、零速度与零历史开始。目标指令、电流、电压和温度来自记录，随后用仿真姿态、速度和跟踪误差递推。</p>
+<p class="end">固定组按 80 / 10 / 10 分配训练、验证、测试文件，活动组为 16 / 2 / 2。动作覆盖和样本量不同。单一随机种子与两个活动组测试文件不足以作广泛泛化结论。此前测试集曾用于选模。本页展示固定时点的原始权重。</p><p class="end">这份页面只在个人电脑使用，包含本机遥测摘录。没有执行实机控制。</p></section></main>
+<script type="application/json" id="payload">%%DATA%%</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), D=JSON.parse(by('payload').textContent);
+const modes={'fixed':'固定夹爪','moving':'活动夹爪'}, labels={A:'A　从头训练',B0:'B0　迁移初值',B:'B　迁移微调',PD:'名义 PD',target:'直接读取目标'};
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+const change=v=>(v>0?'+':'')+fmt(v);
+by('heading').textContent='微调 '+D.step+' 次';
+const score=(g,k)=>D.scores.find(r=>r.group===g&&r.method===k);
+let pass=true;
+for(const [g,title] of Object.entries(modes)){
+ const a=score(g,'A'),b=score(g,'B'),z=score(g,'B0');
+ const qualified=+b.worst_task_arm_deg<.8&&+b.worst_task_finger_mm<.15;
+ pass=pass&&qualified;
+ by('summary').insertAdjacentHTML('beforeend','<article class="tile"><h2>'+title+'　·　'+b.files+' 条测试记录</h2><div class="metric"><div><small>微调后六轴平均误差</small><span class="big">'+fmt(b.arm_deg)+'°</span></div><div><small>微调后单指平均误差</small><span class="big">'+fmt(b.finger_mm)+' mm</span></div></div><p>相对 A，六轴变化 '+change(b.arm_deg-a.arm_deg)+'°，单指变化 '+change(b.finger_mm-a.finger_mm)+' mm。</p><p>相对 B0，六轴变化 '+change(b.arm_deg-z.arm_deg)+'°，单指变化 '+change(b.finger_mm-z.finger_mm)+' mm。</p></article>');
+ let h='<h3>'+title+'</h3><div class="tab"><table><thead><tr><th>方案</th><th>六轴（°）</th><th>单指（mm）</th><th>最差任务单轴（°）</th><th>最差任务单指（mm）</th></tr></thead><tbody>';
+ for(const key of Object.keys(labels)){
+ const r=score(g,key);
+ h+='<tr class="'+(key==='B'?'hl':'')+'"><td>'+labels[key]+'</td>'+['arm_deg','finger_mm','worst_task_arm_deg','worst_task_finger_mm'].map(k=>'<td>'+fmt(r[k],4)+'</td>').join('')+'</tr>'}
+ by('tables').insertAdjacentHTML('beforeend',h+'</tbody></table></div>');
+}
+by('warning').textContent='A 的第 500 轮对应 501 次更新，B 实际微调 '+D.step+' 次。变化为负表示误差下降。'+(pass?'两组通过分段误差判据。':'两组尚未全部通过逐任务、逐轴和单指的误差判据。');
+if(D.validation.fixed){
+ let table='<h3>验证集独立复算</h3><p class="fine">同一台 5080 重新加载三个模型，不再更新参数。验证采用所有可用分段，和训练期间的随机验证批次分开计分。</p><div class="tab"><table><tr><th>模型</th><th>固定组六轴（°）</th><th>固定组单指（mm）</th><th>活动组六轴（°）</th><th>活动组单指（mm）</th></tr>';
+ for(const k of ['A','B0','B']){const f=D.validation.fixed[k].validation,m=D.validation.moving[k].validation;
+ table+='<tr><td>'+labels[k]+'</td>'+[f.arm_deg,f.finger_mm,m.arm_deg,m.finger_mm].map(x=>'<td>'+fmt(x,4)+'</td>').join('')+'</tr>'}
+ by('val').innerHTML=table+'</table></div>';
+}
+const trial=by('trial'),axis=by('axis'),seek=by('seek'),video=by('video'),sync=by('sync'),paper=by('plot');
+for(const [k,t] of Object.entries(D.trial)){trial.add(new Option(t.label+'   /   '+k,k))}
+for(let k=0;k<7;k++){axis.add(new Option(k===6?'单指位置（mm）':'关节 J'+(k+1)+'（°）',String(k)))}
+axis.value='2';
+const tracks={actual:['实测','#183549'],A:['A 从头训练','#bd491c'],B0:['B0 迁移初值','#425caa'],B:['B 微调','#007c76']};
+let state,visible,min,max,pt=0,selected='';
+function draw(){
+ const r=paper.getBoundingClientRect(),w=r.width,h=r.height,ratio=Math.min(2,window.devicePixelRatio||1);
+ if(!w)return;
+ const ctx=paper.getContext('2d'),m=+axis.value;
+ if(paper.width!==Math.round(w*ratio)||paper.height!==Math.round(h*ratio)){
+   paper.width=Math.round(w*ratio);paper.height=Math.round(h*ratio)
+ }
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+ const x=i=>64+(w-92)*i/(state.frames-1),y=v=>14+(h-52)*(max-v)/(max-min);
+ const segment=(a,b,c,d,col,width=1)=>{ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()};
+ ctx.font='12px "Microsoft YaHei",sans-serif';ctx.fillStyle='#50677a';ctx.textAlign='right';
+ for(let i=0;i<=4;i++){
+   let v=min+(max-min)*i/4;
+   segment(x(0),y(v),x(state.frames-1),y(v),'#dce7eb');ctx.fillText(fmt(v,1),56,y(v)+4)
+ }
+ ctx.textAlign='center';
+ const ticks=w<560?4:8;
+ for(let i=0;i<=ticks;i++){const j=(state.frames-1)*i/ticks;ctx.fillText(fmt(j*.017,1)+' s',x(j),h-9)}
+ ctx.setLineDash([3,4]);
+ for(const i of state.reset){segment(x(i),14,x(i),h-38,'#98acb8')}
+ ctx.setLineDash([]);
+ let readings='';
+ for(const k of visible){
+  const [title,col]=tracks[k];
+  ctx.lineWidth=k==='B'?2.5:1.9;ctx.lineJoin='round';ctx.strokeStyle=col;ctx.setLineDash(k==='B0'?[5,4]:[]);ctx.beginPath();
+  let prev=false;
+  state[k].forEach((q,i)=>{
+   if(!q){prev=false;return}
+   if(prev&&!(k!=='actual'&&state.reset.includes(i)))ctx.lineTo(x(i),y(q[m]));
+   else ctx.moveTo(x(i),y(q[m]));
+   prev=true
+  });
+  ctx.stroke();ctx.setLineDash([]);
+  let number=state[k][pt];
+  if(number){ctx.beginPath();ctx.arc(x(pt),y(number[m]),4,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+  readings+='<span style="color:'+col+'">'+title+'　'+(number?fmt(number[m])+(m===6?' mm':'°'):'—')+'</span>';
+ }
+ segment(x(pt),12,x(pt),h-38,'#193649',1.2);
+ by('read').innerHTML=readings;
+ by('position').textContent=fmt(pt*.017,3)+' s　/　'+fmt((state.frames-1)*.017,3)+' s　·　'+state.steps.toLocaleString()+' 个计分步　·　'+state.reset.length+' 个连续段　·　'+(!state.B[pt]?'无有效预测':state.reset.includes(pt)?'起点不计分':'有效预测');
+ seek.value=pt
+}
+function scale(){
+ const m=+axis.value;
+ visible=Object.keys(tracks).filter(k=>k!=='A'||by('showA').checked).filter(k=>k!=='B0'||by('show0').checked);
+ const y=visible.flatMap(k=>state[k].filter(Boolean).map(q=>q[m]));
+ const lo=Math.min(...y),hi=Math.max(...y),pad=Math.max((hi-lo)*.08,.08);
+ min=lo-pad;max=hi+pad;draw()
+}
+function choose(id,loadVideo){
+ trial.value=id;state=D.trial[id];seek.max=state.frames-1;pt=Math.round(.39*(state.frames-1));
+ by('trialtitle').textContent=state.label;
+ const v=D.videos.find(x=>x.key===id);by('syncbox').hidden=!v;
+ if(loadVideo&&v){
+   selected=id;video.pause();video.poster=v.poster;video.src=v.name;
+   by('direct').href=v.name;
+   by('missing').textContent='时长 '+fmt(v.seconds,1)+' 秒　·　未匹配相机帧 '+v.missing;
+   for(const el of by('clipButtons').children)el.setAttribute('aria-pressed',String(el.dataset.key===id));
+   if(sync.checked)pt=0
+ }else if(!v&&selected){video.pause()}
+ scale();
+}
+function slide(t){
+ pt=Math.max(0,Math.min(state.frames-1,Math.round(t)));
+ if(sync.checked&&selected===trial.value){video.currentTime=pt*.017}
+ draw()
+}
+function follow(){
+ if(sync.checked&&selected===trial.value&&!video.seeking){
+  pt=Math.max(0,Math.min(state.frames-1,Math.floor(video.currentTime/.017+1e-6)));draw()
+ }
+}
+for(const v of D.videos){
+ const btn=document.createElement('button');
+ btn.textContent=v.title;btn.dataset.key=v.key;btn.onclick=()=>choose(v.key,true);by('clipButtons').appendChild(btn)
+}
+by('clips').hidden=!D.videos.length;by('clipnav').hidden=!D.videos.length;
+trial.onchange=()=>choose(trial.value,true);axis.onchange=scale;seek.oninput=()=>slide(+seek.value);
+paper.onclick=ev=>slide((ev.offsetX-64)/(paper.getBoundingClientRect().width-92)*(state.frames-1));
+by('showA').onchange=scale;by('show0').onchange=scale;sync.onchange=follow;
+video.ontimeupdate=follow;video.onplay=()=>{if(selected!==trial.value)choose(selected,false);follow()};
+let frameRequest;
+if(video.requestVideoFrameCallback){
+  const followFrame=(_,metadata)=>{
+    if(sync.checked&&selected===trial.value){
+      pt=Math.min(state.frames-1,Math.floor(metadata.mediaTime/.017+1e-6));draw()
+    }
+    if(!video.paused)frameRequest=video.requestVideoFrameCallback(followFrame)
+  };
+  video.addEventListener('playing',()=>{if(frameRequest)video.cancelVideoFrameCallback(frameRequest);frameRequest=video.requestVideoFrameCallback(followFrame)})
+}
+window.onresize=draw;
+choose('circle_cw_05',true);
+</script></body></html>
