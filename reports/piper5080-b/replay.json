@@ -1,0 +1,148 @@
+{
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "raw_only": true,
+  "groups": {
+    "fixed": {
+      "A": {
+        "checkpoint_sha256": "0248f90a11fc7677a82d8ec5ae6f2401ff5ab0433444a2fbb0b659bfe70471f0",
+        "test_all_values_equal": true,
+        "max_abs_q_delta_deg_or_mm": 0.0,
+        "max_abs_control_delta": 0.0,
+        "test_replay_arm_deg": 41.924096029420774,
+        "test_replay_finger_mm": 16.258055319687532,
+        "validation": {
+          "files": 10,
+          "steps": 14904,
+          "arm_deg": 39.64174185318817,
+          "finger_mm": 16.066838514992938,
+          "mae": [
+            43.936492513034565,
+            69.22167637320557,
+            35.86081682454235,
+            37.92289488919921,
+            30.535840101600883,
+            20.37273041754647,
+            16.066838514992938
+          ]
+        }
+      },
+      "B0": {
+        "checkpoint_sha256": "f34f51696b671c56e5c776d4d599eb6be1f1ba697005d547046a9831e77fb2fd",
+        "test_all_values_equal": true,
+        "max_abs_q_delta_deg_or_mm": 0.0,
+        "max_abs_control_delta": 0.0,
+        "test_replay_arm_deg": 8.749113437997956,
+        "test_replay_finger_mm": 11.146743017856735,
+        "validation": {
+          "files": 10,
+          "steps": 14904,
+          "arm_deg": 7.375952969505804,
+          "finger_mm": 10.597954587914511,
+          "mae": [
+            1.1922365415448861,
+            16.994002953878407,
+            17.419022338943204,
+            1.588837621492734,
+            6.186004239311023,
+            0.8756141218645667,
+            10.597954587914511
+          ]
+        }
+      },
+      "B": {
+        "checkpoint_sha256": "7b5dab146c2c98b33940a24d7e9bc88a66c7df168babdda6c7716785c42c2e09",
+        "test_all_values_equal": true,
+        "max_abs_q_delta_deg_or_mm": 0.0,
+        "max_abs_control_delta": 0.0,
+        "test_replay_arm_deg": 8.57678494797356,
+        "test_replay_finger_mm": 11.28605746895308,
+        "validation": {
+          "files": 10,
+          "steps": 14904,
+          "arm_deg": 8.108588547456597,
+          "finger_mm": 10.742640721017437,
+          "mae": [
+            1.2111047070347807,
+            17.503051225799858,
+            19.53281118587244,
+            2.246531497130901,
+            6.559965255358783,
+            1.5980674135428194,
+            10.742640721017437
+          ]
+        }
+      }
+    },
+    "moving": {
+      "A": {
+        "checkpoint_sha256": "0d3310d36bbfa0ed63c525b00c7ff6c32fb298ab72330f3c5807f7ef29c8699c",
+        "test_all_values_equal": true,
+        "max_abs_q_delta_deg_or_mm": 0.0,
+        "max_abs_control_delta": 0.0,
+        "test_replay_arm_deg": 43.54333687914251,
+        "test_replay_finger_mm": 20.177838019807027,
+        "validation": {
+          "files": 2,
+          "steps": 3030,
+          "arm_deg": 41.119598582242524,
+          "finger_mm": 22.017054665537977,
+          "mae": [
+            44.38203133226316,
+            49.77690816752025,
+            53.83748466522846,
+            22.20036755293266,
+            37.835005700252665,
+            38.68579407525797,
+            22.017054665537977
+          ]
+        }
+      },
+      "B0": {
+        "checkpoint_sha256": "5d2f6b6376e45034012d08429ca7fa9b1e9b36a0523f73c800c372021a7a6848",
+        "test_all_values_equal": true,
+        "max_abs_q_delta_deg_or_mm": 0.0,
+        "max_abs_control_delta": 0.0,
+        "test_replay_arm_deg": 2.148965528781367,
+        "test_replay_finger_mm": 3.6199339227068554,
+        "validation": {
+          "files": 2,
+          "steps": 3030,
+          "arm_deg": 2.2514757333355946,
+          "finger_mm": 3.1580434174614957,
+          "mae": [
+            0.488117703645884,
+            1.9717122689013897,
+            7.404545384157014,
+            1.0530963820335746,
+            2.512521911054197,
+            0.0788607502215071,
+            3.1580434174614957
+          ]
+        }
+      },
+      "B": {
+        "checkpoint_sha256": "d44332c471d6f58e09a01a73ef76699ec093d42c20eb8c4b5231d3ab9b0eb750",
+        "test_all_values_equal": true,
+        "max_abs_q_delta_deg_or_mm": 0.0,
+        "max_abs_control_delta": 0.0,
+        "test_replay_arm_deg": 3.9915491634359355,
+        "test_replay_finger_mm": 4.670832463128123,
+        "validation": {
+          "files": 2,
+          "steps": 3030,
+          "arm_deg": 1.6924927520319766,
+          "finger_mm": 2.0958252285302095,
+          "mae": [
+            0.410646839153917,
+            1.3986969949856345,
+            5.262027904049647,
+            0.8320705949593133,
+            1.712614185647325,
+            0.5388999933960226,
+            2.0958252285302095
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "file": "PiPER_H_A_vs_B.mp4",
+  "probe": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "15/1",
+    "duration": "120.000000",
+    "nb_read_frames": "1800"
+  },
+  "clips": [
+    {
+      "file": "01_circle.mp4",
+      "trial": "circle_cw_05",
+      "group": "fixed",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "15/1",
+        "duration": "28.000000",
+        "nb_read_frames": "420"
+      },
+      "frames": 420,
+      "missing_camera": 0,
+      "max_camera_age_ms": 68.140244,
+      "segments": 8,
+      "scored_steps": 1492,
+      "A_arm_and_finger": [
+        33.156471019142856,
+        16.893990649620818
+      ],
+      "B_arm_and_finger": [
+        6.77320922492397,
+        12.630040319494928
+      ],
+      "A_updates": 501,
+      "B_updates": 500,
+      "A_prediction": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+      "B_prediction": "7308875b2d4b336d9a8872b9e7533c5bf02a5e9c4cb6f56ab3fc302b5fe545b8",
+      "camera": {
+        "azimuth": 111,
+        "elevation": -30,
+        "distance": 1.7298520175746395,
+        "lookat": [
+          0.1690102252033429,
+          -0.045437334601509526,
+          0.08808658201176789
+        ]
+      },
+      "sha256": "c7c8de49f0513f56c59fc105411e1250f45b63055a0ad3dea005d37fdfde4fdc"
+    },
+    {
+      "file": "02_extend.mp4",
+      "trial": "extend_03",
+      "group": "fixed",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "15/1",
+        "duration": "29.000000",
+        "nb_read_frames": "435"
+      },
+      "frames": 435,
+      "missing_camera": 0,
+      "max_camera_age_ms": 58.927026,
+      "segments": 6,
+      "scored_steps": 1559,
+      "A_arm_and_finger": [
+        45.68818806088063,
+        17.326335922547134
+      ],
+      "B_arm_and_finger": [
+        8.317033424296985,
+        11.467008375838185
+      ],
+      "A_updates": 501,
+      "B_updates": 500,
+      "A_prediction": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+      "B_prediction": "7308875b2d4b336d9a8872b9e7533c5bf02a5e9c4cb6f56ab3fc302b5fe545b8",
+      "camera": {
+        "azimuth": 111,
+        "elevation": -30,
+        "distance": 1.5738633237065862,
+        "lookat": [
+          0.013138882042727694,
+          -0.06768090955211342,
+          0.13756778387961055
+        ]
+      },
+      "sha256": "7c91c801eb1be5c57c69d1a2165de0a730e40c9443060520c2f7b082dd0fc802"
+    },
+    {
+      "file": "03_jaw.mp4",
+      "trial": "jaw_03",
+      "group": "moving",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "15/1",
+        "duration": "17.000000",
+        "nb_read_frames": "255"
+      },
+      "frames": 255,
+      "missing_camera": 0,
+      "max_camera_age_ms": 67.751103,
+      "segments": 5,
+      "scored_steps": 849,
+      "A_arm_and_finger": [
+        41.35469740896881,
+        20.675995609592494
+      ],
+      "B_arm_and_finger": [
+        5.7240658190235525,
+        6.376178778487232
+      ],
+      "A_updates": 501,
+      "B_updates": 500,
+      "A_prediction": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+      "B_prediction": "b3ed23601c0a87104140a4e6cc076bae4ce46415d485483c3dd2124c8e81ec76",
+      "camera": {
+        "azimuth": 111,
+        "elevation": -30,
+        "distance": 1.7985649245366153,
+        "lookat": [
+          -0.009058968321305726,
+          -0.041203118933503834,
+          0.15627168048125706
+        ]
+      },
+      "sha256": "2f6fb05ff1a7d9c016d355bdcfb46360bdbffb2d22472907e09370fcdeb68e3d"
+    },
+    {
+      "file": "04_pick.mp4",
+      "trial": "pick_empty_08",
+      "group": "moving",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "15/1",
+        "duration": "46.000000",
+        "nb_read_frames": "690"
+      },
+      "frames": 690,
+      "missing_camera": 1,
+      "max_camera_age_ms": 72.812673,
+      "segments": 11,
+      "scored_steps": 2539,
+      "A_arm_and_finger": [
+        45.73197634931621,
+        19.679680430021822
+      ],
+      "B_arm_and_finger": [
+        2.2590325078483215,
+        2.965486147769005
+      ],
+      "A_updates": 501,
+      "B_updates": 500,
+      "A_prediction": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+      "B_prediction": "b3ed23601c0a87104140a4e6cc076bae4ce46415d485483c3dd2124c8e81ec76",
+      "camera": {
+        "azimuth": 111,
+        "elevation": -30,
+        "distance": 1.8170424096415962,
+        "lookat": [
+          -0.016463960692556623,
+          -0.053137513878525215,
+          0.16027815153948854
+        ]
+      },
+      "sha256": "9c1c0df2fc1d2169506de85cc2c553e005260c5a0c8219be75180e51c1cc8d0e"
+    }
+  ],
+  "sha256": "ae0511ed9cb25c1c636625f4389c61aca4dd89a27fda57b1d98004f7effdb728"
+}

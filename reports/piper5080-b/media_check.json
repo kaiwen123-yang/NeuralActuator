@@ -1,0 +1,48 @@
+{
+  "frames": 1800,
+  "duration_s": 120.0,
+  "clips": [
+    {
+      "trial": "circle_cw_05",
+      "start_frame": 0,
+      "chapter_seconds": 0.0,
+      "frames": 420,
+      "unmatched_camera": 0,
+      "paired_predictions": true,
+      "source_segments": 8,
+      "age_p95_ms": 63.8700244
+    },
+    {
+      "trial": "extend_03",
+      "start_frame": 420,
+      "chapter_seconds": 28.0,
+      "frames": 435,
+      "unmatched_camera": 0,
+      "paired_predictions": true,
+      "source_segments": 6,
+      "age_p95_ms": 53.89892679999997
+    },
+    {
+      "trial": "jaw_03",
+      "start_frame": 855,
+      "chapter_seconds": 57.0,
+      "frames": 255,
+      "unmatched_camera": 0,
+      "paired_predictions": true,
+      "source_segments": 5,
+      "age_p95_ms": 65.1525485
+    },
+    {
+      "trial": "pick_empty_08",
+      "start_frame": 1110,
+      "chapter_seconds": 74.0,
+      "frames": 690,
+      "unmatched_camera": 1,
+      "paired_predictions": true,
+      "source_segments": 11,
+      "age_p95_ms": 61.842009600000004
+    }
+  ],
+  "concatenation_at_480x270_equal": true,
+  "frame_order_signature": "e2320cfd8ce50b8c3f4733b1cdf4f6eb57b6f28e318a7683446b45875538091b"
+}
