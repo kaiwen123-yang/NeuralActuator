@@ -1,0 +1,54 @@
+{
+  "fixed": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 73,
+      "files": 10,
+      "scored_steps": 14143,
+      "score_reproduced": true,
+      "start_mask_sha256": "8f7a3921edba57593b9daa8b9214a781db2c4b26d1a93f54966e090ebee0601e"
+    },
+    "reference_sha256": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+    "records": [
+      80,
+      10,
+      10
+    ],
+    "sampling": {
+      "train_windows": 0,
+      "validation_windows": 0,
+      "indices_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched_initial_draws": 0,
+      "reference_updates": 501,
+      "verified_B_at": 1
+    }
+  },
+  "moving": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 16,
+      "files": 2,
+      "scored_steps": 3388,
+      "score_reproduced": true,
+      "start_mask_sha256": "de4362139cfab53afb02c2df399e034adf0bc04b6e1a3b461f09eed5f2c5b835"
+    },
+    "reference_sha256": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+    "records": [
+      16,
+      2,
+      2
+    ],
+    "sampling": {
+      "train_windows": 0,
+      "validation_windows": 0,
+      "indices_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched_initial_draws": 0,
+      "reference_updates": 501,
+      "verified_B_at": 1
+    }
+  }
+}

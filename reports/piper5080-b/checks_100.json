@@ -1,0 +1,78 @@
+{
+  "fixed": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 73,
+      "files": 10,
+      "scored_steps": 14143,
+      "score_reproduced": true,
+      "start_mask_sha256": "8f7a3921edba57593b9daa8b9214a781db2c4b26d1a93f54966e090ebee0601e"
+    },
+    "reference_sha256": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+    "records": [
+      80,
+      10,
+      10
+    ],
+    "sampling": {
+      "train_windows": 1600,
+      "validation_windows": 160,
+      "indices_sha256": "3d2ea6b209f5fd74d1d4d38fe6733ed3c9bc24b6e6419edb9fad873cc61e41c7",
+      "matched_initial_draws": 100,
+      "reference_updates": 501,
+      "verified_B_at": 101
+    },
+    "changed_at_100": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "changed_layers": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "last_step": 100,
+    "weight_sha256": "77a8e9493890a6382f788f77d385754c1a4c4c22411f152b7315999c3269269f",
+    "nonfinite_fallbacks": 0,
+    "grad_clip_hits": 100
+  },
+  "moving": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 16,
+      "files": 2,
+      "scored_steps": 3388,
+      "score_reproduced": true,
+      "start_mask_sha256": "de4362139cfab53afb02c2df399e034adf0bc04b6e1a3b461f09eed5f2c5b835"
+    },
+    "reference_sha256": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+    "records": [
+      16,
+      2,
+      2
+    ],
+    "sampling": {
+      "train_windows": 1600,
+      "validation_windows": 160,
+      "indices_sha256": "aa4ddf6ea75d0fb169987e5c43a4c834de6251dc11f868f17bfbd79feb7f2e81",
+      "matched_initial_draws": 100,
+      "reference_updates": 501,
+      "verified_B_at": 100
+    },
+    "changed_at_100": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "changed_layers": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "last_step": 100,
+    "weight_sha256": "3a5f75e43fdb750dbda3736d9b1d2dbc33b138990ea22dc8e5320a8294290c4b",
+    "nonfinite_fallbacks": 0,
+    "grad_clip_hits": 100
+  }
+}
