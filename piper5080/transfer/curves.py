@@ -97,6 +97,4 @@ if __name__=='__main__':
     n=parser.parse_args().step
     path=REPORT/f'at_{n:03d}'
     trends(path,n);paired(path,n)
-    for name in ['trend.png','trials.png']:
-        shutil.copyfile(path/name,OUT/name)
     print(path.name,'two charts')

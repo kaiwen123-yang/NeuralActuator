@@ -1,5 +1,5 @@
 """Build a self-contained local HTML report with relative local media. No public raw records."""
-import argparse, html, json
+import argparse, html, json, shutil
 from pathlib import Path
 import numpy as np
 from recordings import ROOT,Split,require,sha
@@ -47,6 +47,8 @@ def main(step):
     s=(src/'local.html').read_text().replace('%%DATA%%',json.dumps(payload,ensure_ascii=False,allow_nan=False,
                     separators=(',',':')).replace('</','<\\/'))
     require(len(data)==12,'incomplete report')
+    for name in ['trend.png','trials.png']:
+        shutil.copyfile(path/name,OUT/name)
     dest=OUT/'index.html'
     temp=dest.with_suffix('.writing')
     temp.write_text(s)

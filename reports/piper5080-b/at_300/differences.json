@@ -1,0 +1,54 @@
+{
+  "fixed": {
+    "A_arm_deg": {
+      "lower": 10,
+      "higher": 0,
+      "avg_difference": -33.89305883687969,
+      "reduction_percent": 80.84386318811693
+    },
+    "A_finger_mm": {
+      "lower": 10,
+      "higher": 0,
+      "avg_difference": -5.128227731733293,
+      "reduction_percent": 31.54268841442135
+    },
+    "B0_arm_deg": {
+      "lower": 5,
+      "higher": 5,
+      "avg_difference": -0.7180762454568714,
+      "reduction_percent": 8.207417249137734
+    },
+    "B0_finger_mm": {
+      "lower": 6,
+      "higher": 4,
+      "avg_difference": -0.016915429902495217,
+      "reduction_percent": 0.1517522192392632
+    }
+  },
+  "moving": {
+    "A_arm_deg": {
+      "lower": 2,
+      "higher": 0,
+      "avg_difference": -39.50336673965752,
+      "reduction_percent": 90.72195557566432
+    },
+    "A_finger_mm": {
+      "lower": 2,
+      "higher": 0,
+      "avg_difference": -16.599229630236707,
+      "reduction_percent": 82.26465894880573
+    },
+    "B0_arm_deg": {
+      "lower": 1,
+      "higher": 1,
+      "avg_difference": 1.8910046107036134,
+      "reduction_percent": -87.99604206661994
+    },
+    "B0_finger_mm": {
+      "lower": 1,
+      "higher": 1,
+      "avg_difference": -0.04132553313653742,
+      "reduction_percent": 1.1416101514260704
+    }
+  }
+}
