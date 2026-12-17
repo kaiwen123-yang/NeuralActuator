@@ -1,0 +1,605 @@
+{
+  "upstream": "3926da3d8631fbe7d7f42ac6f6d116608a001d03",
+  "manifest": "edb86d77395d647da21b40a79a97402184e7bf637e7b4af201dfdad496a636ca",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "source_to_H_features": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 4,
+    "5": 6,
+    "6": 7,
+    "7": 8,
+    "8": 10,
+    "9": 12,
+    "10": 13,
+    "11": 14,
+    "12": 15,
+    "13": 17,
+    "15": 19,
+    "16": 20,
+    "17": 21,
+    "18": 23,
+    "20": 25,
+    "21": 26,
+    "22": 27,
+    "23": 29,
+    "25": 31,
+    "26": 32,
+    "27": 33,
+    "28": 35,
+    "30": 37,
+    "31": 38,
+    "32": 39,
+    "33": 40,
+    "34": 42,
+    "35": 44
+  },
+  "input_index_base": 0,
+  "output_indices": [
+    0,
+    1,
+    2,
+    4,
+    6
+  ],
+  "axis_H_at_zero": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      -0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.9961947,
+      1e-07,
+      0.0871558
+    ],
+    [
+      -0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.9961947,
+      1e-07,
+      0.0871558
+    ]
+  ],
+  "omitted": [
+    4,
+    14,
+    19,
+    24,
+    29
+  ],
+  "zero_input_rows": [
+    3,
+    5,
+    9,
+    11,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    34,
+    36,
+    41,
+    43
+  ],
+  "raw_weights": true,
+  "model_code": {
+    "engine.py": "8d00bb6f419d354a41a94afa53796a96cf29180d9540e0642b6144f273cfa8fc",
+    "plant.py": "8bc142b74e78a80aa81a9304cc2aa0da321d60e5b737482657f065cb77d2e18c",
+    "recordings.py": "a3274279547c4613bbb45650872858784410b80bd266cf4bbb7cb5e57af79b12",
+    "evaluate.py": "8ce124003292e7309aa39e2082aa978846515377912de1b2bf69a8fb5165a971",
+    "train.py": "faf9f4c400083d1496d363fe65a3e528653694d2a57dab5a0fb9608e3ba88186",
+    "range_check.py": "b8e6ea9bce56627bc9408dd0120260e138a7a0791df65c86e99fe2060a1754aa"
+  },
+  "groups": {
+    "fixed": {
+      "whole_tensors": 80,
+      "copied_whole_elements": 1433476,
+      "encoder_elements": 1336320,
+      "remapped": [
+        "Dense_0.kernel",
+        "Dense_3.bias",
+        "Dense_3.kernel",
+        "Dense_8.bias",
+        "Dense_8.kernel"
+      ],
+      "all_elements": 1444146,
+      "preserved_elements": 1440878,
+      "source": "omx_no_load_no_gripper.pkl",
+      "source_sha256": "4c5426ea22c1d46c1aad12cd094e0614540934f2d6445940118519372e6c8848",
+      "equivalence_max_abs": 0.0,
+      "train_stats": "13df9b982f21a3d260e19afab82dc1f3261400ac1688776714a96dea3f9c350b",
+      "margin": {
+        "passed": true,
+        "pass_axis": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "samples": 127239,
+        "distance_min_rad": [
+          2.1024933521309546,
+          0.05058112097952136,
+          0.051,
+          1.996708933966728,
+          1.2356755765845404,
+          2.47466741142736
+        ],
+        "outside_margin": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_range": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "splits": {
+        "train": {
+          "files": [
+            "j1_01",
+            "j1_03",
+            "j1_04",
+            "j1_05",
+            "j1_06",
+            "j1_07",
+            "j1_09",
+            "j1_10",
+            "j6_01",
+            "j6_02",
+            "j6_03",
+            "j6_04",
+            "j6_06",
+            "j6_07",
+            "j6_08",
+            "j6_09",
+            "j4_01",
+            "j4_02",
+            "j4_03",
+            "j4_04",
+            "j4_05",
+            "j4_06",
+            "j4_08",
+            "j4_09",
+            "j5_01",
+            "j5_02",
+            "j5_04",
+            "j5_05",
+            "j5_06",
+            "j5_07",
+            "j5_08",
+            "j5_09",
+            "j2_01",
+            "j2_03",
+            "j2_04",
+            "j2_05",
+            "j2_06",
+            "j2_07",
+            "j2_09",
+            "j2_10",
+            "j3_02",
+            "j3_03",
+            "j3_04",
+            "j3_05",
+            "j3_06",
+            "j3_07",
+            "j3_08",
+            "j3_09",
+            "lift_01",
+            "lift_02",
+            "lift_03",
+            "lift_04",
+            "lift_05",
+            "lift_06",
+            "lift_07",
+            "lift_09",
+            "extend_01",
+            "extend_02",
+            "extend_04",
+            "extend_05",
+            "extend_06",
+            "extend_07",
+            "extend_08",
+            "extend_09",
+            "circle_cw_02",
+            "circle_cw_03",
+            "circle_cw_04",
+            "circle_cw_06",
+            "circle_cw_07",
+            "circle_cw_08",
+            "circle_cw_09",
+            "circle_cw_10",
+            "circle_ccw_01",
+            "circle_ccw_02",
+            "circle_ccw_03",
+            "circle_ccw_04",
+            "circle_ccw_05",
+            "circle_ccw_06",
+            "circle_ccw_07",
+            "circle_ccw_09"
+          ],
+          "segments": 483,
+          "used_rows": 112258,
+          "supported": {
+            "128": 80,
+            "192": 80,
+            "256": 79
+          },
+          "excluded": {
+            "128": [],
+            "192": [],
+            "256": [
+              "j4_05"
+            ]
+          }
+        },
+        "validation": {
+          "files": [
+            "j1_08",
+            "j6_05",
+            "j4_07",
+            "j5_10",
+            "j2_08",
+            "j3_10",
+            "lift_10",
+            "extend_10",
+            "circle_cw_01",
+            "circle_ccw_08"
+          ],
+          "segments": 77,
+          "used_rows": 14981,
+          "supported": {
+            "128": 10,
+            "192": 10,
+            "256": 10
+          },
+          "excluded": {
+            "128": [],
+            "192": [],
+            "256": []
+          }
+        },
+        "test": {
+          "files": [
+            "j1_02",
+            "j6_10",
+            "j4_10",
+            "j5_03",
+            "j2_02",
+            "j3_01",
+            "lift_08",
+            "extend_03",
+            "circle_cw_05",
+            "circle_ccw_10"
+          ],
+          "segments": 73,
+          "used_rows": 14216,
+          "supported": {
+            "128": 10,
+            "192": 10,
+            "256": 10
+          },
+          "excluded": {
+            "128": [],
+            "192": [],
+            "256": []
+          }
+        }
+      },
+      "converted_sha256": "f34f51696b671c56e5c776d4d599eb6be1f1ba697005d547046a9831e77fb2fd",
+      "initial_metrics": {
+        "segmented": {
+          "arm_deg": 8.749113437997956,
+          "finger_mm": 11.146743017856735,
+          "files": 10
+        },
+        "100": {
+          "arm_deg": 5.945611266830891,
+          "finger_mm": 8.450500059983716,
+          "files": 10
+        },
+        "300": {
+          "arm_deg": 10.181631761369715,
+          "finger_mm": 10.321499668158634,
+          "files": 10
+        },
+        "600": {
+          "arm_deg": 7.033821871632786,
+          "finger_mm": 13.071996604855117,
+          "files": 3
+        },
+        "1": {
+          "arm_deg": 0.15956518587052038,
+          "finger_mm": 0.0873298417031758,
+          "files": 10
+        },
+        "10": {
+          "arm_deg": 1.0729476046869448,
+          "finger_mm": 3.5494430503845207,
+          "files": 10
+        },
+        "30": {
+          "arm_deg": 3.079818654120525,
+          "finger_mm": 5.85088033341958,
+          "files": 10
+        },
+        "200": {
+          "arm_deg": 7.208214788038316,
+          "finger_mm": 10.652869782395562,
+          "files": 10
+        },
+        "400": {
+          "arm_deg": 7.929488490015697,
+          "finger_mm": 9.723458834625772,
+          "files": 7
+        },
+        "500": {
+          "arm_deg": 8.376510828382449,
+          "finger_mm": 10.186041444403484,
+          "files": 6
+        }
+      },
+      "initial_rollout_sha256": "50d88f0894785b3268d85475bbc3a2cab1fb051b8d2fc0eb24941cb7decca4c3",
+      "initial_quiet": {
+        "windows": 1777,
+        "nominal_nm": [
+          0.0,
+          1.9467294264342532,
+          -4.737762237800455,
+          -0.01037940637448385,
+          -0.9336510710544142,
+          0.000638763918488254
+        ],
+        "proxy": [
+          -0.0027325850141415703,
+          1.4904979340730724,
+          -0.23270672946918708,
+          0.0,
+          -0.14773243662692634,
+          0.0
+        ],
+        "mae": [
+          0.4576050212470849,
+          2.3266964312745606,
+          4.50505550833127,
+          0.01037940637448385,
+          2.0769369308062524,
+          0.000638763918488254
+        ]
+      }
+    },
+    "moving": {
+      "whole_tensors": 80,
+      "copied_whole_elements": 1433476,
+      "encoder_elements": 1336320,
+      "remapped": [
+        "Dense_0.kernel",
+        "Dense_3.bias",
+        "Dense_3.kernel",
+        "Dense_8.bias",
+        "Dense_8.kernel"
+      ],
+      "all_elements": 1444146,
+      "preserved_elements": 1440878,
+      "source": "omx_no_load_with_gripper.pkl",
+      "source_sha256": "ad5a99e6373b1b341b649425134dde1f1dbb3e8d754a98054805842b021f2d62",
+      "equivalence_max_abs": 0.0,
+      "train_stats": "c8ed5ed9addfb73518af962998ce5a68cb8bf2593f7b62fec148c88cc37cfd3e",
+      "margin": {
+        "passed": true,
+        "pass_axis": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "samples": 30383,
+        "distance_min_rad": [
+          2.359056752174121,
+          0.050633480857081185,
+          0.051,
+          2.3561944,
+          1.3693503439947863,
+          2.9670597
+        ],
+        "outside_margin": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_range": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "splits": {
+        "train": {
+          "files": [
+            "jaw_02",
+            "jaw_04",
+            "jaw_05",
+            "jaw_06",
+            "jaw_07",
+            "jaw_08",
+            "jaw_09",
+            "jaw_10",
+            "pick_empty_01",
+            "pick_empty_03",
+            "pick_empty_04",
+            "pick_empty_05",
+            "pick_empty_06",
+            "pick_empty_07",
+            "pick_empty_09",
+            "pick_empty_10"
+          ],
+          "segments": 124,
+          "used_rows": 27332,
+          "supported": {
+            "128": 16,
+            "192": 16,
+            "256": 16
+          },
+          "excluded": {
+            "128": [],
+            "192": [],
+            "256": []
+          }
+        },
+        "validation": {
+          "files": [
+            "jaw_01",
+            "pick_empty_02"
+          ],
+          "segments": 21,
+          "used_rows": 3051,
+          "supported": {
+            "128": 2,
+            "192": 2,
+            "256": 2
+          },
+          "excluded": {
+            "128": [],
+            "192": [],
+            "256": []
+          }
+        },
+        "test": {
+          "files": [
+            "jaw_03",
+            "pick_empty_08"
+          ],
+          "segments": 16,
+          "used_rows": 3404,
+          "supported": {
+            "128": 2,
+            "192": 2,
+            "256": 2
+          },
+          "excluded": {
+            "128": [],
+            "192": [],
+            "256": []
+          }
+        }
+      },
+      "converted_sha256": "5d2f6b6376e45034012d08429ca7fa9b1e9b36a0523f73c800c372021a7a6848",
+      "initial_metrics": {
+        "segmented": {
+          "arm_deg": 2.148965528781367,
+          "finger_mm": 3.6199339227068554,
+          "files": 2
+        },
+        "100": {
+          "arm_deg": 1.3981133907337977,
+          "finger_mm": 3.1896745885997078,
+          "files": 2
+        },
+        "300": {
+          "arm_deg": 1.830183532829354,
+          "finger_mm": 2.981828414763175,
+          "files": 2
+        },
+        "600": {
+          "arm_deg": 2.6279162458534304,
+          "finger_mm": 2.2272494924018704,
+          "files": 1
+        },
+        "1": {
+          "arm_deg": 0.05060358538081558,
+          "finger_mm": 0.002837710082530427,
+          "files": 2
+        },
+        "10": {
+          "arm_deg": 0.6287862584757219,
+          "finger_mm": 0.04497505635023078,
+          "files": 2
+        },
+        "30": {
+          "arm_deg": 0.841415899798974,
+          "finger_mm": 2.397109670386029,
+          "files": 2
+        },
+        "200": {
+          "arm_deg": 1.7567726164619295,
+          "finger_mm": 2.6796576159887504,
+          "files": 2
+        },
+        "400": {
+          "arm_deg": 2.4507438401577843,
+          "finger_mm": 2.1201117131970957,
+          "files": 1
+        },
+        "500": {
+          "arm_deg": 2.5735710421644185,
+          "finger_mm": 2.174883087807903,
+          "files": 1
+        }
+      },
+      "initial_rollout_sha256": "41692745adc7b0129bb1aa2e32151a22f0a427fff221134fe44fb32f77e2ff95",
+      "initial_quiet": {
+        "windows": 256,
+        "nominal_nm": [
+          0.0,
+          1.7385244420389308,
+          -4.981499713147085,
+          -0.010795769328883697,
+          -0.950362400627162,
+          0.0006502884087708851
+        ],
+        "proxy": [
+          0.9766048076732405,
+          -0.6429542763908949,
+          -0.4016493026980629,
+          0.0,
+          -0.3529645703409337,
+          0.0
+        ],
+        "mae": [
+          1.05502371710935,
+          2.3814787184298254,
+          4.579850410449021,
+          0.010795769328883697,
+          1.8087891020455826,
+          0.0006502884087708851
+        ]
+      }
+    }
+  },
+  "verified": "2026-12-17T16:25:34+08:00"
+}
