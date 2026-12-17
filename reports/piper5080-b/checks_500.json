@@ -1,0 +1,102 @@
+{
+  "fixed": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 73,
+      "files": 10,
+      "scored_steps": 14143,
+      "score_reproduced": true,
+      "start_mask_sha256": "8f7a3921edba57593b9daa8b9214a781db2c4b26d1a93f54966e090ebee0601e"
+    },
+    "reference_sha256": "b11e6d9196d088f41a4eac6f89facf9e04b1b91b669225b9d27aa07d7afab8dc",
+    "records": [
+      80,
+      10,
+      10
+    ],
+    "sampling": {
+      "train_windows": 8000,
+      "validation_windows": 800,
+      "indices_sha256": "7f6d00b8ab68245f8c05bbe6bfd372939aed1dc28d39685512d033bcc545937a",
+      "matched_initial_draws": 500,
+      "reference_updates": 501,
+      "verified_B_at": 500
+    },
+    "changed_at_100": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "changed_layers": [
+      "Dense_0",
+      "Dense_1",
+      "Dense_2",
+      "Dense_3",
+      "LayerNorm_0",
+      "LearnablePositionalEncoding_0",
+      "TransformerEncoderLayer_0",
+      "TransformerEncoderLayer_1",
+      "TransformerEncoderLayer_2",
+      "TransformerEncoderLayer_3"
+    ],
+    "last_step": 500,
+    "weight_sha256": "7b5dab146c2c98b33940a24d7e9bc88a66c7df168babdda6c7716785c42c2e09",
+    "nonfinite_fallbacks": 0,
+    "grad_clip_hits": 500,
+    "resume_sha256": "498d6b84eb91dbe3ae660b5566925c0b7c20ad988590b42725a34aed2ddb27c5",
+    "ema_verified": true,
+    "second_stage_updates": 400,
+    "prediction_sha256": "7308875b2d4b336d9a8872b9e7533c5bf02a5e9c4cb6f56ab3fc302b5fe545b8"
+  },
+  "moving": {
+    "source_verified": true,
+    "permutation_verified": true,
+    "all_finite": true,
+    "coverage": {
+      "segments": 16,
+      "files": 2,
+      "scored_steps": 3388,
+      "score_reproduced": true,
+      "start_mask_sha256": "de4362139cfab53afb02c2df399e034adf0bc04b6e1a3b461f09eed5f2c5b835"
+    },
+    "reference_sha256": "9affcccdd5d37939e1559f599d6f625a4ddd50a18bebe116ae6247fe6dc101c3",
+    "records": [
+      16,
+      2,
+      2
+    ],
+    "sampling": {
+      "train_windows": 8000,
+      "validation_windows": 800,
+      "indices_sha256": "2cdb2bcaf6f7b859a68af449f49123b255b25e3565bf7d2f0481b79470eb2514",
+      "matched_initial_draws": 500,
+      "reference_updates": 501,
+      "verified_B_at": 500
+    },
+    "changed_at_100": [
+      "Dense_0",
+      "Dense_3"
+    ],
+    "changed_layers": [
+      "Dense_0",
+      "Dense_1",
+      "Dense_2",
+      "Dense_3",
+      "LayerNorm_0",
+      "LearnablePositionalEncoding_0",
+      "TransformerEncoderLayer_0",
+      "TransformerEncoderLayer_1",
+      "TransformerEncoderLayer_2",
+      "TransformerEncoderLayer_3"
+    ],
+    "last_step": 500,
+    "weight_sha256": "d44332c471d6f58e09a01a73ef76699ec093d42c20eb8c4b5231d3ab9b0eb750",
+    "nonfinite_fallbacks": 0,
+    "grad_clip_hits": 500,
+    "resume_sha256": "aae7f0823d7eff715e51c621795ffcb39f45afdd878c1ffac3f1cc10bfe35e84",
+    "ema_verified": true,
+    "second_stage_updates": 400,
+    "prediction_sha256": "b3ed23601c0a87104140a4e6cc076bae4ce46415d485483c3dd2124c8e81ec76"
+  }
+}

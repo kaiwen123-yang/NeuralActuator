@@ -1,5 +1,5 @@
 """Camera + measured reconstruction + scratch vs transfer. All output stays local."""
-import argparse, itertools, math, os, subprocess
+import argparse, itertools, json, math, os, subprocess
 from pathlib import Path
 import numpy as np
 import mujoco as mj
