@@ -19,6 +19,6 @@ P="$NR/.na-py310/bin/python"
 mkdir -p "$PHROOT" "$D0/deliverablesB" "$REPO/reports/piper5080-b"
 case "$1" in
  prepare|fit|replay) unset JAX_PLATFORMS; exec "$P" -Bu "transfer/$1.py" "${@:2}" ;;
- report|movies|check|curves|stationary|page) exec nice -n 13 "$P" -Bu "transfer/$1.py" "${@:2}" ;;
+ report|movies|check|curves|stationary|page|validate_media) exec nice -n 13 "$P" -Bu "transfer/$1.py" "${@:2}" ;;
  *) echo 'Unknown action' >&2; exit 2 ;;
 esac

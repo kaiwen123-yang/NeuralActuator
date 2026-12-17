@@ -38,3 +38,5 @@ bash transfer/run.sh "$DS" page 500
 ```
 
 tested 和 matched_updates 两类表分别用于回答整段预测表现与等次数训练过程的问题。验证批次沿用前次训练的抽样时刻，完整验证曲线重放只作检查，均不反向调整这次已经固定的实验。
+
+在四个片段和合辑均已生成后，使用 `bash transfer/run.sh "$DS" validate_media` 校验媒体。此命令以 FFmpeg 解码所有帧，比较缩至 480 × 270 后的逐帧摘要，核对每个视频来源、时间和误差说明。检查结果仅含指标和摘要。
